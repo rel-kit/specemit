@@ -1,19 +1,11 @@
 /**
- * Section 05, the FAQ for the CLI: inputs, CI, re-runs, runtimes, the
- * preview's Blume dependency, Postman updates and serving MCP tools. Answers
- * restate the CLI README. A command an answer names is looked up in
- * `cli-commands.ts` (so the command spec covers it) and rendered as code.
+ * The FAQ for the CLI: inputs, CI, re-runs, the preview's Blume dependency,
+ * Postman updates and serving MCP tools. Answers restate the CLI README. A
+ * command an answer names is looked up in `cli-commands.ts` (so the command
+ * spec covers it) and rendered as code.
  */
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@specemit/ui'
-
-import type { CliCommandId } from './cli-commands'
-import { cliCommands, commandText } from './cli-commands'
-import { SectionMarker } from './section-marker'
+import type { CliCommandId } from '../cli-commands'
+import { cliCommands, commandText } from '../cli-commands'
 
 /** Plain text, or a command from the typed list rendered as code. */
 type AnswerPart = string | { command: CliCommandId }
@@ -23,7 +15,7 @@ type FaqItem = {
   answer: ReadonlyArray<AnswerPart>
 }
 
-const faqItems: ReadonlyArray<FaqItem> = [
+export const faqItems: ReadonlyArray<FaqItem> = [
   {
     question: 'Which specifications can it read?',
     answer: [
@@ -42,12 +34,6 @@ const faqItems: ReadonlyArray<FaqItem> = [
     question: 'What happens when I run it again?',
     answer: [
       'Specemit replaces only the files its manifest lists and deletes the ones a target no longer produces. If a target folder holds a file it did not write, it stops before writing anything. The same spec gives the same bytes, so an unchanged API shows no diff.',
-    ],
-  },
-  {
-    question: 'Does it need Node.js or Bun?',
-    answer: [
-      'Either: Node.js 22.19 or newer, or Bun 1.3.10 or newer. Run it with npx or bunx, or add it as a dev dependency.',
     ],
   },
   {
@@ -80,7 +66,7 @@ const faqItems: ReadonlyArray<FaqItem> = [
  * @param parts - Text and command references, in reading order.
  * @returns The paragraph's children.
  */
-const renderAnswer = (parts: ReadonlyArray<AnswerPart>) =>
+export const renderAnswer = (parts: ReadonlyArray<AnswerPart>) =>
   parts.map((part, index) =>
     typeof part === 'string' ? (
       part
@@ -94,35 +80,3 @@ const renderAnswer = (parts: ReadonlyArray<AnswerPart>) =>
       </code>
     ),
   )
-
-export const FaqSection = () => (
-  <section
-    className="grid scroll-mt-24 gap-6 px-5 py-12 md:px-8 md:py-16"
-    id="faq"
-    aria-labelledby="landing-faq-title"
-  >
-    <div className="grid max-w-3xl gap-3">
-      <SectionMarker>05 / 05 / FAQ</SectionMarker>
-      <h2
-        className="text-3xl font-bold leading-tight text-foreground md:text-4xl"
-        id="landing-faq-title"
-      >
-        Questions before the first run
-      </h2>
-    </div>
-    <Accordion
-      className="border border-border bg-background px-4"
-      type="single"
-      collapsible
-    >
-      {faqItems.map((item) => (
-        <AccordionItem key={item.question} value={item.question}>
-          <AccordionTrigger>{item.question}</AccordionTrigger>
-          <AccordionContent>
-            <p className="leading-6">{renderAnswer(item.answer)}</p>
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
-  </section>
-)

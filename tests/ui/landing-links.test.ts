@@ -1,12 +1,16 @@
 /**
  * The landing page has no flag-dependent entry points: rendered with an empty
- * environment it links only to its own sections (and the developer guide when
- * `NEXT_PUBLIC_GUIDE_URL` is set), never to an upload area, a demo or a
+ * environment it links only to its own sections, the source repository and the
+ * npm package (and the developer guide when `NEXT_PUBLIC_GUIDE_URL` is set), never to an upload area, a demo or a
  * removed hosted page.
  */
 import { afterEach, describe, expect, test } from 'bun:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import {
+  packageUrl,
+  repositoryUrl,
+} from '../../apps/docs/app/components/landing/landing-nav'
 import HomePage from '../../apps/docs/app/page'
 
 const guideUrl = 'https://guide.specemit.dev/'
@@ -29,18 +33,28 @@ afterEach(() => {
 })
 
 describe('landing links', () => {
-  test('without a guide URL every link is an anchor on the page or home', () => {
+  test('without a guide URL links stay on the page or go to the package', () => {
     delete process.env.NEXT_PUBLIC_GUIDE_URL
     const links = homeLinks()
     expect(links.length).toBeGreaterThan(0)
-    for (const href of links) expect(href).toMatch(/^(#[a-z-]+|\/)$/)
+    for (const href of links)
+      if (href !== packageUrl && href !== repositoryUrl)
+        expect(href).toMatch(/^(\/?#[a-z-]+|\/)$/)
   })
 
-  test('with a guide URL the guide is the only external link', () => {
+  test('every anchor link has a section to land on', () => {
+    const html = renderToStaticMarkup(createElement(HomePage))
+    for (const href of homeLinks().filter((link) => link.includes('#')))
+      expect(html).toContain(`id="${href.split('#')[1]}"`)
+  })
+
+  test('with a guide URL the guide joins the external links', () => {
     process.env.NEXT_PUBLIC_GUIDE_URL = guideUrl
-    const external = homeLinks().filter((href) => !/^(#|\/$)/.test(href))
+    const external = homeLinks().filter((href) => !/^(\/?#|\/$)/.test(href))
     expect(external.length).toBeGreaterThan(0)
-    expect(new Set(external)).toEqual(new Set([guideUrl]))
+    expect(new Set(external)).toEqual(
+      new Set([guideUrl, repositoryUrl, packageUrl]),
+    )
   })
 
   test('no upload, demo or hosted-page link remains', () => {

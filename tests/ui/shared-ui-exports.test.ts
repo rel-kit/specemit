@@ -99,7 +99,7 @@ describe('shared UI package exports', () => {
 
     expect(packageJsonSource).toContain('"@specemit/ui": "workspace:*"')
     expect(landingSource).toContain("from '@specemit/ui/hero-section-1'")
-    expect(landingSource).toContain('<HeroSection')
+    expect(landingSource).toContain('<HeroHeader')
     expect(JSON.parse(componentsConfigSource)).toMatchObject({
       aliases: {
         components: '@specemit/ui/components',

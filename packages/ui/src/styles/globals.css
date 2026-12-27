@@ -1,6 +1,9 @@
 @custom-variant dark (&:is(.dark *));
 
-:root {
+/* Listed on .dark too: a var() alias resolves where it is declared, so without
+   it a .dark panel inside a light page would keep the light values. */
+:root,
+.dark {
   --specemit-background: var(--background);
   --specemit-foreground: var(--foreground);
   --specemit-muted: var(--muted);
@@ -15,6 +18,9 @@
   --specemit-destructive: var(--destructive);
   --specemit-destructive-foreground: var(--destructive-foreground);
   --specemit-radius: 6px;
+}
+
+:root {
   --radius: 0.375rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

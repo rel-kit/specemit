@@ -1,8 +1,7 @@
 /**
  * The single list of `specemit` commands the landing page shows: the
- * install-and-run command, one command per output (SDK, docs, Scalar, Postman,
- * MCP), the multi-target `generate`, `preview`, and the few commands the FAQ
- * names. Landing components look commands up here and never spell a command
+ * install-and-run command, the quick-start steps, the unattended commands the
+ * agent prompt uses, and every row of the command reference. Landing components look commands up here and never spell a command
  * themselves, so `tests/ui/landing-commands.test.ts` can prove every command
  * and flag exists in the CLI's command tree, and the guide's coverage check
  * (phase 7) can read the same list. Plain data with no runtime dependency on
@@ -11,16 +10,12 @@
 import type {
   CliCommand,
   CliCommandId,
-  CliOutputCard,
-  CliRunner,
+  CliReferenceGroup,
 } from './cli-commands.types'
 export type * from './cli-commands.types'
 
 /** The specification path every example uses. */
 const spec = './openapi.yaml'
-
-/** The runners the hero offers, `npx` first because it needs only Node.js. */
-export const cliRunners: ReadonlyArray<CliRunner> = ['npx', 'bunx']
 
 /** Every command the page shows. */
 export const cliCommands = {
@@ -42,6 +37,11 @@ export const cliCommands = {
     ],
   },
   preview: { id: 'preview', path: ['preview'], args: [] },
+  previewInstall: {
+    id: 'previewInstall',
+    path: ['preview'],
+    args: ['--install'],
+  },
   postmanSync: {
     id: 'postmanSync',
     path: ['postman', 'sync'],
@@ -57,75 +57,111 @@ export const cliCommands = {
     path: ['generate'],
     args: [],
   },
+  generateDryRun: {
+    id: 'generateDryRun',
+    path: ['generate'],
+    args: ['--dry-run'],
+  },
+  init: { id: 'init', path: ['init'], args: [] },
+  inspect: { id: 'inspect', path: ['inspect'], args: [spec] },
+  convert: { id: 'convert', path: ['convert'], args: [spec] },
+  schema: {
+    id: 'schema',
+    path: ['schema'],
+    args: ['./user.schema.json', '--to', 'zod'],
+  },
+  agentInspect: {
+    id: 'agentInspect',
+    path: ['inspect'],
+    args: [spec, '--json'],
+  },
+  agentDryRun: {
+    id: 'agentDryRun',
+    path: ['generate'],
+    args: [spec, '-t', 'sdk', '-t', 'docs', '--dry-run', '--json'],
+  },
+  agentGenerate: {
+    id: 'agentGenerate',
+    path: ['generate'],
+    args: [spec, '-t', 'sdk', '-t', 'docs', '--json'],
+  },
 } as const satisfies { readonly [Id in CliCommandId]: CliCommand & { id: Id } }
 
 /**
  * The exact text of a command, as displayed and as copied.
  * @param command - The command to render.
- * @param runner - How the CLI is run; `npx` unless the reader chose `bunx`.
  * @returns One line such as `npx specemit sdk ./openapi.yaml`.
  */
-export const commandText = (
-  command: CliCommand,
-  runner: CliRunner = 'npx',
-): string => [runner, 'specemit', ...command.path, ...command.args].join(' ')
+export const commandText = (command: CliCommand): string =>
+  ['npx', 'specemit', ...command.path, ...command.args].join(' ')
 
-/** One card per output, in the order the outputs section lists them. */
-export const outputCards: ReadonlyArray<CliOutputCard> = [
+/** Every command of the CLI, grouped by what a developer is doing. */
+export const commandReference: ReadonlyArray<CliReferenceGroup> = [
   {
-    target: 'sdk',
-    title: 'TypeScript SDK',
-    folder: 'sdk/',
-    summary:
-      'A typed client for every operation, with request and response models and its own package.json.',
-    options: [
-      { flag: '--client', value: 'fetch|axios|node|xhr|angular' },
-      { flag: '--language', value: 'typescript|javascript' },
-      { flag: '--package-name', value: '<name>' },
+    title: 'Set up and check',
+    entries: [
+      {
+        id: 'init',
+        summary: 'Write specemit.config.ts from your answers.',
+      },
+      {
+        id: 'inspect',
+        summary: 'Validate a spec and report its operations and diagnostics.',
+      },
+      {
+        id: 'convert',
+        summary: 'Write the normalized OpenAPI 3.1 document.',
+      },
     ],
   },
   {
-    target: 'docs',
-    title: 'Documentation',
-    folder: 'docs/',
-    summary:
-      'Markdown and MDX pages for Blume: an overview, SDK setup, and a page per tag and operation with parameters, examples and the SDK call.',
-    options: [
-      { flag: '--title', value: '<text>' },
-      { flag: '--base-path', value: '<route>' },
-      { flag: '--no-blume-config' },
+    title: 'Generate',
+    entries: [
+      {
+        id: 'generateFromConfig',
+        summary: 'Write every target in your config, in one run.',
+      },
+      {
+        id: 'sdk',
+        summary: 'Write a typed client to sdk/.',
+      },
+      {
+        id: 'docs',
+        summary: 'Write Blume pages to docs/.',
+      },
+      {
+        id: 'scalar',
+        summary: 'Write an offline API reference to scalar/.',
+      },
+      {
+        id: 'postman',
+        summary: 'Write a v2.1 collection to postman/.',
+      },
+      {
+        id: 'mcp',
+        summary: 'Write an MCP server project to mcp/.',
+      },
+      {
+        id: 'schema',
+        summary: 'Turn a JSON Schema into Zod or TypeScript.',
+      },
     ],
   },
   {
-    target: 'scalar',
-    title: 'Scalar reference',
-    folder: 'scalar/',
-    summary:
-      'An interactive API reference that works offline: static viewer files, the pinned Scalar bundle and your normalized openapi.json.',
-    options: [{ flag: '--no-server' }],
-  },
-  {
-    target: 'postman',
-    title: 'Postman collection',
-    folder: 'postman/',
-    summary:
-      'A Postman v2.1 collection with requests grouped by tag or path and examples taken from your spec.',
-    options: [
-      { flag: '--folders', value: 'tags|paths' },
-      { flag: '--examples', value: 'example|schema' },
-      { flag: '--include-auth' },
-    ],
-  },
-  {
-    target: 'mcp',
-    title: 'MCP server',
-    folder: 'mcp/',
-    summary:
-      'A standalone MCP server project with one tool per selected operation, over stdio or Streamable HTTP.',
-    options: [
-      { flag: '--transport', value: 'stdio|streamable-http|both' },
-      { flag: '--tag', value: '<tag>' },
-      { flag: '--read-only' },
+    title: 'Run and update',
+    entries: [
+      {
+        id: 'preview',
+        summary: 'Open one local site for everything you generated.',
+      },
+      {
+        id: 'mcpServe',
+        summary: 'Serve the MCP tools on 127.0.0.1 without writing a project.',
+      },
+      {
+        id: 'postmanSync',
+        summary: 'Update an existing collection and keep its scripts.',
+      },
     ],
   },
 ]

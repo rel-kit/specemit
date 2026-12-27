@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 
 import { SpecemitMark } from './components/specemit-mark'
-import { LandingFooter } from './components/landing/landing-footer'
+import { Footer } from './components/landing/footer/footer'
+import { gutter } from './components/landing/gutter'
 import { LandingShell } from './components/landing/landing-shell'
-import { SectionMarker } from './components/landing/section-marker'
 import { readGuideUrl } from './guide-link'
 
 export const metadata: Metadata = { title: 'Page not found' }
@@ -18,12 +18,9 @@ const homeLinkClass =
  */
 export default function NotFound() {
   return (
-    <LandingShell
-      footer={<LandingFooter guideUrl={readGuideUrl()} />}
-      header={<div aria-hidden className="hidden" />}
-    >
-      <section className="grid gap-6 bg-background px-5 py-16 md:px-8 md:py-24">
-        <SectionMarker>404</SectionMarker>
+    <LandingShell footer={<Footer guideUrl={readGuideUrl()} />}>
+      <section className={`grid gap-6 py-16 md:py-24 ${gutter}`}>
+        <p className="font-mono text-sm text-muted-foreground">404</p>
         <a
           className="flex w-fit items-center gap-3 rounded-sm text-sm font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           href="/"

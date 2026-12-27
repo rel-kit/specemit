@@ -5,7 +5,7 @@
  */
 import type { MouseEvent, ReactNode } from 'react'
 
-/** A link in the header, the mobile menu or the eyebrow pill. */
+/** A link in the header or the mobile menu. */
 export interface HeroLink {
   /** Visible text, sentence case. */
   readonly label: string
@@ -15,8 +15,10 @@ export interface HeroLink {
 
 /** A call-to-action button. */
 export interface HeroAction extends HeroLink {
-  /** `primary` is the filled button; `outline` the quieter one. Defaults to `primary`. */
-  readonly variant?: 'primary' | 'outline'
+  /** `primary` is the filled button, `dark` the filled one in black, `outline` the quieter one. Defaults to `primary`. */
+  readonly variant?: 'primary' | 'dark' | 'outline'
+  /** Mark before the label. */
+  readonly icon?: 'github'
 }
 
 /** The sticky header: logo, navigation and one optional action. */
@@ -25,19 +27,25 @@ export interface HeroHeaderProps {
   readonly navItems: ReadonlyArray<HeroLink>
   /** The one button on the right of the header and at the foot of the mobile menu. */
   readonly action?: HeroAction
+  /** Controls before the action at every width, such as a theme switch; rendered as given. */
+  readonly controls?: ReactNode
+  /** Classes for the bar's content column, such as the page's own side padding. */
+  readonly className?: string
 }
 
 /** The whole hero: header, headline, actions and companion. */
-export interface HeroSectionProps extends HeroHeaderProps {
-  /** Small linked pill above the headline. */
-  readonly eyebrow?: HeroLink
+export interface HeroSectionProps extends Omit<HeroHeaderProps, 'className'> {
   /** The page's only `h1`. */
   readonly title: ReactNode
   /** One paragraph under the headline. */
   readonly description: ReactNode
-  /** Buttons under the paragraph, primary first. */
+  /** The command to run first, under the paragraph; rendered as given. */
+  readonly command?: ReactNode
+  /** Buttons under the command, primary first. */
   readonly actions?: ReadonlyArray<HeroAction>
-  /** What sits under the text, such as a terminal block; rendered as given. */
+  /** A control after the buttons, such as one that copies; rendered as given. */
+  readonly secondaryAction?: ReactNode
+  /** What sits beside the text from `lg` and under it below, such as a terminal block; rendered as given. */
   readonly companion?: ReactNode
 }
 

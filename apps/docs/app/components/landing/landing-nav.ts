@@ -1,25 +1,30 @@
 /**
- * Decides what the hero and its header link to, from the guide address the
- * page reads once. With no guide URL every target is an anchor on this page;
- * the guide adds an external link and becomes the main action. Pure data for
- * `HeroSection`; no rendering here.
+ * Decides what the header links to, from the guide address the page reads
+ * once: the page's sections, and one button to the guide when there is one,
+ * otherwise to the source repository. Pure data for `HeroHeader`.
  */
 import type { HeroAction, HeroLink } from '@specemit/ui/hero-section-1'
 import type { LandingNavigation } from './landing-nav.types'
 export type * from './landing-nav.types'
 
 const sectionLinks: ReadonlyArray<HeroLink> = [
+  { label: 'Quick start', href: '#quick-start' },
+  { label: 'Agents', href: '#agents' },
   { label: 'Outputs', href: '#outputs' },
-  { label: 'Workflow', href: '#workflow' },
-  { label: 'Preview', href: '#preview' },
-  { label: 'Compare', href: '#comparison' },
+  { label: 'Commands', href: '#commands' },
   { label: 'FAQ', href: '#faq' },
 ]
 
+/** Where the source lives, as the published package's metadata names it. */
+export const repositoryUrl = 'https://github.com/rel-kit/specemit'
+
+/** The published package. */
+export const packageUrl = 'https://www.npmjs.com/package/specemit'
+
 /**
- * Build the hero's links and actions.
+ * Build the header's links and button.
  * @param guideUrl - Absolute guide URL from `readGuideUrl()`, or `undefined`.
- * @returns Navigation, the header action, the eyebrow and the hero buttons.
+ * @returns Navigation and the header button.
  */
 export const landingNavigation = (
   guideUrl: string | undefined,
@@ -27,15 +32,13 @@ export const landingNavigation = (
   const guide = guideUrl
     ? { label: 'Read the guide', href: guideUrl }
     : undefined
-  const outputs: HeroAction = { label: 'See the outputs', href: '#outputs' }
   return {
     navItems: sectionLinks,
-    ...(guide ? { action: guide } : {}),
-    eyebrow: { label: 'SDK · Docs · Scalar · Postman · MCP', href: '#outputs' },
-    // The first button is the filled one; the rest are quieter.
-    actions: [...(guide ? [guide] : []), outputs].map((item, index) => ({
-      ...item,
-      variant: index === 0 ? ('primary' as const) : ('outline' as const),
-    })),
+    action: guide ?? {
+      label: 'GitHub',
+      href: repositoryUrl,
+      variant: 'dark',
+      icon: 'github',
+    },
   }
 }
