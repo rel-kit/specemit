@@ -30,7 +30,6 @@
     "test:postman": "bun scripts/verify-postman-project.ts",
     "verify:cli-package": "bun scripts/verify-cli-package.ts",
     "capture:cli-previews": "bun scripts/capture-cli-previews.ts",
-    "render:cli-walkthrough": "bun scripts/render-cli-walkthrough.ts",
     "check:artifact-dependencies": "bun scripts/verify-artifact-dependencies.ts",
     "check:format-changed": "bun scripts/check-changed-format.ts",
     "check:generator-docs": "bun scripts/audit-generator-documentation.ts",
