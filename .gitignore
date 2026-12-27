@@ -65,3 +65,7 @@ Thumbs.db
 
 # Vercel
 .vercel/
+
+# Local reference checkouts and private reports
+/repos/
+/bug-fix-reports/

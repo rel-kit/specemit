@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "description": "Generate SDKs, docs, Scalar references, Postman collections and MCP servers from an OpenAPI specification.",
   "license": "MIT",
+  "homepage": "https://www.specemit.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rel-kit/specemit.git",
+    "directory": "packages/cli"
+  },
+  "bugs": "https://github.com/rel-kit/specemit/issues",
   "type": "module",
   "bin": {
     "specemit": "dist/bin.js"
