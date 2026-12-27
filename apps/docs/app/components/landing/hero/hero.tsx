@@ -7,6 +7,7 @@ import { AgentPromptButton } from '../agent-prompt-button'
 import { cliCommands, commandText } from '../cli-commands'
 import { cliSession } from '../cli-session'
 import { CopyButton } from '../copy-button'
+import { siteHeadline } from '../../../site-copy'
 import { SpecemitMark } from '../../specemit-mark'
 import { Card, CardContent, CardFooter } from '../card'
 import { gutter } from '../gutter'
@@ -36,7 +37,7 @@ export const Hero = () => {
           Open source command-line tool
         </p>
         <h1 id="hero-title" className="velora-grid-title">
-          Turn OpenAPI into <RotatingWord />
+          {siteHeadline} <RotatingWord />
         </h1>
         <p className="velora-grid-description">
           One command writes everything into your repository. No account,

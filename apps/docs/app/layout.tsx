@@ -5,6 +5,7 @@ import localFont from 'next/font/local'
 
 import './globals.css'
 import { themeScript } from './components/landing/theme-switch/theme-script'
+import { siteDescription, siteTitle } from './site-copy'
 import { Clarity } from '../tools/clarity'
 
 const sans = IBM_Plex_Sans({
@@ -21,15 +22,14 @@ const mono = localFont({
   variable: '--font-code',
 })
 
-const siteTitle = 'Generate SDKs, Docs & MCP Servers from OpenAPI | Specemit'
-const siteDescription =
-  'Turn OpenAPI, Swagger, or Postman contracts into TypeScript SDKs, editable docs, MCP servers, Postman collections, and Scalar API references.'
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_URL
     ? `https://${process.env.VERCEL_URL}`
     : 'https://www.specemit.dev')
 
+// The preview image and its alt text come from `opengraph-image.png` and
+// `opengraph-image.alt.txt` beside this file.
 export const metadata: Metadata = {
   alternates: {
     canonical: '/',
@@ -40,14 +40,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   openGraph: {
     description: siteDescription,
-    images: [
-      {
-        alt: 'Specemit generated docs, SDK, API Reference, Scalar, MCP, and Postman previews',
-        height: 630,
-        url: '/opengraph-image.png',
-        width: 1200,
-      },
-    ],
     siteName: 'Specemit',
     title: siteTitle,
     type: 'website',
@@ -60,7 +52,6 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     description: siteDescription,
-    images: ['/opengraph-image.png'],
     title: siteTitle,
   },
 }
