@@ -9,12 +9,8 @@
  * keeps one width in every state so nothing beside it moves.
  */
 import { Check, Copy, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-
-type CopyState = 'idle' | 'copied' | 'failed'
-
-/** How long the confirmation stays before the button returns to "Copy". */
-const confirmationMs = 1600
+import type { CopyState } from './use-copy'
+import { useCopy } from './use-copy'
 
 const labels: Record<CopyState, string> = {
   idle: 'Copy',
@@ -37,35 +33,7 @@ type CopyButtonProps = {
  * @returns The button and its live region.
  */
 export const CopyButton = ({ text, label, className }: CopyButtonProps) => {
-  const [state, setState] = useState<CopyState>('idle')
-  const [announcement, setAnnouncement] = useState('')
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  const settle = (next: CopyState, message: string) => {
-    clearTimeout(timer.current)
-    setState(next)
-    setAnnouncement(message)
-    // Clearing the message lets the next copy of the same text be announced again.
-    timer.current = setTimeout(() => {
-      setState('idle')
-      setAnnouncement('')
-    }, confirmationMs)
-  }
-
-  const copy = () => {
-    const clipboard =
-      typeof navigator === 'undefined' ? undefined : navigator.clipboard
-    if (!clipboard) {
-      settle('failed', 'Couldn’t copy. Select the command and copy it.')
-      return
-    }
-    clipboard.writeText(text).then(
-      () => settle('copied', `Copied: ${text}`),
-      () => settle('failed', 'Couldn’t copy. Select the command and copy it.'),
-    )
-  }
+  const { state, announcement, copy } = useCopy(text)
 
   const Icon = state === 'copied' ? Check : state === 'failed' ? X : Copy
 

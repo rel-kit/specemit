@@ -5,9 +5,6 @@
  * command and flag exists in the real `specemit` command tree.
  */
 
-/** How the page runs the CLI: `npx specemit …` or `bunx specemit …`. */
-export type CliRunner = 'npx' | 'bunx'
-
 /** The five generated outputs, in the order the page lists them. */
 export type CliOutputTarget = 'sdk' | 'docs' | 'scalar' | 'postman' | 'mcp'
 
@@ -17,9 +14,18 @@ export type CliCommandId =
   | CliOutputTarget
   | 'generate'
   | 'preview'
+  | 'previewInstall'
   | 'postmanSync'
   | 'mcpServe'
   | 'generateFromConfig'
+  | 'generateDryRun'
+  | 'init'
+  | 'inspect'
+  | 'convert'
+  | 'schema'
+  | 'agentInspect'
+  | 'agentDryRun'
+  | 'agentGenerate'
 
 /** One command line the page shows, split so a spec can check it against the CLI. */
 export interface CliCommand {
@@ -38,24 +44,17 @@ export interface CliCommand {
   readonly args: ReadonlyArray<string>
 }
 
-/** One option a command card lists beside its command, shown as text. */
-export interface CliOptionHint {
-  /** The flag as the CLI spells it, e.g. `--client`. */
-  readonly flag: string
-  /** Accepted values or a placeholder, e.g. `fetch|axios|node`. */
-  readonly value?: string
+/** One row of the command reference. */
+export interface CliReferenceEntry {
+  /** The command the row shows and copies. */
+  readonly id: CliCommandId
+  /** What the command does, in one sentence. */
+  readonly summary: string
 }
 
-/** One output card: what the target writes and the command that writes it. */
-export interface CliOutputCard {
-  /** The target, which is also the command id and the output subfolder. */
-  readonly target: CliOutputTarget
-  /** Display name, e.g. "Scalar reference". */
+/** A titled group of rows in the command reference. */
+export interface CliReferenceGroup {
+  /** Group heading, sentence case. */
   readonly title: string
-  /** Folder the target writes inside the output folder, e.g. `sdk/`. */
-  readonly folder: string
-  /** One or two sentences on what the developer ends up with. */
-  readonly summary: string
-  /** Options worth knowing; each flag must exist on the target's command. */
-  readonly options: ReadonlyArray<CliOptionHint>
+  readonly entries: ReadonlyArray<CliReferenceEntry>
 }

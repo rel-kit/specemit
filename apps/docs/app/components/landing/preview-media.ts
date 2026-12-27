@@ -1,13 +1,11 @@
 /**
- * The media the landing page's output-preview section shows. `previewShots`
+ * The screenshots the landing page uses. `previewShots`
  * are the six `specemit preview` views of the Swagger Petstore example, each
  * in a light and a dark capture at stable paths under `public/cli-preview/`
  * (`<id>-light.png`, `<id>-dark.png`, 1440×1000). `bun run capture:cli-previews`
- * regenerates every file from the fixture; the section shows the one that
- * matches the page theme. `previewVideo` is the walkthrough, a silent MP4
- * rendered from `scripts/cli-walkthrough/` (`bun run render:cli-walkthrough`).
+ * regenerates every file from the fixture.
  */
-import type { PreviewShot, PreviewVideo } from './preview-media.types'
+import type { PreviewShot } from './preview-media.types'
 export type * from './preview-media.types'
 
 /** Size every screenshot is captured at. */
@@ -74,19 +72,3 @@ export const previewShots: ReadonlyArray<PreviewShot> = [
     alt: 'Postman view: the generated collection’s 19 requests in 3 folders, with each request’s method, name, URL and folder.',
   },
 ]
-
-/**
- * The walkthrough: a silent 39-second video rendered from
- * `scripts/cli-walkthrough/` out of the real session transcript, a real
- * `specemit preview` start and the captures above. The poster is a frame of it
- * at the same size, so the frame reserves its space before anything loads.
- */
-export const previewVideo: PreviewVideo | undefined = {
-  src: '/cli-preview/walkthrough.mp4',
-  poster: '/cli-preview/walkthrough-poster.png',
-  width: 1600,
-  height: 1000,
-  title: 'Specemit walkthrough: generate, then preview',
-  description:
-    'Running specemit on the Swagger Petstore specification: it asks where the specification is, what to generate and where to write it, writes the files, then specemit preview serves the Docs, SDK, API Reference, Scalar, MCP and Postman views in light and dark.',
-}

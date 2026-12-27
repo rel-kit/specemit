@@ -1,6 +1,6 @@
 /**
  * Proves the landing page advertises only commands and flags the real CLI
- * has. Every entry of `cliCommands` (and every option an output card lists)
+ * has. Every entry of `cliCommands`
  * is checked against the help document the `specemit` command tree produces
  * for that command path: the path must name real subcommands, every `-x` or
  * `--flag` token must be a declared flag or alias of that command (shared
@@ -19,9 +19,10 @@ import type { HelpDoc } from 'effect/cli/HelpDoc'
 import { specemitCommand } from '../../packages/cli/src/commands/app'
 import {
   cliCommands,
+  commandReference,
   commandText,
-  outputCards,
 } from '../../apps/docs/app/components/landing/cli-commands'
+import { agentPrompt } from '../../apps/docs/app/components/landing/agent-prompt'
 
 /**
  * The help document of one command path.
@@ -108,25 +109,25 @@ describe('landing page commands', () => {
     },
   )
 
-  test.each(outputCards)(
-    'the $target card lists only flags of its command',
-    async ({ target, options }) => {
-      const spellings = flagSpellings(await helpDoc(cliCommands[target].path))
-      for (const option of options)
-        expect([...spellings.keys()]).toContain(option.flag)
-    },
-  )
+  test('the reference has a row for every command the CLI has', async () => {
+    const shown = new Set(
+      commandReference
+        .flatMap((group) => group.entries)
+        .map((entry) => cliCommands[entry.id].path.join(' ')),
+    )
+    for (const name of subcommandNames(await helpDoc([])))
+      expect([...shown]).toContain(name)
+  })
 
-  test('one card per output, each with its own command', () => {
-    expect(outputCards.map((card) => card.target)).toEqual([
-      'sdk',
-      'docs',
-      'scalar',
-      'postman',
-      'mcp',
-    ])
+  test('the agent prompt runs only checked commands and never forces', () => {
+    for (const id of ['agentInspect', 'agentDryRun', 'agentGenerate'] as const)
+      expect(agentPrompt).toContain(commandText(cliCommands[id]))
+    expect(agentPrompt.match(/npx specemit/g)).toHaveLength(3)
+    expect(agentPrompt).toContain("Don't pass --force")
+  })
+
+  test('a command renders as one line to copy', () => {
     expect(commandText(cliCommands.start)).toBe('npx specemit')
-    expect(commandText(cliCommands.start, 'bunx')).toBe('bunx specemit')
     expect(commandText(cliCommands.sdk)).toBe('npx specemit sdk ./openapi.yaml')
   })
 

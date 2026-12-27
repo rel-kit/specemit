@@ -1,5 +1,0 @@
-specemit preview
-Composing the preview…
-Preview: http://localhost:4400
-Views: Docs, SDK, API Reference, Scalar, MCP, Postman
-Press Ctrl+C to stop.

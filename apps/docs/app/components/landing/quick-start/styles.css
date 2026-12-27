@@ -1,0 +1,101 @@
+.velora-release-timeline {
+  min-width: 0;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+  padding-block: calc(var(--spacing, 0.25rem) * 20);
+}
+.velora-release-inner {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 14);
+  min-width: 0;
+}
+.velora-release-heading {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 4);
+  text-align: center;
+}
+.velora-release-heading > p:first-child {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.velora-release-heading > h1,
+.velora-release-heading > h2 {
+  font-size: clamp(2rem, 5cqi, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.velora-release-lead {
+  max-width: 60ch;
+  margin-inline: auto;
+  color: var(--muted-foreground);
+  line-height: 1.75;
+}
+.velora-release-notice {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.velora-release-rail {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 calc(var(--spacing, 0.25rem) * 11);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 14);
+}
+.velora-release-entry {
+  position: relative;
+  min-width: 0;
+}
+.velora-release-entry > article {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 4);
+}
+.velora-release-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing, 0.25rem) * 3);
+  min-width: 0;
+}
+.velora-release-meta > span:not([data-slot='badge']) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.velora-release-meta > time {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.velora-release-entry h2,
+.velora-release-entry h3 {
+  font-size: 1.375rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.velora-release-changes {
+  list-style: disc;
+  padding-inline-start: calc(var(--spacing, 0.25rem) * 5);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 3);
+  color: var(--muted-foreground);
+  line-height: 1.75;
+}
+@container (max-width: 24rem) {
+  .velora-release-rail {
+    padding-inline-start: calc(var(--spacing, 0.25rem) * 9);
+  }
+}

@@ -1,0 +1,312 @@
+.velora-bento-features {
+  min-inline-size: 0;
+  padding-block: calc(var(--spacing, 0.25rem) * 24);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.velora-bento-heading {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 5);
+  max-inline-size: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.velora-bento-eyebrow {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.velora-bento-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.velora-bento-description {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.velora-bento-grid {
+  display: grid;
+  gap: calc(var(--spacing, 0.25rem) * 4);
+  max-inline-size: 80rem;
+  margin: calc(var(--spacing, 0.25rem) * 16) auto 0;
+}
+.velora-bento-tile {
+  min-inline-size: 0;
+}
+.velora-bento-card-heading {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.velora-bento-visual {
+  min-inline-size: 0;
+  min-block-size: 14rem;
+}
+.velora-bento-connections {
+  position: relative;
+  min-inline-size: 0;
+  block-size: 14rem;
+}
+.velora-bento-connections > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+.velora-bento-beam-base {
+  stroke: var(--border);
+}
+/* One beam runs along each path: into the hub, then out to the outputs. */
+.velora-bento-beam {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-dasharray: 22 200;
+  stroke-dashoffset: 23;
+  animation: velora-bento-flow 2.8s linear infinite both;
+}
+[data-paused='true'] .velora-bento-beam {
+  animation-play-state: paused;
+}
+@keyframes velora-bento-flow {
+  from {
+    stroke-dashoffset: 23;
+  }
+  70%,
+  to {
+    stroke-dashoffset: -101;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .velora-bento-beam {
+    animation: none;
+  }
+}
+.velora-bento-hub,
+.velora-bento-connection-node,
+.velora-bento-orbit-hub,
+.velora-bento-satellite-icon {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+.velora-bento-hub,
+.velora-bento-connection-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.velora-bento-hub {
+  inset: 50% auto auto 50%;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: calc(var(--radius) * 2);
+  background: var(--muted);
+  color: var(--foreground);
+}
+.velora-bento-hub > svg {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.velora-bento-connection-node {
+  left: var(--velora-bento-x);
+  top: var(--velora-bento-y);
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+.velora-bento-orbits {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 14rem;
+}
+.velora-bento-orbit-hub {
+  inline-size: 3rem;
+  block-size: 3rem;
+  background: var(--muted);
+  color: var(--foreground);
+}
+.velora-bento-orbit {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: 10.25rem;
+  block-size: 10.25rem;
+  transform: translate(-50%, -50%);
+  --velora-bento-radius: 5.125rem;
+}
+.velora-bento-orbit[data-ring='1'] {
+  inline-size: 5.25rem;
+  block-size: 5.25rem;
+  --velora-bento-radius: 2.625rem;
+}
+.velora-bento-orbit-ring,
+.velora-bento-orbit-turn {
+  position: absolute;
+  inset: 0;
+}
+.velora-bento-orbit-ring {
+  border: 1px dashed var(--border);
+  border-radius: 50%;
+}
+.velora-bento-satellite {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: 2rem;
+  block-size: 2rem;
+  transform: translate(-50%, -50%) rotate(var(--velora-bento-angle))
+    translateY(calc(-1 * var(--velora-bento-radius)))
+    rotate(calc(-1 * var(--velora-bento-angle)));
+}
+.velora-bento-satellite-icon {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.velora-bento-activity {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 3);
+  min-block-size: 14rem;
+  margin: 0;
+}
+.velora-bento-activity figcaption {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.velora-bento-activity svg {
+  inline-size: 100%;
+  block-size: 10rem;
+  overflow: visible;
+}
+.velora-bento-chart-grid {
+  fill: none;
+  stroke: var(--border);
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+.velora-bento-chart-line {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  vector-effect: non-scaling-stroke;
+}
+.velora-bento-chart-point {
+  fill: var(--foreground);
+}
+.velora-bento-activity > p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.velora-bento-activity-empty {
+  display: flex;
+  min-block-size: 14rem;
+}
+.velora-bento-reach {
+  display: grid;
+  place-items: center;
+  block-size: 14rem;
+}
+.velora-bento-reach svg {
+  inline-size: min(100%, 15rem);
+  block-size: 14rem;
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.velora-bento-globe-route {
+  stroke: var(--foreground);
+  stroke-dasharray: 3 4;
+}
+.velora-bento-globe-point {
+  fill: var(--foreground);
+  stroke: var(--card);
+}
+.velora-bento-topics {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing, 0.25rem) * 3);
+  min-inline-size: 0;
+}
+.velora-bento-topic-count {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.velora-bento-topic-results {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: calc(var(--spacing, 0.25rem) * 3);
+  min-inline-size: 0;
+  min-block-size: 9rem;
+}
+.velora-bento-topic-results ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing, 0.25rem) * 2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.velora-bento-topic-results li {
+  display: flex;
+  align-items: start;
+  gap: calc(var(--spacing, 0.25rem) * 2);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.velora-bento-topic-results li > span:last-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+@media (min-width: 48rem) {
+  .velora-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .velora-bento-wide {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 64rem) {
+  .velora-bento-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 30rem) {
+  .velora-bento-features {
+    padding-block: calc(var(--spacing, 0.25rem) * 20);
+  }
+}
+@media (forced-colors: active) {
+  .velora-bento-beam,
+  .velora-bento-chart-line,
+  .velora-bento-globe-route {
+    stroke: CanvasText;
+  }
+}
