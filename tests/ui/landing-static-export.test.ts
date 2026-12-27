@@ -12,6 +12,11 @@ import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { relative } from 'node:path'
 
+import {
+  siteDescription,
+  siteHeadline,
+  siteTitle,
+} from '../../apps/docs/app/site-copy'
 import { workspacePath } from '../helpers/workspace-package'
 
 const application = workspacePath('apps/docs')
@@ -43,6 +48,19 @@ const anchorLinks = async (page: string): Promise<Array<string>> =>
       /<a\b[^>]*\shref="([^"]*)"/g,
     ),
   ].map((match) => match[1] ?? '')
+
+/**
+ * The `content` of a meta tag in the exported home page.
+ * @param html - The page.
+ * @param name - The tag's `name` or `property`.
+ * @returns The decoded content, or undefined when the tag is missing.
+ */
+const metaContent = (html: string, name: string): string | undefined =>
+  html
+    .match(
+      new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`),
+    )?.[1]
+    ?.replaceAll('&amp;', '&')
 
 beforeAll(async () => {
   const build = Bun.spawn(['bun', 'run', 'build'], {
@@ -80,6 +98,20 @@ describe('landing static export', () => {
       const links = await anchorLinks(page)
       expect(links.length).toBeGreaterThan(0)
       for (const href of links) expect(href).not.toMatch(removedPath)
+    }
+  })
+
+  test('search results and link previews repeat the hero', async () => {
+    const html = await readFile(`${output}/index.html`, 'utf8')
+    expect(siteTitle).toStartWith(siteHeadline)
+    expect(html).toMatch(new RegExp(`<h1[^>]*>${siteHeadline}`))
+    for (const name of ['og:title', 'twitter:title'])
+      expect(metaContent(html, name)).toBe(siteTitle)
+    for (const name of ['description', 'og:description', 'twitter:description'])
+      expect(metaContent(html, name)).toBe(siteDescription)
+    for (const name of ['og:image', 'twitter:image']) {
+      expect(metaContent(html, name)).toContain('/opengraph-image.png')
+      expect(metaContent(html, `${name}:alt`)).toContain(siteHeadline)
     }
   })
 })

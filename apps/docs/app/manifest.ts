@@ -1,13 +1,14 @@
 import type { MetadataRoute } from 'next'
 
+import { siteDescription } from './site-copy'
+
 /** Rendered once at build time into the static export. */
 export const dynamic = 'force-static'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     background_color: '#ffffff',
-    description:
-      'A command-line tool that turns an OpenAPI spec into a TypeScript SDK, docs, a Scalar reference, a Postman collection and an MCP server.',
+    description: siteDescription,
     display: 'standalone',
     icons: [
       {
