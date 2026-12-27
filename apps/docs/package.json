@@ -13,7 +13,8 @@
     "lint": "bun run typecheck",
     "test": "bun test app",
     "check": "bun run typecheck && bun run lint && bun run build",
-    "deploy": "next build && bunx wrangler@4.168.0 pages deploy out --project-name specemit --branch main"
+    "deploy": "next build && bun run deploy:upload",
+    "deploy:upload": "bunx wrangler@4.168.0 pages deploy out --project-name specemit --branch main"
   },
   "dependencies": {
     "@specemit/ui": "workspace:*",

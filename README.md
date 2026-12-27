@@ -6,13 +6,13 @@ The specification can be a file, an `http(s)` URL or stdin, in JSON or YAML: Swa
 
 ## Install and first run
 
-Once the package is published, the CLI is used like this (Node.js 22.19 or newer, or Bun 1.3.10 or newer):
+Run the CLI with Node.js 22.19 or newer, or Bun 1.3.10 or newer:
 
 ```sh
 npx specemit generate ./openapi.yaml
 ```
 
-`npx specemit` works only after `specemit` has been published to npm, and it has not been published yet: nothing in this repository publishes it, and a maintainer does that as a separate step (see "Phase 9 notes" in `openspec/changes/archive/2026-11-24-add-specemit-cli/design.md`). Until then, build the CLI in a checkout and run it from there. This is the same program, with the same commands and options:
+To run it from a checkout instead, build it first. This is the same program, with the same commands and options:
 
 ```sh
 bun install --frozen-lockfile
@@ -132,6 +132,14 @@ PORT=3010 bun run --cwd apps/docs start
 The only build-time setting is `NEXT_PUBLIC_GUIDE_URL` (see `.env.example`); `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CLARITY_PROJECT_ID` are optional and have defaults. `bun run deploy:site` builds the export and uploads `apps/docs/out` to the Cloudflare Pages project `specemit` with Wrangler.
 
 Stop any service you start before finishing. If a port was occupied before your verification run, record it as pre-existing and do not terminate it unless you started the process.
+
+## Releases and deployment
+
+Both run on their own once CI passes on `main`.
+
+**Releases** (`.github/workflows/release.yml`). Add a changeset with `bun run changeset` to any pull request that users of the CLI will notice. After it merges, automation opens or updates the "chore: release specemit" pull request, which bumps the version and writes `packages/cli/CHANGELOG.md`. Merging that pull request publishes `specemit` to npm and creates the matching GitHub release. npm trusted publishing is used, so there is no npm token.
+
+**Website** (`.github/workflows/deploy-site.yml`). Every commit on `main` deploys to the Cloudflare Pages project `specemit`, using the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Run the workflow by hand to redeploy.
 
 ## Generated Output Review Policy
 
