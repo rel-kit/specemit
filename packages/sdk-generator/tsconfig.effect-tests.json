@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "tests/**/*.ts",
+    "../sdk-generator-config/tests/**/*.ts",
+    "../sdk-generator-core/tests/**/*.ts",
+    "../sdk-generator-shared/tests/**/*.ts",
+    "../sdk-generator-mcp/tests/**/*.ts",
+    "../sdk-generator-scalar/tests/**/*.ts"
+  ],
+  "exclude": ["**/node_modules/**"]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@specemit/sdk-generator-postman",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "typecheck": "tsc --noEmit --project tsconfig.json",
+    "lint": "bun run typecheck",
+    "test": "vitest run --passWithNoTests",
+    "check": "bun run typecheck && bun run test"
+  },
+  "dependencies": {
+    "@specemit/sdk-generator-shared": "workspace:*",
+    "@specemit/sdk-generator-specification": "workspace:*",
+    "effect": "4.0.1",
+    "yaml": "2.9.0",
+    "@scalar/postman-to-openapi": "0.7.18",
+    "openapi-to-postmanv2": "6.3.3",
+    "jsonc-parser": "3.3.1",
+    "ajv": "8.20.0",
+    "ajv-draft-04": "1.0.0",
+    "ajv-formats": "3.0.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.0.1",
+    "vitest": "5.0.3",
+    "bun-types": "latest",
+    "typescript": "5.5.3"
+  }
+}

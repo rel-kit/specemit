@@ -1,0 +1,228 @@
+specemit preview
+Composing the preview…
+Building the static site…
+[blume] ◐ Building 12 page(s) (static output)
+03:31:37 [content] Syncing content
+03:31:37 [content] Synced content
+03:31:37 [types] Generated 1.53s
+03:31:37 [build] output: "static"
+03:31:37 [build] mode: "static"
+03:31:37 [build] directory: <tmp>/w9/.specemit/preview/dist/
+03:31:37 [build] Collecting build info...
+03:31:37 [build] ✓ Completed in 1.54s.
+03:31:37 [build] Building static entrypoints...
+03:31:40 [assets] Copying fonts (8 files)...
+03:31:41 [vite] ✓ built in 3.39s
+03:31:41 [vite] ✓ built in 622ms
+03:31:41 [build] Rearranging server assets...
+
+ generating static routes 
+03:31:41   ├─ /404.html03:31:41   ├─ /404.json03:31:41   ├─ /404.md03:31:41   ├─ /api/docs/navigation.json03:31:41   ├─ /api/docs/pages/index.json03:31:41   ├─ /api/docs/pages/mcp.json03:31:41   ├─ /api/docs/pages/postman.json03:31:41   ├─ /api/docs/pages/reference.json (+12ms) 
+03:31:41   ├─ /api/docs/pages/reference/projects.json (+12ms) 
+03:31:41   ├─ /api/docs/pages/reference/projects/get-project.json (+13ms) 
+03:31:41   ├─ /api/docs/pages/reference/projects/list-projects.json (+13ms) 
+03:31:41   ├─ /api/docs/pages/reference/reports.json (+2ms) 
+03:31:41   ├─ /api/docs/pages/reference/reports/create-project-report.json (+2ms) 
+03:31:41   ├─ /api/docs/pages/scalar.json (+14ms) 
+03:31:41   ├─ /api/docs/pages/sdk.json (+15ms) 
+03:31:41   ├─ /api/docs/pages/sdk-setup.json (+2ms) 
+03:31:41   ├─ /api/docs/pages.json (+16ms) 
+03:31:41   ├─ /blume-search.json (+16ms) 
+03:31:41   ├─ /openapi.json (+4ms) 
+03:31:41   ├─ /index.md (+4ms) 
+03:31:41   ├─ /mcp.md (+3ms) 
+03:31:41   ├─ /postman.md (+4ms) 
+03:31:41   ├─ /reference.md (+3ms) 
+03:31:41   ├─ /reference/projects.md (+4ms) 
+03:31:41   ├─ /reference/projects/get-project.md (+3ms) 
+03:31:41   ├─ /reference/projects/list-projects.md (+2ms) 
+03:31:41   ├─ /reference/reports.md (+2ms) 
+03:31:41   ├─ /reference/reports/create-project-report.md (+1ms) 
+03:31:41   ├─ /scalar.md (+2ms) 
+03:31:41   ├─ /sdk.md (+2ms) 
+03:31:41   ├─ /sdk-setup.md (+2ms) 
+03:31:41   ├─ /index.mdx (+2ms) 
+03:31:41   ├─ /mcp.mdx (+2ms) 
+03:31:41   ├─ /postman.mdx (+2ms) 
+03:31:41   ├─ /reference.mdx (+2ms) 
+03:31:41   ├─ /reference/projects.mdx (+2ms) 
+03:31:41   ├─ /reference/projects/get-project.mdx (+1ms) 
+03:31:41   ├─ /reference/projects/list-projects.mdx (+2ms) 
+03:31:41   ├─ /reference/reports.mdx (+1ms) 
+03:31:41   ├─ /reference/reports/create-project-report.mdx (+1ms) 
+03:31:41   ├─ /scalar.mdx (+1ms) 
+03:31:41   ├─ /sdk.mdx (+1ms) 
+03:31:41   ├─ /sdk-setup.mdx (+7ms) 
+03:31:41   ├─ /index.html (+15ms) 
+03:31:41   ├─ /mcp/index.html (+18ms) 
+03:31:41   ├─ /postman/index.html (+21ms) 
+03:31:41   ├─ /reference/index.html (+23ms) 
+03:31:41   ├─ /reference/projects/index.html (+25ms) 
+03:31:41   ├─ /reference/projects/get-project/index.html (+27ms) 
+03:31:41   ├─ /reference/projects/list-projects/index.html (+24ms) 
+03:31:41   ├─ /reference/reports/index.html (+31ms) 
+03:31:41   ├─ /reference/reports/create-project-report/index.html (+19ms) 
+03:31:41   ├─ /scalar/index.html (+18ms) 
+03:31:41   ├─ /sdk/index.html (+89ms) 
+03:31:42   ├─ /sdk-setup/index.html (+89ms) 
+ (+87ms) 
+ (+84ms) 
+ (+80ms) 
+ (+82ms) 
+ (+78ms) 
+ (+3ms) 
+ (+76ms) 
+03:31:42 ✓ Completed in 245ms.
+
+03:31:42 [build] ✓ Completed in 4.30s.
+03:31:42 [blume] Generated llms.txt and llms-full.txt
+03:31:42 [blume] Generated robots.txt
+03:31:42 [blume] Generated agent-readability.json
+03:31:42 [blume] Generated .well-known/api-catalog (RFC 9727)
+03:31:42 [blume] Emitted _headers (UTF-8 Content-Type + homepage Link header)
+03:31:42 [build] 13 page(s) built in 5.87s
+03:31:42 [build] Complete!
+
+ ╭─────────────────────────────────────────────╮
+ │                                             │
+ │  Output           static                    │
+ │  Adapter          static                    │
+ │  Site             not set                   │
+ │  Search           orama                     │
+ │  Redirects        0                         │
+ │  Sitemap          no (set deployment.site)  │
+ │  Robots           yes                       │
+ │  Agent JSON       yes                       │
+ │  LLM files        yes                       │
+ │  Server features  none                      │
+ │                                             │
+ ╰─────────────────────────────────────────────╯
+
+[blume] ✔ Built to <tmp>/w9/.specemit/preview/dist
+Done.
+
+$ specemit preview --build ./site
+Built ./site (Docs, SDK, API Reference, Scalar, MCP, Postman)
+exit 0
+ 404.html
+ 404.json
+ 404.md
+ _astro
+ _headers
+ agent-readability.json
+ api
+ assets
+ blume-search.json
+ downloads
+specemit preview
+Composing the preview…
+Building the static site…
+error: <tmp>/w9/site is not empty; choose an empty folder for --build or pass --force.
+
+$ specemit preview --build ./site
+exit 2
+specemit preview
+Composing the preview…
+Building the static site…
+[blume] ◐ Building 12 page(s) (static output)
+03:31:48 [content] Syncing content
+03:31:48 [content] Synced content
+03:31:48 [types] Generated 1.06s
+03:31:48 [build] output: "static"
+03:31:48 [build] mode: "static"
+03:31:48 [build] directory: <tmp>/w9/.specemit/preview/dist/
+03:31:48 [build] Collecting build info...
+03:31:48 [build] ✓ Completed in 1.07s.
+03:31:48 [build] Building static entrypoints...
+03:31:49 [assets] Copying fonts (8 files)...
+03:31:50 [vite] ✓ built in 1.46s
+03:31:50 [vite] ✓ built in 618ms
+03:31:50 [build] Rearranging server assets...
+
+ generating static routes 
+03:31:50   ├─ /404.html03:31:50   ├─ /404.json03:31:50   ├─ /404.md03:31:50   ├─ /api/docs/navigation.json03:31:50   ├─ /api/docs/pages/index.json03:31:50   ├─ /api/docs/pages/mcp.json03:31:50   ├─ /api/docs/pages/postman.json03:31:50   ├─ /api/docs/pages/reference.json (+13ms) 
+03:31:50   ├─ /api/docs/pages/reference/projects.json (+13ms) 
+03:31:50   ├─ /api/docs/pages/reference/projects/get-project.json (+15ms) 
+03:31:50   ├─ /api/docs/pages/reference/projects/list-projects.json (+14ms) 
+03:31:50   ├─ /api/docs/pages/reference/reports.json (+1ms) 
+03:31:50   ├─ /api/docs/pages/reference/reports/create-project-report.json (+2ms) 
+03:31:50   ├─ /api/docs/pages/scalar.json (+1ms) 
+03:31:50   ├─ /api/docs/pages/sdk.json (+15ms) 
+03:31:50   ├─ /api/docs/pages/sdk-setup.json (+15ms) 
+03:31:50   ├─ /api/docs/pages.json (+16ms) 
+03:31:50   ├─ /blume-search.json (+16ms) 
+03:31:50   ├─ /openapi.json (+3ms) 
+03:31:50   ├─ /index.md (+3ms) 
+03:31:50   ├─ /mcp.md (+3ms) 
+03:31:50   ├─ /postman.md (+3ms) 
+03:31:50   ├─ /reference.md (+2ms) 
+03:31:50   ├─ /reference/projects.md (+3ms) 
+03:31:50   ├─ /reference/projects/get-project.md (+3ms) 
+03:31:50   ├─ /reference/projects/list-projects.md (+3ms) 
+03:31:50   ├─ /reference/reports.md (+2ms) 
+03:31:50   ├─ /reference/reports/create-project-report.md (+1ms) 
+03:31:50   ├─ /scalar.md (+2ms) 
+03:31:50   ├─ /sdk.md (+2ms) 
+03:31:50   ├─ /sdk-setup.md (+2ms) 
+03:31:50   ├─ /index.mdx (+2ms) 
+03:31:50   ├─ /mcp.mdx (+2ms) 
+03:31:50   ├─ /postman.mdx (+2ms) 
+03:31:50   ├─ /reference.mdx (+2ms) 
+03:31:50   ├─ /reference/projects.mdx (+1ms) 
+03:31:50   ├─ /reference/projects/get-project.mdx (+2ms) 
+03:31:50   ├─ /reference/projects/list-projects.mdx (+2ms) 
+03:31:50   ├─ /reference/reports.mdx (+2ms) 
+03:31:50   ├─ /reference/reports/create-project-report.mdx (+1ms) 
+03:31:50   ├─ /scalar.mdx (+1ms) 
+03:31:50   ├─ /sdk.mdx (+1ms) 
+03:31:50   ├─ /sdk-setup.mdx (+2ms) 
+03:31:50   ├─ /index.html (+14ms) 
+03:31:50   ├─ /mcp/index.html (+18ms) 
+03:31:50   ├─ /postman/index.html (+20ms) 
+03:31:50   ├─ /reference/index.html (+22ms) 
+03:31:50   ├─ /reference/projects/index.html (+23ms) 
+03:31:50   ├─ /reference/projects/get-project/index.html (+26ms) 
+03:31:50   ├─ /reference/projects/list-projects/index.html (+28ms) 
+03:31:50   ├─ /reference/reports/index.html (+17ms) 
+03:31:50   ├─ /reference/reports/create-project-report/index.html (+32ms) 
+03:31:50   ├─ /scalar/index.html (+18ms) 
+03:31:50   ├─ /sdk/index.html (+81ms) 
+03:31:50   ├─ /sdk-setup/index.html (+87ms) 
+ (+80ms) 
+ (+78ms) 
+ (+85ms) 
+ (+76ms) 
+ (+74ms) 
+ (+3ms) 
+ (+73ms) 
+03:31:50 ✓ Completed in 242ms.
+
+03:31:50 [build] ✓ Completed in 2.36s.
+03:31:50 [blume] Generated llms.txt and llms-full.txt
+03:31:50 [blume] Generated robots.txt
+03:31:50 [blume] Generated agent-readability.json
+03:31:50 [blume] Generated .well-known/api-catalog (RFC 9727)
+03:31:50 [blume] Emitted _headers (UTF-8 Content-Type + homepage Link header)
+03:31:50 [build] 13 page(s) built in 3.48s
+03:31:50 [build] Complete!
+
+ ╭─────────────────────────────────────────────╮
+ │                                             │
+ │  Output           static                    │
+ │  Adapter          static                    │
+ │  Site             not set                   │
+ │  Search           orama                     │
+ │  Redirects        0                         │
+ │  Sitemap          no (set deployment.site)  │
+ │  Robots           yes                       │
+ │  Agent JSON       yes                       │
+ │  LLM files        yes                       │
+ │  Server features  none                      │
+ │                                             │
+ ╰─────────────────────────────────────────────╯
+
+[blume] ✔ Built to <tmp>/w9/.specemit/preview/dist
+Done.
+$ specemit preview --build ./site --force
+Built ./site (Docs, SDK, API Reference, Scalar, MCP, Postman)
+exit 0

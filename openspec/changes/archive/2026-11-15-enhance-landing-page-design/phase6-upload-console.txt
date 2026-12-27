@@ -1,0 +1,56 @@
+[log] [Fast Refresh] rebuilding
+[log] [Fast Refresh] done in 246ms
+[log] [Fast Refresh] rebuilding
+[log] -- node {children: Array(6), id: "core", name: "core", path: "core", type: "folder"}
+[log] -- node {artifactKind: "sdk", id: "core/ApiError.ts", language: "typescript", name: "ApiError.ts", path: "core/ApiError.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/ApiRequestOptions.ts", language: "typescript", name: "ApiRequestOptions.ts", path: "core/ApiRequestOptions.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/ApiResult.ts", language: "typescript", name: "ApiResult.ts", path: "core/ApiResult.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/CancelablePromise.ts", language: "typescript", name: "CancelablePromise.ts", path: "core/CancelablePromise.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/OpenAPI.ts", language: "typescript", name: "OpenAPI.ts", path: "core/OpenAPI.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/request.ts", language: "typescript", name: "request.ts", path: "core/request.ts", ...}
+[log] -- node {children: Array(7), id: "docs", name: "docs", path: "docs", type: "folder"}
+[log] -- node {children: Array(1), id: "metadata", name: "metadata", path: "metadata", type: "folder"}
+[log] -- node {children: Array(2), id: "resources", name: "resources", path: "resources", type: "folder"}
+[log] -- node {children: Array(5), id: "resources/projects", name: "projects", path: "resources/projects", type: "folder"}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/index.ts", language: "typescript", name: "index.ts", path: "resources/projects/index.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/projects.ts", language: "typescript", name: "projects.ts", path: "resources/projects/projects.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/projects.types.ts", language: "typescript", name: "projects.types.ts", path: "resources/projects/projects.types.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/reports.ts", language: "typescript", name: "reports.ts", path: "resources/projects/reports.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/reports.types.ts", language: "typescript", name: "reports.types.ts", path: "resources/projects/reports.types.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/resource.ts", language: "typescript", name: "resource.ts", path: "resources/resource.ts", ...}
+[log] -- node {children: Array(2), id: "types", name: "types", path: "types", type: "folder"}
+[log] -- node {artifactKind: "sdk", id: "types/shared.ts", language: "typescript", name: "shared.ts", path: "types/shared.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "types/tree.ts", language: "typescript", name: "tree.ts", path: "types/tree.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "client.ts", language: "typescript", name: "client.ts", path: "client.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "index.ts", language: "typescript", name: "index.ts", path: "index.ts", ...}
+[log] -- node {artifactKind: "metadata", id: "package.json", language: "json", name: "package.json", path: "package.json", ...}
+[log] -- node {artifactKind: "sdk", id: "README.md", language: "markdown", name: "README.md", path: "README.md", ...}
+[log] -- node {artifactKind: "sdk", id: "schemas.gen.ts", language: "typescript", name: "schemas.gen.ts", path: "schemas.gen.ts", ...}
+[log] -- node {children: Array(6), id: "core", name: "core", path: "core", type: "folder"}
+[log] -- node {artifactKind: "sdk", id: "core/ApiError.ts", language: "typescript", name: "ApiError.ts", path: "core/ApiError.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/ApiRequestOptions.ts", language: "typescript", name: "ApiRequestOptions.ts", path: "core/ApiRequestOptions.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/ApiResult.ts", language: "typescript", name: "ApiResult.ts", path: "core/ApiResult.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/CancelablePromise.ts", language: "typescript", name: "CancelablePromise.ts", path: "core/CancelablePromise.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/OpenAPI.ts", language: "typescript", name: "OpenAPI.ts", path: "core/OpenAPI.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "core/request.ts", language: "typescript", name: "request.ts", path: "core/request.ts", ...}
+[log] -- node {children: Array(7), id: "docs", name: "docs", path: "docs", type: "folder"}
+[log] -- node {children: Array(1), id: "metadata", name: "metadata", path: "metadata", type: "folder"}
+[log] -- node {children: Array(2), id: "resources", name: "resources", path: "resources", type: "folder"}
+[log] -- node {children: Array(5), id: "resources/projects", name: "projects", path: "resources/projects", type: "folder"}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/index.ts", language: "typescript", name: "index.ts", path: "resources/projects/index.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/projects.ts", language: "typescript", name: "projects.ts", path: "resources/projects/projects.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/projects.types.ts", language: "typescript", name: "projects.types.ts", path: "resources/projects/projects.types.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/reports.ts", language: "typescript", name: "reports.ts", path: "resources/projects/reports.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/projects/reports.types.ts", language: "typescript", name: "reports.types.ts", path: "resources/projects/reports.types.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "resources/resource.ts", language: "typescript", name: "resource.ts", path: "resources/resource.ts", ...}
+[log] -- node {children: Array(2), id: "types", name: "types", path: "types", type: "folder"}
+[log] -- node {artifactKind: "sdk", id: "types/shared.ts", language: "typescript", name: "shared.ts", path: "types/shared.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "types/tree.ts", language: "typescript", name: "tree.ts", path: "types/tree.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "client.ts", language: "typescript", name: "client.ts", path: "client.ts", ...}
+[log] -- node {artifactKind: "sdk", id: "index.ts", language: "typescript", name: "index.ts", path: "index.ts", ...}
+[log] -- node {artifactKind: "metadata", id: "package.json", language: "json", name: "package.json", path: "package.json", ...}
+[log] -- node {artifactKind: "sdk", id: "README.md", language: "markdown", name: "README.md", path: "README.md", ...}
+[log] -- node {artifactKind: "sdk", id: "schemas.gen.ts", language: "typescript", name: "schemas.gen.ts", path: "schemas.gen.ts", ...}
+[log] [Fast Refresh] done in 892ms
+[log] [Fast Refresh] rebuilding
+[log] [Fast Refresh] done in 238ms

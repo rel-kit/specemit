@@ -1,0 +1,23 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Oversize Upload Demo API",
+    "version": "1.0.0",
+    "x-upload-test": {
+      "sizeBytes": 52428801,
+      "reason": "Exercises the 50 MB upload rejection path without committing a large fixture."
+    }
+  },
+  "paths": {
+    "/oversize": {
+      "get": {
+        "operationId": "getOversize",
+        "responses": {
+          "200": {
+            "description": "This response is never reached when size metadata is honored."
+          }
+        }
+      }
+    }
+  }
+}

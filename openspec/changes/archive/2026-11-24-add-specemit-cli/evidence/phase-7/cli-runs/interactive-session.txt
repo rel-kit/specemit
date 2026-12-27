@@ -1,0 +1,101 @@
+spawn node <repo>/packages/cli/dist/bin.js
+┌  specemit generate
+│
+◆  Where is your OpenAPI spec?
+│  ./openapi.yaml or https://example.com/openapi.json
+└
+│  .█│  ./█│  ./o█│  ./op█│  ./ope█│  ./open█│  ./opena█│  ./openap█│  ./openapi█│  ./openapi.█│  ./openapi.y█│  ./openapi.ya█│  ./openapi.yam█│  ./openapi.yaml█◇  Where is your OpenAPI spec?
+│  ./openapi.yaml
+│
+◆  What should Specemit generate?
+│  ◼ sdk
+│  ◻ docs
+│  ◻ scalar
+│  ◻ postman
+│  ◻ mcp
+│  ◻ openapi
+│  ↑/↓ to navigate • Space: select • Enter: confirm
+└
+│  ◼ docs◇  What should Specemit generate?
+│  sdk, docs
+│
+◆  Where should Specemit write the output?
+│  ./specemit█
+└
+◇  Where should Specemit write the output?
+│  ./specemit
+│
+◇  Validating specification
+│
+◆  Package name for the SDK?
+│  atlas-upload-demo-api-sdk█
+└
+◇  Package name for the SDK?
+│  atlas-upload-demo-api-sdk
+│
+◇  Generating sdk, docs
+│
+◇  generate ───────────────────────────────────────────────────────╮
+│                                                                  │
+│  Wrote ./specemit                                                │
+│    + sdk/README.md                                               │
+│    + sdk/client.ts                                               │
+│    + sdk/core/ApiError.ts                                        │
+│    + sdk/core/ApiRequestOptions.ts                               │
+│    + sdk/core/ApiResult.ts                                       │
+│    + sdk/core/CancelablePromise.ts                               │
+│    + sdk/core/OpenAPI.ts                                         │
+│    + sdk/core/request.ts                                         │
+│    + sdk/docs/overview.md                                        │
+│    + sdk/docs/projects.md                                        │
+│    + sdk/docs/projects/get-project.md                            │
+│    + sdk/docs/projects/list-projects.md                          │
+│    + sdk/docs/reference/(api)/meta.json                          │
+│    + sdk/docs/reference/(api)/projects/get-project.mdx           │
+│    + sdk/docs/reference/(api)/projects/list-projects.mdx         │
+│    + sdk/docs/reference/(api)/projects/meta.json                 │
+│    + sdk/docs/reference/(api)/reports/create-project-report.mdx  │
+│    + sdk/docs/reference/(api)/reports/meta.json                  │
+│    + sdk/docs/reference/index.mdx                                │
+│    + sdk/docs/reference/meta.json                                │
+│    + sdk/docs/reference/sdk-configuration.mdx                    │
+│    + sdk/docs/reports.md                                         │
+│    + sdk/docs/reports/create-project-report.md                   │
+│    + sdk/docs/sdk-configuration.md                               │
+│    + sdk/index.ts                                                │
+│    + sdk/package.json                                            │
+│    + sdk/resources/projects/index.ts                             │
+│    + sdk/resources/projects/projects.schemas.ts                  │
+│    + sdk/resources/projects/projects.ts                          │
+│    + sdk/resources/projects/projects.types.ts                    │
+│    + sdk/resources/projects/reports.schemas.ts                   │
+│    + sdk/resources/projects/reports.ts                           │
+│    + sdk/resources/projects/reports.types.ts                     │
+│    + sdk/resources/resource.ts                                   │
+│    + sdk/schemas.gen.ts                                          │
+│    + sdk/types/tree.ts                                           │
+│    + docs/blume.config.ts                                        │
+│    + docs/index.mdx                                              │
+│    + docs/meta.ts                                                │
+│    + docs/reference/index.mdx                                    │
+│    + docs/reference/meta.ts                                      │
+│    + docs/reference/projects/get-project.mdx                     │
+│    + docs/reference/projects/index.mdx                           │
+│    + docs/reference/projects/list-projects.mdx                   │
+│    + docs/reference/projects/meta.ts                             │
+│    + docs/reference/reports/create-project-report.mdx            │
+│    + docs/reference/reports/index.mdx                            │
+│    + docs/reference/reports/meta.ts                              │
+│    + docs/sdk-setup.mdx                                          │
+│  Manifest: specemit/specemit.manifest.json                       │
+│                                                                  │
+├──────────────────────────────────────────────────────────────────╯
+│
+◆  Save these answers to specemit.config.ts?
+│  ● Yes / ○ No
+└
+◇  Save these answers to specemit.config.ts?
+│  Yes
+│
+└  Done. Saved specemit.config.ts.
+

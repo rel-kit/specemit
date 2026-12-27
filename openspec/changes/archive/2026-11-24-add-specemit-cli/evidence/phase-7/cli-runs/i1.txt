@@ -1,0 +1,75 @@
+
+$ specemit preview
+specemit preview
+error: Nothing to preview: no specemit.manifest.json in <tmp>/w9/specemit. Generate output first with `specemit generate <spec> -o ./specemit`, or pass the folder: `specemit preview <dir>`.
+exit 2
+specemit generate
+Validating specification…
+Generating sdk, docs, scalar, postman, mcp…
+Done.
+  + mcp/src/utils/transport.ts
+  + mcp/tsconfig.json
+Manifest: specemit/specemit.manifest.json
+exit 0
+
+$ specemit preview
+specemit preview
+error: The preview needs Blume, which is not installed in <tmp>/w9. Install it with `npm install --save-dev blume@^2.2.0`, or run `specemit preview --install` to install it now.
+exit 2
+
+$ specemit preview --port abc
+DESCRIPTION
+  Serve one view-only site for every generated target
+
+USAGE
+  specemit preview [flags] [<dir>]
+
+ARGUMENTS
+  dir string    Output folder holding specemit.manifest.json (default: --out, "out" in the config, then ./specemit) (optional)
+
+FLAGS
+  --config string        Configuration file (default: specemit.config.{ts,mts,js,mjs,json} in the working directory)
+  --out, -o string       Output folder (default: ./specemit, or "out" in the config file)
+  --header, -H string    Header sent when fetching a specification URL, "Name: value"; repeatable; never saved
+  --timeout integer      Seconds to wait for a specification URL (default: 30)
+  --no-bundle            Do not resolve external $refs; a specification that has them fails
+  --force                Write even when target folders hold files Specemit did not create
+  --dry-run              Print the files that would be created, changed and deleted; write nothing
+  --verify               Type-check generated SDK, Scalar and MCP output with TypeScript (needs typescript resolvable; default: off)
+  --yes, -y              Never prompt; missing answers fail with the flag that supplies them
+  --json                 Print one JSON result document to stdout and progress to stderr; never prompt
+  --port integer         Port for the preview server (default: 4400)
+  --open                 Open the preview in a browser
+  --install              Install Blume as a dev dependency first when it is missing (never done otherwise)
+  --build string         Write the site as static files to this folder instead of serving it
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+
+EXAMPLES
+  # Preview ./specemit (or the config output folder) at http://localhost:4400
+  specemit preview
+
+  # Another folder and port
+  specemit preview ./generated --port 5000 --open
+
+  # Static site for any file server
+  specemit preview --build ./site
+
+ERROR
+  Invalid value for flag --port: "abc". Expected a string representing a finite number
+exit 2
+
+$ specemit preview ./nowhere
+specemit preview
+error: Nothing to preview: no specemit.manifest.json in <tmp>/w9/nowhere. Generate output first with `specemit generate <spec> -o ./nowhere`, or pass the folder: `specemit preview <dir>`.
+exit 2
+
+$ specemit preview --build ./site
+specemit preview
+error: The preview needs Blume, which is not installed in <tmp>/w9. Install it with `npm install --save-dev blume@^2.2.0`, or run `specemit preview --install` to install it now.
+exit 2
+node_modules

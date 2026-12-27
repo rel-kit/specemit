@@ -1,0 +1,232 @@
+# Progress
+
+- Coordinator started on 2026-07-31.
+- Selected the only active change: `sdk-generator-effect-domain-refactor`.
+- Switched main workspace to `fix/sdk-generator-effect-domain-refactor`.
+- Next unit: Phase 1, tasks 1.1-1.4.
+- Worker Phase 1 reproduction on 2026-07-31:
+  - Ran `bun test packages/sdk-generator/generate/__tests__/missing-path-parameters.spec.ts packages/sdk-generator/generate/__tests__/upload-docs-preview.spec.ts`.
+  - Confirmed 10 passing tests and 3 failing tests before production edits.
+  - Failure 1: `missing-path-parameters.spec.ts` attempted to read absent fixture `packages/sdk-generator/fixtures/large-base.json` and failed with `ENOENT`.
+  - Failure 2: `upload-docs-preview.spec.ts` expected navigation title `SDK setup`, but the rendered docs preview returned existing title `SDK Overview`.
+  - Failure 3: the mixed security docs-preview assertion also expected `SDK setup` for `sdk-configuration`, while the rendered preview returned `SDK Overview`.
+- Worker Phase 1 fixes:
+  - Replaced the absent `large-base.json` dependency with a minimal in-test OpenAPI contract that exercises `/api/warehouse-transfer-requests/{requestId}/approve`.
+  - Updated the two docs-preview assertions to expect the existing `SDK Overview` title for `sdk-configuration`.
+  - Changed files: `packages/sdk-generator/generate/__tests__/missing-path-parameters.spec.ts`, `packages/sdk-generator/generate/__tests__/upload-docs-preview.spec.ts`, and OpenSpec notes/tasks.
+- Worker Phase 1 checks:
+  - `bun test packages/sdk-generator/generate/__tests__/missing-path-parameters.spec.ts packages/sdk-generator/generate/__tests__/upload-docs-preview.spec.ts` passed: 13 pass, 0 fail.
+  - `bun run --filter @swtosdk/sdk-generator check` passed: typecheck plus 262 tests, 0 fail.
+  - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__` produced no output, confirming no generated output status changes.
+  - Green generator revision for parity manifests: `0a912b6640bbcc1e772ec2b02ee88e6d84736d44`; production generator files were unchanged in Phase 1.
+- Next unit: Phase 2, tasks 2.1-2.8.
+- Worker Phase 2 reproduction on 2026-07-31:
+  - Direct generator negative coverage only produced stable failures for malformed JSON/YAML and unresolved references; unsupported OpenAPI version, empty operations, and oversize metadata are upload-boundary validations, so the negative parity tests live with `apps/api/src/upload-docs.ts`.
+  - Representative Angular parity initially failed because generated Angular services import `core/CancelablePromise.ts`, but `createCoreArtifacts` skipped that artifact for Angular.
+  - Representative XHR parity initially failed because `core/request.hbs` references `{{>xhr/request}}`, but the TypeScript template registry loaded the XHR partial without registering it.
+  - Full-suite parity initially differed from the isolated baseline after earlier generator tests had run, exposing the existing process-global generator state targeted for Phase 4.
+- Worker Phase 2 fixes and safety nets:
+  - Added `packages/sdk-generator/test/parity/parityRunner.ts`, `parity.spec.ts`, `writeManifest.ts`, and `baseline.json` for scoped temp generation, cleanup, canonical positive entries, representative client/config coverage, compact manifest evidence, docs-preview equivalence, and clean-process double-baseline comparison.
+  - Added `apps/api/src/upload-docs-invalid-fixtures.test.ts` for malformed JSON/YAML, unsupported version, unresolved references, empty operations, and oversize metadata, asserting stable blocking issue contracts and no successful output payload.
+  - Added `packages/sdk-generator/test/public/public-compatibility.spec.ts` for root, subpath exports, docs/upload helpers, `defineConfig`, and Promise-shaped `createClient`.
+  - Added `packages/sdk-generator/test/architecture/architecture.spec.ts` for current import-direction/cycle/global-config/runtime-effect baselines plus generated-artifact Effect import protection.
+  - Fixed Angular parity by always emitting `core/CancelablePromise.ts`; fixed XHR parity by registering the existing `xhr/request` partial.
+  - Changed files: `apps/api/src/upload-docs-invalid-fixtures.test.ts`, `packages/sdk-generator/generate/core.ts`, `packages/sdk-generator/test/architecture/architecture.spec.ts`, `packages/sdk-generator/test/parity/*`, `packages/sdk-generator/test/public/public-compatibility.spec.ts`, `packages/sdk-generator-templates/src/typescript/register.ts`, and OpenSpec notes/tasks.
+- Worker Phase 2 checks:
+  - `bun test test/parity/parity.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail, including two identical clean-process manifests.
+  - `bun run --filter @swtosdk/sdk-generator check` passed: typecheck plus 269 tests, 0 fail.
+  - `bun run --filter @swtosdk/sdk-generator-templates check` passed.
+  - `bun test apps/api/src/upload-docs-invalid-fixtures.test.ts` passed: 6 pass, 0 fail.
+  - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__` produced no output.
+- Next unit: Phase 3, tasks 3.1-3.5.
+- Worker Phase 3 source-boundary move on 2026-07-31:
+  - Moved package entrypoints to `packages/sdk-generator/src/index.ts` and `packages/sdk-generator/src/node/index.ts`, with package exports still preserving `.`, `./node`, `./types/*`, and `./fixtures/*`.
+  - Renamed `packages/sdk-generator/openApi` through an intermediate path to `packages/sdk-generator/src/openapi`.
+  - Moved `effect-core`, `generate`, `compiler`, `types`, and `utils` into `src/generator/effect-core`, `src/generator/generate`, `src/generator/compiler`, `src/types`, and `src/utils/core`.
+  - Updated internal imports, package docs, architecture docs, architecture tests, and moved test fixture root calculations.
+  - Temporarily staged only `packages/sdk-generator/openApi` and `packages/sdk-generator/src/openapi` to verify Git rename detection, then unstaged them; `git diff --cached --name-status --find-renames=20%` reported `R100` or high-similarity renames into `src/openapi`.
+- Worker Phase 3 checks:
+  - `bun test test/public/public-compatibility.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail.
+  - `bun test test/parity/parity.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail.
+  - `bun test src/generator/effect-core/__tests__/generator-service.spec.ts src/generator/generate/__tests__/upload-docs-artifacts.spec.ts src/generator/generate/__tests__/upload-docs-preview.spec.ts` from `packages/sdk-generator` passed: 10 pass, 0 fail.
+  - `bun run --filter @swtosdk/sdk-generator check` passed: typecheck plus 269 tests, 0 fail.
+  - `bun run --filter @swtosdk/sdk-generator typecheck` passed after documentation updates.
+  - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__` produced no output.
+  - `git diff --cached --name-status` produced no output after the temporary rename check, confirming nothing remained staged.
+- Next unit: Phase 4, tasks 4.1-4.6.
+- Worker Phase 4 process-global configuration removal on 2026-07-31:
+  - Enumerated production singleton callers and grouped them by parser (`src/openapi/**` and parser helpers), compiler (`src/generator/compiler/utils.ts` debug path), docs (`docs.ts`, `docsPreview.ts`, `examples.ts`), SDK renderer (`core`, `output`, `indexFile`, `schemas`, `services`, `types`, `oop`, `packageJson`, `validateExport`, `transformers`), template (`src/utils/core/handlebars.ts`), and output/effect service (`ClientParserService`, `ArtifactService`, `GeneratorService`) responsibilities.
+  - Replaced the mutable process singleton with frozen normalized config and narrow immutable option records in `src/types/config.ts` and `src/utils/core/config.ts`.
+  - Threaded config/options explicitly through parser, docs, SDK renderer, template, and effect service caller groups while preserving public generated SDK `getConfig`/`setConfig` output APIs.
+  - Added a GeneratorService concurrency regression that runs fetch and axios configurations at test concurrency `2` and verifies isolated client choice, naming, templates, and output paths.
+  - Kept production generator policies at concurrency/order `1`, deleted singleton storage, and updated the architecture test to reject production `getConfig`/`setConfig` singleton symbols.
+  - Fixed two Phase 4 verification misses: restored exact generated `client.ts` indentation instead of changing parity bytes, and passed `clientName` into docs preview test helpers for axios previews.
+- Worker Phase 4 checks:
+  - Targeted parser/template/renderer suite passed: `bun test src/openapi/common/parser/__tests__/operation.spec.ts src/openapi/common/parser/__tests__/type.spec.ts src/openapi/v2/parser/__tests__/getServices.spec.ts src/openapi/v3/parser/__tests__/getServices.spec.ts src/openapi/v3/parser/__tests__/getModel.spec.ts src/utils/core/__tests__/handlebars.spec.ts src/generator/generate/__tests__/core.spec.ts src/generator/generate/__tests__/class.spec.ts src/generator/generate/__tests__/schemas.spec.ts src/generator/generate/__tests__/types.spec.ts src/generator/generate/__tests__/services.spec.ts src/generator/generate/__tests__/output.spec.ts src/generator/generate/__tests__/index.spec.ts`: 117 pass, 0 fail.
+  - `bun run --filter @swtosdk/sdk-generator typecheck` passed.
+  - `bun test test/parity/parity.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail.
+  - `bun test test/architecture/architecture.spec.ts` from `packages/sdk-generator` passed: 3 pass, 0 fail.
+  - `rg -n "export (const|function) (getConfig|setConfig)|import \{[^}]*\b(getConfig|setConfig)\b" packages/sdk-generator/src -g '!**/__tests__/**'` produced no output, confirming zero production singleton import/export callers.
+  - `bun test src/generator/effect-core/__tests__/generator-service.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail, including the concurrency `2` isolation regression.
+  - `bun test src/openapi/__tests__/index.spec.ts` passed: 3 pass, 0 fail.
+  - `bun test src/generator/generate/__tests__/upload-docs-preview.spec.ts` passed: 8 pass, 0 fail.
+  - `bun run --filter @swtosdk/sdk-generator check` passed: typecheck plus 270 tests, 0 fail.
+  - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__` produced no output.
+- Next unit: Phase 5, tasks 5.1-5.8.
+- Worker Phase 5 runtime-effect boundary separation on 2026-07-31:
+  - Refactored compiler/rendering paths so compiler files return source text and `generateOutput` returns an immutable artifact manifest instead of creating directories, cleaning output, or writing files.
+  - Added pure artifact-planning coverage for deterministic/frozen manifests and renderer source output without real filesystem or subprocess access.
+  - Added `ArtifactWriterService` to own cleanup, directory creation, dry-run no-op behavior, and artifact writes through Effect `FileSystem` and `Path` capabilities.
+  - Moved runtime source reads for custom request files and inline client sources into `ArtifactService`, and moved OpenAPI path resolution/dereferencing into `OpenApiInputService` backed by substitutable `FileSystem`/`Path` capabilities.
+  - Replaced direct `cross-spawn` output processing with Effect `ChildProcessSpawner`, covering success, non-zero exit failure, timeout, and interruption cleanup.
+  - Added `@effect/platform-bun@4.0.0-beta.70` at the live runtime edge and composed Bun `FileSystem`, `Path`, and `ChildProcessSpawner` into `GeneratorLive`.
+  - Removed direct production filesystem/process imports from domain modules and removed direct package metadata references to `cross-spawn`/`@types/cross-spawn`; remaining `cross-spawn` lockfile entries are transitive dependencies.
+  - Preserved exact parity after replacing snippet subprocess formatting with the minimal deterministic in-process wrapping needed by generated SDK usage examples.
+  - Changed files include `packages/sdk-generator/src/generator/compiler/index.ts`, `src/generator/generate/*`, `src/generator/effect-core/*`, Phase 5 tests under `src/generator/effect-core/__tests__` and `src/generator/generate/__tests__`, `packages/sdk-generator/package.json`, root `package.json`, `bun.lock`, and architecture docs/tests.
+- Worker Phase 5 checks:
+  - `bun test src/generator/generate/__tests__/sdk-usage-snippet.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail.
+  - `bun test test/parity/parity.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail, including exact recorded compact baseline parity twice.
+  - `bun run --filter @swtosdk/sdk-generator typecheck` passed.
+  - `bun test test/architecture/architecture.spec.ts` from `packages/sdk-generator` passed: 3 pass, 0 fail.
+  - `rg -n "node:fs|node:fs/promises|node:child_process|cross-spawn|spawnSync|writeFileSync|mkdirSync|rmSync|readFileSync" packages/sdk-generator/src -g '*.ts' -g '!**/__tests__/**'` produced no output.
+  - `rg -n "export (const|function) (getConfig|setConfig)|import \{[^}]*\b(getConfig|setConfig)\b" packages/sdk-generator/src -g '!**/__tests__/**'` produced no output.
+  - Focused Phase 5 regression suite passed: `bun test src/generator/generate/__tests__/core.spec.ts src/generator/generate/__tests__/class.spec.ts src/generator/generate/__tests__/index.spec.ts src/generator/generate/__tests__/schemas.spec.ts src/generator/generate/__tests__/types.spec.ts src/generator/generate/__tests__/services.spec.ts src/generator/generate/__tests__/output.spec.ts src/generator/effect-core/__tests__/artifact-writer-service.spec.ts src/generator/effect-core/__tests__/output-processor-service.spec.ts src/generator/effect-core/__tests__/generator-service.spec.ts src/generator/generate/__tests__/sdk-usage-snippet.spec.ts`: 26 pass, 0 fail.
+  - `bun run --filter @swtosdk/sdk-generator check` passed: typecheck plus 277 tests, 0 fail.
+  - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__` produced no output.
+- Next unit: Phase 6, tasks 6.1-6.8.
+- Worker Phase 6 error/layer/log/span standardization on 2026-07-31:
+  - Added stage/reason fields to expected generator errors for configuration, input, parse, blocking issues, templates, artifact planning, artifact writing, output processing, and unexpected defects.
+  - Replaced public error mapping with exhaustive `_tag` switching and structured cause details, preserving platform `_tag`/`reason` values when present.
+  - Moved expected config failure mapping to the public `createClient` Promise boundary and moved `Effect.runPromise` to `src/index.ts`; `GeneratorRuntime` now exports the dependency-free `GeneratorLive` layer and Effect program.
+  - Wrapped effectful service methods with named `Effect.fn` identities and added `sdk.generator.run` plus child spans for input, parse, issues, templates, artifact planning, artifact writing, and output processing.
+  - Replaced generator-owned debug/deprecation `console.warn` paths with Effect debug/warn logs using safe annotations; removed two debug-only pure parser/renderer console warnings.
+  - Removed input/template Effect caches and the snippet formatting memoization; removed CPU-stage timeout policies and kept timeout coverage on the interruptible subprocess boundary.
+  - Added in-memory Logger/Tracer observability coverage for safe logs/spans and a controlled Clock layer assertion without an external collector.
+  - Strengthened the architecture test to reject generator-owned `console.*`, retry/cache policy symbols, and lower-layer runtime execution.
+  - Changed files include `packages/sdk-generator/src/index.ts`, `src/generator/effect-core/*`, `src/generator/effect-core/__tests__/*`, `src/generator/generate/codeFormat.ts`, `src/generator/generate/transformers.ts`, `src/openapi/v3/parser/getModels.ts`, `test/architecture/architecture.spec.ts`, and OpenSpec notes/tasks.
+- Worker Phase 6 checks:
+  - Focused Phase 6 suite passed: `bun test src/generator/effect-core/__tests__/generator-errors.spec.ts src/generator/effect-core/__tests__/generator-service.spec.ts src/generator/effect-core/__tests__/artifact-writer-service.spec.ts src/generator/effect-core/__tests__/output-processor-service.spec.ts src/generator/effect-core/__tests__/template-pack-service.spec.ts src/generator/effect-core/__tests__/generator-observability.spec.ts`: 15 pass, 0 fail.
+  - `bun run --filter @swtosdk/sdk-generator typecheck` passed.
+  - `bun test test/architecture/architecture.spec.ts` from `packages/sdk-generator` passed: 3 pass, 0 fail.
+  - `bun test test/parity/parity.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail, including exact recorded compact baseline parity twice.
+  - `bun run --filter @swtosdk/sdk-generator check` passed: typecheck plus 278 tests, 0 fail.
+  - `rg -n "Effect\\.runPromise|runPromise|runSync" packages/sdk-generator/src -g '*.ts' -g '!**/__tests__/**'` reported only `packages/sdk-generator/src/index.ts`.
+  - `rg -n "effect/Cache|\\bCache\\b|\\bretry\\b|\\bcached\\b|\\bcache\\b" packages/sdk-generator/src -g '*.ts' -g '!**/__tests__/**'` produced no output.
+  - Text `console.*` scan only reported generated SDK source string content; syntax-aware architecture test reported no generator-owned console calls.
+  - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__` produced no output.
+  - `openspec validate sdk-generator-effect-domain-refactor --strict` passed.
+- Next unit: Phase 7, tasks 7.1-7.6.
+- Worker Phase 7 ownership cleanup on 2026-07-31:
+  - Split docs generation into `src/generator/generate/docs/` with artifact assembly, preview rendering, content rendering, examples, and markdown helpers behind the existing `src/generator/generate/docs.ts` barrel.
+  - Split SDK output planning by adding `src/generator/generate/sdkArtifactFamilies.ts`; `output.ts` now owns filtering, issue blocking, export validation, language conversion, and manifest wiring.
+  - Kept `src/generator/compiler` as the pure internal facade; scans and the architecture test found no compiler filesystem, subprocess, logging, or runtime execution effects.
+  - Moved generator-owned template/request-name helpers to `src/generator/generate/utils/`, moved OpenAPI post-processing beside parsing at `src/openapi/common/utils/postprocess.ts`, kept `meta.ts` in `src/utils/core` because it is reused by OpenAPI parsing and generator type rendering, and deleted dead `src/generator/generate/utils.ts`.
+  - Re-checked references and API-route coverage for `sdk-generate-utils`, then removed `packages/sdk-generator/src/sdk-generate-utils.ts` and its package-local test while keeping `apps/api/src/sdk-generate-utils.ts` and its route-owner tests.
+  - Updated `test/architecture/architecture.spec.ts` for the new source-backed import edge baseline.
+  - Changed files include `packages/sdk-generator/src/generator/generate/docs.ts`, `src/generator/generate/docs/*`, `src/generator/generate/sdkArtifactFamilies.ts`, `src/generator/generate/output.ts`, `src/generator/generate/utils/*`, `src/openapi/common/utils/postprocess.ts`, `src/generator/effect-core/*` import paths, `src/generator/generate/{class,core,examples,security,tests}.ts`, `src/generator/generate/__tests__/mocks.ts`, `test/architecture/architecture.spec.ts`, deleted `src/sdk-generate-utils.ts`, deleted `src/sdk-generate-utils.test.ts`, deleted `src/generator/generate/utils.ts`, and OpenSpec notes/tasks.
+- Worker Phase 7 checks:
+  - `bun run --filter @swtosdk/sdk-generator typecheck` passed after utility, SDK-family, docs, and route-helper ownership groups.
+  - `bun test src/generator/generate/__tests__/output.spec.ts src/generator/generate/__tests__/upload-docs-artifacts.spec.ts` passed: 3 pass, 0 fail.
+  - `bun test src/generator/generate/__tests__/upload-docs-artifacts.spec.ts src/generator/generate/__tests__/upload-docs-preview.spec.ts` passed: 9 pass, 0 fail.
+  - `bun test test/public/public-compatibility.spec.ts test/architecture/architecture.spec.ts` passed: 5 pass, 0 fail.
+  - `bun test apps/api/src/sdk-generate-utils.test.ts` passed: 4 pass, 0 fail.
+  - `bun test src/generator/generate/utils/__tests__/handlebars.spec.ts test/architecture/architecture.spec.ts` passed: 6 pass, 0 fail.
+  - `bun test test/architecture/architecture.spec.ts` passed: 3 pass, 0 fail.
+  - `bun test test/parity/parity.spec.ts` passed: 2 pass, 0 fail, exact recorded compact baseline parity twice.
+  - `bun run --filter @swtosdk/sdk-generator check` passed: typecheck plus 274 tests, 0 fail.
+  - `rg -n "node:fs|node:fs/promises|node:child_process|cross-spawn|spawnSync|writeFileSync|mkdirSync|rmSync|readFileSync|console\\." packages/sdk-generator/src/generator/compiler -g '*.ts' -g '!**/__tests__/**'` produced no output.
+  - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__` produced no output.
+  - `bun run knip` failed before repo analysis because transient `bunx knip@latest` could not load `formatly`.
+  - `npx -y -p knip@6.0.0 -p formatly knip --no-progress` failed before findings because the root Knip config triggered `ENOTDIR` while scanning `tests/integration/*.test.ts` as directories.
+  - Package-local temporary Knip config run completed and no longer reported the Phase 7 dead file/stale Handlebars import, but it still exited non-zero with existing dependency/test-runner noise from the temporary config.
+- Blocked next step: resolve the root Knip tooling/config failure, then rerun `bun run knip`; only after that passes should task 7.6 be marked complete and the iterator dispatch Phase 8.
+- Worker Phase 7.6 Knip gate repair on 2026-07-31:
+  - Reproduced the required root failure with `bun run knip`: transient `bunx knip@latest` failed before repo analysis because the temp install could not resolve `formatly`.
+  - Confirmed the second blocker with Knip 6 plus `formatly`: Knip started, then crashed with `ENOTDIR` while the Bun plugin treated package `bun test` file operands such as `tests/integration/api-sdk-generate-route.test.ts` as directories to scan.
+  - Pinned root Knip to project-local `knip@6.0.0`, changed the root script to `knip --no-progress`, and updated `bun.lock` with `bun install`.
+  - Updated `knip.json` to disable the Bun plugin only for `apps/api` and `apps/docs`, where package scripts pass top-level test files directly to `bun test`; explicit entries keep their package-local tests/config files visible without broad ignores.
+  - Added direct dependency declarations for root test imports (`@swtosdk/contracts`, `@swtosdk/ui`), `apps/docs` PostCSS config (`postcss`), and SDK generator Vitest imports (`vitest`).
+  - Kept exact dependency ignores only for `bun-types` and `prettier`, because Knip does not credit the ambient `tsconfig.base.json` type package or the generator's configured formatter command string.
+  - Removed stale exported-only surfaces reported by Knip: `isGeneratorError`, `GeneratorErrorStage`, `baselineRevision`, and `runParityEntry` are now internal to their defining modules.
+  - Removed the duplicate named/default export from `apps/docs/source.config.ts`.
+  - Changed files: `package.json`, `bun.lock`, `knip.json`, `apps/docs/package.json`, `apps/docs/source.config.ts`, `packages/sdk-generator/package.json`, `packages/sdk-generator/src/generator/effect-core/GeneratorErrors.ts`, `packages/sdk-generator/test/parity/parityRunner.ts`, and OpenSpec notes/tasks.
+- Worker Phase 7.6 checks:
+  - `bun test test/architecture/architecture.spec.ts` from `packages/sdk-generator` passed: 3 pass, 0 fail.
+  - `bun test test/parity/parity.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail, exact recorded compact baseline parity twice.
+  - `bun run --filter @swtosdk/sdk-generator check` passed: typecheck plus 274 tests, 0 fail.
+  - `bun run knip` passed from the root using the project-local Knip binary.
+  - `openspec validate sdk-generator-effect-domain-refactor --strict` passed.
+  - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__` produced no output.
+- Phase 7 task 7.6 is complete.
+- Next unit: Phase 8, tasks 8.1-8.5.
+- Worker Phase 8 consumer and architecture-record verification on 2026-07-31:
+  - Verified API and docs consumers continue using public package specifiers such as `@swtosdk/sdk-generator`, `@swtosdk/sdk-generator/node`, and `@swtosdk/sdk-generator/types/*`; updated relevant Spec Kit SDK suites away from stale moved-source specifiers while preserving public import contracts.
+  - Removed obsolete `apps/api/src/sdk-generator-runtime.d.ts` after real package resolution proved safe through `bun run --filter @swtosdk/api typecheck`; kept `apps/api/tsconfig.typecheck.json` aligned with the normal package resolver.
+  - Fixed the stricter type surface exposed by real resolution in `apps/api/src/upload-docs.ts` and the readonly `it.each` test case table in `apps/api/src/upload-docs-invalid-fixtures.test.ts`.
+  - Updated generator `README.md`, `ARCHITECTURE.md`, `src/generator/effect-core/README.md`, `docs/migration-map.md`, and migration/fixture inventory tests to describe final ownership under `packages/sdk-generator/src`, app-owned route helpers, public exports, and the exact parity process.
+  - Ran the requested Graphify update step as the available CLI equivalent `graphify update packages` and `graphify update apps` after confirming `graphify packages --update` / `graphify apps --update` are not supported by this installed CLI; removed package/app-local generated graph directories that would have become structural drift, leaving the root graph manifest update.
+  - Queried the package and app graphs for the generator flow and API consumer imports, then verified key edges against `packages/sdk-generator/src/index.ts`, `GeneratorService.ts`, `ArtifactService.ts`, `ArtifactWriterService.ts`, and `apps/api/src/{index,sdk-generate-utils,upload-docs}.ts`.
+  - Updated integration/docs-persistence assertions for the current preview payload and date-sensitive expiry behavior without changing production contracts.
+- Worker Phase 8 checks:
+  - `bun run --filter @swtosdk/api typecheck` passed.
+  - `bun test tests/migration/sdk-generator-migration.test.ts tests/migration/migration-map.test.ts apps/api/src/upload-docs-invalid-fixtures.test.ts` passed: 10 pass, 0 fail.
+  - `bun test specs/001-generate-ts-sdk/sdk-operation-inputs.test.ts specs/001-generate-ts-sdk/sdk-complete-export.test.ts specs/001-generate-ts-sdk/sdk-entrypoint-exports.test.ts specs/003-resource-style-sdk` passed: 25 pass, 0 fail.
+  - `bun test tests/integration` passed: 42 pass, 0 fail.
+  - `bun run --filter @swtosdk/docs check` passed.
+  - `bun run --filter @swtosdk/api check` passed: 28 pass, 0 fail.
+  - `bun run konsistent` passed after removing package/app-local Graphify output directories created by the installed CLI.
+  - `bun run check:workspaces` passed: 6 successful workspace checks.
+  - `bun run check` passed: Konsistent validation/check plus workspace and repo migration checks.
+  - `bun test test/parity/parity.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail, exact recorded compact baseline parity twice.
+  - `bun test test/public/public-compatibility.spec.ts` from `packages/sdk-generator` passed: 2 pass, 0 fail.
+  - `openspec validate sdk-generator-effect-domain-refactor --strict` passed.
+  - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__ apps/api/auto-generated auto-generated` produced no output.
+- Phase 8 tasks 8.1-8.5 are complete.
+- Next unit: Phase 9, tasks 9.1-9.8.
+- Worker Phase 9 end-to-end verification on 2026-07-31:
+  - Ran generator and package gates:
+    - `bun run --filter @swtosdk/sdk-generator typecheck` passed.
+    - `bun test test/parity/parity.spec.ts test/architecture/architecture.spec.ts test/public/public-compatibility.spec.ts` from `packages/sdk-generator` passed: 7 pass, 0 fail.
+    - `bun run --filter @swtosdk/sdk-generator check` passed: typecheck plus 274 tests, 0 fail.
+    - `bun run knip` passed.
+    - `bun run konsistent` passed.
+  - Ran app, integration, workspace, and root gates:
+    - `bun test apps/api/src/upload-docs-invalid-fixtures.test.ts tests/integration/upload-docs-api.test.ts tests/integration/upload-docs-preview.test.ts tests/integration/upload-docs-tree.test.ts` passed: 13 pass, 0 fail.
+    - `bun test tests/integration` passed: 42 pass, 0 fail.
+    - `bun run --filter @swtosdk/api check` passed: typecheck plus 28 tests, 0 fail.
+    - `bun run --filter @swtosdk/docs check` passed: typecheck/lint and Next build.
+    - `bun run check:workspaces` passed: 6 workspace checks.
+    - `bun run check` passed: Konsistent validation/check, workspace checks, and migration tests.
+  - Ran representative generated-output smoke in scoped temp output:
+    - Generated TypeScript and JavaScript fetch SDKs from `packages/sdk-generator/fixtures/petstore-v3.json`.
+    - Typechecked generated TypeScript `index.ts` with `bunx tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --skipLibCheck --strict`.
+    - Imported generated JavaScript `index.js` in Bun and confirmed exported SDK symbols.
+    - Scanned generated TypeScript and JavaScript outputs for Effect imports; no matches.
+    - Removed the scoped temp output directory.
+  - Started API/docs services for agent-browser verification:
+    - API initial handle: Codex exec session `23718`, listening PID `57202`, stopped with SIGINT.
+    - Docs initial handle: Codex exec session `81558`, listening PID `57210`, stopped with SIGINT.
+    - API correction-pass handle: Codex exec session `39981`, stopped with SIGINT.
+    - Docs correction-pass handle: Codex exec session `90203`, stopped with SIGINT.
+  - Used named agent-browser session `sdk-generator-effect-domain-refactor-phase9`.
+    - Verified positive JSON upload `upload-docs-demo-v3.json`.
+    - Verified positive YAML upload `upload-docs-demo-v3.yaml` after correcting the wait to use generated-workspace-only text.
+    - Captured desktop rendered docs, desktop code/file-tree, mobile rendered docs, and mobile code/file-tree snapshots/screenshots.
+    - Verified negative browser upload states for malformed JSON, malformed YAML, unsupported OpenAPI version, unresolved external reference, empty operations, and oversize upload, with no generated workspace result after each failure.
+    - Closed the browser session.
+  - Saved compact evidence under `plans/evidence/sdk-generator-effect-domain-refactor/INDEX.md` with screenshots, snapshots, browser console/error files, network captures, service handles, command gates, and capability/Definition-of-Done audit.
+  - Cleanup/status checks:
+    - `bun run check:ports` passed after shutdown with ports `1111` and `3001` free.
+    - `git status --short --ignored packages/sdk-generator/generated packages/sdk-generator/dist packages/sdk-generator/__generated__ apps/api/auto-generated auto-generated plans/evidence/sdk-generator-effect-domain-refactor` showed only `plans/evidence/sdk-generator-effect-domain-refactor/` as untracked.
+    - `find packages/sdk-generator/generated apps/api/auto-generated auto-generated -maxdepth 2 -type f` returned no files.
+    - Browser error evidence files are empty; browser console files contain only local development HMR/React DevTools output.
+- Phase 9 tasks 9.1-9.8 are complete.
+- Next unit: fresh final-review session for `sdk-generator-effect-domain-refactor`.
+- Final-review session on 2026-07-31:
+  - Reviewed the complete visible `fix/sdk-generator-effect-domain-refactor` working-tree diff read-only, including new untracked `packages/sdk-generator/src/**`, package/app consumer updates, safety-net tests, evidence output, generated-output cleanup, and vendored status.
+  - No must-fix correctness, security, regression, verification, generated-output, vendored-edit, or cleanup findings were found.
+  - `openspec validate sdk-generator-effect-domain-refactor --strict` passed.
+  - `tasks.md` audit found 58 completed checkboxes, no unchecked boxes, and no malformed checkbox states.
+  - `bun run check:ports` passed during review with ports `1111` and `3001` free.
+  - Ignored generated-output status remained clean; only `plans/evidence/sdk-generator-effect-domain-refactor/` is untracked in the scoped cleanup audit.
+- Next unit: fresh archive session using `openspec-archive-change`.

@@ -1,0 +1,128 @@
+import {
+  McpServer,
+  type ToolAnnotations,
+} from '@modelcontextprotocol/server'
+import * as z from 'zod/v4'
+import { toolFailure, toolSuccess } from './tool-response.js'
+
+// TypeScript requires `any[]` for a generic class-expression mixin constructor.
+// The type is confined here; generated resources and tool metadata remain strict.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Constructor<Instance extends object = object> = new (...arguments_: any[]) =>
+  Instance
+
+type OperationSchemas = Record<
+  string,
+  {
+    input: z.ZodType
+    output: z.ZodType
+  }
+>
+
+type AsyncMethodKeys<Resource> = {
+  [Name in keyof Resource]: Resource[Name] extends (
+    ...arguments_: infer Arguments
+  ) => Promise<unknown>
+    ? Name
+    : never
+}[keyof Resource]
+
+type CompatibleMethodKeys<
+  Resource,
+  Schemas extends OperationSchemas,
+> = {
+  [Name in Extract<AsyncMethodKeys<Resource>, keyof Schemas>]: Resource[Name] extends (
+    input: z.input<Schemas[Name]['input']>,
+    options?: { signal?: AbortSignal },
+  ) => Promise<z.output<Schemas[Name]['output']>>
+    ? Name
+    : never
+}[Extract<AsyncMethodKeys<Resource>, keyof Schemas>]
+
+export interface ToolMetadata {
+  title?: string
+  description?: string
+  annotations?: ToolAnnotations
+}
+
+/**
+ * Metadata keys must match both an SDK operation and its generated schema.
+ * Omitting a key intentionally keeps that SDK operation private from MCP.
+ */
+export type ToolMetadataMap<
+  Resource,
+  Schemas extends OperationSchemas,
+> = Partial<
+  Record<CompatibleMethodKeys<Resource, Schemas>, ToolMetadata>
+>
+
+type CallableOperation = (
+  input: unknown,
+  options: { signal?: AbortSignal },
+) => Promise<unknown>
+
+/**
+ * Adds MCP registration to an SDK resource. TypeScript supports one base class,
+ * so this small class-expression mixin keeps every generated Tools class empty
+ * except for its static metadata map.
+ */
+export function ToolRegistrar<
+  Schemas extends OperationSchemas,
+  Base extends Constructor,
+>(ResourceClass: Base, schemas: Schemas) {
+  return class ToolRegistrarResource extends ResourceClass {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    constructor(...arguments_: any[]) {
+      super(...arguments_)
+    }
+
+    registerTools(
+      server: McpServer,
+      includedNames?: ReadonlyArray<Extract<CompatibleMethodKeys<InstanceType<Base>, Schemas>, string>>,
+    ): void {
+      const constructor = this.constructor as typeof ToolRegistrarResource & {
+        tools?: ToolMetadataMap<InstanceType<Base>, Schemas>
+      }
+
+      const tools = constructor.tools ?? {}
+      const entries = Object.entries(tools) as Array<
+        [
+          Extract<CompatibleMethodKeys<InstanceType<Base>, Schemas>, string>,
+          ToolMetadata,
+        ]
+      >
+      for (const [name, metadata] of includedNames
+        ? entries.filter(([name]) => includedNames.includes(name))
+        : entries) {
+        const schema = schemas[name]
+        const member = (this as Record<string, unknown>)[name]
+
+        if (!schema || typeof member !== 'function') {
+          throw new Error(
+            `MCP tool "${name}" does not match a generated SDK operation.`,
+          )
+        }
+
+        const operation = member as CallableOperation
+        server.registerTool(
+          name,
+          {
+            ...metadata,
+            inputSchema: schema.input,
+            outputSchema: z.strictObject({ data: schema.output }),
+          },
+          async (input, context) => {
+            try {
+              const data = await operation.call(this, input, {
+                signal: context.mcpReq.signal,
+              })
+              return toolSuccess(schema.output, data)
+            } catch (error) {
+              return toolFailure(error)
+            }
+          },
+        )
+      }
+    }
+  }
+}

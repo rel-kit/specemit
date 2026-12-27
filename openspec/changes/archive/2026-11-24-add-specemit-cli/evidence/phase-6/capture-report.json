@@ -1,0 +1,90 @@
+{
+  "landing-320-light.png": {
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "pageHeight": 10644,
+    "cumulativeLayoutShift": 0.00028,
+    "overflowingElements": [],
+    "console": [
+      "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "log: [HMR] connected"
+    ]
+  },
+  "landing-390-light.png": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "pageHeight": 9830,
+    "cumulativeLayoutShift": 0.00028,
+    "overflowingElements": [],
+    "console": [
+      "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "log: [HMR] connected"
+    ]
+  },
+  "landing-768-light.png": {
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "pageHeight": 6551,
+    "cumulativeLayoutShift": 0.00028,
+    "overflowingElements": [],
+    "console": [
+      "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "log: [HMR] connected"
+    ]
+  },
+  "landing-1440-light.png": {
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "pageHeight": 6332,
+    "cumulativeLayoutShift": 0.00012,
+    "overflowingElements": [],
+    "console": [
+      "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "log: [HMR] connected"
+    ]
+  },
+  "landing-320-dark.png": {
+    "scrollWidth": 320,
+    "innerWidth": 320,
+    "pageHeight": 10644,
+    "cumulativeLayoutShift": 0.00063,
+    "overflowingElements": [],
+    "console": [
+      "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "log: [HMR] connected"
+    ]
+  },
+  "landing-390-dark.png": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "pageHeight": 9830,
+    "cumulativeLayoutShift": 0.00063,
+    "overflowingElements": [],
+    "console": [
+      "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "log: [HMR] connected"
+    ]
+  },
+  "landing-768-dark.png": {
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "pageHeight": 6551,
+    "cumulativeLayoutShift": 0.00064,
+    "overflowingElements": [],
+    "console": [
+      "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "log: [HMR] connected"
+    ]
+  },
+  "landing-1440-dark.png": {
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "pageHeight": 6332,
+    "cumulativeLayoutShift": 0.00028,
+    "overflowingElements": [],
+    "console": [
+      "info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "log: [HMR] connected"
+    ]
+  }
+}

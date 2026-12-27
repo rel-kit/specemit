@@ -1,0 +1,26 @@
+set stty_init "columns 100 rows 40"
+set timeout 40
+log_file -noappend $env(OUT)
+spawn node ~/Workspace/specemit/packages/cli/dist/bin.js
+expect "Where is your OpenAPI spec?"
+sleep 1
+send "./openapi.yaml\r"
+expect "What should Specemit generate?"
+sleep 1
+send "\033\[B"
+sleep 0.3
+send " "
+sleep 0.3
+send "\r"
+expect "Where should Specemit write the output?"
+sleep 1
+send "\r"
+expect "Package name for the SDK?"
+sleep 1
+send "\r"
+expect "Save these answers"
+sleep 1
+send "\r"
+expect eof
+catch wait result
+puts "\nEXIT [lindex $result 3]"

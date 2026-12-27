@@ -1,0 +1,115 @@
+---
+title: SDK
+description: Generate a typed client for your API, choose its HTTP client, language and package name, and call it from your code.
+---
+
+By the end of this page you will have an SDK folder in your repository and know how to call your API with it.
+
+An **SDK** (software development kit) here is a client library generated from your specification: one method per operation, with typed inputs and outputs.
+
+## Generate the SDK: `sdk`
+
+```bash
+npx specemit sdk ./openapi.yaml
+```
+
+The SDK is written to `<out>/sdk/` (`./specemit/sdk/` by default). For the sample specification it contains:
+
+```txt
+specemit/sdk/
+├── index.ts          the entry point: exports SdkClient
+├── client.ts         the HTTP client
+├── core/             request helpers and error types
+├── resources/        one folder per API tag, with schemas and types
+├── docs/             Markdown docs for the SDK
+├── README.md         authentication and header setup
+├── schemas.gen.ts
+└── package.json
+```
+
+Like every generating command, `sdk` also takes [`<spec>`](/get-started/inputs), `-o/--out`, [`--dry-run`, `--force`](/project/output-and-versioning) and the other shared options.
+
+## Use it
+
+Import the client from the generated folder and call an operation. Each tag in your specification becomes a property of the client, and each operation a method on it:
+
+```ts
+import { SdkClient } from './specemit/sdk'
+
+const sdk = new SdkClient({ baseUrl: 'https://api.example.test/v1' })
+
+const page = await sdk.projects.listProjects({ limit: 10 })
+const project = await sdk.projects.getProject({ projectId: 'prj_123' })
+```
+
+Inputs are validated with Zod before the request is sent. For authentication, set headers once on the client; the generated `README.md` in the SDK folder shows the exact calls for your API's security schemes.
+
+## Options
+
+| Option                                      | Default                                                             | What it does                           |
+| ------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------- |
+| `--client angular\|axios\|fetch\|node\|xhr` | `fetch`                                                             | The HTTP client the SDK uses           |
+| `--language typescript\|javascript`         | `typescript`                                                        | Output language                        |
+| `--package-name <name>`                     | derived from the API title, for example `atlas-upload-demo-api-sdk` | The `name` in the SDK's `package.json` |
+| `--tests`                                   | off                                                                 | Also generate tests                    |
+| `--format prettier\|biome\|none`            | `none`                                                              | Run a code formatter over the output   |
+
+### Choose the HTTP client: `--client`
+
+```bash
+npx specemit sdk ./openapi.yaml --client axios --tests -o ./generated
+```
+
+With `axios`, the generated `package.json` lists `axios` as a dependency; install it where you use the SDK. `--tests` adds a `tests/` folder with one test file per tag.
+
+### Output JavaScript: `--language`
+
+```bash
+npx specemit sdk ./openapi.yaml --language javascript --package-name @acme/atlas-sdk -o ./js
+```
+
+You get `.js` files with `.d.ts` type declarations, and `@acme/atlas-sdk` as the package name.
+
+### Format the output: `--format`
+
+```bash
+npx specemit sdk ./openapi.yaml --format prettier
+```
+
+The formatter is not bundled. Install `prettier` or `biome` in your project and run Specemit through `npx` or a package script, which put your project's `node_modules/.bin` on the `PATH`. If the formatter is not found, the run fails with exit code 1 and tells you what to install:
+
+```txt
+error: The sdk target failed during format: --format prettier needs Prettier, but the `prettier` command was not found. Install it with `npm install --save-dev prettier` and run specemit through npx or a package script (they put node_modules/.bin on PATH), or drop --format.
+```
+
+### Check the generated code: `--verify`
+
+`--verify` runs the TypeScript compiler over the SDK before anything is written, and fails the run if the code does not type-check. It is off by default because it needs `typescript`, `bun-types` and `@types/node` to be resolvable from your Specemit install. Some clients import their own package, so with `--client axios` it fails unless `axios` is installed too:
+
+```bash
+npx specemit sdk ./openapi.yaml --client fetch --verify
+```
+
+```txt
+error: The sdk target failed during verify: Generated project did not pass strict TypeScript verification. client.ts:6 TS2307; …
+```
+
+`--verify` also applies to [Scalar](/generate/scalar) and [MCP](/generate/mcp) output. A failed verification exits with code 1.
+
+## Set defaults in the config file
+
+Put the same choices under `sdk` in `specemit.config.ts`, and run `npx specemit sdk` or `npx specemit generate` without options:
+
+```ts
+export default defineConfig({
+  input: './openapi.yaml',
+  targets: ['sdk'],
+  sdk: { client: 'axios', tests: true },
+})
+```
+
+An option on the command line wins over the file. See [Configuration file](/project/configuration).
+
+## Next
+
+Generate the rest of your outputs from the same specification: [Docs and preview](/generate/docs-and-preview).

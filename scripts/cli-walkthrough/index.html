@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1600, height=1000" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="data.js"></script>
+    <style>
+      /* One idea: the product is a terminal, so the whole film is set in one mono face. */
+      :root {
+        --ground: #0b0b0c;
+        --panel: #141416;
+        --line: #2b2b30;
+        --ink: #f2f2f3;
+        --muted: #8b8b93;
+        --accent: #6ee7a8;
+        --font: 'JetBrains Mono', monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1600px; height: 1000px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1600px; height: 1000px; overflow: hidden; background: var(--ground); font-family: var(--font); color: var(--ink); }
+      .scene { position: absolute; inset: 0; width: 1600px; height: 1000px; }
+
+      /* Scene 1 — title */
+      #s-title { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+      #s-title h1 { font-size: 150px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+      #s-title p { font-size: 30px; color: var(--muted); max-width: 1100px; text-align: center; line-height: 1.4; }
+      #s-title .targets { color: var(--accent); }
+
+      /* Scene 2 — terminal */
+      #s-term { display: flex; align-items: center; justify-content: center; }
+      .window { position: relative; width: 1360px; height: 880px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .titlebar { height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 22px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 26px; }
+      .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+      .titlebar .name { margin-left: 14px; }
+      .body { position: absolute; top: 56px; left: 0; right: 0; bottom: 0; overflow: hidden; padding: 28px 44px; }
+      .pane { position: absolute; inset: 28px 44px; font-size: 26px; line-height: 40px; }
+      .scroll { position: relative; }
+      .sh { color: var(--accent); }
+      .typed { display: inline-block; overflow: hidden; white-space: pre; vertical-align: top; }
+      .row { position: relative; display: flex; height: 40px; align-items: center; padding-left: 40px; white-space: pre; }
+      .row::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; border-left: 2px solid var(--line); }
+      .row.first::before { top: 20px; }
+      .row.last::before { bottom: 20px; }
+      .row .glyph { position: absolute; left: 0; width: 16px; height: 16px; top: 12px; }
+      .glyph.done { border: 2px solid var(--accent); transform: rotate(45deg) scale(0.62); background: var(--panel); }
+      .glyph.active { background: var(--accent); transform: rotate(45deg) scale(0.62); }
+      .glyph.end { left: 3px; width: 10px; top: 15px; height: 10px; border-radius: 50%; background: var(--accent); }
+      .row.answer { color: var(--muted); }
+      .row.strong { font-weight: 700; }
+      .note { position: relative; margin: 2px 0 2px 40px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; width: 1100px; }
+      .note::before { content: ''; position: absolute; left: -33px; top: -3px; bottom: -3px; border-left: 2px solid var(--line); }
+      .note .strong { font-weight: 700; height: 40px; }
+      .files { height: 240px; overflow: hidden; color: var(--muted); }
+      .files div { height: 40px; white-space: pre; }
+      .manifest { font-weight: 700; height: 40px; }
+      .out { position: relative; height: 40px; white-space: pre; }
+      .out.muted { color: var(--muted); }
+
+      /* Scene 3 — browser */
+      #s-browser { display: flex; align-items: center; }
+      .browser { position: absolute; left: 50px; top: 56px; width: 1180px; height: 875px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+      .urlbar { height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+      .url { flex: 1; height: 40px; line-height: 40px; border-radius: 20px; background: var(--ground); color: var(--muted); font-size: 26px; padding: 0 20px; overflow: hidden; }
+      .stage { position: relative; width: 1180px; height: 819px; }
+      .stage img { position: absolute; left: 0; top: 0; width: 1180px; height: 819px; display: block; }
+      .side { position: absolute; left: 1262px; top: 56px; width: 290px; display: flex; flex-direction: column; gap: 8px; }
+      .side h2 { font-size: 26px; font-weight: 400; color: var(--muted); margin-bottom: 14px; }
+      .item { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 8px; border: 1px solid transparent; color: var(--muted); }
+      .item b { font-size: 26px; font-weight: 700; }
+      .item span { font-size: 26px; }
+      .item.on { color: var(--ink); border-color: var(--line); background: var(--panel); }
+      .item.on span { color: var(--accent); }
+
+      /* Scene 4 — end */
+      #s-end { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+      #s-end h2 { font-size: 84px; font-weight: 700; letter-spacing: -0.03em; }
+      #s-end .cmd { font-size: 36px; color: var(--accent); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 18px 32px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.5" data-width="1600" data-height="1000">
+      <section id="s-title" class="scene clip" data-start="0" data-duration="3.8" data-track-index="0">
+        <h1 id="t-name">specemit</h1>
+        <p id="t-sub">One OpenAPI file in. <span class="targets">sdk, docs, scalar, postman, mcp</span> out.</p>
+      </section>
+
+      <section id="s-term" class="scene clip" data-start="3.4" data-duration="20.9" data-track-index="0">
+        <div class="window" id="term">
+          <div class="titlebar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="name">terminal</span></div>
+          <div class="body">
+            <div class="pane" id="pane-gen"></div>
+            <div class="pane" id="pane-preview"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="s-browser" class="scene clip" data-start="23.5" data-duration="13" data-track-index="0">
+        <div class="browser">
+          <div class="urlbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url" id="url"></div></div>
+          <div class="stage" id="stage"></div>
+        </div>
+        <div class="side" id="side"><h2>Views</h2></div>
+      </section>
+
+      <section id="s-end" class="scene clip" data-start="36.2" data-duration="3.3" data-track-index="0">
+        <h2 id="e-title">Generate. Preview. Own it.</h2>
+        <div class="cmd" id="e-cmd">npx specemit</div>
+      </section>
+    </div>
+    <script src="walkthrough.js"></script>
+  </body>
+</html>

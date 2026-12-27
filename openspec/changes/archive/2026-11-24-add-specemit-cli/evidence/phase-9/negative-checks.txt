@@ -1,0 +1,46 @@
+# Negative checks of scripts/verify-cli-package (phase 9, task 9.1)
+
+## 1. Audit rules on doctored inputs (rules in scripts/verify-cli-package/package-audit.rules.ts)
+Script: a bun file calling fileProblems, manifestProblems and undeclaredImports; output:
+
+clean file list: []
+missing + extras: [ "missing from the tarball: README.md", "unexpected file outside dist/: src/bin.ts",
+  "unexpected file outside dist/: tests/x.test.ts", "unexpected file outside dist/: tsup.config.ts",
+  "forbidden path (.spec.): dist/bin.js.map.spec.js"
+]
+clean manifest: []
+bad manifest: [ "package.json has \"private\": true, so npm would refuse to publish it",
+  "bin.specemit does not name a packed file: ./dist/nope.js", "dependency @specemit/x uses a local range: workspace:*"
+]
+undeclared: [ "dist imports @scope/p, which package.json does not declare", "dist imports @specemit/core, which package.json does not declare",
+  "dist imports zod, which package.json does not declare"
+]
+
+## 2. The whole program with the @effect/platform-node-shared pin removed from packages/cli/package.json
+Command: VERIFY_SKIP_BUILD=true bun run verify:cli-package (the pin was restored afterwards). Temporary folder names replaced by <tmp>.
+
+$ bun scripts/verify-cli-package.ts
+  ok   create the temporary project (0.0s)
+  ok   project is isolated from the workspace (0.0s)
+  ok   build the CLI (0.0s)
+  ok   npm pack (0.5s)
+  packed specemit@0.1.0: 64 files, 1311695 bytes
+  ok   npm install of the tarball (19.9s)
+  ok   tarball contents (0.0s)
+  ok   every third-party import in dist is declared (0.0s)
+
+Check failed: node: --version
+node <tmp>/project/node_modules/specemit/dist/bin.js --version (in <tmp>/project) failed: exit 1
+file://<tmp>/project/node_modules/@effect/platform-node/dist/NodeSocket.js:12
+import { NodeWS as WS } from "@effect/platform-node-shared/NodeSocket";
+         ^^^^^^
+SyntaxError: The requested module '@effect/platform-node-shared/NodeSocket' does not provide an export named 'NodeWS'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async file://<tmp>/project/node_modules/specemit/dist/bin.js:26599:83
+
+Node.js v24.22.2
+error: script "verify:cli-package" exited with code 1
+exit=1

@@ -1,0 +1,22 @@
+# Blockers
+
+- Phase 1 completed with no blockers.
+- Phase 2 completed with no blockers.
+- Phase 3 completed with no blockers.
+- Phase 4 completed with no blockers.
+- Phase 5 completed with no blockers.
+- Phase 6 completed with no blockers.
+- Phase 7 implementation tasks 7.1-7.5 completed, but task 7.6 was blocked by the required Knip gate:
+  - `bun run knip` fails before repo analysis because transient `bunx knip@latest` cannot load `formatly`.
+  - `npx -y -p knip@6.0.0 -p formatly knip --no-progress` starts Knip 6 but fails before findings with `ENOTDIR`, attempting to `scandir` root test files such as `tests/integration/api-service-boundary.test.ts`.
+  - `npx -y -p knip@5.64.0 -p typescript@5.5.3 knip --no-progress` fails before analysis because `ts.getDefaultLibFilePath` is unavailable in the resolved TypeScript import under Node 24.
+  - A package-local temporary Knip config did run far enough to confirm the Phase 7 dead file and stale Handlebars import were removed, but it is not a substitute for the required root `bun run knip` gate.
+- Phase 7.6 blocker resolved on 2026-07-31:
+  - `bun run knip` now uses project-local `knip@6.0.0` and passes from the root.
+  - The `ENOTDIR` crash was avoided by disabling Knip's Bun plugin only for `apps/api` and `apps/docs`, the workspaces whose scripts pass top-level test files directly to `bun test`.
+- No active blockers after Phase 7.6.
+- Phase 8 completed with no active blockers.
+- No active blockers after Phase 8.
+- Phase 9 completed with no active blockers.
+- No active blockers after Phase 9.
+- Final review completed with no must-fix findings and no active blockers.

@@ -1,0 +1,17 @@
+{
+  "pages": 13,
+  "groupLabels": [
+    "Get started",
+    "Generate",
+    "In your project",
+    "On this page",
+    "Copy as Markdown"
+  ],
+  "broken": [],
+  "missingMedia": [],
+  "internalLinksChecked": 250,
+  "externalLinksSkipped": [
+    "https://www.npmjs.com/package/blume",
+    "https://scalar.com/"
+  ]
+}

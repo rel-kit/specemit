@@ -1,0 +1,23 @@
+# Decisions
+
+- Auto-selected `enhance-landing-page-design` because it is the only active OpenSpec change.
+- Created branch `fix/enhance-landing-page-design` because the iterator requires visible main-checkout work.
+- Treated the hosted Firecrawl page at `https://firecrawl.github.io/pdf-inspector/` as the usable design reference because the GitHub repository advertises it and no separate provided screenshot asset exists in the active change directory.
+- Kept Phase 1 to notes, task checkboxes, and browser evidence screenshots; no implementation files were edited.
+- Kept the Phase 2 split as a direct presentation move with no visual redesign, no upload behavior changes, and no new dependencies because tasks 2.1-2.3 only require component structure and slot-preserving composition.
+- Updated the existing landing source-text test to read the new component sources rather than duplicating test coverage, because the component split moved copy out of `production-landing.tsx` without adding runtime logic.
+- Used `max-w-[1110px]` for the Phase 3 shell/header/footer because the design artifact names that width for the reference-aligned centered shell.
+- Moved the package/demo strip directly after the hero because the Firecrawl reference places package cards under the first-viewport hero companion before the browser/demo section.
+- Left `UploadDropzone` internals unchanged in Phase 3 because upload drop-area restyling and state verification are explicitly scoped to Phase 4.
+- Ran a small `agent-browser` render smoke during Phase 3 because this worker changed UI presentation, but did not mark Phase 6 tasks because full browser/upload verification remains a later bounded unit.
+- Restored the generated `apps/docs/next-env.d.ts` route import after the dev server rewrote it because that file churn was unrelated to the landing redesign.
+- Kept Phase 4 styling inside `UploadDropzone` instead of changing shared `UploadDropArea`, because the generated-docs route reuses the component and the requested behavior belongs to this upload workflow only.
+- Kept the native file input visible and styled, with the existing Browse button retained, because it preserves keyboard focus visibility and the existing file-selection callback path.
+- Verified busy, success, warning, and blocking-error state distinction with a source-level regression check, and used `agent-browser` only for idle and drag-over render smoke, because full upload/browser workflow verification is explicitly scoped to Phase 6.
+- Restored the generated `apps/docs/next-env.d.ts` route import again after the Phase 4 dev server rewrote it, because that file churn was unrelated to the upload drop-area restyle.
+- Added no new Phase 5 regression test because the existing affected UI tests already cover the component split, preserved slots/copy, responsive source guards, live regions, and distinct upload drop-area states.
+- Treated the docs build Turbopack dynamic trace/NFT warnings as non-blocking because the production build exited 0 and the warnings point through existing SDK-generator app routes outside this landing-scope unit.
+- Used `packages/sdk-generator/fixtures/upload-docs-demo-v3.yaml` for Phase 6 upload verification because it is a repo-local OpenAPI 3.1 fixture built for the upload docs demo.
+- Performed browser/service cleanup in Phase 6 to satisfy project rules, but left Phase 7 cleanup/archive readiness checkboxes unchecked because this worker was bounded to tasks 6.1-6.5.
+- Treated `openspec validate enhance-landing-page-design --strict` as satisfying task 7.4 because the installed OpenSpec CLI rejects the stale `--change` flag but validates a named change through the positional item argument.
+- Dispatched archive instead of repair after final review because the complete diff had no must-fix findings, affected tests and docs typecheck passed, all tasks were complete, and strict OpenSpec validation passed.

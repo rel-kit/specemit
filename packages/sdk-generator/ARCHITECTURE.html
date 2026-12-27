@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SDK Generator Architecture</title>
+  <style>
+    :root { color-scheme: light; --bg: #f7f8fb; --paper: #ffffff; --ink: #18202f; --muted: #647084; --line: #d9dee8; --code: #eef2f7; --link: #1262a8; --link-bg: #e9f3ff; --accent: #0f766e; --shadow: 0 18px 50px rgba(20, 32, 55, 0.10); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .shell { display: grid; grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); min-height: 100vh; }
+    aside { position: sticky; top: 0; height: 100vh; overflow: auto; border-right: 1px solid var(--line); background: #fbfcfe; padding: 22px 16px; }
+    main { padding: 38px min(5vw, 64px) 72px; }
+    article { max-width: 1120px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 36px min(5vw, 56px); }
+    .brand { font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .sidebar-title { font-size: 14px; font-weight: 700; margin: 0 0 8px; }
+    .sidebar-note { color: var(--muted); font-size: 12px; margin: 0 0 16px; }
+    .file-list { display: flex; flex-direction: column; gap: 6px; padding: 0; margin: 0; list-style: none; }
+    .file-list a { display: block; color: var(--link); text-decoration: none; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12px; padding: 6px 8px; border-radius: 6px; overflow-wrap: anywhere; }
+    .file-list a:hover { background: var(--link-bg); }
+    h1, h2, h3 { line-height: 1.18; letter-spacing: 0; margin: 1.4em 0 0.55em; }
+    h1 { font-size: 36px; margin-top: 0; }
+    h2 { border-top: 1px solid var(--line); padding-top: 28px; font-size: 25px; }
+    h3 { font-size: 19px; }
+    p { margin: 0.7em 0; }
+    a { color: var(--link); }
+    ul { padding-left: 22px; }
+    code { background: var(--code); border: 1px solid #dfe5ee; border-radius: 5px; padding: 0.13em 0.34em; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 0.92em; }
+    .file-ref code { color: var(--link); background: var(--link-bg); border-color: #bed9f6; }
+    pre { overflow: auto; background: #101827; color: #e6edf7; border-radius: 8px; padding: 18px; border: 1px solid #24324a; font-size: 13px; }
+    pre code { padding: 0; background: transparent; border: 0; color: inherit; font-size: inherit; }
+    .table-wrap { overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f4f8; font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+    .topbar { display: flex; justify-content: space-between; gap: 16px; align-items: center; color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+    .source-link { color: var(--link); text-decoration: none; border: 1px solid #bed9f6; background: var(--link-bg); padding: 7px 10px; border-radius: 6px; white-space: nowrap; }
+    .empty { color: var(--muted); font-size: 12px; }
+    @media (max-width: 880px) { .shell { grid-template-columns: 1fr; } aside { position: relative; height: auto; max-height: 44vh; border-right: 0; border-bottom: 1px solid var(--line); } main { padding: 18px; } article { padding: 24px 18px; } h1 { font-size: 28px; } h2 { font-size: 22px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">SDK Generator</div>
+      <p class="sidebar-title">File Map</p>
+      <p class="sidebar-note">Click opens local file in VS Code Insiders via <code>vscode-insiders://file</code>.</p>
+      <ul id="file-map" class="file-list"><li class="empty">Rendering...</li></ul>
+    </aside>
+    <main>
+      <article>
+        <div class="topbar">
+          <span>Rendered from <code>packages/sdk-generator/ARCHITECTURE.md</code></span>
+          <a id="source-md" class="source-link" href="#">Open Markdown Source</a>
+        </div>
+        <div id="content"></div>
+      </article>
+    </main>
+  </div>
+  <script type="application/json" id="doc-config">{"repoRoot":"<repo>","packageRoot":"<repo>/packages/sdk-generator","markdownPath":"<repo>/packages/sdk-generator/ARCHITECTURE.md"}</script>
+  <script type="text/plain" id="markdown-source"># SDK Generator Architecture
+
+This document maps `packages/sdk-generator` at module and method level. It is
+source-backed by a local `ts-morph` pass over
+`packages/sdk-generator/tsconfig.json` for import
+  edges, exported declarations, call edges, and cycle checks.
+
+No runtime behavior is described from generated output.
+
+## Tooling Choice
+
+For this package, use two levels of tooling:
+
+| Need | Best fit | Why |
+| --- | --- | --- |
+| Module dependency graph and CI rules | [`dependency-cruiser`](https://www.npmjs.com/package/dependency-cruiser) | Purpose-built for JS/TS dependency validation and visual graphs. Better than `madge` when rules matter. |
+| Quick visual import graph | [`madge`](https://www.npmjs.com/package/madge) | Simple dependency graph/cycle tool. Good for ad hoc screenshots, weaker for policy. |
+| Method/function dependency map | [`ts-morph`](https://ts-morph.com/navigation/finding-references) | Uses TypeScript AST/language-service style references, so it can resolve declarations and call sites. |
+
+This repo already has `ts-morph` available through workspace dependencies.
+
+## High-Level Flow
+
+```mermaid
+flowchart TD
+  User["createClient(userConfig)"] --> Init["initConfigs(userConfig)"]
+  Init --> Runtime["runCreateClient(configs)"]
+  Runtime --> Program["createClientProgram(configs)"]
+  Program --> Service["GeneratorService.generateMany"]
+  Service --> One["GeneratorService.generateOne"]
+  One --> Input["OpenApiInputService.resolve"]
+  One --> Parser["ClientParserService.parseClient"]
+  One --> Issues["GenerationIssueService.failOnBlockingIssues"]
+  One --> Templates["TemplatePackService.register"]
+  One --> Artifacts["ArtifactService.generate"]
+  Artifacts --> Output["generateOutput(openApi, client, templates)"]
+  Output --> Files["Generated artifact manifest + file tree"]
+  One --> Processors["OutputProcessorService.process"]
+```
+
+Main boundary:
+
+- Public API normalizes user config, then delegates to Effect runtime.
+- Effect runtime controls stages, policies, errors, spans, caching, and
+  concurrency.
+- Legacy generator functions still own parsing/rendering details.
+- Generated SDK output does not import Effect.
+
+## Package Areas
+
+```mermaid
+flowchart LR
+  Entry["index.ts / node/index.ts"] --> Effect["effect-core"]
+  Entry --> Types["types"]
+  Entry --> Generate["generate"]
+  Entry --> Utils["utils"]
+
+  Effect --> Utils
+  Effect --> Types
+  Effect --> OpenApi["openApi"]
+  Effect --> Generate
+  Effect --> Templates["@swtosdk/sdk-generator-templates"]
+
+  Generate --> Compiler["compiler"]
+  Generate --> OpenApi
+  Generate --> Utils
+  Generate --> Types
+
+  OpenApi --> Utils
+  OpenApi --> Types
+  Compiler --> Utils
+  Utils --> OpenApi
+  Utils --> Types
+```
+
+Import edge counts from the AST pass:
+
+| Direction | Count |
+| --- | ---: |
+| `generate -> utils` | 37 |
+| `openapi -> types` | 29 |
+| `generate -> types` | 23 |
+| `generate -> openapi` | 21 |
+| `openapi -> utils` | 19 |
+| `effect-core -> types` | 15 |
+| `generate -> compiler` | 8 |
+| `utils -> openapi` | 8 |
+| `utils -> types` | 7 |
+| `effect-core -> utils` | 5 |
+
+Value-import cycle check: `0` cycles. Counting type-only imports creates cycles
+around `src/types/client.ts`, `src/openapi/index.ts`, and parser interfaces, but those
+are type graph cycles, not runtime cycles.
+
+## Part Responsibilities
+
+| Area | Responsibility | Primary dependents |
+| --- | --- | --- |
+| `index.ts` | Public API, config loading/defaults, `createClient`, `defineConfig` | Consumers, `node/index.ts` |
+| `node/index.ts` | Node export surface | External Node consumers |
+| `src/generator/effect-core/` | Stage orchestration, Effect services, policies, cache, typed error mapping | `index.ts` |
+| `src/openapi/` | OpenAPI v2/v3 parsing into internal `Client` model | `ClientParserService`, generation docs/preview helpers |
+| `src/generator/generate/` | Builds SDK source, docs, package metadata, tests, output language artifacts | `ArtifactService`, public preview exports |
+| `src/generator/compiler/` | TypeScript AST factory/facade and `TypeScriptFile` buffer | `src/generator/generate/*` |
+| `src/utils/core/` | Shared generator state, name transforms, schema/type helpers, output utilities | `src/generator/generate/*`, `src/openapi/*`, `src/generator/effect-core/*` |
+| `src/types/` | Public/internal data contracts for config, client, artifacts, issues, plugins | Most areas |
+| `src/` | Route/docs legacy helpers for SDK demo rendering | API/docs route helpers |
+| `fixtures/` | OpenAPI contracts used by tests and demos | Tests and docs upload flow |
+
+## Runtime Method Map
+
+### Public Entry
+
+| Method | Depends on | Result |
+| --- | --- | --- |
+| `createClient(userConfig)` | `initConfigs`, `runCreateClient` | Returns generated `Client[]` promise. |
+| `defineConfig(config)` | none | Type helper, returns unchanged config. |
+| `initConfigs(userConfig)` | `loadConfig`, `getOutput`, `getPackageMetadata`, `getGenerationOptions`, `getPlugins`, `getSchemas`, `getServices`, `getTypes`, `getClient`, `setConfig`, `isStandaloneClient` | Produces normalized `Config[]`. |
+| `getClient` | `isSupportedClient` | Normalizes `client` option, rejects unsupported client names. |
+| `getGenerationOptions` | `createUnsupportedOutputLanguageIssue` | Normalizes output language and include-tests settings. |
+
+### Effect Runtime
+
+| Method/service | Depends on | Result |
+| --- | --- | --- |
+| `runCreateClient(configs)` | `createClientProgram`, `toGenerationIssuesError`, `GeneratorLive` | Bridges Effect program into public `Promise<Client[]>`. |
+| `createClientProgram(configs)` | `GeneratorService.generateMany` | Runs full generator service. |
+| `GeneratorService.generateMany` | `Effect.forEach`, `generateOne`, `GeneratorPolicies.runConcurrency` | Runs one or more configs with bounded concurrency. |
+| `GeneratorService.generateOne` | `setConfig`, `OpenApiInputService.resolve`, `ClientParserService.parseClient`, `GenerationIssueService.failOnBlockingIssues`, `TemplatePackService.register`, `ArtifactService.generate`, `OutputProcessorService.process` | One complete SDK generation run. |
+| `OpenApiInputService.resolve` | `getOpenApiSpec`, Effect `Cache`, input timeout policy | Resolves path/string input or passes object input through. |
+| `ClientParserService.parseClient` | `openApi.parse`, `postProcessClient`, parse timeout policy | Produces internal `Client` model and attaches generation issues. |
+| `GenerationIssueService.failOnBlockingIssues` | issue helpers, output cleanup | Stops output when blocking issues exist. |
+| `TemplatePackService.register` | `typescriptTemplatePack.register`, Effect `Cache`, template timeout policy | Returns frozen `Templates`. |
+| `ArtifactService.generate` | `generateOutput`, `isWriteFailure`, artifact timeout policy | Creates artifact manifest or typed generation/write error. |
+| `OutputProcessorService.process` | `runProcessor`, formatter/linters maps, Effect `ChildProcessSpawner` | Runs configured formatter/linter after write. |
+
+### Artifact Generation
+
+| Method | Depends on | Result |
+| --- | --- | --- |
+| `generateOutput` | `getConfig`, `blockOutputOnIssues`, `generateTypes`, `createTypeScriptFileContent`, `generateSchemas`, `createOopSdkArtifacts`, `renderPackageJson`, `createInlineClientArtifacts`, `createCoreArtifacts`, `createDocumentationArtifacts`, `createGeneratedTestArtifacts`, `validateExport`, `createOutputLanguageArtifacts`, `buildArtifactManifest`, `writeGeneratedArtifacts` | Writes generated SDK artifacts and returns manifest. |
+| `includedOperations` | `getConfig` | Filters operations by service export/filter settings. |
+| `blockOutputOnIssues` | `hasBlockingIssues`, `GenerationIssuesError`, `rmSync` | Deletes output and throws when blocking issues exist. |
+| `treeTypeImports` | `includedOperations`, `setUniqueTypeName`, `operationTypeMeta`, `operationDataTypeName`, `getOperationNamespaceName`, `getOperationResourceName`, `toSdkFileSegment`, `collectSharedTypeImports`, `compiler.import.named` | Creates imports for generated `types/tree.ts`. |
+
+### SDK Source Generators
+
+| File | Key methods | Dependencies |
+| --- | --- | --- |
+| `src/generator/generate/types.ts` | `generateTypes`, `generateType`, `createTypeScriptFileContent`, `collectSharedTypeImports` | OpenAPI models/responses, compiler typedefs, unique name utilities. |
+| `src/generator/generate/services.ts` | `generateServices`, `operationTypeMeta`, `operationDataTypeName`, `operationResponseTypeName`, `operationErrorTypeName` | OpenAPI operations, config, compiler functions/classes, response transformers. |
+| `src/generator/generate/oop.ts` | `createOopSdkArtifacts` | Resource/class utilities, services/types/client/core artifacts. |
+| `src/generator/generate/class.ts` | `generateClientClass`, `createClientClassArtifact` | Config, HTTP request name, sort utilities. |
+| `src/generator/generate/client.ts` | `generateClient`, `createInlineClientArtifacts` | Config, standalone-client setting, output dir helper. |
+| `src/generator/generate/core.ts` | `generateCore`, `createCoreArtifacts` | Config, templates, HTTP request name. |
+| `src/generator/generate/schemas.ts` | `generateSchemas` | OpenAPI schemas, schema-to-TS handling, `TypeScriptFile`. |
+| `src/generator/generate/packageJson.ts` | `renderPackageJson`, `generatePackageJson`, `getPackageJsonIssues` | Config package metadata and output language. |
+| `src/generator/generate/languageArtifacts.ts` | `createOutputLanguageArtifacts`, `writeGeneratedArtifacts` | Artifact language conversion, declaration checks, file writing. |
+| `src/generator/generate/artifacts.ts` | `buildArtifactManifest`, `createGeneratedSdkArtifact`, `createUploadPreviewArtifacts`, `toGeneratedFileTree` | Artifact metadata, path collision checks, language detection. |
+
+### Documentation Generators
+
+| Method | Main dependencies | Result |
+| --- | --- | --- |
+| `createDocumentationArtifacts` | `buildOperationLookup`, `createOverviewDoc`, `createOperationDoc`, `createTagDoc`, `createReference*Doc`, `createReferenceMetaArtifacts` | Markdown/docs artifacts for generated SDK docs. |
+| `createRenderedDocsPreview` | operation collection, docs content renderers, docs utils, SDK usage helpers | Request-scoped rendered docs preview data. |
+| `createDocumentationSourceOperationIndex` | `addOperationIds`, `operationDocsPath`, `operationReferencePath`, `tagDocsPath` | Trace map from source operations to generated docs paths. |
+| `renderAuthSetup` | security collectors, SDK class name, TS literal rendering | Auth setup docs section. |
+| `renderSdkUsage` / preview usage helpers | SDK usage snippet helpers, operation metadata | Code snippets for operation usage. |
+| `renderParameterGroups`, `renderRequestBodyDetail`, `renderResponseGroups` | docs content helpers and examples | Human-readable endpoint detail sections. |
+
+Docs generation is largest fan-out area. Keep changes small and fixture-backed
+because docs artifacts are produced during `generateOutput`.
+
+### OpenAPI Parser
+
+```mermaid
+flowchart TD
+  Parse["openApi.parse"] --> V3["src/openapi/v3/index.parse"]
+  Parse --> V2["src/openapi/v2/index.parse"]
+  V3 --> V3Models["v3 getModels/getModel"]
+  V3 --> V3Services["v3 getServices/getOperation"]
+  V3 --> V3Server["v3 getServer"]
+  V2 --> V2Models["v2 getModels/getModel"]
+  V2 --> V2Services["v2 getServices/getOperation"]
+  V2 --> V2Server["v2 getServer"]
+  V3Models --> CommonType["common parser type/ref/default/enum"]
+  V3Services --> CommonOps["common operation/path/sort/sanitize"]
+  V2Models --> CommonType
+  V2Services --> CommonOps
+```
+
+| Method family | Depends on | Result |
+| --- | --- | --- |
+| `openApi.parse` | `parseV3`, `parseV2` | Version dispatch. |
+| `v3/index.parse`, `v2/index.parse` | `getModels`, `getServices`, `getServer` | Internal `Client` model. |
+| `getModels` | `getModel` | Model list. |
+| `getModel` | composition, properties, refs, enums, defaults, type inference | Internal model shape. |
+| `getServices` | operation parsing, path/method traversal | Service groups and operations. |
+| `getOperation*` | parameters, request body, responses, security, operation naming | Internal operation shape. |
+
+### Compiler Facade
+
+| Method/class | Depends on | Result |
+| --- | --- | --- |
+| `TypeScriptFile.add` | internal item buffer | Adds generated AST/string nodes. |
+| `TypeScriptFile.addImport` | `compiler.import.named` | Adds import AST nodes. |
+| `TypeScriptFile.toString` | `tsNodeToString` | Renders buffered file. |
+| `TypeScriptFile.write` | `writeFileSync`, `remove` | Writes or removes generated file. |
+| `compiler.class.*` | `createClassDeclaration`, `createConstructorDeclaration`, `createMethodDeclaration` | Class AST nodes. |
+| `compiler.typedef.*` | `createType*` helpers | Type/interface/union/record AST nodes. |
+| `compiler.transform.*` | transform and return helpers | Runtime transformer AST nodes. |
+| `compiler.types.*` | object/enum/function helpers | Value/type expression AST nodes. |
+
+### Shared Utils
+
+| Utility | Role | Main users |
+| --- | --- | --- |
+| `getConfig` / `setConfig` | Mutable current config singleton | Public init, generator output, compiler rendering. |
+| `getOpenApiSpec` | Load and normalize input | `OpenApiInputService`. |
+| `postProcessClient` | Final client normalization after parse | `ClientParserService`. |
+| `setUniqueTypeName` / `unique` | Collision-resistant public names | type/service/output generation. |
+| `transformTypeName` / `transformServiceName` | Naming conventions | parser and generator helpers. |
+| `escapeName` / `unescapeName` | Identifier/comment escaping | parser, compiler, type generation. |
+| `sortByName` / `sorterByName` | Deterministic output ordering | parser and generator helpers. |
+
+## Import Hotspots
+
+Most imported files:
+
+| File | Import count | Meaning |
+| --- | ---: | --- |
+| `src/types/client.ts` | 48 | Central internal model contract. |
+| `src/openapi/common/interfaces/client.ts` | 31 | Parser-level client shape contracts. |
+| `src/utils/core/config.ts` | 26 | Global current-config state. |
+| `src/openapi/index.ts` | 21 | Parser boundary and OpenAPI types. |
+| `src/openapi/common/interfaces/Dictionary.ts` | 21 | Common parser dictionary type. |
+| `src/types/config.ts` | 15 | Normalized/user config contracts. |
+| `src/types/issues.ts` | 15 | Generation issue/error contract. |
+| `src/generator/generate/artifacts.ts` | 11 | Artifact manifest/preview contract. |
+| `src/generator/compiler/index.ts` | 8 | AST facade. |
+| `src/generator/effect-core/GeneratorErrors.ts` | 8 | Typed runtime failure model. |
+
+Largest importers:
+
+| File | Imports | Meaning |
+| --- | ---: | --- |
+| `src/generator/generate/output.ts` | 21 | Artifact orchestrator and main fan-in point. |
+| `src/openapi/v3/parser/getModel.ts` | 20 | Complex schema/model parser. |
+| `src/generator/generate/oop.ts` | 15 | Resource-style SDK artifact builder. |
+| `src/openapi/v3/parser/getOperationParameter.ts` | 15 | Complex parameter parser. |
+| `src/openapi/v3/parser/operation.ts` | 13 | Operation parser. |
+| `src/generator/effect-core/GeneratorRuntime.ts` | 12 | Layer graph assembly. |
+| `src/generator/effect-core/GeneratorService.ts` | 12 | Runtime stage orchestrator. |
+| `src/generator/generate/docs.ts` | 12 | Docs artifact generator. |
+| `src/generator/generate/docsPreview.ts` | 12 | Rendered docs preview generator. |
+| `src/generator/generate/services.ts` | 12 | Service/resource operation generator. |
+
+## Architectural Notes
+
+- `src/generator/generate/output.ts` is the central write pipeline. Most SDK artifact changes
+  should become one focused generator function plus one output integration point.
+- `src/utils/core/config.ts` is a global mutable singleton. Runtime safety depends on
+  `GeneratorService.generateOne` calling `setConfig(config)` before parser/output
+  helpers that call `getConfig()`.
+- `effect-core` is orchestration, not rendering. Rendering should stay in
+  `src/generator/generate/`, parsing in `src/openapi/`, AST building in `src/generator/compiler/`.
+- `src/openapi/` owns contract fidelity. Any parser behavior change needs a fixture
+  or source OpenAPI contract.
+- `src/generator/compiler/` should stay framework-neutral. Generated SDK source should remain
+  TypeScript AST/string output without Effect imports.
+- Type-only cycles exist because `Client` and parser interfaces reference each
+  other. Value-import cycles were not detected in the local AST pass.
+
+## Verification
+
+For documentation-only architecture updates:
+
+```sh
+bun run --filter @swtosdk/sdk-generator typecheck
+```
+
+For generator behavior changes, add focused fixture-backed tests first, then run
+the smallest relevant target:
+
+```sh
+bun test packages/sdk-generator/src/generator/generate
+bun test packages/sdk-generator/src/openapi
+bun test packages/sdk-generator/src/generator/effect-core
+bun run --filter @swtosdk/sdk-generator check
+```
+</script>
+  <script>(function clientScript() {
+  const config = JSON.parse(document.getElementById('doc-config').textContent);
+  const markdown = document.getElementById('markdown-source').textContent;
+  const fileRefs = new Map();
+
+  function escapeHtml(value) {
+    return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+  }
+
+  function fileUri(absPath) { return 'vscode-insiders://file' + encodeURI(absPath); }
+
+  function cleanRef(value) {
+    return value.replace(/^['"`]+|['"`]+$/g, '').replace(/[.,;:)]+$/g, '').replace(/^\[|\]$/g, '');
+  }
+
+  function candidatePath(ref) {
+    const value = cleanRef(ref);
+    if (!value || value.includes('*') || value.startsWith('@') || value.startsWith('http')) return null;
+    if (/^[A-Za-z_$][\w$]*(\(\))?$/.test(value)) return null;
+    if (value.startsWith(config.repoRoot)) return value;
+    if (value.startsWith('packages/') || value.startsWith('apps/') || value.startsWith('tests/') || value.startsWith('docs/')) return config.repoRoot + '/' + value;
+    if (value.startsWith('./')) return config.packageRoot + '/' + value.slice(2);
+    if (/^(src\/|fixtures\/)/.test(value)) return config.packageRoot + '/' + value;
+    return null;
+  }
+
+  function linkFileRef(raw, label) {
+    const absPath = candidatePath(raw);
+    if (!absPath) return '<code>' + escapeHtml(label ?? raw) + '</code>';
+    const cleanLabel = label ?? cleanRef(raw);
+    fileRefs.set(cleanLabel, absPath);
+    return '<a class="file-ref" href="' + fileUri(absPath) + '" title="Open in VS Code Insiders: ' + escapeHtml(absPath) + '"><code>' + escapeHtml(cleanLabel) + '</code></a>';
+  }
+
+  function renderInline(input) {
+    let text = escapeHtml(input);
+    text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, href) => {
+      const decodedLabel = label.replaceAll('&amp;', '&');
+      const decodedHref = href.replaceAll('&amp;', '&');
+      const absPath = candidatePath(decodedHref);
+      if (absPath) {
+        fileRefs.set(decodedLabel, absPath);
+        return '<a href="' + fileUri(absPath) + '">' + label + '</a>';
+      }
+      return '<a href="' + decodedHref + '">' + label + '</a>';
+    });
+    text = text.replace(/`([^`]+)`/g, (match, code) => linkFileRef(code, code));
+    return text;
+  }
+
+  function isTableStart(lines, index) {
+    return lines[index]?.trim().startsWith('|') && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(lines[index + 1] ?? '');
+  }
+
+  function splitTableRow(line) { return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((cell) => cell.trim()); }
+
+  function renderMarkdown(source) {
+    const lines = source.replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+      if (!trimmed) { i += 1; continue; }
+      const fence = trimmed.match(/^```(\w+)?/);
+      if (fence) {
+        const lang = fence[1] || '';
+        const code = [];
+        i += 1;
+        while (i < lines.length && !lines[i].trim().startsWith('```')) { code.push(lines[i]); i += 1; }
+        i += 1;
+        out.push('<pre data-lang="' + escapeHtml(lang) + '"><code>' + escapeHtml(code.join('\n')) + '</code></pre>');
+        continue;
+      }
+      if (isTableStart(lines, i)) {
+        const header = splitTableRow(lines[i]);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) { rows.push(splitTableRow(lines[i])); i += 1; }
+        out.push('<div class="table-wrap"><table><thead><tr>' + header.map((cell) => '<th>' + renderInline(cell) + '</th>').join('') + '</tr></thead><tbody>' + rows.map((row) => '<tr>' + row.map((cell) => '<td>' + renderInline(cell) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>');
+        continue;
+      }
+      const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+      if (heading) {
+        const level = heading[1].length;
+        const text = heading[2];
+        const id = text.toLowerCase().replace(/`/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        out.push('<h' + level + ' id="' + id + '">' + renderInline(text) + '</h' + level + '>');
+        i += 1;
+        continue;
+      }
+      if (/^-\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^-\s+/.test(lines[i].trim())) { items.push(lines[i].trim().replace(/^-\s+/, '')); i += 1; }
+        out.push('<ul>' + items.map((item) => '<li>' + renderInline(item) + '</li>').join('') + '</ul>');
+        continue;
+      }
+      const paragraph = [trimmed];
+      i += 1;
+      while (i < lines.length && lines[i].trim() && !lines[i].trim().startsWith('|') && !lines[i].trim().startsWith('#') && !lines[i].trim().startsWith('```') && !/^-\s+/.test(lines[i].trim())) { paragraph.push(lines[i].trim()); i += 1; }
+      out.push('<p>' + renderInline(paragraph.join(' ')) + '</p>');
+    }
+    return out.join('\n');
+  }
+
+  function renderFileMap() {
+    const list = document.getElementById('file-map');
+    const entries = [...fileRefs.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    if (!entries.length) { list.innerHTML = '<li class="empty">No file refs found.</li>'; return; }
+    list.innerHTML = entries.map(([label, absPath]) => '<li><a href="' + fileUri(absPath) + '" title="' + escapeHtml(absPath) + '">' + escapeHtml(label) + '</a></li>').join('');
+  }
+
+  document.getElementById('content').innerHTML = renderMarkdown(markdown);
+  document.getElementById('source-md').href = fileUri(config.markdownPath);
+  fileRefs.set('ARCHITECTURE.md', config.markdownPath);
+  renderFileMap();
+})();</script>
+</body>
+</html>

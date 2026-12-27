@@ -1,0 +1,114 @@
+$ specemit generate -t sdk -t docs -t openapi
+specemit generate
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+exit 2
+head: specemit/docs/blume.config.ts: No such file or directory
+## restore edited + deleted files
+(eval):6: no such file or directory: specemit/sdk/index.ts
+rm: specemit/sdk/README.md: No such file or directory
+
+$ specemit generate --dry-run -t sdk -t docs -t openapi
+specemit generate
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+exit 2
+
+$ specemit generate -t sdk -t docs -t openapi
+specemit generate
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+exit 2
+
+$ specemit generate -t sdk -t docs -t openapi
+specemit generate
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+exit 2
+## force
+(eval):10: no such file or directory: specemit/sdk/NOTES.md
+specemit generate
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+
+$ specemit generate -t sdk --force
+exit 2
+"specemit/sdk/NOTES.md": No such file or directory (os error 2)
+
+$ specemit generate -t sdk
+specemit generate
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+exit 2
+rm: specemit/sdk/NOTES.md: No such file or directory
+## schema
+
+$ specemit schema ./user.schema.json --to zod -o ./new.ts --dry-run
+Would write ./new.ts
+exit 0
+"new.ts": No such file or directory (os error 2)
+
+$ specemit schema ./user.schema.json --to zod -o ./new.ts --dry-run --json
+{
+  "ok": true,
+  "command": "schema",
+  "result": {
+    "to": "zod",
+    "out": "./new.ts",
+    "dryRun": true,
+    "content": "import { z } from \"zod\"\n\nexport const Schema = z.object({ \"id\": z.string().uuid(), \"email\": z.string().email(), \"role\": z.enum([\"admin\",\"member\"]).optional() })\n"
+  }
+}
+exit 0
+
+$ specemit schema ./user.schema.json --to zod -o ./new.ts
+Wrote ./new.ts
+exit 0
+
+$ specemit schema ./nope.json
+error: Cannot read ./nope.json: file not found. Check the path given for <schema>.
+exit 3
+## postman sync
+
+$ specemit postman sync ./openapi.yaml --collection ./missing.json
+specemit postman sync
+error: Cannot read ./missing.json: file not found. Check the path given for --collection.
+exit 3
+
+$ specemit postman sync ./openapi.yaml --collection ./missing.json --json
+{
+  "ok": false,
+  "error": {
+    "tag": "Cli.SpecUnreachable",
+    "phase": "input",
+    "exitCode": 3,
+    "message": "Cannot read ./missing.json: file not found. Check the path given for --collection.",
+    "diagnostics": []
+  }
+}
+exit 3
+## inspect yaml refs
+
+$ specemit inspect ./ext.yaml
+specemit inspect
+Validating specification…
+Pets API 1.0.0
+Source: ./ext.yaml (openapi-yaml 3.0.3)
+Operations: 1
+Schemas: 0
+Webhooks: 0
+Diagnostics: 0
+Specification is valid.
+exit 0
+## format
+
+$ specemit sdk ./openapi.yaml --format prettier -o ./fmt
+specemit sdk
+Validating specification…
+Generating the SDK…
+error: The sdk target failed during format: --format prettier needs Prettier, but the `prettier` command was not found. Install it with `npm install --save-dev prettier` and run specemit through npx or a package script (they put node_modules/.bin on PATH), or drop --format.
+exit 1
+
+$ specemit sdk ./openapi.yaml --format biome -o ./fmt2
+specemit sdk
+Validating specification…
+Generating the SDK…
+error: The sdk target failed during format: --format biome needs Biome, but the `biome` command was not found. Install it with `npm install --save-dev @biomejs/biome` and run specemit through npx or a package script (they put node_modules/.bin on PATH), or drop --format.
+exit 1
+## generate help
+  --target, -t choice    Target to generate; repeatable: sdk, docs, scalar, postman, mcp, openapi (default: "targets" in the config, or asked) (choices: sdk, docs, scalar, postman, mcp, openapi)
+  --force                  Write even when target folders hold files Specemit did not create; those files are left as they are and are not adopted

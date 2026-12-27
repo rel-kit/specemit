@@ -1,0 +1,248 @@
+---
+title: Troubleshooting
+description: Find an error message, see what caused it and what to do, organized by exit code.
+---
+
+By the end of this page you will be able to read a Specemit error, find its cause and fix it.
+
+Errors go to stderr with the failing phase and any problems found in the specification. With `--json` the same failure is one JSON document on stdout. Header values and other secrets never appear in an error. Messages that name your folders are shown here with `…` in place of the path.
+
+Look at the exit code first. It tells you which kind of problem it is:
+
+| Code  | Kind of problem                                      | Section                                                         |
+| ----- | ---------------------------------------------------- | --------------------------------------------------------------- |
+| `2`   | You called Specemit in a way it cannot run           | [Usage and configuration](#usage-and-configuration-exit-code-2) |
+| `3`   | The specification could not be read or is not valid  | [Specification](#specification-exit-code-3)                     |
+| `1`   | A target failed after the specification was accepted | [Generation](#generation-exit-code-1)                           |
+| `130` | You cancelled a prompt or pressed Ctrl+C             | [Cancelled](#cancelled-exit-code-130)                           |
+
+## Usage and configuration (exit code 2)
+
+**A required answer is missing.** Without a terminal, Specemit cannot ask:
+
+```txt
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+```
+
+Pass the specification as the first argument, or set `input` in [your config file](/project/configuration). The same applies to the targets for `generate` (`-t`):
+
+```txt
+error: Missing targets: pass --target or set "targets" in specemit.config.ts.
+```
+
+and to the collection for `postman sync`:
+
+```txt
+error: Missing collection file: pass --collection or set "postman.collection" in specemit.config.ts.
+```
+
+**A command or option does not exist, or has a bad value.** The error is printed at the end of the usage text:
+
+```txt
+ERROR
+  Unknown subcommand "frobnicate" for "specemit"
+```
+
+```txt
+ERROR
+  Unrecognized flag: --nope in command specemit sdk
+```
+
+```txt
+ERROR
+  Invalid value for flag --client: "grpc". Expected: "angular" | "axios" | "fetch" | "node" | "xhr"
+```
+
+Check the spelling with `npx specemit <command> --help`; the message lists the allowed values.
+
+**The config file is invalid.** The message names the key:
+
+```txt
+error: Invalid configuration ./bad2.json at "sdk.client": Expected "angular" | "axios" | "fetch" | "node" | "xhr"
+```
+
+```txt
+error: Invalid configuration ./bad3.json at "colour": Expected no excess property
+```
+
+Fix the key or value it names. An unknown key is reported as an excess property.
+
+**Specemit will not overwrite a file it did not create.** Nothing was written:
+
+```txt
+error: Refusing to overwrite files Specemit did not create: sdk/NOTES.md. Move them or pass --force.
+```
+
+Move the file out of the target folder. `--force` lets the run proceed, but your file is left as it is and is not adopted, so the same error returns without `--force`. If the list is long and names a `.blume/` or `dist/` folder, you ran Blume inside the generated `docs/` folder; delete those two folders or build a copy instead (see [Docs and preview](/generate/docs-and-preview)).
+
+**`init` will not replace a config file:**
+
+```txt
+error: specemit.config.ts already exists; pass --force to replace it.
+```
+
+**There is nothing to preview:**
+
+```txt
+error: Nothing to preview: no specemit.manifest.json in …/specemit. Generate output first with `specemit generate <spec> -o ./specemit`, or pass the folder: `specemit preview <dir>`.
+```
+
+Run `generate` first, or pass the folder that holds `specemit.manifest.json`.
+
+**Blume is missing for `preview`:**
+
+```txt
+error: The preview needs Blume, which is not installed in …. Install it with `npm install --save-dev blume@^2.2.0`, or run `specemit preview --install` to install it now.
+```
+
+**A `--build` folder is not empty:**
+
+```txt
+error: …/site is not empty; choose an empty folder for --build or pass --force.
+```
+
+## Specification (exit code 3)
+
+Nothing is written when the specification cannot be used.
+
+**The file does not exist:**
+
+```txt
+error: Cannot read ./nope.yaml: file not found
+```
+
+**A `--collection` or `<schema>` file does not exist.** The path you named for `postman sync` or `schema` cannot be read. The message names the option:
+
+```txt
+error: Cannot read ./missing.json: file not found. Check the path given for --collection.
+```
+
+```txt
+error: Cannot read ./nope.json: file not found. Check the path given for <schema>.
+```
+
+**The server answered with an error.** A 401 means the server wants credentials. Add `--header`:
+
+```txt
+error: Cannot read http://127.0.0.1:8899/private.yaml: the server answered HTTP 401; pass --header "Authorization: <value>"
+```
+
+```txt
+error: Cannot read http://127.0.0.1:8899/missing.yaml: the server answered HTTP 404
+```
+
+If the header is sent and the answer is still 401, the value is wrong. A 404 means the URL is wrong.
+
+**The server is too slow or cannot be reached.** Raise `--timeout` (default 30 seconds) or check the address and your network:
+
+```txt
+error: Cannot read http://127.0.0.1:8899/slow.yaml: no response within 2 seconds
+```
+
+```txt
+error: Cannot read http://127.0.0.1:1/openapi.yaml: request failed (TransportError)
+```
+
+**The file is not valid JSON or YAML:**
+
+```txt
+error: inv/malformed-json.json is not a usable specification (MALFORMED_SPECIFICATION): Invalid JSON document.
+  - [error] MALFORMED_SPECIFICATION: Invalid JSON document.
+```
+
+```txt
+error: inv/malformed-yaml.yaml is not a usable specification (MALFORMED_SPECIFICATION): Invalid YAML document.
+  - [error] MALFORMED_SPECIFICATION: Invalid YAML document.
+```
+
+**The specification has no operations:**
+
+```txt
+error: inv/empty-operations.json is not a usable specification (EMPTY_OPERATIONS): The specification defines no operations.
+  - [error] EMPTY_OPERATIONS at /paths: Add at least one operation under paths.
+```
+
+Add at least one operation under `paths`.
+
+**A referenced file is missing or blocked.** Each problem is listed with its location in the file:
+
+```txt
+error: ./openapi.yaml is not a usable specification (OPENAPI_EXTERNAL_REF_BLOCKED): 1 external $ref not resolved: --no-bundle was passed.
+  - [error] OPENAPI_EXTERNAL_REF_BLOCKED at /paths/~1pets~1{id}/get/responses/200/content/application~1json/schema/$ref: External reference "./schemas.yaml#/Pet" is not resolved: --no-bundle was passed.
+```
+
+Remove `--no-bundle`. From stdin, a specification with external references cannot work, because there is no folder to resolve them from:
+
+```txt
+error: stdin is not a usable specification (OPENAPI_EXTERNAL_REF_BLOCKED): 1 external $ref not resolved: stdin has no base location; pass a file path or URL.
+```
+
+Pass a file path or URL instead. If the referenced file does not exist, the message is `OPENAPI_EXTERNAL_REF_UNRESOLVED: Error reading file "…/missing-external-schema.yaml"`; create the file or fix the `$ref`.
+
+Run `npx specemit inspect <spec>` to see every diagnostic without generating anything. See [Inputs](/get-started/inputs).
+
+## Generation (exit code 1)
+
+**No operation matches your MCP selection:**
+
+```txt
+error: The mcp target failed during selection: Select at least one operation.
+  - [error] MCP_EMPTY_SELECTION: Select at least one operation.
+```
+
+Loosen `--tag`, `--operation`, `--method` or `--read-only`. Tag names are case-sensitive: use the tag exactly as it appears in the specification.
+
+**The MCP selection is larger than 100 tools:**
+
+```txt
+error: The mcp target failed during selection: Acknowledge the large tool count before generating more than 100 tools.
+  - [error] MCP_SELECTION_ACKNOWLEDGEMENT: Acknowledge the large tool count before generating more than 100 tools.
+```
+
+Narrow the selection, or pass `--allow-large`.
+
+**The formatter is missing:**
+
+```txt
+error: The sdk target failed during format: --format prettier needs Prettier, but the `prettier` command was not found. Install it with `npm install --save-dev prettier` and run specemit through npx or a package script (they put node_modules/.bin on PATH), or drop --format.
+```
+
+Install the formatter as the message says, or drop `--format`. For Biome the message names `biome` and `npm install --save-dev @biomejs/biome`.
+
+**`--verify` found type errors:**
+
+```txt
+error: The sdk target failed during verify: Generated project did not pass strict TypeScript verification. client.ts:6 TS2307; OpenAPI.ts:1 TS2307; request.ts:1 TS2307; request.ts:2 TS2307
+  - [error] MCP_TYPECHECK_FAILED: Generated project did not pass strict TypeScript verification. client.ts:6 TS2307; OpenAPI.ts:1 TS2307; request.ts:1 TS2307; request.ts:2 TS2307
+```
+
+`TS2307` means a module could not be found. This one came from `--client axios` without `axios` installed. Install the package the SDK imports, or use `--client fetch`. If TypeScript itself cannot be found, the run exits 1 and prints the install command.
+
+**The MCP server cannot listen:**
+
+```txt
+error: Cannot serve on 127.0.0.1:8788: the port is already in use. Stop what is using it, or pass another port with --port <number> (0 picks a free one).
+```
+
+Stop what is using the port, or pass another `--port`. `--port 0` takes a free one.
+
+## Cancelled (exit code 130)
+
+You answered a prompt with Ctrl+C, or interrupted `preview` or `mcp serve`. A cancelled prompt writes nothing. An interrupted server stops and frees its port.
+
+## See what the generator is doing: `--log-level`
+
+Specemit keeps the generator's own logs off. Turn them on to see which step runs and how long it takes. `--log-level` takes `all`, `trace`, `debug`, `info`, `warn`, `warning`, `error`, `fatal` or `none`, and the logs go to stderr:
+
+```bash
+npx specemit sdk ./openapi.yaml --log-level info
+```
+
+```txt
+  operation: '@specemit/sdk-generator/GeneratorService.generateMany',
+  outcome: 'success',
+  durationMs: 230.458208
+}
+```
+
+Add `--log-level debug` when you report a problem.

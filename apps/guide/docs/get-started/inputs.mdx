@@ -1,0 +1,176 @@
+---
+title: Inputs
+description: Give Specemit a specification from a file, a URL, a private server or stdin, then check it and convert it to OpenAPI 3.1.
+---
+
+By the end of this page you will be able to point any Specemit command at your specification wherever it lives, check that it is valid, and write a normalized OpenAPI 3.1 copy of it.
+
+Every command that reads a specification takes it as its first argument, called `<spec>`. If you leave the argument out, Specemit uses `input` from [your configuration file](/project/configuration).
+
+## Where the specification can come from
+
+| You pass                 | Example                                      |
+| ------------------------ | -------------------------------------------- |
+| A file path              | `./openapi.yaml`                             |
+| An `http` or `https` URL | `https://example.com/openapi.json`           |
+| `-` to read stdin        | `cat openapi.yaml \| npx specemit inspect -` |
+
+Specemit accepts JSON or YAML in these formats: Swagger 2.0, OpenAPI 3.0, OpenAPI 3.1 and Postman collections (v2.x). It validates the document once, upgrades it to OpenAPI 3.1, and gives every target that same document, so an SDK and a Postman collection from one run always agree. Files and responses larger than 50 MiB are rejected.
+
+## Check a specification: `inspect`
+
+`inspect` validates a specification and prints its title, version, source format and counts. It writes no files.
+
+```bash
+npx specemit inspect ./openapi.yaml
+```
+
+```txt
+Atlas Upload Demo API 2026.05
+Source: ./openapi.yaml (openapi-yaml 3.1.0)
+Operations: 3
+Schemas: 5
+Webhooks: 0
+Diagnostics: 0
+Specification is valid.
+```
+
+Add `--json` to print one JSON document on stdout, with progress messages on stderr. Scripts can read it without parsing text:
+
+```bash
+npx specemit inspect ./openapi.yaml --json
+```
+
+```json
+{
+  "ok": true,
+  "command": "inspect",
+  "result": {
+    "source": { "kind": "file", "location": "./openapi.yaml" },
+    "title": "Atlas Upload Demo API",
+    "version": "2026.05",
+    "sourceFormat": "openapi-yaml",
+    "operations": 3,
+    "schemas": 5,
+    "webhooks": 0,
+    "diagnostics": []
+  }
+}
+```
+
+(The real document also holds `sourceVersion`, `openapiVersion`, `rawSha256` and `canonicalSha256`; they are left out here.)
+
+A Swagger 2.0 file passes the same check and reports `swagger-json 2.0` as its source.
+
+## Read from stdin
+
+Pass `-` to read the specification from stdin. Use it to pipe in a file that another tool produced:
+
+```bash
+cat ./openapi.yaml | npx specemit inspect -
+```
+
+```txt
+Atlas Upload Demo API 2026.05
+Source: stdin (openapi-yaml 3.1.0)
+…
+Specification is valid.
+```
+
+## Read from a URL
+
+Pass the URL as the argument:
+
+```bash
+npx specemit inspect https://example.com/openapi.json
+```
+
+`--timeout <seconds>` sets how long Specemit waits for the server (default `30`). A slow server fails with the time it waited:
+
+```bash
+npx specemit inspect https://example.com/openapi.json --timeout 2
+```
+
+```txt
+error: Cannot read …: no response within 2 seconds
+```
+
+### Private specifications: `--header`
+
+When the server wants credentials, send a header with `-H` (long form `--header`), written `"Name: value"`. Repeat it to send several headers. Keep the secret in an environment variable, not in the command:
+
+```bash
+npx specemit inspect https://example.com/openapi.json --header "Authorization: Bearer $API_TOKEN"
+```
+
+Without it, the server answers 401 and Specemit tells you what to add:
+
+```txt
+error: Cannot read …: the server answered HTTP 401; pass --header "Authorization: <value>"
+```
+
+In a terminal, Specemit instead asks for a header with masked input and tries once more. Type `Name: value`, or a bare value, which is sent as `Authorization`.
+
+Header values are used for this request only. They are never written to the config file, the manifest, logs or `--json` output, including in error messages. If the specification links to other files by URL, the headers are sent only to the same origin (scheme, host and port) as the specification.
+
+## Files that point to other files
+
+A specification can reference a schema in a sibling file, for example `$ref: './schemas.yaml#/Pet'`. Specemit finds those external `$ref`s and merges them in before validating, which is called **bundling**. Relative paths resolve from the specification's own file or URL.
+
+Stdin has no folder to resolve from, so a specification with external references fails there. To make Specemit refuse external references everywhere, pass `--no-bundle`:
+
+```bash
+npx specemit inspect ./openapi.yaml --no-bundle
+```
+
+```txt
+error: ./openapi.yaml is not a usable specification (OPENAPI_EXTERNAL_REF_BLOCKED): 1 external $ref not resolved: --no-bundle was passed.
+  - [error] OPENAPI_EXTERNAL_REF_BLOCKED at /paths/~1pets~1{id}/get/responses/200/content/application~1json/schema/$ref: External reference "./schemas.yaml#/Pet" is not resolved: --no-bundle was passed.
+```
+
+Each unresolved reference is listed with its location in the file. Exit code 3 means the specification could not be used.
+
+## Convert to OpenAPI 3.1: `convert`
+
+`convert` writes the validated, normalized OpenAPI 3.1 document to `<out>/openapi/`. It accepts every input format, so it is also how you turn a Swagger 2.0 file or a Postman collection into OpenAPI.
+
+```bash
+npx specemit convert ./openapi.yaml -o ./generated
+```
+
+```txt
+Wrote ./generated
+  + openapi/openapi.json
+  + openapi/openapi.yaml
+Manifest: generated/specemit.manifest.json
+Done.
+```
+
+`-o` (long form `--out`) sets the output folder; the default is `./specemit`.
+
+| Option                      | Default | What it does                                                                          |
+| --------------------------- | ------- | ------------------------------------------------------------------------------------- |
+| `--format json\|yaml\|both` | `both`  | Which file to write: `openapi.json`, `openapi.yaml` or both                           |
+| `--provenance`              | off     | Adds an `x-specemit-provenance` block to the document with the source format and hash |
+
+Convert a Postman collection to a JSON OpenAPI file:
+
+```bash
+npx specemit convert ./api.postman_collection.json --format json -o ./from-postman
+```
+
+See what a run would write without writing it, using `--dry-run`:
+
+```bash
+npx specemit convert ./openapi.yaml --format json --provenance --dry-run
+```
+
+```txt
+Would write ./specemit
+  + openapi/openapi.json
+Dry run: nothing was written.
+```
+
+## Next
+
+Generate something from your specification: [SDK](/generate/sdk), [Docs and preview](/generate/docs-and-preview), [Scalar](/generate/scalar), [Postman](/generate/postman) or [MCP](/generate/mcp).

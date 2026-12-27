@@ -1,0 +1,60 @@
+axe-core via agent-browser a11y, tags wcag2a,wcag2aa,wcag21aa,wcag22aa; flags on (NEXT_PUBLIC_SPECEMIT_CLOUD_UPLOAD=true, NEXT_PUBLIC_SPECEMIT_CLOUD_VIEWER=true); dark = .dark class with transitions disabled. After the dark --primary-foreground change.
+[agent-browser] launched browser
+== / 1440 light
+axe-core: 4.12.1  violations: 0  incomplete: 2  passes: 33
+[serious] aria-prohibited-attr: Elements must only use permitted ARIA attributes (1 node)
+  - .p-6
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (40 nodes)
+  - .sm\:text-sm
+  - h1
+  - .mt-6
+  - .has-\[\>svg\]\:px-4.min-h-11.\!text-primary-foreground > .text-nowrap
+== / 1440 dark
+axe-core: 4.12.1  violations: 0  incomplete: 2  passes: 33
+[serious] aria-prohibited-attr: Elements must only use permitted ARIA attributes (1 node)
+  - .p-6
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (40 nodes)
+  - .sm\:text-sm
+  - h1
+  - .mt-6
+  - .has-\[\>svg\]\:px-4.min-h-11.\!text-primary-foreground > .text-nowrap
+== / 390 light
+axe-core: 4.12.1  violations: 0  incomplete: 3  passes: 31
+[serious] aria-prohibited-attr: Elements must only use permitted ARIA attributes (1 node)
+  - .p-6
+[critical] aria-valid-attr-value: ARIA attributes must conform to valid values (1 node)
+  - .dark\:hover\:bg-accent\/50
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (24 nodes)
+  - h1
+  - .mt-6
+== / 390 dark
+axe-core: 4.12.1  violations: 0  incomplete: 3  passes: 31
+[serious] aria-prohibited-attr: Elements must only use permitted ARIA attributes (1 node)
+  - .p-6
+[critical] aria-valid-attr-value: ARIA attributes must conform to valid values (1 node)
+  - .dark\:hover\:bg-accent\/50
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (25 nodes)
+  - h1
+  - .mt-6
+== /generated-docs 1440 light
+axe-core: 4.12.1  violations: 0  incomplete: 0  passes: 24
+== /generated-docs 1440 dark
+axe-core: 4.12.1  violations: 1  incomplete: 0  passes: 24
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (8 nodes)
+  - span
+  - a[href$="generated-docs"]
+  - a[href$="sdk-generator"]
+  - a[href$="api-service"]
+  - article > .text-xs
+  - h1
+== /generated-docs 390 light
+axe-core: 4.12.1  violations: 0  incomplete: 0  passes: 24
+== /generated-docs 390 dark
+axe-core: 4.12.1  violations: 1  incomplete: 0  passes: 24
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (8 nodes)
+  - span
+  - a[href$="generated-docs"]
+  - a[href$="sdk-generator"]
+  - a[href$="api-service"]
+  - article > .text-xs
+  - h1

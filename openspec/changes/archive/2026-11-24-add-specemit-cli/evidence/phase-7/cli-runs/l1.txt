@@ -1,0 +1,36 @@
+
+$ specemit sdk --verify -o ./v1
+../../../../../../..<generated>/client.ts(6,41): error TS2307: Cannot find module 'axios' or its corresponding type declarations.
+../../../../../../..<generated>/core/OpenAPI.ts(1,56): error TS2307: Cannot find module 'axios' or its corresponding type declarations.
+../../../../../../..<generated>/core/request.ts(1,19): error TS2307: Cannot find module 'axios' or its corresponding type declarations.
+../../../../../../..<generated>/core/request.ts(2,83): error TS2307: Cannot find module 'axios' or its corresponding type declarations.
+exit 
+
+$ specemit scalar --verify -o ./v2
+  + scalar/tsconfig.json
+  + scalar/viewer.js
+Manifest: v2/specemit.manifest.json
+Done.
+exit 
+
+$ specemit --completions zsh
+if [[ "${zsh_eval_context[-1]}" == "loadautofunc" ]]; then
+  _specemit "$@"
+else
+  compdef _specemit specemit
+fi
+###-end-specemit-completions-###
+exit 
+
+$ specemit sdk --log-level info -o ./v3
+  operation: '@specemit/sdk-generator/GeneratorService.generateMany',
+  outcome: 'success',
+  durationMs: 230.458208
+}
+exit 
+
+$ specemit sdk --log-level debug -o ./v4
+  outcome: 'success',
+  durationMs: 13.879292
+}
+exit 

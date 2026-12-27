@@ -1,0 +1,151 @@
+
+$ specemit mcp ./openapi.yaml -o ./generated
+specemit mcp
+Validating specification…
+Generating the MCP server…
+Wrote ./generated
+  + mcp/.env.example
+  + mcp/README.md
+  + mcp/package.json
+  + mcp/src/index.ts
+  + mcp/src/mcp/tool-registrar.ts
+  + mcp/src/mcp/tool-response.ts
+  + mcp/src/sdk/client.ts
+  + mcp/src/sdk/core/ApiError.ts
+  + mcp/src/sdk/core/ApiRequestOptions.ts
+  + mcp/src/sdk/core/ApiResult.ts
+  + mcp/src/sdk/core/CancelablePromise.ts
+  + mcp/src/sdk/core/OpenAPI.ts
+  + mcp/src/sdk/core/request.ts
+  + mcp/src/sdk/index.ts
+  + mcp/src/sdk/resources/projects/index.ts
+  + mcp/src/sdk/resources/projects/projects.schemas.ts
+  + mcp/src/sdk/resources/projects/projects.tools.ts
+  + mcp/src/sdk/resources/projects/projects.ts
+  + mcp/src/sdk/resources/projects/projects.types.ts
+  + mcp/src/sdk/resources/projects/reports.schemas.ts
+  + mcp/src/sdk/resources/projects/reports.tools.ts
+  + mcp/src/sdk/resources/projects/reports.ts
+  + mcp/src/sdk/resources/projects/reports.types.ts
+  + mcp/src/sdk/resources/resource.ts
+  + mcp/src/server.ts
+  + mcp/src/utils/http.ts
+  + mcp/src/utils/transport.ts
+  + mcp/tsconfig.json
+Manifest: generated/specemit.manifest.json
+Done.
+exit 0
+generated/mcp/.env.example
+generated/mcp/README.md
+generated/mcp/package.json
+generated/mcp/src/index.ts
+generated/mcp/src/mcp/tool-registrar.ts
+generated/mcp/src/mcp/tool-response.ts
+generated/mcp/src/sdk/client.ts
+generated/mcp/src/sdk/core/ApiError.ts
+generated/mcp/src/sdk/core/ApiRequestOptions.ts
+generated/mcp/src/sdk/core/ApiResult.ts
+generated/mcp/src/sdk/core/CancelablePromise.ts
+generated/mcp/src/sdk/core/OpenAPI.ts
+generated/mcp/src/sdk/core/request.ts
+generated/mcp/src/sdk/index.ts
+generated/mcp/src/sdk/resources/projects/index.ts
+generated/mcp/src/sdk/resources/projects/projects.schemas.ts
+generated/mcp/src/sdk/resources/projects/projects.tools.ts
+generated/mcp/src/sdk/resources/projects/projects.ts
+generated/mcp/src/sdk/resources/projects/projects.types.ts
+generated/mcp/src/sdk/resources/projects/reports.schemas.ts
+generated/mcp/src/sdk/resources/projects/reports.tools.ts
+generated/mcp/src/sdk/resources/projects/reports.ts
+generated/mcp/src/sdk/resources/projects/reports.types.ts
+generated/mcp/src/sdk/resources/resource.ts
+generated/mcp/src/server.ts
+generated/mcp/src/utils/http.ts
+generated/mcp/src/utils/transport.ts
+generated/mcp/tsconfig.json
+# generated-api-mcp
+
+Generated from the canonical OpenAPI contract with 3 tools.
+
+## Install and run
+
+```bash
+bun install
+bun run dev
+```
+
+`bun run dev` starts the Hono server directly from TypeScript. For the compiled production server, run `bun run build` followed by `bun run start`. Use `bun run start:stdio` only when an MCP client should launch the compiled server as a child process.
+
+## MCP Inspector
+
+Open the local stdio server directly from the source:
+
+```bash
+bunx @modelcontextprotocol/inspector bun run src/index.ts
+```
+
+Or start the Hono server and connect Inspector from another terminal:
+
+```bash
+# Terminal 1
+bun run dev
+
+# Confirm this is the MCP server before opening Inspector.
+curl --fail http://127.0.0.1:8787/health
+
+# Terminal 2
+bunx @modelcontextprotocol/inspector --server-url http://127.0.0.1:8787/mcp --transport http
+```
+
+The HTTP server exposes `/mcp` and `/health`. If the health command returns HTML or a 404, another application owns that port; choose another `SPECEMIT_MCP_PORT` and use the same port in the Inspector URL. Configure the environment-variable names listed in `.env.example`; no credential values are included.
+
+`SPECEMIT_MCP_TOKEN` is optional inbound protection for the generated `/mcp` endpoint; it is not an API credential. When set, clients must send `Authorization: Bearer <token>`. Local development needs no token. For remote exposure, set it or provide equivalent authentication at a TLS reverse proxy, then configure the allowed hosts and origins.
+
+## Project structure
+
+- `src/index.ts` selects stdio or Hono HTTP and owns process startup and shutdown.
+- `src/server.ts` creates the MCP server and explicitly registers each API domain.
+- `src/mcp/tool-registrar.ts` turns selected SDK operations into MCP tools.
+- `src/mcp/tool-response.ts` standardizes successful results and secret-safe errors.
+- `src/utils/http.ts` owns HTTP configuration, optional bearer authentication, and request-size enforcement.
+- `src/sdk/` is the generated SDK used by normal application integrations.
+- Each SDK domain owns its resource, Zod schemas, TypeScript types, and optional `<domain>.tools.ts` metadata.
+
+Tool inputs use the same flat object accepted by the generated SDK method. Request bodies use the `body` property. Inline files use base64 with optional `filename` and `contentType` fields; local paths and URLs are never read.
+
+The shared SDK client owns the base URL. Authentication headers and query keys are configured once on each resource, so generated operation methods contain only relative paths and request data.
+
+To expose another generated SDK operation, add its method name to the domain's static `tools` map. TypeScript rejects names that do not exist in both the resource and its schema registry.
+specemit mcp
+Validating specification…
+Generating the MCP server…
+Done.
+  + mcp/src/utils/http.ts
+  + mcp/src/utils/transport.ts
+  + mcp/tsconfig.json
+Manifest: g2/specemit.manifest.json
+exit 0
+ Dockerfile
+ package.json
+󰂺 README.md
+ src
+ tsconfig.json
+g2/mcp/src/server.ts:34:    'listProjects',
+g2/mcp/src/server.ts:43:  resourcesProjectsProjectsGetProjectTools.registerTools(server, ['getProject'])
+specemit mcp
+Validating specification…
+Generating the MCP server…
+Done.
+  + mcp/tsconfig.json
+Manifest: g3/specemit.manifest.json
+exit 0
+
+$ specemit mcp ./openapi.yaml --tag nothing -o ./g4
+specemit mcp
+Validating specification…
+Generating the MCP server…
+error: The mcp target failed during selection: Select at least one operation.
+  - [error] MCP_EMPTY_SELECTION: Select at least one operation.
+exit 1
+specemit mcp
+Validating specification…

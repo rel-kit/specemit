@@ -1,0 +1,29 @@
+spawn node <repo>/packages/cli/dist/bin.js
+┌  specemit generate
+[?25l│
+◆  Where is your OpenAPI spec?
+│  ./openapi.yaml or https://example.com/openapi.json
+└
+[999D[4A[2B[2K[G│  .█[2B[999D[4A[2B[2K[G│  ./█[2B[999D[4A[2B[2K[G│  ./p█[2B[999D[4A[2B[2K[G│  ./pe█[2B[999D[4A[2B[2K[G│  ./pet█[2B[999D[4A[2B[2K[G│  ./pets█[2B[999D[4A[2B[2K[G│  ./petst█[2B[999D[4A[2B[2K[G│  ./petsto█[2B[999D[4A[2B[2K[G│  ./petstor█[2B[999D[4A[2B[2K[G│  ./petstore█[2B[999D[4A[2B[2K[G│  ./petstore-█[2B[999D[4A[2B[2K[G│  ./petstore-v█[2B[999D[4A[2B[2K[G│  ./petstore-v3█[2B[999D[4A[2B[2K[G│  ./petstore-v3.█[2B[999D[4A[2B[2K[G│  ./petstore-v3.j█[2B[999D[4A[2B[2K[G│  ./petstore-v3.js█[2B[999D[4A[2B[2K[G│  ./petstore-v3.jso█[2B[999D[4A[2B[2K[G│  ./petstore-v3.json█[2B[999D[4A[1B[J◇  Where is your OpenAPI spec?
+│  ./petstore-v3.json
+[?25h[?25l│
+◆  What should Specemit generate?
+│  ◼ sdk
+│  ◻ docs
+│  ◻ scalar
+│  ◻ postman
+│  ◻ mcp
+│  ◻ openapi
+│  ↑/↓ to navigate • Space: select • Enter: confirm
+└
+[999D[10A[1B[J◇  What should Specemit generate?
+│  sdk
+[?25h[?25l│
+◆  Where should Specemit write the output?
+│  ./specemit█
+└
+[999D[4A[1B[J■  Where should Specemit write the output?
+│  ./specemit
+│
+[?25h└  Cancelled.
+

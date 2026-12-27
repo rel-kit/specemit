@@ -1,0 +1,13 @@
+/ errors=[] console-error-or-warning-lines=0
+/get-started/install errors=[] console-error-or-warning-lines=0
+/get-started/first-run errors=[] console-error-or-warning-lines=0
+/get-started/inputs errors=[] console-error-or-warning-lines=0
+/generate/sdk errors=[] console-error-or-warning-lines=0
+/generate/docs-and-preview errors=[] console-error-or-warning-lines=0
+/generate/scalar errors=[] console-error-or-warning-lines=0
+/generate/postman errors=[] console-error-or-warning-lines=0
+/generate/mcp errors=[] console-error-or-warning-lines=0
+/generate/json-schema errors=[] console-error-or-warning-lines=0
+/project/configuration errors=[] console-error-or-warning-lines=0
+/project/output-and-versioning errors=[] console-error-or-warning-lines=0
+/project/troubleshooting errors=[] console-error-or-warning-lines=0

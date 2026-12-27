@@ -1,0 +1,6 @@
+specemit mcp serve
+Validating specification…
+Building MCP tools…
+Serving 2 tools at http://127.0.0.1:54895/mcp
+MCP endpoint: http://127.0.0.1:54895/mcp
+Press Ctrl+C to stop.

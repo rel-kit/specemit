@@ -1,0 +1,110 @@
+[
+  {
+    "width": 320,
+    "results": {
+      "npx": {
+        "shown": "npx specemit",
+        "pointer": "npx specemit",
+        "keyboard": "npx specemit",
+        "space": "npx specemit",
+        "state": "copied",
+        "announced": "Copied: npx specemit",
+        "focused": "Copy npx specemit",
+        "ring": "solid 2px",
+        "ok": true
+      },
+      "bunx": {
+        "shown": "bunx specemit",
+        "pointer": "bunx specemit",
+        "keyboard": "bunx specemit",
+        "space": "bunx specemit",
+        "state": "copied",
+        "announced": "Copied: bunx specemit",
+        "focused": "Copy bunx specemit",
+        "ring": "solid 2px",
+        "ok": true
+      }
+    }
+  },
+  {
+    "width": 390,
+    "results": {
+      "npx": {
+        "shown": "npx specemit",
+        "pointer": "npx specemit",
+        "keyboard": "npx specemit",
+        "space": "npx specemit",
+        "state": "copied",
+        "announced": "Copied: npx specemit",
+        "focused": "Copy npx specemit",
+        "ring": "solid 2px",
+        "ok": true
+      },
+      "bunx": {
+        "shown": "bunx specemit",
+        "pointer": "bunx specemit",
+        "keyboard": "bunx specemit",
+        "space": "bunx specemit",
+        "state": "copied",
+        "announced": "Copied: bunx specemit",
+        "focused": "Copy bunx specemit",
+        "ring": "solid 2px",
+        "ok": true
+      }
+    }
+  },
+  {
+    "width": 768,
+    "results": {
+      "npx": {
+        "shown": "npx specemit",
+        "pointer": "npx specemit",
+        "keyboard": "npx specemit",
+        "space": "npx specemit",
+        "state": "copied",
+        "announced": "Copied: npx specemit",
+        "focused": "Copy npx specemit",
+        "ring": "solid 2px",
+        "ok": true
+      },
+      "bunx": {
+        "shown": "bunx specemit",
+        "pointer": "bunx specemit",
+        "keyboard": "bunx specemit",
+        "space": "bunx specemit",
+        "state": "copied",
+        "announced": "Copied: bunx specemit",
+        "focused": "Copy bunx specemit",
+        "ring": "solid 2px",
+        "ok": true
+      }
+    }
+  },
+  {
+    "width": 1440,
+    "results": {
+      "npx": {
+        "shown": "npx specemit",
+        "pointer": "npx specemit",
+        "keyboard": "npx specemit",
+        "space": "npx specemit",
+        "state": "copied",
+        "announced": "Copied: npx specemit",
+        "focused": "Copy npx specemit",
+        "ring": "solid 2px",
+        "ok": true
+      },
+      "bunx": {
+        "shown": "bunx specemit",
+        "pointer": "bunx specemit",
+        "keyboard": "bunx specemit",
+        "space": "bunx specemit",
+        "state": "copied",
+        "announced": "Copied: bunx specemit",
+        "focused": "Copy bunx specemit",
+        "ring": "solid 2px",
+        "ok": true
+      }
+    }
+  }
+]

@@ -1,0 +1,27 @@
+0
+## after force again w/o force
+specemit sdk
+Validating specification…
+Generating the SDK…
+error: Refusing to overwrite files Specemit did not create: sdk/NOTES.md. Move them or pass --force.
+exit 2
+## force with a colliding unowned file: modify a generated file? (owned, changed by user)
+specemit sdk
+Validating specification…
+Generating the SDK…
+error: Refusing to overwrite files Specemit did not create: sdk/NOTES.md. Move them or pass --force.
+exit 2
+export type * from './types/tree';
+// edited
+## force
+specemit sdk
+Validating specification…
+Generating the SDK…
+Unchanged: ./specemit
+  = sdk: 36 unchanged
+Manifest: specemit/specemit.manifest.json
+Done.
+exit 0
+export type * from './types/tree';
+// edited
+ specemit/sdk/NOTES.md

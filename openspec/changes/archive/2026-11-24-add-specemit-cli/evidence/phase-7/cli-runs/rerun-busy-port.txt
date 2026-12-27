@@ -1,0 +1,8 @@
+$ mcp serve (node, busy port)
+Building MCP tools…
+error: Cannot serve on 127.0.0.1:8788: the port is already in use. Stop what is using it, or pass another port with --port <number> (0 picks a free one).
+exit 1
+$ mcp serve (bun, busy port)
+Building MCP tools…
+error: Cannot serve on 127.0.0.1:8788: the port is already in use. Stop what is using it, or pass another port with --port <number> (0 picks a free one).
+exit 1

@@ -1,0 +1,379 @@
+# Progress
+
+- Coordinator selected `enhance-landing-page-design` on branch `fix/enhance-landing-page-design`.
+- Working directory: `<repo>`.
+- Diff base: `origin/main`.
+- Worker bounded unit: Phase 1, tasks 1.1-1.3.
+- Service started for baseline capture: `bun run --filter @specemit/docs dev`, session handle `20384`, port `3001`.
+- Files changed this session:
+  - `openspec/changes/enhance-landing-page-design/tasks.md`
+  - `openspec/changes/enhance-landing-page-design/PROGRESS.md`
+  - `openspec/changes/enhance-landing-page-design/DECISIONS.md`
+  - `openspec/changes/enhance-landing-page-design/BLOCKERS.md`
+  - `openspec/changes/enhance-landing-page-design/current-root-desktop.png`
+  - `openspec/changes/enhance-landing-page-design/current-root-mobile.png`
+- Commands and exit results:
+  - `openspec status --change "enhance-landing-page-design" --json`: exit 0, schema `spec-driven`, 0/25 complete before this worker.
+  - `openspec instructions apply --change "enhance-landing-page-design" --json`: exit 0, state `ready`, tasks 1.1-1.3 pending before this worker.
+  - Read all returned context files plus current notes: exit 0.
+  - Read `apps/docs/app/page.tsx`, `apps/docs/app/upload-demo/production-landing.tsx`, `apps/docs/app/upload-demo/upload-dropzone.tsx`, and related source/test references: exit 0.
+  - Searched for Firecrawl/PDF Inspector screenshot assets in repo-local files: exit 0 where matches existed, but no provided screenshot asset was found under the active change.
+  - `lsof -nP -iTCP:3001 -sTCP:LISTEN`: exit 1 before start, port free.
+  - `bun run --filter @specemit/docs dev`: running during capture, ready on `http://localhost:3001/`.
+  - `agent-browser --session specemit-phase1-reference ... https://github.com/firecrawl/pdf-inspector`: exit 0, GitHub repo page captured.
+  - `agent-browser --session specemit-phase1-reference ... https://firecrawl.github.io/pdf-inspector/`: exit 0, hosted reference page captured.
+  - `agent-browser --session specemit-phase1-local ... http://localhost:3001/`: exit 0, desktop and mobile root page captured.
+  - `agent-browser --session specemit-phase1-local errors`: exit 0, no page errors printed.
+  - `agent-browser --session specemit-phase1-local close && agent-browser --session specemit-phase1-reference close`: exit 0.
+  - Stopped service session handle `20384` with interrupt: exit 0.
+  - `lsof -nP -iTCP:3001 -sTCP:LISTEN`: exit 1 after cleanup, port free.
+- Current root landing baseline:
+  - `apps/docs/app/page.tsx` is the state boundary for router navigation, upload session reducer, remembered-docs cookie state, saved-docs open/delete, and the injected `uploadSlot` / `rememberedDocsSlot`.
+  - `ProductionLanding` renders a sticky centered header, a `max-w-[1026px]` bordered white shell, hero copy, upload slot, workflow, proof metrics, capability feature rows, production capabilities, remembered-docs panel, comparison, FAQ, and footer.
+  - Header links: `/`, `#upload-docs`, `/demos`, `#workflow`, `#capabilities`, `#comparison`, `#faq`, `/docs/migration-map`.
+  - Footer links: `/`, `#upload-docs`, `/demos`, `/generated-docs`, `#workflow`, `/docs/sdk-generator`, `/docs/llms`, `/docs/migration-map`, `#capabilities`, `#comparison`, `#faq`.
+  - Upload states in `UploadDropzone`: `idle`, `validating`, `generating`, `persisting`, `ready`, `current-session-ready`, and `failed`; idle text accepts JSON/YAML/YML OpenAPI 3.0/3.1, busy states disable input/button and show `Processing`, ready states show `Upload accepted`, blocking issues render destructive alert, warning issues render polite alert.
+  - Remembered-docs area copy preserves same-browser history and clean saved-reference break messaging; empty-state text says generated docs saved in this browser appear there and no public link is created.
+  - Desktop browser evidence: viewport `1440x1100`, shell width `1026`, sticky header height `64`, no horizontal overflow (`scrollWidth === clientWidth === 1440`).
+  - Mobile browser evidence: viewport `390x844`, no horizontal overflow (`scrollWidth === clientWidth === 390`), header/nav wrap vertically, comparison switches to mobile cards, footer groups stack.
+- Firecrawl PDF Inspector reference baseline:
+  - Hosted page reviewed at `https://firecrawl.github.io/pdf-inspector/`; GitHub repo page reviewed at `https://github.com/firecrawl/pdf-inspector`.
+  - Reference details captured: sticky nav, off-white grid page, compact hero with Firecrawl open-source badge, dark terminal/code hero companion, package strip for npm/PyPI/crates.io, numbered section markers `[ 01 / 05 ]` through `[ 05 / 05 ]`, browser demo drop area, capability grid, architecture flow/timeline, benchmark table, usage tabs, and link-heavy footer.
+- Boundary confirmation for 1.3:
+  - Phase 2 should touch `apps/docs/app/page.tsx` only if slot wiring/imports need adjustment.
+  - Phase 2 should touch `apps/docs/app/upload-demo/production-landing.tsx`, `apps/docs/app/upload-demo/upload-dropzone.tsx`, and new focused presentation components under `apps/docs/app/components/landing/`.
+  - Do not touch upload generation, demo processing, API routes, generated-docs pages, persistence code, or SDK generator code unless a compile failure proves a narrow landing integration fix is required.
+- Current task state after this worker: 3/25 complete.
+- Remaining tasks: 2.1-7.5.
+- Exact next step: dispatch a fresh same-directory worker for Phase 2, tasks 2.1-2.3.
+
+## Phase 2 Worker
+
+- Role and bounded unit: Worker for Phase 2, tasks 2.1-2.3 only.
+- Session/thread id: delegated worker from source thread `019fd741-302c-7042-8c1f-efa28c3a90b3`.
+- Branch: `fix/enhance-landing-page-design`.
+- Working directory: `<repo>`.
+- Diff base: `origin/main`.
+- Files changed this session:
+  - `apps/docs/app/upload-demo/production-landing.tsx`
+  - `apps/docs/app/components/landing/index.ts`
+  - `apps/docs/app/components/landing/landing-shell.tsx`
+  - `apps/docs/app/components/landing/landing-header.tsx`
+  - `apps/docs/app/components/landing/landing-hero.tsx`
+  - `apps/docs/app/components/landing/package-demo-strip.tsx`
+  - `apps/docs/app/components/landing/section-marker.tsx`
+  - `apps/docs/app/components/landing/workflow-timeline.tsx`
+  - `apps/docs/app/components/landing/capabilities.tsx`
+  - `apps/docs/app/components/landing/remembered-docs.tsx`
+  - `apps/docs/app/components/landing/comparison.tsx`
+  - `apps/docs/app/components/landing/faq.tsx`
+  - `apps/docs/app/components/landing/landing-footer.tsx`
+  - `tests/ui/upload-docs-landing.test.ts`
+  - `openspec/changes/enhance-landing-page-design/tasks.md`
+  - `openspec/changes/enhance-landing-page-design/PROGRESS.md`
+  - `openspec/changes/enhance-landing-page-design/DECISIONS.md`
+  - `openspec/changes/enhance-landing-page-design/BLOCKERS.md`
+- Implementation notes:
+  - Added focused typed landing presentation components for shell, header, hero, package/demo strip, section marker, workflow timeline, capabilities, remembered docs, comparison, FAQ, and footer.
+  - Moved static landing arrays/copy into local typed constants or `satisfies` declarations beside the components that render them.
+  - Reduced `ProductionLanding` to composition while preserving its `children`, `uploadSlot`, and `rememberedDocsSlot` props and slot placement.
+  - Updated the landing source-text test to read the new landing component files after the split.
+- Commands and exit results:
+  - `openspec status --change "enhance-landing-page-design" --json`: exit 0, schema `spec-driven`, 3/25 complete before this worker.
+  - `openspec instructions apply --change "enhance-landing-page-design" --json`: exit 0, state `ready`, tasks 2.1-2.3 pending before this worker.
+  - Read all returned context files plus current notes and relevant implementation/test files: exit 0.
+  - `bun test tests/ui/upload-docs-landing.test.ts`: exit 1 on first run because one stale assertion expected the old grouped `Button,` import text after the component split.
+  - `bun test tests/ui/upload-docs-landing.test.ts`: exit 0 after updating the assertion, 4 pass / 0 fail / 65 assertions.
+  - `bun run --filter @specemit/docs typecheck`: exit 0.
+  - `git status --short --branch`: exit 0, branch `fix/enhance-landing-page-design`, landing component/test changes plus untracked OpenSpec change directory visible.
+- Current task state after this worker: 6/25 complete.
+- Remaining tasks: 3.1-7.5.
+- Exact next step: dispatch a fresh same-directory worker for Phase 3, tasks 3.1-3.4.
+
+## Phase 3 Worker
+
+- Role and bounded unit: Worker for Phase 3, tasks 3.1-3.4 only.
+- Session/thread id: delegated worker from source thread `019fd747-0b69-70e1-a986-a36607834dc3`.
+- Branch: `fix/enhance-landing-page-design`.
+- Working directory: `<repo>`.
+- Diff base: `origin/main`.
+- Service started for Phase 3 smoke: `bun run --filter @specemit/docs dev`, session handle `81864`, port `3001`.
+- Files changed this session:
+  - `apps/docs/app/upload-demo/production-landing.tsx`
+  - `apps/docs/app/components/landing/landing-shell.tsx`
+  - `apps/docs/app/components/landing/landing-header.tsx`
+  - `apps/docs/app/components/landing/landing-hero.tsx`
+  - `apps/docs/app/components/landing/package-demo-strip.tsx`
+  - `apps/docs/app/components/landing/section-marker.tsx`
+  - `apps/docs/app/components/landing/workflow-timeline.tsx`
+  - `apps/docs/app/components/landing/capabilities.tsx`
+  - `apps/docs/app/components/landing/remembered-docs.tsx`
+  - `apps/docs/app/components/landing/comparison.tsx`
+  - `apps/docs/app/components/landing/faq.tsx`
+  - `apps/docs/app/components/landing/landing-footer.tsx`
+  - `tests/ui/upload-docs-landing.test.ts`
+  - `openspec/changes/enhance-landing-page-design/tasks.md`
+  - `openspec/changes/enhance-landing-page-design/PROGRESS.md`
+  - `openspec/changes/enhance-landing-page-design/DECISIONS.md`
+  - `openspec/changes/enhance-landing-page-design/BLOCKERS.md`
+  - `openspec/changes/enhance-landing-page-design/phase3-root-smoke.png`
+  - `openspec/changes/enhance-landing-page-design/phase3-root-desktop.png`
+  - `openspec/changes/enhance-landing-page-design/phase3-root-mobile.png`
+- Implementation notes:
+  - Applied the off-white static grid page background, centered `max-w-[1110px]` bordered shell, neutral dividers, black primary controls, and orange edge/section accents.
+  - Reworked the hero into a reference-style two-column intro with preserved Specemit copy, compact output badges, CTA row, dark terminal/code companion panel, and unchanged injected upload slot placement.
+  - Moved the package/demo strip directly under the hero and restyled workflow, capabilities, comparison, remembered-docs, FAQ, and footer sections with the same neutral/orange technical rhythm.
+  - Added one comment for the non-obvious section seam helper and avoided comments that restate JSX.
+- Commands and exit results:
+  - `openspec status --change "enhance-landing-page-design" --json`: exit 0, schema `spec-driven`, 6/25 complete before this worker.
+  - `openspec instructions apply --change "enhance-landing-page-design" --json`: exit 0, state `ready`, tasks 3.1-3.4 pending before this worker.
+  - Read all returned context files plus current notes and relevant landing/upload/test files: exit 0.
+  - `bun test tests/ui/upload-docs-landing.test.ts`: exit 1 first run because the source-shape test still expected `max-w-[1026px]` after the Phase 3 shell changed to `max-w-[1110px]`.
+  - `bun test tests/ui/upload-docs-landing.test.ts`: exit 0 after updating the guard, 4 pass / 0 fail / 65 assertions.
+  - `bun run --filter @specemit/docs typecheck`: exit 0.
+  - `lsof -nP -iTCP:3001 -sTCP:LISTEN`: exit 1 before service start, port free.
+  - `bun run --filter @specemit/docs dev`: running during smoke, ready on `http://localhost:3001/`.
+  - `agent-browser --session specemit-phase3 open http://localhost:3001/`: exit 0.
+  - `agent-browser --session specemit-phase3 screenshot openspec/changes/enhance-landing-page-design/phase3-root-smoke.png`: exit 0.
+  - `agent-browser --session specemit-phase3 evaluate ...`: exit 1, `Unknown command: evaluate`; corrected to `eval`.
+  - `agent-browser --session specemit-phase3 set viewport 1440 1100`: exit 0.
+  - `agent-browser --session specemit-phase3 snapshot -i`: exit 0, desktop accessibility snapshot included header, hero, upload region, package strip, workflow, capabilities, remembered docs, comparison, FAQ, and footer.
+  - `agent-browser --session specemit-phase3 eval ...`: exit 0, desktop `scrollWidth === clientWidth === 1440`, `hasOverflow: false`, hero text preserved, upload slot present.
+  - `agent-browser --session specemit-phase3 screenshot openspec/changes/enhance-landing-page-design/phase3-root-desktop.png`: exit 0.
+  - `agent-browser --session specemit-phase3 console`: exit 0, only React DevTools/HMR informational logs.
+  - `agent-browser --session specemit-phase3 errors`: exit 0, no page errors printed.
+  - `agent-browser --session specemit-phase3 set viewport 390 844`: exit 0.
+  - `agent-browser --session specemit-phase3 eval ...`: exit 0, mobile `scrollWidth === clientWidth === 390`, `hasOverflow: false`, hero text preserved, upload slot present.
+  - `agent-browser --session specemit-phase3 screenshot openspec/changes/enhance-landing-page-design/phase3-root-mobile.png`: exit 0.
+  - `agent-browser --session specemit-phase3 errors`: exit 0, no page errors printed.
+  - `agent-browser --session specemit-phase3 close`: exit 0.
+  - Stopped service session handle `81864` with interrupt: exit 0.
+  - `lsof -nP -iTCP:3001 -sTCP:LISTEN`: exit 1 after cleanup, port free.
+  - `bun test tests/ui/upload-docs-landing.test.ts`: exit 0 after the browser-discovered headline spacing fix, 4 pass / 0 fail / 65 assertions.
+  - `bun run --filter @specemit/docs typecheck`: exit 0 after the browser-discovered headline spacing fix.
+- Failure output addressed:
+  - Test failure: expected `max-w-[1026px]`; updated to `max-w-[1110px]`.
+  - Browser snapshot initially exposed the split hero heading as `fromOpenAPI`; changed the H1 to render `heroContent.title` as one text node.
+  - `agent-browser evaluate` is not a command; reran the check with `agent-browser eval`.
+  - Next dev rewrote `apps/docs/next-env.d.ts` to dev route types during the smoke run; restored the tracked build-types import because it was unrelated generated churn.
+- Current task state after this worker: 10/25 complete.
+- Remaining tasks: 4.1-7.5.
+- Exact next step: dispatch a fresh same-directory worker for Phase 4, tasks 4.1-4.2.
+
+## Phase 4 Worker
+
+- Role and bounded unit: Worker for Phase 4, tasks 4.1-4.2 only.
+- Session/thread id: delegated worker from source thread `019fd74e-00ed-71f2-8e23-3cb37dc5c364`.
+- Branch: `fix/enhance-landing-page-design`.
+- Working directory: `<repo>`.
+- Diff base: `origin/main`.
+- Service started for Phase 4 smoke: `bun run --filter @specemit/docs dev`, session handle `59870`, port `3001`.
+- Files changed this session:
+  - `apps/docs/app/upload-demo/upload-dropzone.tsx`
+  - `tests/ui/upload-docs-accessibility.test.ts`
+  - `openspec/changes/enhance-landing-page-design/tasks.md`
+  - `openspec/changes/enhance-landing-page-design/PROGRESS.md`
+  - `openspec/changes/enhance-landing-page-design/DECISIONS.md`
+  - `openspec/changes/enhance-landing-page-design/BLOCKERS.md`
+  - `openspec/changes/enhance-landing-page-design/phase4-dropzone-idle.png`
+  - `openspec/changes/enhance-landing-page-design/phase4-dropzone-drag.png`
+- Implementation notes:
+  - Restyled `UploadDropzone` with the reference-style square technical drop area, mono section marker, compact outline status badge, neutral/off-white surfaces, black file controls, and orange drag-over accent.
+  - Kept accepted file types, upload validation flow, busy-state disabling, `onFile` callback, drag/drop callbacks, issue rendering, and live-region behavior unchanged.
+  - Added explicit visual treatments for idle, drag-over, busy, success, warning, and blocking-error states.
+  - Added a small source-level accessibility/state regression check for distinct drop-area states.
+- Commands and exit results:
+  - `openspec status --change "enhance-landing-page-design" --json`: exit 0, schema `spec-driven`, 10/25 complete before this worker.
+  - `openspec instructions apply --change "enhance-landing-page-design" --json`: exit 0, state `ready`, tasks 4.1-4.2 pending before this worker.
+  - Read all returned context files plus current notes and relevant upload/landing/test files: exit 0.
+  - `bun test tests/ui/upload-docs-landing.test.ts tests/ui/upload-docs-accessibility.test.ts`: exit 0, 8 pass / 0 fail / 94 assertions.
+  - `bun run --filter @specemit/docs typecheck`: exit 0.
+  - `lsof -nP -iTCP:3001 -sTCP:LISTEN`: exit 1 before service start, port free.
+  - `bun run --filter @specemit/docs dev`: running during smoke, ready on `http://localhost:3001/`.
+  - `agent-browser --session specemit-phase4 open http://localhost:3001/`: exit 0.
+  - `agent-browser --session specemit-phase4 wait --load networkidle`: exit 0.
+  - `agent-browser --session specemit-phase4 set viewport 1440 1100`: exit 0.
+  - `agent-browser --session specemit-phase4 screenshot openspec/changes/enhance-landing-page-design/phase4-dropzone-idle.png`: exit 0.
+  - `agent-browser --session specemit-phase4 snapshot -i`: exit 0, upload region remained screen-reader labeled with file input and browse button reachable.
+  - `agent-browser --session specemit-phase4 eval ...`: exit 0, idle state preserved `aria-disabled="false"`, accepted file string unchanged, input and browse button enabled, upload title present.
+  - `agent-browser --session specemit-phase4 eval ...`: exit 0 after waiting two animation frames, drag-over state switched to `border-orange-600 bg-orange-50 ... ring-orange-600/20`.
+  - `agent-browser --session specemit-phase4 screenshot openspec/changes/enhance-landing-page-design/phase4-dropzone-drag.png`: exit 0.
+  - `agent-browser --session specemit-phase4 console`: exit 0, only React DevTools/HMR informational logs.
+  - `agent-browser --session specemit-phase4 errors`: exit 0, no page errors printed.
+  - `agent-browser --session specemit-phase4 close`: exit 0.
+  - Stopped service session handle `59870` with interrupt: exit 0.
+  - `lsof -nP -iTCP:3001 -sTCP:LISTEN`: exit 1 after cleanup, port free.
+- Failure output addressed:
+  - First drag-state browser eval read the DOM before React applied the drag-over state; reran with two animation-frame waits and confirmed the orange drag-over class/computed colors.
+  - Next dev rewrote `apps/docs/next-env.d.ts` to dev route types during the smoke run; restored the tracked build-types import because it was unrelated generated churn.
+- Current task state after this worker: 12/25 complete.
+- Remaining tasks: 5.1-7.5.
+- Exact next step: dispatch a fresh same-directory worker for Phase 5, tasks 5.1-5.3.
+
+## Phase 5 Worker
+
+- Role and bounded unit: Worker for Phase 5, tasks 5.1-5.3 only.
+- Session/thread id: delegated worker from source thread `019fd758-082f-7650-8048-1ff5b60374db`.
+- Branch: `fix/enhance-landing-page-design`.
+- Working directory: `<repo>`.
+- Diff base: `origin/main`.
+- Files changed this session:
+  - `openspec/changes/enhance-landing-page-design/tasks.md`
+  - `openspec/changes/enhance-landing-page-design/PROGRESS.md`
+  - `openspec/changes/enhance-landing-page-design/DECISIONS.md`
+  - `openspec/changes/enhance-landing-page-design/BLOCKERS.md`
+- Implementation notes:
+  - Ran targeted docs typecheck and lint without changing runtime code.
+  - Ran the targeted docs production build; it completed successfully with existing Turbopack tracing warnings in SDK-generator-backed app routes.
+  - Ran the existing landing/upload UI source regression tests; they cover the component split, preserved landing copy/slots, responsive source guards, live regions, and distinct upload drop-area states.
+  - Added no new regression test because this Phase 5 pass introduced no new logic and the affected checks already cover the split/restyle.
+- Commands and exit results:
+  - `openspec status --change "enhance-landing-page-design" --json`: exit 0, schema `spec-driven`, 12/25 complete before this worker.
+  - `openspec instructions apply --change "enhance-landing-page-design" --json`: exit 0, state `ready`, tasks 5.1-5.3 pending before this worker.
+  - Read all returned context files plus current notes, package scripts, docs scripts, `apps/docs/tsconfig.json`, changed landing/dropzone files, and affected UI tests: exit 0.
+  - `bun run --filter @specemit/docs typecheck`: exit 0.
+  - `bun run --filter @specemit/docs lint`: exit 0; script runs `tsc --noEmit --project tsconfig.json`.
+  - `bun run --filter @specemit/docs build`: exit 0; warnings only for existing Turbopack dynamic trace/NFT warnings through `packages/sdk-generator` and docs app routes.
+  - `bun test tests/ui/upload-docs-landing.test.ts tests/ui/upload-docs-accessibility.test.ts`: exit 0, 8 pass / 0 fail / 94 assertions.
+  - `git status --short --branch`: exit 0, branch `fix/enhance-landing-page-design`, expected landing/dropzone/test changes plus untracked OpenSpec change directory visible.
+- Failure output addressed:
+  - No Phase 5 command failed.
+  - Build emitted Turbopack warnings about dynamic trace/NFT scope through SDK generator routes, but exited 0 and did not require a landing-scope fix.
+- Current task state after this worker: 15/25 complete.
+- Remaining tasks: 6.1-7.5.
+- Exact next step: dispatch a fresh same-directory worker for Phase 6, tasks 6.1-6.5.
+
+## Phase 6 Worker
+
+- Role and bounded unit: Worker for Phase 6, tasks 6.1-6.5 only.
+- Session/thread id: delegated worker from source thread `019fd75e-0f0f-7c30-92ec-f3aa5708eaf7`.
+- Branch: `fix/enhance-landing-page-design`.
+- Working directory: `<repo>`.
+- Diff base: `origin/main`.
+- Service started for Phase 6 verification: `bun run --filter @specemit/docs dev`, session handle `52324`, port `3001`.
+- Named browser session: `specemit-phase6`.
+- Files changed this session:
+  - `openspec/changes/enhance-landing-page-design/tasks.md`
+  - `openspec/changes/enhance-landing-page-design/PROGRESS.md`
+  - `openspec/changes/enhance-landing-page-design/DECISIONS.md`
+  - `openspec/changes/enhance-landing-page-design/BLOCKERS.md`
+  - `openspec/changes/enhance-landing-page-design/phase6-root-desktop-full.png`
+  - `openspec/changes/enhance-landing-page-design/phase6-root-desktop.snapshot.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-root-desktop-layout.json`
+  - `openspec/changes/enhance-landing-page-design/phase6-desktop-console.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-desktop-errors.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-desktop-network.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-root-mobile-full.png`
+  - `openspec/changes/enhance-landing-page-design/phase6-root-mobile.snapshot.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-root-mobile-focus.png`
+  - `openspec/changes/enhance-landing-page-design/phase6-root-mobile-layout.json`
+  - `openspec/changes/enhance-landing-page-design/phase6-mobile-console.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-mobile-errors.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-mobile-network.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-upload-url.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-upload-result-full.png`
+  - `openspec/changes/enhance-landing-page-design/phase6-upload-result.snapshot.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-upload-result.json`
+  - `openspec/changes/enhance-landing-page-design/phase6-upload-console.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-upload-errors.txt`
+  - `openspec/changes/enhance-landing-page-design/phase6-upload-network.txt`
+- Verification notes:
+  - Desktop root page was captured at `1440x1100`, matching the earlier reference aspect. Layout evidence showed `scrollWidth === clientWidth === 1440`, shell width `1110`, sticky header, grid background, dark hero companion, 4 package cards, upload section, section markers, and footer links. No horizontal overflow, clipped interactives, or overlap candidates were found.
+  - Desktop console and page errors were empty after clearing before capture. Desktop network log showed local root/chunk/font/image requests returning 200 or cached 304.
+  - Mobile root page was captured at `390x844`. Layout evidence showed `scrollWidth === clientWidth === 390`, wrapped but reachable header links, reachable upload input and Browse button, readable hero/upload content, and no clipped interactives. `phase6-root-mobile-focus.png` shows a visible focus outline on the keyboard-focused `Workflow` nav link.
+  - Mobile console and page errors were empty after clearing before capture. Mobile network log showed local root/chunk/font/image requests returning 200 or cached 304.
+  - Uploaded `packages/sdk-generator/fixtures/upload-docs-demo-v3.yaml` through the visible file input in the restyled drop area. The app navigated to `http://localhost:3001/docs_e6f24d7618cf7cd2ddab44ba4b464409`; snapshot and eval confirmed generated Docs, Code, API Reference, and `Atlas Upload Demo API` content. Upload network included `POST /rpc/docs/generateFromUpload` 200 and `POST /rpc/docs/openSaved` 200.
+  - Upload page errors were empty. Upload console contained Fast Refresh and generated file-tree debug logs only; no warning/error entries were observed.
+  - Dev server terminal output repeated the existing Turbopack dynamic `<dynamic>` module warning through `packages/sdk-generator/src/generator/generate/client.ts` and docs RPC routes during upload, matching the non-blocking warning already seen in Phase 5 build output. The upload still returned 200 and opened generated docs.
+- Commands and exit results:
+  - `openspec status --change "enhance-landing-page-design" --json`: exit 0, schema `spec-driven`, 15/25 complete before this worker.
+  - `openspec instructions apply --change "enhance-landing-page-design" --json`: exit 0, state `ready`, tasks 6.1-6.5 pending before this worker.
+  - Read all returned context files plus current notes and relevant implementation/test/fixture files: exit 0.
+  - `lsof -nP -iTCP:3001 -sTCP:LISTEN`: exit 1 before service start, port free.
+  - `bun run --filter @specemit/docs dev`: running during verification, ready on `http://localhost:3001/`, command session handle `52324`.
+  - `agent-browser --session specemit-phase6 set viewport 1440 1100`, `open`, `wait --load networkidle`, `screenshot --full`, and `snapshot -i`: exit 0.
+  - `agent-browser --session specemit-phase6 eval ...`, `console`, `errors`, and `network requests` for desktop evidence: exit 0.
+  - `agent-browser --session specemit-phase6 set viewport 390 844`, `open`, `wait --load networkidle`, `screenshot --full`, `snapshot -i`, keyboard `Tab` focus checks, and focus screenshot: exit 0.
+  - `agent-browser --session specemit-phase6 eval ...`, `console`, `errors`, and `network requests` for mobile evidence: exit 0.
+  - `agent-browser --session specemit-phase6 upload @e76 <repo>/packages/sdk-generator/fixtures/upload-docs-demo-v3.yaml`: exit 0.
+  - `agent-browser --session specemit-phase6 wait --load networkidle`, result screenshot/snapshot/eval/console/errors/network capture, and final `get url`: exit 0.
+  - `agent-browser --session specemit-phase6 close`: exit 0.
+  - Stopped service session handle `52324` with interrupt: exit 0.
+  - `lsof -nP -iTCP:3001 -sTCP:LISTEN`: exit 1 after cleanup, port free.
+- Failure output addressed:
+  - First upload URL capture read `/` before the client-side redirect completed; reran `agent-browser get url` after the generated workspace loaded and updated `phase6-upload-url.txt` with `/docs_e6f24d7618cf7cd2ddab44ba4b464409`.
+  - Computed focus style for the keyboard-focused header link reported `outlineStyle: none`, but the captured focus screenshot shows the visible browser focus outline around `Workflow`; no UI edit was needed.
+  - Next dev rewrote `apps/docs/next-env.d.ts` to dev route types during the Phase 6 server run; restored the tracked build-types import because it was unrelated generated churn.
+- Cleanup performed but not marked as Phase 7 task completion from this bounded unit:
+  - Closed `agent-browser` session `specemit-phase6`.
+  - Stopped docs service command session handle `52324`.
+  - Confirmed port `3001` free after cleanup.
+- Current task state after this worker: 20/25 complete.
+- Remaining tasks: 7.1-7.5.
+- Exact next step: dispatch a fresh same-directory worker for Phase 7, tasks 7.1-7.5.
+
+## Phase 7 Worker
+
+- Role and bounded unit: Worker for Phase 7, tasks 7.1-7.5 only.
+- Session/thread id: delegated worker from source thread `019fd761-b572-7f63-b04e-68a5a4e745e3`; current thread `019fd768-7b88-7e30-845a-72fb53746e3c`.
+- Branch: `fix/enhance-landing-page-design`.
+- Working directory: `<repo>`.
+- Diff base: `origin/main`.
+- Files changed this session:
+  - `openspec/changes/enhance-landing-page-design/tasks.md`
+  - `openspec/changes/enhance-landing-page-design/PROGRESS.md`
+  - `openspec/changes/enhance-landing-page-design/DECISIONS.md`
+  - `openspec/changes/enhance-landing-page-design/BLOCKERS.md`
+- Final cleanup and archive-readiness evidence:
+  - Named browser session `specemit-phase6` was closed again for Phase 7 verification.
+  - No docs dev, Next dev, Turbo docs, or `specemit-phase6` verification process was found after filtering the process list.
+  - Port `3001` was free according to both raw `lsof` and the repo cleanup script.
+  - OpenSpec strict validation passed using the installed CLI syntax.
+- Commands and exit results:
+  - `openspec status --change "enhance-landing-page-design" --json`: exit 0, schema `spec-driven`, 20/25 complete before this worker.
+  - `openspec instructions apply --change "enhance-landing-page-design" --json`: exit 0, state `ready`, tasks 7.1-7.5 pending before this worker.
+  - Read all returned context files plus current notes and `AGENTS.md`: exit 0.
+  - `agent-browser --session specemit-phase6 close`: exit 0, printed `Browser closed`.
+  - `lsof -nP -iTCP:3001 -sTCP:LISTEN`: exit 1, no listener on docs port `3001`.
+  - `ps -axo pid,ppid,command | rg "(@specemit/docs dev|next dev|turbo.*@specemit/docs|specemit-phase6)" | rg -v "rg|exec_command|CODEX_SNAPSHOT|agent-browser --session specemit-phase6 close"`: exit 1, no matching leftover verification process.
+  - `bun scripts/verify-port-cleanup.ts 3001`: exit 0, JSON `ok: true`, port `3001` status `free`, checked at `2026-08-06T14:10:45.764Z`.
+  - `bun run check:ports 3001`: exit 0, JSON `ok: true`, port `3001` status `free`, checked at `2026-08-06T14:11:02.616Z`.
+  - `openspec validate --change enhance-landing-page-design --strict`: exit 1, installed CLI rejected stale `--change` flag and suggested `--changes`.
+  - `openspec validate --help`: exit 0, confirmed current syntax is `openspec validate [item-name] --strict`.
+  - `openspec validate enhance-landing-page-design --strict`: exit 0, `Change 'enhance-landing-page-design' is valid`.
+- Failure output addressed:
+  - The requested validation command form uses a stale `--change` option for this installed OpenSpec CLI. The equivalent strict change validation command, `openspec validate enhance-landing-page-design --strict`, passed.
+- Current task state after this worker: 25/25 complete.
+- Remaining implementation tasks: none.
+- Exact next step: dispatch a fresh same-directory final-review session for the complete `fix/enhance-landing-page-design` diff.
+
+## Final Review Session
+
+- Role and bounded unit: Finish session for final review of the complete `fix/enhance-landing-page-design` diff only.
+- Source thread id: `019fd768-7b88-7e30-845a-72fb53746e3c`.
+- Branch: `fix/enhance-landing-page-design`.
+- Working directory: `<repo>`.
+- Diff base: `origin/main`.
+- Files reviewed:
+  - `apps/docs/app/upload-demo/production-landing.tsx`
+  - `apps/docs/app/upload-demo/upload-dropzone.tsx`
+  - `apps/docs/app/components/landing/`
+  - `tests/ui/upload-docs-accessibility.test.ts`
+  - `tests/ui/upload-docs-landing.test.ts`
+  - OpenSpec change artifacts and recorded browser evidence under `openspec/changes/enhance-landing-page-design/`
+- Review findings:
+  - No must-fix correctness, security, regression, verification, or OpenSpec compliance findings found.
+  - No repair session dispatched.
+- Commands and exit results:
+  - `openspec status --change "enhance-landing-page-design" --json`: exit 0, schema `spec-driven`, artifacts done.
+  - `openspec instructions apply --change "enhance-landing-page-design" --json`: exit 0, state `all_done`, 25/25 complete.
+  - Read every returned context file plus `PROGRESS.md`, `DECISIONS.md`, and `BLOCKERS.md`: exit 0.
+  - Read all changed implementation and affected test files in full: exit 0.
+  - `git diff --check origin/main`: exit 0.
+  - `bun test tests/ui/upload-docs-landing.test.ts tests/ui/upload-docs-accessibility.test.ts`: exit 0, 8 pass / 0 fail / 94 assertions.
+  - `bun run --filter @specemit/docs typecheck`: exit 0.
+  - `openspec validate enhance-landing-page-design --strict`: exit 0, change is valid.
+  - Task checkbox count: 25 complete, 0 incomplete.
+- Current task state after final review: 25/25 complete.
+- Remaining implementation tasks: none.
+- Exact next step: dispatch a fresh same-directory archive session using `$openspec-archive-change`.

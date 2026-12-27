@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "fixtures/artifact-workflows/authentication.json",
+      "sha256": "60165d6b8e19236cef14e3d4023291d93b62da5c154f943e6dc9e67439aaeddb",
+      "source": "Spec Emit authored minimal fixture for the approved artifact workflow contract."
+    },
+    {
+      "path": "fixtures/artifact-workflows/compatibility.json",
+      "sha256": "554dc57938903d53e8003040176cbcac87613a4f71397bd02e44085327b2258f",
+      "source": "Spec Emit authored minimal fixture for the approved artifact workflow contract."
+    },
+    {
+      "path": "fixtures/artifact-workflows/golden/postman.json",
+      "sha256": "e92dc99b204718ee615ec56d2f7e4b3d5471e66fdc545495446bf670aba4fc84",
+      "source": "Generated from fixtures/artifact-workflows/compatibility.json. MCP options: backend from filename, stdio, remaining defaults. Postman options: defaults. Orval 8.24.0; Postman 6.3.3; MCP 2.0.0; Zod 4.4.3; Valibot 1.4.2."
+    },
+    {
+      "path": "fixtures/artifact-workflows/serialization.json",
+      "sha256": "a23a845ac48fd2b8c3fac933ffe5008271d75994df81a4c5541ef10dddf6ffd8",
+      "source": "Spec Emit authored minimal fixture for the approved artifact workflow contract."
+    },
+    {
+      "path": "src/generator/artifact-workflows/schemas/postman-v2.0.0.json",
+      "sha256": "63e6cb9d160ab95f7b27b8208b4ae99ca1493f0409d19a9c4950211124884dc0",
+      "source": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json (unmodified official schema)",
+      "workspace": "sdk-generator-postman"
+    },
+    {
+      "path": "src/generator/artifact-workflows/schemas/postman-v2.1.0.json",
+      "sha256": "c985932e4d51803ed6f64b235b0fcf2408eb89bef5ce47a38c13b34d1ce875e7",
+      "source": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json (unmodified official schema)",
+      "workspace": "sdk-generator-postman"
+    },
+    {
+      "path": "fixtures/artifact-workflows/postman-repeated-request-no-responses.json",
+      "sha256": "03f38541f6a403b9f56613d134db0209c820ee8e2f5a57dd7010e24e60141d52",
+      "source": "Spec Emit authored minimal regression fixture: repeated method/path requests with no saved Postman responses. Contains synthetic example.test URLs and no uploaded collection values."
+    }
+  ]
+}

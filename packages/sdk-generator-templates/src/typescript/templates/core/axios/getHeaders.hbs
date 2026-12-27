@@ -1,0 +1,69 @@
+const setHeader = (
+	headers: Record<string, string>,
+	key: string,
+	value: unknown
+): void => {
+	const existingKey = Object.keys(headers).find(
+		(headerKey) => headerKey.toLowerCase() === key.toLowerCase()
+	);
+
+	if (existingKey) {
+		delete headers[existingKey];
+	}
+
+	if (value !== undefined && value !== null) {
+		headers[key] = String(value);
+	}
+};
+
+const createHeaders = (...sources: Array<Record<string, unknown> | undefined>): Record<string, string> => {
+	const headers: Record<string, string> = {};
+
+	for (const source of sources) {
+		for (const [key, value] of Object.entries(source ?? {})) {
+			setHeader(headers, key, value);
+		}
+	}
+
+	return headers;
+};
+
+export const getHeaders = async <T>(config: OpenAPIConfig, options: ApiRequestOptions<T>): Promise<Record<string, string>> => {
+	const cookieHeader = options.cookies
+		? Object.entries(options.cookies)
+			.filter(([, value]) => value !== undefined && value !== null)
+			.map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
+			.join('; ')
+		: undefined;
+	const [additionalHeaders, authHeaders] = await Promise.all([
+		// @ts-ignore
+		resolve(options, config.HEADERS),
+		// @ts-ignore
+		resolve(options, config.AUTH_HEADERS),
+	]);
+
+	const headers = createHeaders(
+		{ Accept: 'application/json' },
+		additionalHeaders as Record<string, unknown>,
+		options.resourceHeaders,
+		authHeaders as Record<string, unknown>,
+		options.resourceAuthHeaders,
+		{ Cookie: cookieHeader || undefined },
+		options.authHeaders,
+		options.headers
+	);
+
+	if (options.body !== undefined) {
+		if (options.requestType === 'form-url-encoded') {
+			setHeader(headers, 'Content-Type', options._requestContentType ?? 'application/x-www-form-urlencoded');
+		} else if (options.requestType === 'text') {
+			setHeader(headers, 'Content-Type', options._requestContentType ?? 'text/plain');
+		} else if (options.requestType === 'binary') {
+			setHeader(headers, 'Content-Type', options._requestContentType ?? 'application/octet-stream');
+		} else if (options.requestType !== 'form-data') {
+			setHeader(headers, 'Content-Type', options._requestContentType ?? 'application/json');
+		}
+	}
+
+	return headers;
+};

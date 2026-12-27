@@ -1,0 +1,146 @@
+---
+title: MCP
+description: Generate an MCP server that lets AI assistants call your API, choose which operations it exposes, or serve it without a project.
+---
+
+By the end of this page you will have an MCP server for your API, either as a project in your repository or as a process running on your machine, and an assistant client can list its tools.
+
+The **Model Context Protocol (MCP)** is a standard way for AI assistants to call tools. An **MCP server** here exposes one tool per API operation, so an assistant can call your API through them.
+
+## Generate a server project: `mcp`
+
+```bash
+npx specemit mcp ./openapi.yaml
+```
+
+```txt
+Wrote ./specemit
+  + mcp/.env.example
+  + mcp/README.md
+  + mcp/package.json
+  + mcp/src/index.ts
+  + mcp/src/server.ts
+  …
+  + mcp/tsconfig.json
+Manifest: specemit/specemit.manifest.json
+Done.
+```
+
+The project in `specemit/mcp/` is a standalone Bun and TypeScript server. Its `README.md` explains how to run it. In short:
+
+```bash
+cd specemit/mcp
+bun install
+bun run dev
+curl --fail http://127.0.0.1:8787/health
+```
+
+`.env.example` lists the environment variables the server reads, with no values filled in. For the sample specification:
+
+```txt
+SPECEMIT_API_BASE_URL=
+SPECEMIT_BEARERAUTH_TOKEN=
+SPECEMIT_MCP_HOST=127.0.0.1
+SPECEMIT_MCP_PORT=8787
+SPECEMIT_MCP_TOKEN=
+```
+
+Set `SPECEMIT_API_BASE_URL` and the variable that holds your API credential (named after the specification's security scheme, here `SPECEMIT_BEARERAUTH_TOKEN`). `SPECEMIT_MCP_TOKEN` is optional: when set, clients must send it as a bearer token to reach the server itself. To try the server in a browser-based tool, use the MCP Inspector, as the project's README shows:
+
+```bash
+bunx @modelcontextprotocol/inspector --server-url http://127.0.0.1:8787/mcp --transport http
+```
+
+The [preview](/generate/docs-and-preview)'s **MCP** view lists the tools, transports, required environment variables and client configuration, and offers the project files for download.
+
+<img class="preview-shot" data-preview-theme="light" src="/cli-preview/mcp-light.png" width="1440" height="1000" loading="lazy" alt="The MCP view of the preview site for the Swagger Petstore sample. A table of tools lists each tool name, HTTP method, path and description, such as addPet, updatePet and getPetById. Headings below cover transports, environment variables, client configuration and downloads." />
+<img class="preview-shot" data-preview-theme="dark" src="/cli-preview/mcp-dark.png" width="1440" height="1000" loading="lazy" alt="The MCP view of the preview site for the Swagger Petstore sample. A table of tools lists each tool name, HTTP method, path and description, such as addPet, updatePet and getPetById. Headings below cover transports, environment variables, client configuration and downloads." />
+
+### Choose what the server exposes
+
+By default every operation becomes a tool. Narrow it down with these options. Repeatable options can be given more than once:
+
+| Option                                     | Default                    | What it does                                                                                                                  |
+| ------------------------------------------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `--transport stdio\|streamable-http\|both` | `stdio`                    | How the project starts: as a child process of the client, as an HTTP server, or either                                        |
+| `--name <name>`                            | `generated-api-mcp`        | Project and server name: lower-case letters, digits and hyphens                                                               |
+| `--tag <tag>`                              | all                        | Only operations with this tag. Repeatable                                                                                     |
+| `--exclude-tag <tag>`                      | none                       | Never operations with this tag. Repeatable                                                                                    |
+| `--operation <id>`                         | all                        | Only this operation id. Repeatable                                                                                            |
+| `--exclude-operation <id>`                 | none                       | Never this operation id. Repeatable                                                                                           |
+| `--method <METHOD>`                        | all                        | Only operations that use this HTTP method (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` or `TRACE`). Repeatable |
+| `--read-only`                              | off                        | Only read operations: `GET`, `HEAD` and `OPTIONS`                                                                             |
+| `--include-deprecated`                     | off                        | Include deprecated operations                                                                                                 |
+| `--base-url <url>`                         | the specification's server | The base URL of the API the tools call                                                                                        |
+| `--dockerfile`                             | off                        | Add a `Dockerfile` to the project                                                                                             |
+| `--allow-large`                            | off                        | Accept a selection of more than 100 tools                                                                                     |
+
+Only read operations tagged `Projects`, as a named project with a Dockerfile:
+
+```bash
+npx specemit mcp ./openapi.yaml --read-only --tag Projects --transport both --name atlas-mcp --dockerfile -o ./generated
+```
+
+If no operation matches, nothing is written and the exit code is 1:
+
+```bash
+npx specemit mcp ./openapi.yaml --tag nothing
+```
+
+```txt
+error: The mcp target failed during selection: Select at least one operation.
+  - [error] MCP_EMPTY_SELECTION: Select at least one operation.
+```
+
+A server with more than 100 tools is hard for an assistant to use, so Specemit stops until you acknowledge it with `--allow-large`:
+
+```txt
+error: The mcp target failed during selection: Acknowledge the large tool count before generating more than 100 tools.
+```
+
+Prefer a narrower selection with the options above.
+
+## Serve tools without a project: `mcp serve`
+
+`mcp serve` starts the same tools as an HTTP server on your machine, without writing any project. Use it to try your API with an assistant before you create a project.
+
+```bash
+npx specemit mcp serve ./openapi.yaml --port 8787 --read-only
+```
+
+```txt
+Validating specification…
+Building MCP tools…
+Serving 2 tools at http://127.0.0.1:8787/mcp
+MCP endpoint: http://127.0.0.1:8787/mcp
+Press Ctrl+C to stop.
+```
+
+The server listens on `127.0.0.1` only. It answers `POST /mcp` for the protocol and `GET /health` for a health check. Press Ctrl+C to stop it; the port is freed and the exit code is 130. If another process already holds the port, the exit code is 1:
+
+```txt
+error: Cannot serve on 127.0.0.1:8788: the port is already in use. Stop what is using it, or pass another port with --port <number> (0 picks a free one).
+```
+
+| Option                                                                                                            | Default                    | What it does                                           |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------ |
+| `--port <n>`                                                                                                      | `8787`                     | Port to listen on. `0` picks a free port and prints it |
+| `--tag`, `--exclude-tag`, `--operation`, `--exclude-operation`, `--method`, `--read-only`, `--include-deprecated` | all operations             | The same selection options as `mcp` above              |
+| `--base-url <url>`                                                                                                | the specification's server | The base URL of the API the tools call                 |
+
+Your API credentials come from environment variables, the same names as in `.env.example`, for example `SPECEMIT_BEARERAUTH_TOKEN`. Specemit reads them once and never prints them.
+
+Check the tools from another terminal. This is a protocol call, so it needs the headers shown:
+
+```bash
+curl -s -X POST http://127.0.0.1:8787/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+The reply lists one tool per selected operation: here `listProjects` and `getProject`. An MCP client such as the Inspector command above lists them the same way.
+
+## Next
+
+Convert a JSON Schema on its own: [JSON Schema](/generate/json-schema).

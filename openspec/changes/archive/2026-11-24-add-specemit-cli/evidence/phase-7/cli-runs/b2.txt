@@ -1,0 +1,75 @@
+
+$ specemit inspect http://127.0.0.1:8899/openapi.yaml
+specemit inspect
+Validating specification…
+Atlas Upload Demo API 2026.05
+Source: http://127.0.0.1:8899/openapi.yaml (openapi-yaml 3.1.0)
+Operations: 3
+Schemas: 5
+Webhooks: 0
+Diagnostics: 0
+Specification is valid.
+exit 0
+
+$ specemit inspect http://127.0.0.1:8899/private.yaml
+specemit inspect
+Validating specification…
+error: Cannot read http://127.0.0.1:8899/private.yaml: the server answered HTTP 401; pass --header "Authorization: <value>"
+exit 3
+
+$ specemit inspect http://127.0.0.1:8899/private.yaml --header Authorization: Bearer demo-token
+specemit inspect
+Validating specification…
+Atlas Upload Demo API 2026.05
+Source: http://127.0.0.1:8899/private.yaml (openapi-yaml 3.1.0)
+Operations: 3
+Schemas: 5
+Webhooks: 0
+Diagnostics: 0
+Specification is valid.
+exit 0
+
+$ specemit inspect http://127.0.0.1:8899/private.yaml --header Authorization: Bearer wrong-value
+specemit inspect
+Validating specification…
+error: Cannot read http://127.0.0.1:8899/private.yaml: the server answered HTTP 401; pass --header "Authorization: <value>"
+exit 3
+
+$ specemit inspect http://127.0.0.1:8899/missing.yaml
+specemit inspect
+Validating specification…
+error: Cannot read http://127.0.0.1:8899/missing.yaml: the server answered HTTP 404
+exit 3
+
+$ specemit inspect http://127.0.0.1:8899/slow.yaml --timeout 2
+specemit inspect
+Validating specification…
+error: Cannot read http://127.0.0.1:8899/slow.yaml: no response within 2 seconds
+exit 3
+
+$ specemit inspect http://127.0.0.1:1/openapi.yaml
+specemit inspect
+Validating specification…
+error: Cannot read http://127.0.0.1:1/openapi.yaml: request failed (TransportError)
+exit 3
+
+$ specemit inspect http://127.0.0.1:8899/private.yaml --header Authorization: Bearer 
+specemit inspect
+Validating specification…
+error: Cannot read http://127.0.0.1:8899/private.yaml: the server answered HTTP 401; pass --header "Authorization: <value>"
+exit 3
+
+$ specemit inspect http://127.0.0.1:8899/private.yaml --header Authorization: Bearer wrong-value --json
+specemit inspect
+Validating specification…
+{
+  "ok": false,
+  "error": {
+    "tag": "Cli.SpecUnreachable",
+    "phase": "input",
+    "exitCode": 3,
+    "message": "Cannot read http://127.0.0.1:8899/private.yaml: the server answered HTTP 401; pass --header \"Authorization: <value>\"",
+    "diagnostics": []
+  }
+}
+exit 3

@@ -1,0 +1,28 @@
+
+$ specemit generate
+Wrote ./generated
+Done.
+{"client":"axios","format":"none","language":"typescript","packageName":"atlas-upload-demo-api-sdk","tests":true} {"examples":"example","folders":"paths","includeAuth":false,"requestNames":"fallback"}
+## flag beats config
+{"client":"fetch","format":"none","language":"typescript","packageName":"atlas-upload-demo-api-sdk","tests":true}
+## json config
+Done.
+Manifest: from-json/specemit.manifest.json
+exit 0
+## invalid configs
+
+$ specemit generate --config ./bad1.json
+error: Invalid configuration ./bad1.json at "targets[0]": Expected "sdk" | "docs" | "scalar" | "postman" | "mcp" | "openapi"
+exit 2
+
+$ specemit generate --config ./bad2.json
+error: Invalid configuration ./bad2.json at "sdk.client": Expected "angular" | "axios" | "fetch" | "node" | "xhr"
+exit 2
+
+$ specemit generate --config ./bad3.json
+error: Invalid configuration ./bad3.json at "colour": Expected no excess property
+exit 2
+
+$ specemit generate --config ./missing.json
+error: Invalid configuration ./missing.json at "(file)": file not found
+exit 2

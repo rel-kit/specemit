@@ -1,0 +1,114 @@
+{{#equals @root.$config.client.name 'angular'}}
+import type { HttpResponse } from '@angular/common/http';
+{{/equals}}
+{{#equals @root.$config.client.name 'axios'}}
+import type { AxiosRequestConfig, AxiosResponse } from 'axios';
+{{/equals}}
+{{#equals @root.$config.client.name 'node'}}
+import type fetch from 'node-fetch';
+import type { RequestInit, Response } from 'node-fetch';
+{{/equals}}
+import type { ApiRequestOptions } from './ApiRequestOptions';
+
+type Headers = Record<string, string | number | boolean | null | undefined>;
+type Middleware<T> = (value: T) => T | Promise<T>;
+type Resolver<T> = (options: ApiRequestOptions<T>) => Promise<T>;
+
+export class Interceptors<T> {
+  _fns: Middleware<T>[];
+
+  constructor() {
+    this._fns = [];
+  }
+
+  eject(fn: Middleware<T>): void {
+    const index = this._fns.indexOf(fn);
+    if (index !== -1) {
+      this._fns = [...this._fns.slice(0, index), ...this._fns.slice(index + 1)];
+    }
+  }
+
+  use(fn: Middleware<T>): void {
+    this._fns = [...this._fns, fn];
+  }
+}
+
+export type OpenAPIConfig = {
+	AUTH_HEADERS?: Headers | Resolver<Headers> | undefined;
+	{{#equals @root.$config.client.name 'axios'}}
+	AXIOS_OPTIONS?: AxiosRequestConfig | undefined;
+	{{/equals}}
+	BASE: string;
+	CREDENTIALS: 'include' | 'omit' | 'same-origin';
+	ENCODE_PATH?: ((path: string) => string) | undefined;
+	FETCH?: typeof {{#equals @root.$config.client.name 'node'}}fetch{{else}}globalThis.fetch{{/equals}} | undefined;
+	HEADERS?: Headers | Resolver<Headers> | undefined;
+	QUERY?: Record<string, string> | undefined;
+	TIMEOUT: number;
+	VERSION: string;
+	WITH_CREDENTIALS: boolean;
+	interceptors: {
+		{{#equals @root.$config.client.name 'angular'}}
+		response: Interceptors<HttpResponse<any>>;
+		{{/equals}}
+		{{#equals @root.$config.client.name 'axios'}}
+		request: Interceptors<AxiosRequestConfig>;
+		response: Interceptors<AxiosResponse>;
+		{{/equals}}
+		{{#equals @root.$config.client.name 'fetch'}}
+		request: Interceptors<RequestInit>;
+		response: Interceptors<Response>;
+		{{/equals}}
+		{{#equals @root.$config.client.name 'node'}}
+		request: Interceptors<RequestInit>;
+		response: Interceptors<Response>;
+		{{/equals}}
+		{{#equals @root.$config.client.name 'xhr'}}
+		request: Interceptors<XMLHttpRequest>;
+		response: Interceptors<XMLHttpRequest>;
+		{{/equals}}
+	};
+};
+
+export type OpenAPIConfigInput = Partial<Omit<OpenAPIConfig, 'interceptors'>> & {
+	interceptors?: Partial<OpenAPIConfig['interceptors']>;
+};
+
+const createInterceptors = (): OpenAPIConfig['interceptors'] => ({
+	{{#notEquals @root.$config.client.name 'angular'}}
+	request: new Interceptors(),
+	{{/notEquals}}
+	response: new Interceptors(),
+});
+
+export const OpenAPI: OpenAPIConfig = {
+	AUTH_HEADERS: undefined,
+	{{#equals @root.$config.client.name 'axios'}}
+	AXIOS_OPTIONS: undefined,
+	{{/equals}}
+	BASE: '{{{server}}}',
+	CREDENTIALS: 'include',
+	ENCODE_PATH: undefined,
+	FETCH: undefined,
+	HEADERS: undefined,
+	QUERY: undefined,
+	TIMEOUT: 30_000,
+	VERSION: '{{{version}}}',
+	WITH_CREDENTIALS: false,
+	interceptors: createInterceptors(),
+};
+
+export const configureOpenAPI = (config: OpenAPIConfigInput = {}): OpenAPIConfig => {
+	const { interceptors, ...rest } = config;
+
+	Object.assign(OpenAPI, rest);
+
+	if (interceptors) {
+		OpenAPI.interceptors = {
+			...OpenAPI.interceptors,
+			...interceptors,
+		};
+	}
+
+	return OpenAPI;
+};

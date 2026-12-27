@@ -1,0 +1,11 @@
+$ mcp --tag nothing
+specemit mcp
+Validating specification…
+Generating the MCP server…
+error: The mcp target failed during selection: Select at least one operation.
+  - [error] MCP_EMPTY_SELECTION: Select at least one operation.
+exit 1
+$ postman sync (no --collection)
+specemit postman sync
+error: Missing collection file: pass --collection or set "postman.collection" in specemit.config.ts.
+exit 2

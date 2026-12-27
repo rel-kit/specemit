@@ -1,0 +1,44 @@
+export const getHeaders = async <T>(config: OpenAPIConfig, options: ApiRequestOptions<T>): Promise<Headers> => {
+	const cookieHeader = options.cookies
+		? Object.entries(options.cookies)
+			.filter(([, value]) => value !== undefined && value !== null)
+			.map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
+			.join('; ')
+		: undefined;
+	const [additionalHeaders, authHeaders] = await Promise.all([
+		// @ts-ignore
+		resolve(options, config.HEADERS),
+		// @ts-ignore
+		resolve(options, config.AUTH_HEADERS),
+	]);
+
+	const headers = Object.entries({
+		Accept: 'application/json',
+		...(additionalHeaders as Record<string, unknown>),
+		...options.resourceHeaders,
+		...(authHeaders as Record<string, unknown>),
+		...options.resourceAuthHeaders,
+		Cookie: cookieHeader || undefined,
+		...options.authHeaders,
+		...options.headers,
+	})
+		.filter(([, value]) => value !== undefined && value !== null)
+		.reduce((headers, [key, value]) => ({
+			...headers,
+			[key]: String(value),
+		}), {} as Record<string, string>);
+
+	if (options.body !== undefined) {
+		if (options.requestType === 'form-url-encoded') {
+			headers['Content-Type'] = options._requestContentType ?? 'application/x-www-form-urlencoded';
+		} else if (options.requestType === 'text') {
+			headers['Content-Type'] = options._requestContentType ?? 'text/plain';
+		} else if (options.requestType === 'binary') {
+			headers['Content-Type'] = options._requestContentType ?? 'application/octet-stream';
+		} else if (options.requestType !== 'form-data') {
+			headers['Content-Type'] = options._requestContentType ?? 'application/json';
+		}
+	}
+
+	return new Headers(headers);
+};

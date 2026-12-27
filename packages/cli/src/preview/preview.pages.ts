@@ -1,0 +1,172 @@
+/**
+ * Pure renderers for the preview pages that are not Docs or API Reference:
+ * the landing page used when the manifest has no `docs` target, the SDK page
+ * (install, the generated README as usage, then the file tree and every
+ * source file in a collapsible block), the Scalar page (the generated bundle
+ * embedded full height), and the preview's own `blume.config.ts`. Every value
+ * from generated files is MDX-escaped or fenced; nothing is imported.
+ */
+import {
+  escapeCell,
+  escapeMdx,
+  fence,
+  frontmatter,
+  joinLines,
+  jsxString,
+} from '@specemit/sdk-generator-core/generator/generate/docs/blume.mdx'
+import type { PreviewTab, SdkPageInput } from './preview.types'
+
+/** Code fence languages by file extension; anything else is plain text. */
+const languages: Readonly<Record<string, string>> = {
+  ts: 'ts',
+  js: 'js',
+  json: 'json',
+  md: 'md',
+  yaml: 'yaml',
+  yml: 'yaml',
+}
+
+/**
+ * The fence language of a file.
+ * @param path - File path.
+ * @returns A Shiki language id, or `text`.
+ */
+const languageOf = (path: string): string =>
+  languages[path.split('.').pop() ?? ''] ?? 'text'
+
+/**
+ * Render the home page shown when the manifest has no `docs` target.
+ * @param title - API title.
+ * @param tabs - Views the site offers.
+ * @returns MDX content.
+ */
+export const landingPage = (
+  title: string,
+  tabs: ReadonlyArray<PreviewTab>,
+): string =>
+  joinLines([
+    ...frontmatter([
+      ['title', title],
+      ['description', 'Generated output, previewed locally.'],
+    ]),
+    '| View | Open |',
+    '| --- | --- |',
+    ...tabs.map(
+      (tab) =>
+        `| ${escapeCell(tab.label)} | [${escapeCell(tab.path)}](${tab.path}) |`,
+    ),
+  ])
+
+/**
+ * Render nested list lines for `<FileTree>` from sorted file paths.
+ * @param paths - Paths relative to the SDK folder, sorted.
+ * @returns Markdown list lines, folders before their files.
+ */
+const treeLines = (paths: ReadonlyArray<string>): string[] => {
+  const lines: string[] = []
+  const seen = new Set<string>()
+  for (const path of paths) {
+    const parts = path.split('/')
+    parts.forEach((part, depth) => {
+      const key = parts.slice(0, depth + 1).join('/')
+      if (seen.has(key)) return
+      seen.add(key)
+      const folder = depth < parts.length - 1
+      lines.push(
+        `${'  '.repeat(depth)}- ${escapeMdx(part)}${folder ? '/' : ''}`,
+      )
+    })
+  }
+  return lines
+}
+
+/**
+ * Demote every Markdown heading one level so a README nests under a section.
+ * @param markdown - README text.
+ * @returns The text with `#` added to each heading outside fences.
+ */
+const demoteHeadings = (markdown: string): string => {
+  let inFence = false
+  return markdown
+    .split('\n')
+    .map((line) => {
+      if (/^\s*(```|~~~)/.test(line)) inFence = !inFence
+      return !inFence && /^#{1,5} /.test(line) ? `#${line}` : line
+    })
+    .join('\n')
+}
+
+/**
+ * Render the SDK page.
+ * @param input - Install path, package name, README and source files.
+ * @returns MDX content.
+ */
+export const sdkPage = (input: SdkPageInput): string =>
+  joinLines([
+    ...frontmatter([
+      ['title', 'SDK'],
+      ['description', input.subtitle],
+    ]),
+    '## Install',
+    '',
+    ...fence('bash', undefined, `npm install ${input.installPath}`),
+    '',
+    ...(input.readme
+      ? ['## Usage', '', escapeMdx(demoteHeadings(input.readme)), '']
+      : []),
+    '## Files',
+    '',
+    '<FileTree>',
+    '',
+    ...treeLines(input.files.map((file) => file.path)),
+    '',
+    '</FileTree>',
+    '',
+    '<Accordion>',
+    ...input.files.flatMap((file) => [
+      `<AccordionItem title=${jsxString(file.path)}>`,
+      '',
+      ...fence(languageOf(file.path), undefined, file.content),
+      '',
+      '</AccordionItem>',
+    ]),
+    '</Accordion>',
+  ])
+
+/**
+ * Render the Scalar page: the generated static reference in a full-height frame.
+ * @param src - Site path of the copied `index.html`.
+ * @param subtitle - Page subtitle, from `viewSubtitle`.
+ * @returns MDX content.
+ */
+export const scalarPage = (src: string, subtitle: string): string =>
+  joinLines([
+    ...frontmatter([
+      ['title', 'Scalar'],
+      ['description', subtitle],
+      ['mode', 'frame'],
+    ]),
+    `<iframe src=${jsxString(src)} title="Scalar API reference" style={{ width: '100%', height: 'calc(100vh - 4rem)', border: 0 }} />`,
+  ])
+
+/**
+ * Render the preview's `blume.config.ts`: view-only, no feedback or chat actions.
+ * @param title - Site title.
+ * @param tabs - Header tabs.
+ * @returns File content.
+ */
+export const previewConfig = (
+  title: string,
+  tabs: ReadonlyArray<PreviewTab>,
+): string => {
+  const config = {
+    title,
+    content: { root: 'content' },
+    navigation: {
+      tabs: tabs.map((tab) => ({ label: tab.label, path: tab.path })),
+    },
+    feedback: false,
+    ai: { openInChat: false },
+  }
+  return `// Generated by \`specemit preview\`; recreated on every run.\nexport default ${JSON.stringify(config, null, 2)}\n`
+}

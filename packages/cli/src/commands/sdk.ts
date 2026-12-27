@@ -1,0 +1,86 @@
+/**
+ * `specemit sdk [spec]`: generates the SDK into `<out>/sdk/`. Options resolve
+ * flag → `sdk` block in the config → default (`fetch`, `typescript`, no tests,
+ * no formatter, package name derived from the API title).
+ */
+import * as Effect from 'effect/Effect'
+import * as Option from 'effect/Option'
+import { Command, Flag } from 'effect/cli'
+import { SdkTarget } from '../targets'
+import { SdkClient, SdkFormat, SdkLanguage } from '../targets/sdk.schemas'
+import { commandContext } from './context'
+import { specArgument } from './inspect'
+import { runTargets } from './run-targets'
+import { resolveSdkOptions } from './target-options'
+
+/** Literal values of a schema as the array `Flag.Literals` takes. */
+const clients = SdkClient.literals
+const languages = SdkLanguage.literals
+const formats = SdkFormat.literals
+
+/** `sdk`-specific options. */
+const sdkFlags = {
+  spec: specArgument,
+  client: Flag.Literals('client', clients).pipe(
+    Flag.withDescription(
+      'HTTP client (default: fetch, or "sdk.client" in the config)',
+    ),
+    Flag.optional,
+  ),
+  language: Flag.Literals('language', languages).pipe(
+    Flag.withDescription('Output language (default: typescript)'),
+    Flag.optional,
+  ),
+  packageName: Flag.String('package-name').pipe(
+    Flag.withDescription(
+      'Name in the SDK package.json (default: derived from the API title)',
+    ),
+    Flag.optional,
+  ),
+  tests: Flag.Boolean('tests').pipe(
+    Flag.withDescription('Include generated tests (default: off)'),
+    Flag.optional,
+  ),
+  format: Flag.Literals('format', formats).pipe(
+    Flag.withDescription(
+      'Formatter to run on the output: prettier, biome or none (default: none)',
+    ),
+    Flag.optional,
+  ),
+}
+
+/** `specemit sdk`. */
+export const sdkCommand = Command.make(
+  'sdk',
+  sdkFlags,
+  Effect.fn('cli.sdk')(function* (flags) {
+    const context = yield* commandContext()
+    const sdk = yield* SdkTarget
+    const options = resolveSdkOptions(
+      {
+        client: Option.getOrUndefined(flags.client),
+        language: Option.getOrUndefined(flags.language),
+        packageName: Option.getOrUndefined(flags.packageName),
+        tests: Option.getOrUndefined(flags.tests),
+        format: Option.getOrUndefined(flags.format),
+      },
+      context.config,
+    )
+    yield* runTargets({
+      command: 'sdk',
+      label: 'the SDK',
+      spec: flags.spec,
+      context,
+      plan: (canonical, run) =>
+        Effect.map(sdk.plan(canonical, options, run), (plan) => [plan]),
+    })
+  }),
+).pipe(
+  Command.withDescription('Generate a TypeScript SDK client'),
+  Command.withExamples([
+    {
+      command: 'specemit sdk ./openapi.json --client axios --tests',
+      description: 'Generate an axios SDK with tests',
+    },
+  ]),
+)

@@ -1,0 +1,41 @@
+# Drives the built `specemit` CLI through a real pseudo-terminal.
+#   expect interactive-flow.exp <runtime: node|bun> <cli entry> <spec to type> <scenario: complete|cancel>
+# Output: the raw terminal bytes go to $env(OUT); the exit code is printed as `EXIT <n>`.
+set runtime [lindex $argv 0]
+set entry [lindex $argv 1]
+set spec [lindex $argv 2]
+set scenario [lindex $argv 3]
+set stty_init "columns 100 rows 40"
+set timeout 120
+log_file -noappend $env(OUT)
+spawn $runtime $entry
+
+expect "Where is your OpenAPI spec?"
+sleep 1
+send "$spec\r"
+expect "What should Specemit generate?"
+sleep 1
+if {$scenario eq "complete"} {
+  # `a` toggles every target in a Clack multiselect.
+  send "a"
+  sleep 0.5
+  send "\r"
+  expect "Where should Specemit write the output?"
+  sleep 1
+  send "\r"
+  expect "Package name for the SDK?"
+  sleep 1
+  send "\r"
+  expect "Save these answers"
+  sleep 1
+  send "\r"
+} else {
+  # Cancel with Ctrl-C after two answers were given and before anything ran.
+  send "\r"
+  expect "Where should Specemit write the output?"
+  sleep 1
+  send "\003"
+}
+expect eof
+catch wait result
+puts "\nEXIT [lindex $result 3]"

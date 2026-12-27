@@ -1,0 +1,67 @@
+## init
+specemit init
+Wrote specemit.config.ts
+Input: ./openapi.yaml
+Targets: sdk, docs, scalar, mcp, postman
+Output: ./specemit
+Run `specemit generate` to generate.
+exit 0
+import { defineConfig } from 'specemit'
+
+export default defineConfig({
+  "input": "./openapi.yaml",
+  "out": "./specemit",
+  "targets": [
+    "sdk",
+    "docs",
+    "scalar",
+    "mcp",
+    "postman"
+  ]
+})
+ openapi.yaml
+ petstore.json
+ specemit.config.ts
+## init again
+specemit init
+error: specemit.config.ts already exists; pass --force to replace it.
+exit 2
+## generate dry-run
+specemit generate
+Validating specification…
+Generating sdk, docs, scalar, postman, mcp…
+Dry run complete.
+Would write ./specemit
+  + sdk/README.md
+  + sdk/client.ts
+  + sdk/core/ApiError.ts
+  + sdk/core/ApiRequestOptions.ts
+  + sdk/core/ApiResult.ts
+  + sdk/core/CancelablePromise.ts
+  + sdk/core/OpenAPI.ts
+  + sdk/core/request.ts
+  + sdk/docs/overview.md
+  + sdk/docs/projects.md
+  + sdk/docs/projects/get-project.md
+  + sdk/docs/projects/list-projects.md
+  + sdk/docs/reference/(api)/meta.json
+  + sdk/docs/reference/(api)/projects/get-project.mdx
+  + sdk/docs/reference/(api)/projects/list-projects.mdx
+  + sdk/docs/reference/(api)/projects/meta.json
+  + sdk/docs/reference/(api)/reports/create-project-report.mdx
+  + sdk/docs/reference/(api)/reports/meta.json
+  + sdk/docs/reference/index.mdx
+  + sdk/docs/reference/meta.json
+  + sdk/docs/reference/sdk-configuration.mdx
+  + sdk/docs/reports.md
+  + sdk/docs/reports/create-project-report.md
+  + sdk/docs/sdk-configuration.md
+  + sdk/index.ts
+  + sdk/package.json
+  + sdk/resources/projects/index.ts
+  + sdk/resources/projects/projects.schemas.ts
+  + sdk/resources/projects/projects.ts
+exit 
+ openapi.yaml
+ petstore.json
+ specemit.config.ts

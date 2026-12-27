@@ -1,0 +1,526 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "OpenDataAPI",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/StudentsCloudInfoes/GetStudentsCloudInfo": {
+      "get": {
+        "tags": [
+          "StudentsCloudInfoes"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentsCloudInfo"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentsCloudInfo"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentsCloudInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/StudentsCloudInfoes/GetAcademicCloudInfo": {
+      "get": {
+        "tags": [
+          "StudentsCloudInfoes"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcademicRecordsCloudInfo"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcademicRecordsCloudInfo"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcademicRecordsCloudInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/StudentsCloudInfoes/StudentPages": {
+      "get": {
+        "tags": [
+          "StudentsCloudInfoes"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/StudentsCloudInfoes/AcademicPages": {
+      "get": {
+        "tags": [
+          "StudentsCloudInfoes"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AcademicRecordsCloudInfo": {
+        "type": "object",
+        "properties": {
+          "rn": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "rowid": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "semester": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "statuS_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "statuS_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "facultY_NO": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "facultY_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "depT_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "departmenT_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "majoR_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "majoR_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "edition": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "plaN_TYPE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "studenT_TYPE_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "faiL_STATUS": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "semesteR_GPA": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "cuM_GPA": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "gradE_DESC": {
+            "type": "string",
+            "nullable": true
+          },
+          "studenT_LEVEL": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "degreE_TYPE_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "degreE_TYPE_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "degreE_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "degreE_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "reG_STATUS": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "reG_HOURS": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "studY_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "studY_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "StudentsCloudInfo": {
+        "type": "object",
+        "properties": {
+          "rn": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "rowid": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "gender": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nationalitY_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nationalitY_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "considereD_NATIONALITY": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "considereD_NATIONALITY_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "birtH_DATE": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "birtH_COUNTRY": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "birtH_COUNTRY_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "statuS_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "statuS_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "joiN_SEMESTER": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "graduatioN_SEMESTER": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "degreE_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "degreE_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "degreE_TYPE_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "degreE_TYPE_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "studY_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "studY_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "campuS_NO": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "campuS_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "facultY_NO": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "facultY_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "depT_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "departmenT_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "majoR_CODE": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "majoR_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "edition": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "plaN_TYPE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "transfeR_UNIVERSITY": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "schooL_YEAR": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "schooL_BRANCH": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "brancH_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "schooL_AVG": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "schooL_NAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "leveL_COUNT": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "procesS_CODE": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "procesS_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "cuM_GPA": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "gradE_DESC": {
+            "type": "string",
+            "nullable": true
+          },
+          "healtH_STATUS": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "healtH_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "schooL_COUNTRY": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "schooL_COUNTRY_AR": {
+            "type": "string",
+            "nullable": true
+          },
+          "qdraT_MARK": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "tahsilI_MARK": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "admissioN_MARK": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "sT_TIMESTAMP": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

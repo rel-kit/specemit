@@ -1,0 +1,19 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Legacy Upload Demo API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/legacy": {
+      "get": {
+        "operationId": "getLegacy",
+        "responses": {
+          "200": {
+            "description": "Legacy response"
+          }
+        }
+      }
+    }
+  }
+}

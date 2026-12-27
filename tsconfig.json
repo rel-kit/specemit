@@ -1,0 +1,45 @@
+{
+  "extends": "./tsconfig.base.json",
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/docs"
+    },
+    {
+      "path": "./apps/guide"
+    },
+    {
+      "path": "./packages/cli"
+    },
+    {
+      "path": "./packages/sdk-generator"
+    },
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./packages/sdk-generator-config"
+    },
+    {
+      "path": "./packages/sdk-generator-core"
+    },
+    {
+      "path": "./packages/sdk-generator-mcp"
+    },
+    {
+      "path": "./packages/sdk-generator-postman"
+    },
+    {
+      "path": "./packages/sdk-generator-scalar"
+    },
+    {
+      "path": "./packages/sdk-generator-shared"
+    },
+    {
+      "path": "./packages/sdk-generator-specification"
+    },
+    {
+      "path": "./packages/sdk-generator-templates"
+    }
+  ]
+}

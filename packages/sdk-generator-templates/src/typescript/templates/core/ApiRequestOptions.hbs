@@ -1,0 +1,32 @@
+export type RequestType =
+	| 'binary'
+	| 'form-data'
+	| 'form-url-encoded'
+	| 'json'
+	| 'text';
+
+export type ApiRequestOptions<T = unknown> = {
+	readonly authHeaders?: Record<string, unknown>;
+	readonly body?: any;
+	readonly cookies?: Record<string, unknown>;
+	readonly formData?: Record<string, unknown> | any[];
+	readonly headers?: Record<string, unknown>;
+	readonly method:
+		| 'DELETE'
+		| 'GET'
+		| 'HEAD'
+		| 'OPTIONS'
+		| 'PATCH'
+		| 'POST'
+		| 'PUT'
+		| 'TRACE';
+	readonly query?: Record<string, unknown>;
+	readonly requestType?: RequestType;
+	readonly responseHeader?: string;
+	readonly responseTransformer?: (data: unknown) => Promise<T>;
+	readonly resourceAuthHeaders?: Record<string, unknown>;
+	readonly resourceHeaders?: Record<string, unknown>;
+	readonly signal?: AbortSignal;
+	readonly _requestContentType?: string;
+	readonly url: string;
+};

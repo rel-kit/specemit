@@ -1,0 +1,914 @@
+{
+  "baselineVersion": 1,
+  "entries": [
+    {
+      "artifacts": [
+        {
+          "bytes": 7403,
+          "contentSha256": "af79a018a756e931016e2eac98022f33e54f03cf43f3ed1876e4d861e847001b",
+          "kind": "docs",
+          "path": "docs/overview.md"
+        },
+        {
+          "bytes": 602,
+          "contentSha256": "fb0d5f2f61234708a765db6747bfb8dc6f8aa51b6f6fc3019edda49a3b84a128",
+          "kind": "docs",
+          "path": "docs/pet.md"
+        },
+        {
+          "bytes": 2355,
+          "contentSha256": "729afdb98f924db35212772f710e118d4f5d4e3e14a1d12a71269c5b1b5dcc6f",
+          "kind": "docs",
+          "path": "docs/pet/add-pet.md"
+        },
+        {
+          "bytes": 801,
+          "contentSha256": "9a8fcc9146ca3a800152d28d2721db0a219e55dfd61e04472ec7046dc03e27bb",
+          "kind": "docs",
+          "path": "docs/pet/delete-pet.md"
+        },
+        {
+          "bytes": 1440,
+          "contentSha256": "3c44a2c2afb066aca7e9e055089d2ac79c0ed28aabae42aa3cdefabe4291e273",
+          "kind": "docs",
+          "path": "docs/pet/find-pets-by-status.md"
+        },
+        {
+          "bytes": 1418,
+          "contentSha256": "45b7c0218cfc4b907897b4fc090ac69c642df76eb6e2156fc0af52877e003868",
+          "kind": "docs",
+          "path": "docs/pet/find-pets-by-tags.md"
+        },
+        {
+          "bytes": 1434,
+          "contentSha256": "e25bf3fbffbb241ddcd2f81bda94b1a1f3f7d98fd1e597d60adcba2b58095926",
+          "kind": "docs",
+          "path": "docs/pet/get-pet-by-id.md"
+        },
+        {
+          "bytes": 990,
+          "contentSha256": "ccd7c153b8c84c4d6af7d98d9dcc35eabb6b5e04225e1615e56a050710f4164b",
+          "kind": "docs",
+          "path": "docs/pet/update-pet-with-form.md"
+        },
+        {
+          "bytes": 2487,
+          "contentSha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3",
+          "kind": "docs",
+          "path": "docs/pet/update-pet.md"
+        },
+        {
+          "bytes": 1136,
+          "contentSha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8",
+          "kind": "docs",
+          "path": "docs/pet/upload-file.md"
+        },
+        {
+          "bytes": 56,
+          "contentSha256": "51e0800a32543c0584359f061012e6bae03dc41cfe037255d533c97b704c533d",
+          "kind": "docs",
+          "path": "docs/reference/(api)/meta.json"
+        },
+        {
+          "bytes": 2548,
+          "contentSha256": "10a5c63d70b5e3fb1402880927abeb491ad60782c041c29d7c87fc6dd5c185c7",
+          "kind": "docs",
+          "path": "docs/reference/(api)/pet/add-pet.mdx"
+        },
+        {
+          "bytes": 959,
+          "contentSha256": "10e7d5760d90e2d4d50d8233aa7bbe888b220b18f7375d9e4ac9f449a998fe34",
+          "kind": "docs",
+          "path": "docs/reference/(api)/pet/delete-pet.mdx"
+        },
+        {
+          "bytes": 1700,
+          "contentSha256": "be8c4edfd8b065d6a7dc9318eaaf247806029df5749c00d67c912e091526da5a",
+          "kind": "docs",
+          "path": "docs/reference/(api)/pet/find-pets-by-status.mdx"
+        },
+        {
+          "bytes": 1698,
+          "contentSha256": "900acaa9119c62b470d4984b8e69c0172f1e589d0c52c94f80917bd12c067dd7",
+          "kind": "docs",
+          "path": "docs/reference/(api)/pet/find-pets-by-tags.mdx"
+        },
+        {
+          "bytes": 1626,
+          "contentSha256": "446d768134a1be1c4065a94e448c71e2c307df567f15dfa7cc0751d4ce338343",
+          "kind": "docs",
+          "path": "docs/reference/(api)/pet/get-pet-by-id.mdx"
+        },
+        {
+          "bytes": 256,
+          "contentSha256": "9d44ce6ac9d4609494ab7bf4563328ea9ddfda52868234ca8e9303745b578a69",
+          "kind": "docs",
+          "path": "docs/reference/(api)/pet/meta.json"
+        },
+        {
+          "bytes": 1190,
+          "contentSha256": "fc7b095780cb82e62f263f0ad5000e4f462b5b6ce2b756bf42992114fdde3635",
+          "kind": "docs",
+          "path": "docs/reference/(api)/pet/update-pet-with-form.mdx"
+        },
+        {
+          "bytes": 2683,
+          "contentSha256": "4f279d5f7e982354fe4d4b55b68cebc27cd79b2c48ba1cd8a8f6ad36673aa23c",
+          "kind": "docs",
+          "path": "docs/reference/(api)/pet/update-pet.mdx"
+        },
+        {
+          "bytes": 1309,
+          "contentSha256": "9d77af147a1c3ecd4b5d9ffa6c6273f9976985ca7f0cf15e7d17c757baa91715",
+          "kind": "docs",
+          "path": "docs/reference/(api)/pet/upload-file.mdx"
+        },
+        {
+          "bytes": 1122,
+          "contentSha256": "1179325fa74ed18321ccd81261b8812936f1cfbd1e67565b64b3a32c04e6651b",
+          "kind": "docs",
+          "path": "docs/reference/(api)/store/delete-order.mdx"
+        },
+        {
+          "bytes": 868,
+          "contentSha256": "fd21da9e29f2f309f557abe3bf65a70d50aa6a250f42de5f561c2941ceaa61fd",
+          "kind": "docs",
+          "path": "docs/reference/(api)/store/get-inventory.mdx"
+        },
+        {
+          "bytes": 1590,
+          "contentSha256": "969066e4be01b81bbba32da60fec612dd4f00e55051fcaa2fb60ab75eba7e093",
+          "kind": "docs",
+          "path": "docs/reference/(api)/store/get-order-by-id.mdx"
+        },
+        {
+          "bytes": 169,
+          "contentSha256": "4adc2819eee3963adb6f59bce00442c563385402160408872549b9c217e17e03",
+          "kind": "docs",
+          "path": "docs/reference/(api)/store/meta.json"
+        },
+        {
+          "bytes": 1782,
+          "contentSha256": "1b1c413c913f1c00cf7f03534bd52ec7976309fc23bdac2e8793b7a8c87e0dee",
+          "kind": "docs",
+          "path": "docs/reference/(api)/store/place-order.mdx"
+        },
+        {
+          "bytes": 2195,
+          "contentSha256": "ac9ca447b7e9966d64d80a4d4b04549349e26a4204ea49fbcd1083d4e0f8623f",
+          "kind": "docs",
+          "path": "docs/reference/(api)/user/create-user.mdx"
+        },
+        {
+          "bytes": 1902,
+          "contentSha256": "217510f4d4d3bbc901e1f96b1b3bd8d3f97652353860266db298b84ed22ace65",
+          "kind": "docs",
+          "path": "docs/reference/(api)/user/create-users-with-list-input.mdx"
+        },
+        {
+          "bytes": 943,
+          "contentSha256": "e70d06b4571365206ba157c4ace057e844d64e4617ca7dd792c7439b7a3ec322",
+          "kind": "docs",
+          "path": "docs/reference/(api)/user/delete-user.mdx"
+        },
+        {
+          "bytes": 1485,
+          "contentSha256": "63c11738650a9e1a48c9aaab962056378d2b655ed9ec5d93de3eb865f367b91b",
+          "kind": "docs",
+          "path": "docs/reference/(api)/user/get-user-by-name.mdx"
+        },
+        {
+          "bytes": 1151,
+          "contentSha256": "38a01641a22656a6d7c956396d145291c8e30f80f3dd33f7f14ae880f2259618",
+          "kind": "docs",
+          "path": "docs/reference/(api)/user/login-user.mdx"
+        },
+        {
+          "bytes": 603,
+          "contentSha256": "4c44ca68b7fb8d4a506ffb5b265fb16272c39d9cb73282b19a3e60213a626392",
+          "kind": "docs",
+          "path": "docs/reference/(api)/user/logout-user.mdx"
+        },
+        {
+          "bytes": 235,
+          "contentSha256": "242c4e2bbae8fe053f1ddbe413194acf015dff0bf19652dd4a4a394a9061e036",
+          "kind": "docs",
+          "path": "docs/reference/(api)/user/meta.json"
+        },
+        {
+          "bytes": 1938,
+          "contentSha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84",
+          "kind": "docs",
+          "path": "docs/reference/(api)/user/update-user.mdx"
+        },
+        {
+          "bytes": 13245,
+          "contentSha256": "f8c18be2870f2e3f3cbf433f02a4c48687989224e23539b73ad1857700f42d74",
+          "kind": "docs",
+          "path": "docs/reference/index.mdx"
+        },
+        {
+          "bytes": 101,
+          "contentSha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b",
+          "kind": "docs",
+          "path": "docs/reference/meta.json"
+        },
+        {
+          "bytes": 5231,
+          "contentSha256": "ff895b7d7168013c13525c85981924f09041bdac5783d10bfde9097b05e41f43",
+          "kind": "docs",
+          "path": "docs/reference/sdk-configuration.mdx"
+        },
+        {
+          "bytes": 5121,
+          "contentSha256": "62415d989a4ffc7bcd2970f9553d35983d30d553b419f49b2abebf75f1db74fa",
+          "kind": "docs",
+          "path": "docs/sdk-configuration.md"
+        },
+        {
+          "bytes": 356,
+          "contentSha256": "39886a82af40b4d6ab8962473a4875b0d146d09ab8cb8b5aa32a1030b5e244e9",
+          "kind": "docs",
+          "path": "docs/store.md"
+        },
+        {
+          "bytes": 803,
+          "contentSha256": "df1b739cd723f5ea4cca05602deb564db6d59b19dcd65bc8711b811f96ced16f",
+          "kind": "docs",
+          "path": "docs/store/delete-order.md"
+        },
+        {
+          "bytes": 624,
+          "contentSha256": "50db50e01340801f8e026ee0934b614144e40f3aa61380945ac07c7e0aa1d120",
+          "kind": "docs",
+          "path": "docs/store/get-inventory.md"
+        },
+        {
+          "bytes": 1289,
+          "contentSha256": "ff61c6e9ffa59b5b2af33e132ec65293531442823fd2d9421418af821889be6d",
+          "kind": "docs",
+          "path": "docs/store/get-order-by-id.md"
+        },
+        {
+          "bytes": 1567,
+          "contentSha256": "1db6b87acfd7f447e3a558eaf6127905dc7aecb279ad47d0bc051585594bc236",
+          "kind": "docs",
+          "path": "docs/store/place-order.md"
+        },
+        {
+          "bytes": 560,
+          "contentSha256": "c931ba290de9e0f4ef16849bdea5232b22fa0dcf666e4c454c842d823f3b1cb5",
+          "kind": "docs",
+          "path": "docs/user.md"
+        },
+        {
+          "bytes": 1988,
+          "contentSha256": "0ab3d9d79e79a981a894b78179e4d1934c585c0b2f5c30001a86338694779e10",
+          "kind": "docs",
+          "path": "docs/user/create-user.md"
+        },
+        {
+          "bytes": 1619,
+          "contentSha256": "b2db9fa5e35dd227cfc7887a6e4f8ee7a8efb2145ca4ecffa808dc7417e449ad",
+          "kind": "docs",
+          "path": "docs/user/create-users-with-list-input.md"
+        },
+        {
+          "bytes": 721,
+          "contentSha256": "f4bf233e0d1c2654213d0954b0bfd47a1698b9afc9e9246157f1c1818a9adefb",
+          "kind": "docs",
+          "path": "docs/user/delete-user.md"
+        },
+        {
+          "bytes": 1308,
+          "contentSha256": "cad985bc9b84180782243ddefa70223bf73b04fa6003da487df4d018a28c036e",
+          "kind": "docs",
+          "path": "docs/user/get-user-by-name.md"
+        },
+        {
+          "bytes": 985,
+          "contentSha256": "0b667501106487bc06b7748d4cf229dad66e4e71a912ceb2bdb84e059b0af0b4",
+          "kind": "docs",
+          "path": "docs/user/login-user.md"
+        },
+        {
+          "bytes": 420,
+          "contentSha256": "79db2be86ad9ccc3cd1d83a319d6aa8cbc1b0f73e70a6219c89ca7cb08fffbb8",
+          "kind": "docs",
+          "path": "docs/user/logout-user.md"
+        },
+        {
+          "bytes": 1719,
+          "contentSha256": "bc861729ec78a3125de8cfdf988d916cc2c5d6bd75457abd1f173d7e3d8b6c23",
+          "kind": "docs",
+          "path": "docs/user/update-user.md"
+        }
+      ],
+      "fixture": "petstore-v3.json",
+      "id": "openapi-3.0-petstore",
+      "openapi": "3.0.2",
+      "preview": {
+        "navigation": [
+          {
+            "id": "overview",
+            "path": "#overview",
+            "title": "Overview"
+          },
+          {
+            "id": "sdk-configuration",
+            "path": "#sdk-configuration",
+            "title": "SDK Overview"
+          },
+          {
+            "children": [
+              {
+                "id": "operation-updatePet",
+                "operationId": "updatePet",
+                "path": "#operation-updatePet",
+                "title": "Update an existing pet"
+              },
+              {
+                "id": "operation-addPet",
+                "operationId": "addPet",
+                "path": "#operation-addPet",
+                "title": "Add a new pet to the store"
+              },
+              {
+                "id": "operation-findPetsByStatus",
+                "operationId": "findPetsByStatus",
+                "path": "#operation-findPetsByStatus",
+                "title": "Finds Pets by status"
+              },
+              {
+                "id": "operation-findPetsByTags",
+                "operationId": "findPetsByTags",
+                "path": "#operation-findPetsByTags",
+                "title": "Finds Pets by tags"
+              },
+              {
+                "id": "operation-getPetById",
+                "operationId": "getPetById",
+                "path": "#operation-getPetById",
+                "title": "Find pet by ID"
+              },
+              {
+                "id": "operation-updatePetWithForm",
+                "operationId": "updatePetWithForm",
+                "path": "#operation-updatePetWithForm",
+                "title": "Updates a pet in the store with form data"
+              },
+              {
+                "id": "operation-deletePet",
+                "operationId": "deletePet",
+                "path": "#operation-deletePet",
+                "title": "Deletes a pet"
+              },
+              {
+                "id": "operation-uploadFile",
+                "operationId": "uploadFile",
+                "path": "#operation-uploadFile",
+                "title": "uploads an image"
+              }
+            ],
+            "id": "tag-pet",
+            "path": "#tag-pet",
+            "title": "pet"
+          },
+          {
+            "children": [
+              {
+                "id": "operation-getInventory",
+                "operationId": "getInventory",
+                "path": "#operation-getInventory",
+                "title": "Returns pet inventories by status"
+              },
+              {
+                "id": "operation-placeOrder",
+                "operationId": "placeOrder",
+                "path": "#operation-placeOrder",
+                "title": "Place an order for a pet"
+              },
+              {
+                "id": "operation-getOrderById",
+                "operationId": "getOrderById",
+                "path": "#operation-getOrderById",
+                "title": "Find purchase order by ID"
+              },
+              {
+                "id": "operation-deleteOrder",
+                "operationId": "deleteOrder",
+                "path": "#operation-deleteOrder",
+                "title": "Delete purchase order by ID"
+              }
+            ],
+            "id": "tag-store",
+            "path": "#tag-store",
+            "title": "store"
+          },
+          {
+            "children": [
+              {
+                "id": "operation-createUser",
+                "operationId": "createUser",
+                "path": "#operation-createUser",
+                "title": "Create user"
+              },
+              {
+                "id": "operation-createUsersWithListInput",
+                "operationId": "createUsersWithListInput",
+                "path": "#operation-createUsersWithListInput",
+                "title": "Creates list of users with given input array"
+              },
+              {
+                "id": "operation-loginUser",
+                "operationId": "loginUser",
+                "path": "#operation-loginUser",
+                "title": "Logs user into the system"
+              },
+              {
+                "id": "operation-logoutUser",
+                "operationId": "logoutUser",
+                "path": "#operation-logoutUser",
+                "title": "Logs out current logged in user session"
+              },
+              {
+                "id": "operation-getUserByName",
+                "operationId": "getUserByName",
+                "path": "#operation-getUserByName",
+                "title": "Get user by user name"
+              },
+              {
+                "id": "operation-updateUser",
+                "operationId": "updateUser",
+                "path": "#operation-updateUser",
+                "title": "Update user"
+              },
+              {
+                "id": "operation-deleteUser",
+                "operationId": "deleteUser",
+                "path": "#operation-deleteUser",
+                "title": "Delete user"
+              }
+            ],
+            "id": "tag-user",
+            "path": "#tag-user",
+            "title": "user"
+          }
+        ],
+        "pages": [
+          {
+            "bytes": 6673,
+            "contentSha256": "8df5b23b64cf186f436582493336f15e6bfa7a4aadfb9d9b3cecbcaf3633a831",
+            "id": "overview",
+            "kind": "overview",
+            "sourceArtifactPath": "docs/reference/index.mdx",
+            "title": "Swagger Petstore - OpenAPI 3.0"
+          },
+          {
+            "bytes": 2955,
+            "contentSha256": "b70fc167808803db66a8366ad5813723f65a2e9cb723498804e7ab85e6f91a5e",
+            "id": "sdk-configuration",
+            "kind": "overview",
+            "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
+            "title": "SDK Overview"
+          },
+          {
+            "bytes": 3012,
+            "contentSha256": "9468315d6724f2bc09ec8e4825cc275a2a9e1f6a600703d624898725bbe9049b",
+            "id": "operation-updatePet",
+            "kind": "operation",
+            "operationId": "updatePet",
+            "sourceArtifactPath": "docs/reference/(api)/pet/update-pet.mdx",
+            "title": "Update an existing pet"
+          },
+          {
+            "bytes": 2667,
+            "contentSha256": "f38905e517f696e49442aa49af5f2367504dc1ca42871eccbc0b1cc55743afce",
+            "id": "operation-addPet",
+            "kind": "operation",
+            "operationId": "addPet",
+            "sourceArtifactPath": "docs/reference/(api)/pet/add-pet.mdx",
+            "title": "Add a new pet to the store"
+          },
+          {
+            "bytes": 2043,
+            "contentSha256": "523b0151a41a153d14823a6d627e9b0b5785486e4eb5b578b16b92acb8655287",
+            "id": "operation-findPetsByStatus",
+            "kind": "operation",
+            "operationId": "findPetsByStatus",
+            "sourceArtifactPath": "docs/reference/(api)/pet/find-pets-by-status.mdx",
+            "title": "Finds Pets by status"
+          },
+          {
+            "bytes": 1981,
+            "contentSha256": "c775d3011ffbecab33ea6c01fa9e744255cf789fdaecdd02b0d1fff7df1e76b0",
+            "id": "operation-findPetsByTags",
+            "kind": "operation",
+            "operationId": "findPetsByTags",
+            "sourceArtifactPath": "docs/reference/(api)/pet/find-pets-by-tags.mdx",
+            "title": "Finds Pets by tags"
+          },
+          {
+            "bytes": 2128,
+            "contentSha256": "b05782d5fb35ccf84dacfe7db94bd83abe7067197fbd5a76000ffc805da5cc53",
+            "id": "operation-getPetById",
+            "kind": "operation",
+            "operationId": "getPetById",
+            "sourceArtifactPath": "docs/reference/(api)/pet/get-pet-by-id.mdx",
+            "title": "Find pet by ID"
+          },
+          {
+            "bytes": 1605,
+            "contentSha256": "d6cb35846e534a8cba92265d5cff116c1bd3a8cffac9c7836227585a9617af61",
+            "id": "operation-updatePetWithForm",
+            "kind": "operation",
+            "operationId": "updatePetWithForm",
+            "sourceArtifactPath": "docs/reference/(api)/pet/update-pet-with-form.mdx",
+            "title": "Updates a pet in the store with form data"
+          },
+          {
+            "bytes": 1110,
+            "contentSha256": "d00d613016eb17deafa5a08ba1c65141044059c45ba3fd20d1b9284e578c2af5",
+            "id": "operation-deletePet",
+            "kind": "operation",
+            "operationId": "deletePet",
+            "sourceArtifactPath": "docs/reference/(api)/pet/delete-pet.mdx",
+            "title": "Deletes a pet"
+          },
+          {
+            "bytes": 1665,
+            "contentSha256": "05d40ebeb69df62e02e2f5c67bd18ff89f2ff31ee3a2a3d39c6bdf3566835ef7",
+            "id": "operation-uploadFile",
+            "kind": "operation",
+            "operationId": "uploadFile",
+            "sourceArtifactPath": "docs/reference/(api)/pet/upload-file.mdx",
+            "title": "uploads an image"
+          },
+          {
+            "bytes": 917,
+            "contentSha256": "917c23fbde675f7e2a3caab789780c911d72a286ac45f2d9b5be435c9c7b264f",
+            "id": "operation-getInventory",
+            "kind": "operation",
+            "operationId": "getInventory",
+            "sourceArtifactPath": "docs/reference/(api)/store/get-inventory.mdx",
+            "title": "Returns pet inventories by status"
+          },
+          {
+            "bytes": 1953,
+            "contentSha256": "251839b2a586626c79c2cb33395851e82392feee5b26522d30fc97b55224eac7",
+            "id": "operation-placeOrder",
+            "kind": "operation",
+            "operationId": "placeOrder",
+            "sourceArtifactPath": "docs/reference/(api)/store/place-order.mdx",
+            "title": "Place an order for a pet"
+          },
+          {
+            "bytes": 2083,
+            "contentSha256": "144aa49f0c950320f40582c382140aab8fd2c7fda273dae86e37e7ad1a339482",
+            "id": "operation-getOrderById",
+            "kind": "operation",
+            "operationId": "getOrderById",
+            "sourceArtifactPath": "docs/reference/(api)/store/get-order-by-id.mdx",
+            "title": "Find purchase order by ID"
+          },
+          {
+            "bytes": 1208,
+            "contentSha256": "a5a155b044c89ee90ecdb56e871b4f32089bb02d50c3eea99da7bc83b75e0527",
+            "id": "operation-deleteOrder",
+            "kind": "operation",
+            "operationId": "deleteOrder",
+            "sourceArtifactPath": "docs/reference/(api)/store/delete-order.mdx",
+            "title": "Delete purchase order by ID"
+          },
+          {
+            "bytes": 2490,
+            "contentSha256": "8dfdbddaa63f51e81ae0addad0fb8754313ffd677d66d3714e37261dce76a302",
+            "id": "operation-createUser",
+            "kind": "operation",
+            "operationId": "createUser",
+            "sourceArtifactPath": "docs/reference/(api)/user/create-user.mdx",
+            "title": "Create user"
+          },
+          {
+            "bytes": 2281,
+            "contentSha256": "ecb1a5f46f1b5571311cb12c3467d3d161d5ae10b0da0f68aa147d6a23b1e0bf",
+            "id": "operation-createUsersWithListInput",
+            "kind": "operation",
+            "operationId": "createUsersWithListInput",
+            "sourceArtifactPath": "docs/reference/(api)/user/create-users-with-list-input.mdx",
+            "title": "Creates list of users with given input array"
+          },
+          {
+            "bytes": 1777,
+            "contentSha256": "f733227cde55cb75a25aa174c2a553104e92dab91b691a66b66e8ede09b6c42f",
+            "id": "operation-loginUser",
+            "kind": "operation",
+            "operationId": "loginUser",
+            "sourceArtifactPath": "docs/reference/(api)/user/login-user.mdx",
+            "title": "Logs user into the system"
+          },
+          {
+            "bytes": 632,
+            "contentSha256": "a7e4c537ab07b1536afdd341be41690d7533a17ef2701cc429d46277c7fdf90f",
+            "id": "operation-logoutUser",
+            "kind": "operation",
+            "operationId": "logoutUser",
+            "sourceArtifactPath": "docs/reference/(api)/user/logout-user.mdx",
+            "title": "Logs out current logged in user session"
+          },
+          {
+            "bytes": 2186,
+            "contentSha256": "e56b495f7a1bc16c5050fa1da574a5f9887f3ded5789ce7adf5da012df26ea0a",
+            "id": "operation-getUserByName",
+            "kind": "operation",
+            "operationId": "getUserByName",
+            "sourceArtifactPath": "docs/reference/(api)/user/get-user-by-name.mdx",
+            "title": "Get user by user name"
+          },
+          {
+            "bytes": 1943,
+            "contentSha256": "6650b91033c6b1a4e0bfc011fa359a01d43bdc8e31cf157ee743d629354fe1b4",
+            "id": "operation-updateUser",
+            "kind": "operation",
+            "operationId": "updateUser",
+            "sourceArtifactPath": "docs/reference/(api)/user/update-user.mdx",
+            "title": "Update user"
+          },
+          {
+            "bytes": 1122,
+            "contentSha256": "186ef95a82201dd17a4cec044e45fd08867fb93578a7cbcd570fb644d61f0804",
+            "id": "operation-deleteUser",
+            "kind": "operation",
+            "operationId": "deleteUser",
+            "sourceArtifactPath": "docs/reference/(api)/user/delete-user.mdx",
+            "title": "Delete user"
+          }
+        ],
+        "sourceArtifactPaths": [
+          "docs/overview.md",
+          "docs/pet.md",
+          "docs/pet/add-pet.md",
+          "docs/pet/delete-pet.md",
+          "docs/pet/find-pets-by-status.md",
+          "docs/pet/find-pets-by-tags.md",
+          "docs/pet/get-pet-by-id.md",
+          "docs/pet/update-pet-with-form.md",
+          "docs/pet/update-pet.md",
+          "docs/pet/upload-file.md",
+          "docs/reference/(api)/meta.json",
+          "docs/reference/(api)/pet/add-pet.mdx",
+          "docs/reference/(api)/pet/delete-pet.mdx",
+          "docs/reference/(api)/pet/find-pets-by-status.mdx",
+          "docs/reference/(api)/pet/find-pets-by-tags.mdx",
+          "docs/reference/(api)/pet/get-pet-by-id.mdx",
+          "docs/reference/(api)/pet/meta.json",
+          "docs/reference/(api)/pet/update-pet-with-form.mdx",
+          "docs/reference/(api)/pet/update-pet.mdx",
+          "docs/reference/(api)/pet/upload-file.mdx",
+          "docs/reference/(api)/store/delete-order.mdx",
+          "docs/reference/(api)/store/get-inventory.mdx",
+          "docs/reference/(api)/store/get-order-by-id.mdx",
+          "docs/reference/(api)/store/meta.json",
+          "docs/reference/(api)/store/place-order.mdx",
+          "docs/reference/(api)/user/create-user.mdx",
+          "docs/reference/(api)/user/create-users-with-list-input.mdx",
+          "docs/reference/(api)/user/delete-user.mdx",
+          "docs/reference/(api)/user/get-user-by-name.mdx",
+          "docs/reference/(api)/user/login-user.mdx",
+          "docs/reference/(api)/user/logout-user.mdx",
+          "docs/reference/(api)/user/meta.json",
+          "docs/reference/(api)/user/update-user.mdx",
+          "docs/reference/index.mdx",
+          "docs/reference/meta.json",
+          "docs/reference/sdk-configuration.mdx",
+          "docs/sdk-configuration.md",
+          "docs/store.md",
+          "docs/store/delete-order.md",
+          "docs/store/get-inventory.md",
+          "docs/store/get-order-by-id.md",
+          "docs/store/place-order.md",
+          "docs/user.md",
+          "docs/user/create-user.md",
+          "docs/user/create-users-with-list-input.md",
+          "docs/user/delete-user.md",
+          "docs/user/get-user-by-name.md",
+          "docs/user/login-user.md",
+          "docs/user/logout-user.md",
+          "docs/user/update-user.md"
+        ]
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 6024,
+          "contentSha256": "fd71ef2d18f514b1ecb09bcdaa85926f0d8161cab161e1e51753e1fab7981165",
+          "kind": "docs",
+          "path": "docs/overview.md"
+        },
+        {
+          "bytes": 194,
+          "contentSha256": "ae7da925b6bbea0a83de8d582ff8813a4f521475c60464356610a1e211d75f53",
+          "kind": "docs",
+          "path": "docs/projects.md"
+        },
+        {
+          "bytes": 1072,
+          "contentSha256": "fbd8aa83b15e23cac67abc29700f6a7b3ebab586a8008694780dc52bde5b86cd",
+          "kind": "docs",
+          "path": "docs/projects/get-project.md"
+        },
+        {
+          "bytes": 1172,
+          "contentSha256": "8df70ac5f46329ec98f744e043f9e1368f9a4f55ffdf6f973c9f21d7dbc11cd5",
+          "kind": "docs",
+          "path": "docs/projects/list-projects.md"
+        },
+        {
+          "bytes": 51,
+          "contentSha256": "2f66f2318a2064b0641de3cfb83a34a4382f9ea1a2748ec22fd9a5c973847a0b",
+          "kind": "docs",
+          "path": "docs/reference/(api)/meta.json"
+        },
+        {
+          "bytes": 1246,
+          "contentSha256": "3330edd8c0f04c778d2bbccf24cd8696acf3a6654c58adff02cd9ad9b2cd652e",
+          "kind": "docs",
+          "path": "docs/reference/(api)/projects/get-project.mdx"
+        },
+        {
+          "bytes": 1418,
+          "contentSha256": "3b8411a44427c6be7d9dc68e20fe6496877a37859c28ce7410cbec00d9b4ddb3",
+          "kind": "docs",
+          "path": "docs/reference/(api)/projects/list-projects.mdx"
+        },
+        {
+          "bytes": 143,
+          "contentSha256": "2b7a00a0d300d289a03c3e9b68c5c68f68566565ffcba624485df3b98f9dad7d",
+          "kind": "docs",
+          "path": "docs/reference/(api)/projects/meta.json"
+        },
+        {
+          "bytes": 1595,
+          "contentSha256": "b4e8ffbaf646730f6511865dbcfbce0499bdd3ad84e16921544b36cf3ec381a0",
+          "kind": "docs",
+          "path": "docs/reference/(api)/reports/create-project-report.mdx"
+        },
+        {
+          "bytes": 118,
+          "contentSha256": "ae9097745e590e2069e989b954ae6b86bf2a79dde6bc0dea755ca1ab433e60e7",
+          "kind": "docs",
+          "path": "docs/reference/(api)/reports/meta.json"
+        },
+        {
+          "bytes": 9764,
+          "contentSha256": "64fa98d4bc28a6ecc067ba70d5addd5576ee73c9f19c4dd7a705d355286b930e",
+          "kind": "docs",
+          "path": "docs/reference/index.mdx"
+        },
+        {
+          "bytes": 101,
+          "contentSha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b",
+          "kind": "docs",
+          "path": "docs/reference/meta.json"
+        },
+        {
+          "bytes": 5231,
+          "contentSha256": "ff895b7d7168013c13525c85981924f09041bdac5783d10bfde9097b05e41f43",
+          "kind": "docs",
+          "path": "docs/reference/sdk-configuration.mdx"
+        },
+        {
+          "bytes": 143,
+          "contentSha256": "35759bcc454cb2f7dfcfd9bdb864ac33879e057e582cf0e517f21b5b86e57533",
+          "kind": "docs",
+          "path": "docs/reports.md"
+        },
+        {
+          "bytes": 1326,
+          "contentSha256": "7220d95134584680e24425d443bd212932bfdac76176edf30a0ee3bebb7ff260",
+          "kind": "docs",
+          "path": "docs/reports/create-project-report.md"
+        },
+        {
+          "bytes": 5121,
+          "contentSha256": "62415d989a4ffc7bcd2970f9553d35983d30d553b419f49b2abebf75f1db74fa",
+          "kind": "docs",
+          "path": "docs/sdk-configuration.md"
+        }
+      ],
+      "fixture": "upload-docs-demo-v3.json",
+      "id": "openapi-3.1-upload-docs",
+      "openapi": "3.1.0",
+      "preview": {
+        "navigation": [
+          {
+            "id": "overview",
+            "path": "#overview",
+            "title": "Overview"
+          },
+          {
+            "id": "sdk-configuration",
+            "path": "#sdk-configuration",
+            "title": "SDK Overview"
+          },
+          {
+            "children": [
+              {
+                "id": "operation-listProjects",
+                "operationId": "listProjects",
+                "path": "#operation-listProjects",
+                "title": "List projects"
+              },
+              {
+                "id": "operation-getProject",
+                "operationId": "getProject",
+                "path": "#operation-getProject",
+                "title": "Get project"
+              }
+            ],
+            "id": "tag-projects",
+            "path": "#tag-projects",
+            "title": "Projects"
+          },
+          {
+            "children": [
+              {
+                "id": "operation-createProjectReport",
+                "operationId": "createProjectReport",
+                "path": "#operation-createProjectReport",
+                "title": "Create report"
+              }
+            ],
+            "id": "tag-reports",
+            "path": "#tag-reports",
+            "title": "Reports"
+          }
+        ],
+        "pages": [
+          {
+            "bytes": 5741,
+            "contentSha256": "4f124345bf120ea1ea63bd1534c9b8f52aeb4270684af87ab69ef922d323757b",
+            "id": "overview",
+            "kind": "overview",
+            "sourceArtifactPath": "docs/reference/index.mdx",
+            "title": "Atlas Upload Demo API"
+          },
+          {
+            "bytes": 2955,
+            "contentSha256": "b70fc167808803db66a8366ad5813723f65a2e9cb723498804e7ab85e6f91a5e",
+            "id": "sdk-configuration",
+            "kind": "overview",
+            "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
+            "title": "SDK Overview"
+          },
+          {
+            "bytes": 1967,
+            "contentSha256": "caa6d82aa4b52b49c95a7378af0562784049ae3f54ea99d06fd4fb13a66031a6",
+            "id": "operation-listProjects",
+            "kind": "operation",
+            "operationId": "listProjects",
+            "sourceArtifactPath": "docs/reference/(api)/projects/list-projects.mdx",
+            "title": "List projects"
+          },
+          {
+            "bytes": 1713,
+            "contentSha256": "7245c9121f4b5487d88cf9ce7d85b4cb5c5a483c521ce4ab5a81a4dc5815d332",
+            "id": "operation-getProject",
+            "kind": "operation",
+            "operationId": "getProject",
+            "sourceArtifactPath": "docs/reference/(api)/projects/get-project.mdx",
+            "title": "Get project"
+          },
+          {
+            "bytes": 1823,
+            "contentSha256": "2122fa81e5ef966dac3e472f8d850910c90abe73bfb7d71c513288be6d677867",
+            "id": "operation-createProjectReport",
+            "kind": "operation",
+            "operationId": "createProjectReport",
+            "sourceArtifactPath": "docs/reference/(api)/reports/create-project-report.mdx",
+            "title": "Create report"
+          }
+        ],
+        "sourceArtifactPaths": [
+          "docs/overview.md",
+          "docs/projects.md",
+          "docs/projects/get-project.md",
+          "docs/projects/list-projects.md",
+          "docs/reference/(api)/meta.json",
+          "docs/reference/(api)/projects/get-project.mdx",
+          "docs/reference/(api)/projects/list-projects.mdx",
+          "docs/reference/(api)/projects/meta.json",
+          "docs/reference/(api)/reports/create-project-report.mdx",
+          "docs/reference/(api)/reports/meta.json",
+          "docs/reference/index.mdx",
+          "docs/reference/meta.json",
+          "docs/reference/sdk-configuration.mdx",
+          "docs/reports.md",
+          "docs/reports/create-project-report.md",
+          "docs/sdk-configuration.md"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+spawn node <repo>/packages/cli/dist/bin.js
+┌  specemit generate
+[?25l│
+◆  Where is your OpenAPI spec?
+│  ./openapi.yaml or https://example.com/openapi.json
+└
+[999D[4A[2B[2K[G│  .█[2B[999D[4A[2B[2K[G│  ./█[2B[999D[4A[2B[2K[G│  ./p█[2B[999D[4A[2B[2K[G│  ./pe█[2B[999D[4A[2B[2K[G│  ./pet█[2B[999D[4A[2B[2K[G│  ./pets█[2B[999D[4A[2B[2K[G│  ./petst█[2B[999D[4A[2B[2K[G│  ./petsto█[2B[999D[4A[2B[2K[G│  ./petstor█[2B[999D[4A[2B[2K[G│  ./petstore█[2B[999D[4A[2B[2K[G│  ./petstore-█[2B[999D[4A[2B[2K[G│  ./petstore-v█[2B[999D[4A[2B[2K[G│  ./petstore-v3█[2B[999D[4A[2B[2K[G│  ./petstore-v3.█[2B[999D[4A[2B[2K[G│  ./petstore-v3.j█[2B[999D[4A[2B[2K[G│  ./petstore-v3.js█[2B[999D[4A[2B[2K[G│  ./petstore-v3.jso█[2B[999D[4A[2B[2K[G│  ./petstore-v3.json█[2B[999D[4A[1B[J◇  Where is your OpenAPI spec?
+│  ./petstore-v3.json
+[?25h[?25l│
+◆  What should Specemit generate?
+│  ◼ sdk
+│  ◻ docs
+│  ◻ scalar
+│  ◻ postman
+│  ◻ mcp
+│  ◻ openapi
+│  ↑/↓ to navigate • Space: select • Enter: confirm
+└
+[999D[10A[3B[J│  ◼ docs
+│  ◼ scalar
+│  ◼ postman
+│  ◼ mcp
+│  ◼ openapi
+│  ↑/↓ to navigate • Space: select • Enter: confirm
+└
+[999D[10A[1B[J◇  What should Specemit generate?
+│  sdk, docs, scalar, postman, mcp, openapi
+[?25h[?25l│
+◆  Where should Specemit write the output?
+│  ./specemit█
+└
+[999D[4A[1B[J◇  Where should Specemit write the output?
+│  ./specemit
+[?25h[?25l│
+◇  Validating specification
+[?25h[?25l│
+◆  Package name for the SDK?
+│  swagger-petstore-openapi-3-0-sdk█
+└
+[999D[4A[1B[J◇  Package name for the SDK?
+│  swagger-petstore-openapi-3-0-sdk
+[?25h[?25l│
+◒  Generating sdk, docs, scalar, postman, mcp, openapi[1G[J◐  Generating sdk, docs, scalar, postman, mcp, openapi[1G[J◇  Generating sdk, docs, scalar, postman, mcp, openapi
+[?25h│
+◇  generate ───────────────────────────────────────────────────────────╮
+│                                                                      │
+│  Wrote ./specemit                                                    │
+│    + sdk/README.md                                                   │
+│    + sdk/client.ts                                                   │
+│    + sdk/core/ApiError.ts                                            │
+│    + sdk/core/ApiRequestOptions.ts                                   │
+│    + sdk/core/ApiResult.ts                                           │
+│    + sdk/core/CancelablePromise.ts                                   │
+│    + sdk/core/OpenAPI.ts                                             │
+│    + sdk/core/request.ts                                             │
+│    + sdk/docs/overview.md                                            │
+│    + sdk/docs/pet.md                                                 │
+│    + sdk/docs/pet/add-pet.md                                         │
+│    + sdk/docs/pet/delete-pet.md                                      │
+│    + sdk/docs/pet/find-pets-by-status.md                             │
+│    + sdk/docs/pet/find-pets-by-tags.md                               │
+│    + sdk/docs/pet/get-pet-by-id.md                                   │
+│    + sdk/docs/pet/update-pet-with-form.md                            │
+│    + sdk/docs/pet/update-pet.md                                      │
+│    + sdk/docs/pet/upload-file.md                                     │
+│    + sdk/docs/reference/(api)/meta.json                              │
+│    + sdk/docs/reference/(api)/pet/add-pet.mdx                        │
+│    + sdk/docs/reference/(api)/pet/delete-pet.mdx                     │
+│    + sdk/docs/reference/(api)/pet/find-pets-by-status.mdx            │
+│    + sdk/docs/reference/(api)/pet/find-pets-by-tags.mdx              │
+│    + sdk/docs/reference/(api)/pet/get-pet-by-id.mdx                  │
+│    + sdk/docs/reference/(api)/pet/meta.json                          │
+│    + sdk/docs/reference/(api)/pet/update-pet-with-form.mdx           │
+│    + sdk/docs/reference/(api)/pet/update-pet.mdx                     │
+│    + sdk/docs/reference/(api)/pet/upload-file.mdx                    │
+│    + sdk/docs/reference/(api)/store/delete-order.mdx                 │
+│    + sdk/docs/reference/(api)/store/get-inventory.mdx                │
+│    + sdk/docs/reference/(api)/store/get-order-by-id.mdx              │
+│    + sdk/docs/reference/(api)/store/meta.json                        │
+│    + sdk/docs/reference/(api)/store/place-order.mdx                  │
+│    + sdk/docs/reference/(api)/user/create-user.mdx                   │
+│    + sdk/docs/reference/(api)/user/create-users-with-list-input.mdx  │
+│    + sdk/docs/reference/(api)/user/delete-user.mdx                   │
+│    + sdk/docs/reference/(api)/user/get-user-by-name.mdx              │
+│    + sdk/docs/reference/(api)/user/login-user.mdx                    │
+│    + sdk/docs/reference/(api)/user/logout-user.mdx                   │
+│    + sdk/docs/reference/(api)/user/meta.json                         │
+│    + sdk/docs/reference/(api)/user/update-user.mdx                   │
+│    + sdk/docs/reference/index.mdx                                    │
+│    + sdk/docs/reference/meta.json                                    │
+│    + sdk/docs/reference/sdk-configuration.mdx                        │
+│    + sdk/docs/sdk-configuration.md                                   │
+│    + sdk/docs/store.md                                               │
+│    + sdk/docs/store/delete-order.md                                  │
+│    + sdk/docs/store/get-inventory.md                                 │
+│    + sdk/docs/store/get-order-by-id.md                               │
+│    + sdk/docs/store/place-order.md                                   │
+│    + sdk/docs/user.md                                                │
+│    + sdk/docs/user/create-user.md                                    │
+│    + sdk/docs/user/create-users-with-list-input.md                   │
+│    + sdk/docs/user/delete-user.md                                    │
+│    + sdk/docs/user/get-user-by-name.md                               │
+│    + sdk/docs/user/login-user.md                                     │
+│    + sdk/docs/user/logout-user.md                                    │
+│    + sdk/docs/user/update-user.md                                    │
+│    + sdk/index.ts                                                    │
+│    + sdk/package.json                                                │
+│    + sdk/resources/pet/index.ts                                      │
+│    + sdk/resources/pet/pet.schemas.ts                                │
+│    + sdk/resources/pet/pet.ts                                        │
+│    + sdk/resources/pet/pet.types.ts                                  │
+│    + sdk/resources/resource.ts                                       │
+│    + sdk/resources/store/index.ts                                    │
+│    + sdk/resources/store/store.schemas.ts                            │
+│    + sdk/resources/store/store.ts                                    │
+│    + sdk/resources/store/store.types.ts                              │
+│    + sdk/resources/user/index.ts                                     │
+│    + sdk/resources/user/user.schemas.ts                              │
+│    + sdk/resources/user/user.ts                                      │
+│    + sdk/resources/user/user.types.ts                                │
+│    + sdk/schemas.gen.ts                                              │
+│    + sdk/types/tree.ts                                               │
+│    + docs/blume.config.ts                                            │
+│    + docs/index.mdx                                                  │
+│    + docs/meta.ts                                                    │
+│    + docs/reference/index.mdx                                        │
+│    + docs/reference/meta.ts                                          │
+│    + docs/reference/pet/add-pet.mdx                                  │
+│    + docs/reference/pet/delete-pet.mdx                               │
+│    + docs/reference/pet/find-pets-by-status.mdx                      │
+│    + docs/reference/pet/find-pets-by-tags.mdx                        │
+│    + docs/reference/pet/get-pet-by-id.mdx                            │
+│    + docs/reference/pet/index.mdx                                    │
+│    + docs/reference/pet/meta.ts                                      │
+│    + docs/reference/pet/update-pet-with-form.mdx                     │
+│    + docs/reference/pet/update-pet.mdx                               │
+│    + docs/reference/pet/upload-file.mdx                              │
+│    + docs/reference/store/delete-order.mdx                           │
+│    + docs/reference/store/get-inventory.mdx                          │
+│    + docs/reference/store/get-order-by-id.mdx                        │
+│    + docs/reference/store/index.mdx                                  │
+│    + docs/reference/store/meta.ts                                    │
+│    + docs/reference/store/place-order.mdx                            │
+│    + docs/reference/user/create-user.mdx                             │
+│    + docs/reference/user/create-users-with-list-input.mdx            │
+│    + docs/reference/user/delete-user.mdx                             │
+│    + docs/reference/user/get-user-by-name.mdx                        │
+│    + docs/reference/user/index.mdx                                   │
+│    + docs/reference/user/login-user.mdx                              │
+│    + docs/reference/user/logout-user.mdx                             │
+│    + docs/reference/user/meta.ts                                     │
+│    + docs/reference/user/update-user.mdx                             │
+│    + docs/sdk-setup.mdx                                              │
+│    + scalar/README.md                                                │
+│    + scalar/SCALAR-LICENSE.txt                                       │
+│    + scalar/compatibility-report.json                                │
+│    + scalar/index.html                                               │
+│    + scalar/manifest.json                                            │
+│    + scalar/openapi.json                                             │
+│    + scalar/package.json                                             │
+│    + scalar/scalar.js                                                │
+│    + scalar/server.ts                                                │
+│    + scalar/tsconfig.json                                            │
+│    + scalar/viewer.js                                                │
+│    + postman/swagger-petstore---openapi-3-0.postman_collection.json  │
+│    + mcp/.env.example                                                │
+│    + mcp/README.md                                                   │
+│    + mcp/package.json                                                │
+│    + mcp/src/index.ts                                                │
+│    + mcp/src/mcp/tool-registrar.ts                                   │
+│    + mcp/src/mcp/tool-response.ts                                    │
+│    + mcp/src/sdk/client.ts                                           │
+│    + mcp/src/sdk/core/ApiError.ts                                    │
+│    + mcp/src/sdk/core/ApiRequestOptions.ts                           │
+│    + mcp/src/sdk/core/ApiResult.ts                                   │
+│    + mcp/src/sdk/core/CancelablePromise.ts                           │
+│    + mcp/src/sdk/core/OpenAPI.ts                                     │
+│    + mcp/src/sdk/core/request.ts                                     │
+│    + mcp/src/sdk/index.ts                                            │
+│    + mcp/src/sdk/resources/pet/index.ts                              │
+│    + mcp/src/sdk/resources/pet/pet.schemas.ts                        │
+│    + mcp/src/sdk/resources/pet/pet.tools.ts                          │
+│    + mcp/src/sdk/resources/pet/pet.ts                                │
+│    + mcp/src/sdk/resources/pet/pet.types.ts                          │
+│    + mcp/src/sdk/resources/resource.ts                               │
+│    + mcp/src/sdk/resources/store/index.ts                            │
+│    + mcp/src/sdk/resources/store/store.schemas.ts                    │
+│    + mcp/src/sdk/resources/store/store.tools.ts                      │
+│    + mcp/src/sdk/resources/store/store.ts                            │
+│    + mcp/src/sdk/resources/store/store.types.ts                      │
+│    + mcp/src/sdk/resources/user/index.ts                             │
+│    + mcp/src/sdk/resources/user/user.schemas.ts                      │
+│    + mcp/src/sdk/resources/user/user.tools.ts                        │
+│    + mcp/src/sdk/resources/user/user.ts                              │
+│    + mcp/src/sdk/resources/user/user.types.ts                        │
+│    + mcp/src/server.ts                                               │
+│    + mcp/src/utils/http.ts                                           │
+│    + mcp/src/utils/transport.ts                                      │
+│    + mcp/tsconfig.json                                               │
+│    + openapi/openapi.json                                            │
+│    + openapi/openapi.yaml                                            │
+│  Manifest: specemit/specemit.manifest.json                           │
+│                                                                      │
+├──────────────────────────────────────────────────────────────────────╯
+[?25l│
+◆  Save these answers to specemit.config.ts?
+│  ● Yes / ○ No
+└
+[999D[4A[1B[J◇  Save these answers to specemit.config.ts?
+│  Yes
+[?25h│
+└  Done. Saved specemit.config.ts.
+

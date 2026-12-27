@@ -1,0 +1,29 @@
+spawn bun <repo>/packages/cli/dist/bin.js
+[90m┌[39m  specemit generate
+[?25l[90m│[39m
+[36m◆[39m  Where is your OpenAPI spec?
+[36m│[39m  [7m.[27m[2m/openapi.yaml or https://example.com/openapi.json[22m
+[36m└[39m
+[999D[4A[2B[2K[G[36m│[39m  .█[2B[999D[4A[2B[2K[G[36m│[39m  ./█[2B[999D[4A[2B[2K[G[36m│[39m  ./p█[2B[999D[4A[2B[2K[G[36m│[39m  ./pe█[2B[999D[4A[2B[2K[G[36m│[39m  ./pet█[2B[999D[4A[2B[2K[G[36m│[39m  ./pets█[2B[999D[4A[2B[2K[G[36m│[39m  ./petst█[2B[999D[4A[2B[2K[G[36m│[39m  ./petsto█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstor█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstore█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstore-█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstore-v█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstore-v3█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstore-v3.█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstore-v3.j█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstore-v3.js█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstore-v3.jso█[2B[999D[4A[2B[2K[G[36m│[39m  ./petstore-v3.json█[2B[999D[4A[1B[J[32m◇[39m  Where is your OpenAPI spec?
+[90m│[39m  [2m./petstore-v3.json[22m
+[?25h[?25l[90m│[39m
+[36m◆[39m  What should Specemit generate?
+[36m│[39m  [32m◼[39m sdk
+[36m│[39m  [2m◻[22m [2mdocs[22m
+[36m│[39m  [2m◻[22m [2mscalar[22m
+[36m│[39m  [2m◻[22m [2mpostman[22m
+[36m│[39m  [2m◻[22m [2mmcp[22m
+[36m│[39m  [2m◻[22m [2mopenapi[22m
+[36m│[39m  [2m↑/↓[22m to navigate • [2mSpace:[22m select • [2mEnter:[22m confirm
+[36m└[39m
+[999D[10A[1B[J[32m◇[39m  What should Specemit generate?
+[90m│[39m  [2msdk[22m
+[?25h[?25l[90m│[39m
+[36m◆[39m  Where should Specemit write the output?
+[36m│[39m  ./specemit█
+[36m└[39m
+[999D[4A[1B[J[31m■[39m  Where should Specemit write the output?
+[90m│[39m  [9m[2m./specemit[22m[29m
+[90m│[39m
+[?25h[90m└[39m  [31mCancelled.[39m
+

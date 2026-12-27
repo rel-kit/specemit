@@ -1,0 +1,7 @@
+const getUrl = (config: OpenAPIConfig, options: ApiRequestOptions): string => {
+	const path = options.url.replace('{api-version}', config.VERSION);
+
+	const url = /^https?:\/\//u.test(path) ? path : config.BASE + path;
+	const query = { ...config.QUERY, ...options.query };
+	return Object.keys(query).length ? url + getQueryString(query) : url;
+};

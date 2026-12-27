@@ -1,0 +1,25 @@
+{
+  "change": "landing-only-site-on-cloudflare",
+  "phases": {
+    "1": {
+      "model": "opus",
+      "state": "done",
+      "session": "p1-landing-export"
+    },
+    "2": {
+      "model": "opus",
+      "state": "done",
+      "session": "p2-remove-hosted"
+    },
+    "3": {
+      "model": "sonnet",
+      "state": "done",
+      "session": "p3-generator-worker"
+    },
+    "4": {
+      "model": "opus",
+      "state": "done",
+      "session": "lead"
+    }
+  }
+}

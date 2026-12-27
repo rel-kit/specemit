@@ -1,0 +1,106 @@
+axe-core via agent-browser a11y, tags wcag2a,wcag2aa,wcag21aa,wcag22aa, all cloud flags off; dark = .dark class with transitions disabled so colours settle. Re-run after the dark --primary-foreground change.
+[agent-browser] launched browser
+== 1440 light
+axe-core: 4.12.1  violations: 0  incomplete: 1  passes: 31
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (39 nodes)
+  - .sm\:text-sm
+  - h1
+  - .mt-6
+  - .text-nowrap
+  - .h-8.min-w-14.rounded-\[3px\]:nth-child(1)
+  - .h-8.min-w-14.rounded-\[3px\]:nth-child(2)
+  - .sm\:inline
+  - .py-3.px-4.border-b > .min-w-0[data-command="start"]
+  - .py-3.px-4.border-b > .h-9.px-2\.5[aria-label="Copy npx specemit"] > .grid[aria-hidden="true"] > .col-start-1.row-start-1:nth-child(1)
+  - .pl-6.relative:nth-child(1)
+== 1440 dark
+axe-core: 4.12.1  violations: 0  incomplete: 1  passes: 31
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (39 nodes)
+  - .sm\:text-sm
+  - h1
+  - .mt-6
+  - .text-nowrap
+  - .h-8.min-w-14.rounded-\[3px\]:nth-child(1)
+  - .h-8.min-w-14.rounded-\[3px\]:nth-child(2)
+  - .sm\:inline
+  - .py-3.px-4.border-b > .min-w-0[data-command="start"]
+  - .py-3.px-4.border-b > .h-9.px-2\.5[aria-label="Copy npx specemit"] > .grid[aria-hidden="true"] > .col-start-1.row-start-1:nth-child(1)
+  - .pl-6.relative:nth-child(1)
+== 768 light
+axe-core: 4.12.1  violations: 0  incomplete: 2  passes: 31
+[critical] aria-valid-attr-value: ARIA attributes must conform to valid values (1 node)
+  - .leading-none
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (24 nodes)
+  - h1
+  - .mt-6
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+  - #landing-outputs-title
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .leading-7.text-base
+  - .leading-7.text-base > code:nth-child(1)
+  - .leading-7.text-base > code:nth-child(2)
+  - #workflow > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+== 768 dark
+axe-core: 4.12.1  violations: 0  incomplete: 2  passes: 31
+[critical] aria-valid-attr-value: ARIA attributes must conform to valid values (1 node)
+  - .leading-none
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (24 nodes)
+  - h1
+  - .mt-6
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+  - #landing-outputs-title
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .leading-7.text-base
+  - .leading-7.text-base > code:nth-child(1)
+  - .leading-7.text-base > code:nth-child(2)
+  - #workflow > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+== 390 light
+axe-core: 4.12.1  violations: 0  incomplete: 2  passes: 29
+[critical] aria-valid-attr-value: ARIA attributes must conform to valid values (1 node)
+  - .leading-none
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (24 nodes)
+  - h1
+  - .mt-6
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+  - #landing-outputs-title
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .leading-7.text-base
+  - .leading-7.text-base > code:nth-child(1)
+  - .leading-7.text-base > code:nth-child(2)
+  - #workflow > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+== 390 dark
+axe-core: 4.12.1  violations: 0  incomplete: 2  passes: 29
+[critical] aria-valid-attr-value: ARIA attributes must conform to valid values (1 node)
+  - .leading-none
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (24 nodes)
+  - h1
+  - .mt-6
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+  - #landing-outputs-title
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .leading-7.text-base
+  - .leading-7.text-base > code:nth-child(1)
+  - .leading-7.text-base > code:nth-child(2)
+  - #workflow > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+== 320 light
+axe-core: 4.12.1  violations: 0  incomplete: 2  passes: 29
+[critical] aria-valid-attr-value: ARIA attributes must conform to valid values (1 node)
+  - .leading-none
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (24 nodes)
+  - h1
+  - .mt-6
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+  - #landing-outputs-title
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .leading-7.text-base
+  - .leading-7.text-base > code:nth-child(1)
+  - .leading-7.text-base > code:nth-child(2)
+  - #workflow > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+== 320 dark
+axe-core: 4.12.1  violations: 0  incomplete: 2  passes: 29
+[critical] aria-valid-attr-value: ARIA attributes must conform to valid values (1 node)
+  - .leading-none
+[serious] color-contrast: Elements must meet minimum color contrast ratio thresholds (24 nodes)
+  - h1
+  - .mt-6
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2
+  - #landing-outputs-title
+  - #outputs > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .leading-7.text-base
+  - .leading-7.text-base > code:nth-child(1)
+  - .leading-7.text-base > code:nth-child(2)
+  - #workflow > .md\:grid-cols-\[minmax\(0\,0\.55fr\)_minmax\(280px\,0\.45fr\)\].md\:items-end.gap-4 > .max-w-3xl.gap-3.grid > .gap-2

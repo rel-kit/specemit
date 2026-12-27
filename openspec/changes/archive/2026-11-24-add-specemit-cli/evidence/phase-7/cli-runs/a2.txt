@@ -1,0 +1,89 @@
+## generate
+exit 0
+Wrote ./specemit
+  + sdk/README.md
+  + sdk/client.ts
+  + sdk/core/ApiError.ts
+  + sdk/core/ApiRequestOptions.ts
+  + sdk/core/ApiResult.ts
+  + sdk/core/CancelablePromise.ts
+  + sdk/core/OpenAPI.ts
+  + sdk/core/request.ts
+  + sdk/docs/overview.md
+  + sdk/docs/projects.md
+  + sdk/docs/projects/get-project.md
+...
+  + mcp/src/sdk/resources/projects/reports.ts
+  + mcp/src/sdk/resources/projects/reports.types.ts
+  + mcp/src/sdk/resources/resource.ts
+  + mcp/src/server.ts
+  + mcp/src/utils/http.ts
+  + mcp/src/utils/transport.ts
+  + mcp/tsconfig.json
+Manifest: specemit/specemit.manifest.json
+STDERR
+specemit generate
+Validating specification…
+Generating sdk, docs, scalar, postman, mcp…
+Done.
+
+ docs
+ mcp
+ postman
+ scalar
+ sdk
+ specemit.manifest.json
+      90
+{
+  "manifestVersion": 1,
+  "cli": {
+    "name": "specemit",
+    "version": "0.1.0"
+  },
+  "source": {
+    "kind": "file",
+    "path": "../openapi.yaml",
+    "rawSha256": "7d86cef56c5301bc266d281c3a41c19a964a91db0eae6db8d0741468bd806e09",
+    "canonicalSha256": "205363cc9873f9ba069a3b37efec75377d08d2548170e5c0eed6ce98b8484571"
+  },
+  "api": {
+    "title": "Atlas Upload Demo API",
+    "version": "2026.05"
+  },
+  "targets": {
+    "docs": {
+      "options": {
+        "basePath": null,
+        "blumeConfig": true,
+        "title": null
+      },
+      "files": [
+        {
+          "path": "blume.config.ts",
+          "sha256": "4e85853ab9b05bb1e1c8c9d2c754a0378d355873bb023e58aa67c9eec098e42f"
+        },
+        {
+          "path": "index.mdx",
+          "sha256": "f37d4ed96ddabaaa50c24e3b561b84fdb84b4d82ed236ad4985a0199ff1ab13b"
+        },
+        {
+          "path": "meta.ts",
+          "sha256": "abe79c56ba4b164e469f80cec445cf5729c7124c8edfcf8e5fb66b003c2780b9"
+        },
+        {
+          "path": "reference/index.mdx",
+          "sha256": "dc7d7e9b7ed26fb87fe7d36905aea7b13f47e62dda6e7edb592d60e14765ad37"
+        },
+## second run
+specemit generate
+Validating specification…
+Generating sdk, docs, scalar, postman, mcp…
+Unchanged: ./specemit
+  = sdk: 36 unchanged
+  = docs: 13 unchanged
+  = scalar: 11 unchanged
+  = postman: 1 unchanged
+  = mcp: 28 unchanged
+Manifest: specemit/specemit.manifest.json
+Done.
+exit 0

@@ -1,0 +1,55 @@
+## remove an operation from the spec (createProjectReport path)
+specemit generate
+Validating specification…
+Generating sdk…
+Would write ./specemit
+  ~ sdk/docs/overview.md
+  ~ sdk/docs/reference/(api)/meta.json
+  ~ sdk/docs/reference/index.mdx
+  ~ sdk/index.ts
+  ~ sdk/resources/projects/index.ts
+  ~ sdk/resources/projects/projects.ts
+  ~ sdk/types/tree.ts
+  - sdk/docs/reference/(api)/reports/create-project-report.mdx
+  - sdk/docs/reference/(api)/reports/meta.json
+  - sdk/docs/reports.md
+  - sdk/docs/reports/create-project-report.md
+  - sdk/resources/projects/reports.schemas.ts
+  - sdk/resources/projects/reports.ts
+  - sdk/resources/projects/reports.types.ts
+  = sdk: 22 unchanged
+Dry run: nothing was written.
+Dry run complete.
+exit 0
+## real run
+specemit generate
+Validating specification…
+Generating sdk…
+Wrote ./specemit
+  ~ sdk/docs/overview.md
+  ~ sdk/docs/reference/(api)/meta.json
+  ~ sdk/docs/reference/index.mdx
+  ~ sdk/index.ts
+  ~ sdk/resources/projects/index.ts
+  ~ sdk/resources/projects/projects.ts
+  ~ sdk/types/tree.ts
+  - sdk/docs/reference/(api)/reports/create-project-report.mdx
+  - sdk/docs/reference/(api)/reports/meta.json
+  - sdk/docs/reports.md
+  - sdk/docs/reports/create-project-report.md
+  - sdk/resources/projects/reports.schemas.ts
+  - sdk/resources/projects/reports.ts
+  - sdk/resources/projects/reports.types.ts
+  = sdk: 22 unchanged
+Manifest: specemit/specemit.manifest.json
+Done.
+exit 0
+  }
+}
+ docs
+ mcp
+ postman
+ scalar
+ sdk
+ specemit.manifest.json
+[ 'docs', 'mcp', 'postman', 'scalar', 'sdk' ] 29

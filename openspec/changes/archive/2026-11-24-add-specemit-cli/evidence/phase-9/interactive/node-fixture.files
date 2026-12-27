@@ -1,0 +1,43 @@
+scenario: node fixture
+EXIT 0
+files written (relative to the temporary project):
+specemit.config.ts
+specemit/docs/blume.config.ts
+specemit/docs/index.mdx
+specemit/docs/meta.ts
+... total files (excluding the copied fixture): 156
+--- manifest source
+  "source": {
+    "kind": "file",
+    "path": "../petstore-v3.json",
+    "rawSha256": "6908acb39e11e7ccd5f314a15c964e15b3a4eb43798096b68c3714cbbab75212",
+    "canonicalSha256": "7ec4a30e6e986faddac7e683640403613be2809a1c384f9151d7975a1d89b99d"
+  },
+--- specemit.config.ts
+import { defineConfig } from 'specemit'
+
+export default defineConfig({
+  "input": "./petstore-v3.json",
+  "out": "./specemit",
+  "targets": [
+    "sdk",
+    "docs",
+    "scalar",
+    "postman",
+    "mcp",
+    "openapi"
+  ],
+  "sdk": {
+    "packageName": "swagger-petstore-openapi-3-0-sdk"
+  }
+})
+--- re-run from the saved config, no terminal: node <cli> generate --yes
+  = sdk: 75 unchanged
+  = docs: 31 unchanged
+  = scalar: 11 unchanged
+  = postman: 1 unchanged
+  = mcp: 34 unchanged
+  = openapi: 2 unchanged
+Manifest: specemit/specemit.manifest.json
+Done.
+exit code: 0

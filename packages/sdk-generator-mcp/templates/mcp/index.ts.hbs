@@ -1,0 +1,101 @@
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
+import { serve } from '@hono/node-server'
+import { createMcpHonoApp } from '@modelcontextprotocol/hono'
+import { createMcpHandler } from '@modelcontextprotocol/server'
+import { serveStdio } from '@modelcontextprotocol/server/stdio'
+import { Hono } from 'hono'
+import type { Config } from './sdk/index.js'
+import { createServer } from './server.js'
+import {
+  hasValidBearerToken,
+  httpConfigFromEnvironment,
+  readLimitedRequest,
+} from './utils/http.js'
+import { shouldUseHttpTransport } from './utils/transport.js'
+
+export function createHttpApp(config?: Config) {
+  const { host, port, token, allowedHosts, allowedOrigins } =
+    httpConfigFromEnvironment()
+  const handler = createMcpHandler(() => createServer(config))
+  const app = new Hono()
+
+  app.get('/health', (context) => context.json({ status: 'ok' }))
+  const mcp = createMcpHonoApp({ host, allowedHosts, allowedOrigins })
+
+  mcp.all('/mcp', async (context) => {
+    if (!hasValidBearerToken(context.req.header('authorization'), token)) {
+      return context.json(
+        {
+          error: {
+            code: 'AUTHENTICATION_REQUIRED',
+            message: 'Authentication required.',
+          },
+        },
+        401,
+      )
+    }
+
+    // Limit the body before handing it to the MCP JSON parser.
+    const request = await readLimitedRequest(context.req.raw)
+
+    if (!request) {
+      return context.json(
+        {
+          error: {
+            code: 'REQUEST_TOO_LARGE',
+            message: 'Request exceeds 10 MiB.',
+          },
+        },
+        413,
+      )
+    }
+
+    return handler.fetch(request, {
+      parsedBody: await request
+        .clone()
+        .json()
+        .catch(() => undefined),
+    })
+  })
+
+  app.route('/', mcp)
+
+  return { app, close: () => handler.close(), host, port }
+}
+
+const isEntrypoint =
+  (import.meta as ImportMeta & { main?: boolean }).main === true ||
+  (process.argv[1] !== undefined &&
+    path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+
+/**
+ * MCP clients use stdio locally. Passing --http starts Hono for remote clients,
+ * containers, and MCP Inspector's HTTP transport.
+ */
+if (isEntrypoint && !shouldUseHttpTransport()) {
+  const handle = serveStdio(() => createServer())
+  const shutdown = () => void handle.close()
+  process.once('SIGINT', shutdown)
+  process.once('SIGTERM', shutdown)
+} else if (isEntrypoint) {
+  const { app, close, host, port } = createHttpApp()
+  const http = serve({ fetch: app.fetch, hostname: host, port })
+  console.log(`MCP server listening on http://${host}:${port}/mcp`)
+  let closing = false
+  const shutdown = async () => {
+    if (closing) {
+      return
+    }
+
+    closing = true
+    http.close()
+    await close()
+
+    if ('closeAllConnections' in http) {
+      http.closeAllConnections()
+    }
+  }
+  process.once('SIGINT', () => void shutdown())
+  process.once('SIGTERM', () => void shutdown())
+}

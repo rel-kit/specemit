@@ -1,0 +1,244 @@
+---
+title: Output, manifest and versioning
+description: Understand the output folder and manifest, how re-runs treat existing files, whether to commit the output, and how to run Specemit in CI without prompts.
+---
+
+By the end of this page you will know what Specemit writes and what it will never overwrite, whether to commit the output, and you will have a CI job that regenerates it without a terminal and fails when the committed output is out of date.
+
+## One folder you own
+
+Specemit writes every target into one output folder, `./specemit` by default. Choose another with `-o` (long form `--out`) or `out` in [your config file](/project/configuration). Each target has its own subfolder:
+
+```txt
+specemit/
+├── specemit.manifest.json
+├── sdk/        from `specemit sdk`
+├── docs/       from `specemit docs`
+├── scalar/     from `specemit scalar`
+├── postman/    from `specemit postman`
+├── mcp/        from `specemit mcp`
+└── openapi/    from `specemit convert`
+```
+
+Generated files go only inside the output folder, and nothing is uploaded: Specemit has no accounts and no hosted service. The only network access is fetching a specification URL you pass, and installing Blume when you pass `--install`.
+
+(`specemit schema` and `specemit postman sync` write files you name, not an output folder, and no manifest.)
+
+## The manifest
+
+`specemit.manifest.json` records what the last run wrote:
+
+```json
+{
+  "manifestVersion": 1,
+  "cli": { "name": "specemit", "version": "0.1.0" },
+  "source": {
+    "kind": "file",
+    "path": "../openapi.yaml",
+    "rawSha256": "7d86cef5…",
+    "canonicalSha256": "205363cc…"
+  },
+  "api": { "title": "Atlas Upload Demo API", "version": "2026.05" },
+  "targets": {
+    "docs": {
+      "options": { "basePath": null, "blumeConfig": true, "title": null },
+      "files": [
+        { "path": "blume.config.ts", "sha256": "4e85853a…" },
+        { "path": "index.mdx", "sha256": "f37d4ed9…" }
+      ]
+    }
+  }
+}
+```
+
+A SHA-256 hash is a fingerprint of a file's bytes. The manifest has:
+
+- the Specemit version that wrote the output;
+- the source: its kind, its path (a file in your project is stored relative to the output folder; a file elsewhere by name only; a URL without its query string), and the hashes of the file as read (`rawSha256`) and of the normalized document (`canonicalSha256`);
+- the API title and version;
+- for each target, the options it ran with and every file with its hash.
+
+It has no timestamps, no absolute paths, and never a header value or any other secret. Running the same command on the same specification with the same Specemit version produces byte-identical files and manifest, on Node and on Bun. Running a different target later keeps the other targets' entries: `specemit postman` in a folder that already has `sdk` leaves `sdk` listed.
+
+## What a re-run does
+
+Specemit compares what it would write with what the manifest recorded, then reports each file:
+
+| Mark | Meaning                                           |
+| ---- | ------------------------------------------------- |
+| `+`  | Created                                           |
+| `~`  | Changed                                           |
+| `-`  | Deleted, because the target no longer produces it |
+| `=`  | Unchanged (shown as a count per target)           |
+
+Run with the same inputs, it changes nothing:
+
+```txt
+Unchanged: ./specemit
+  = sdk: 36 unchanged
+  = docs: 13 unchanged
+  = scalar: 11 unchanged
+  = postman: 1 unchanged
+  = mcp: 28 unchanged
+Manifest: specemit/specemit.manifest.json
+Done.
+```
+
+Remove an operation from the specification and run `generate -t sdk` again. Files that no longer apply are deleted, and the manifest forgets them:
+
+```txt
+Wrote ./specemit
+  ~ sdk/index.ts
+  ~ sdk/resources/projects/projects.ts
+  - sdk/resources/projects/reports.ts
+  - sdk/docs/reports.md
+  = sdk: 22 unchanged
+```
+
+A re-run also restores generated files you changed or deleted. Specemit checks the files the manifest lists against what it would write now, so a file you edited by hand, or removed, is listed with `~` and rewritten. This shows in `--dry-run` too:
+
+```txt
+Wrote ./specemit
+  ~ sdk/README.md
+  ~ sdk/index.ts
+  = sdk: 34 unchanged
+  = docs: 13 unchanged
+  = openapi: 2 unchanged
+```
+
+Here `sdk/index.ts` had a line added and `sdk/README.md` was deleted. Do not edit generated files: change the specification or the options and regenerate.
+
+### The ownership guard
+
+Specemit only ever deletes or replaces files that the manifest lists. If a target folder it is about to write contains a file the manifest does not list, it stops before writing anything and exits with code 2:
+
+```txt
+error: Refusing to overwrite files Specemit did not create: sdk/NOTES.md. Move them or pass --force.
+```
+
+The same happens on a first run into a folder that already has files in a target folder. Files outside the folders of the targets you are writing, such as `specemit/NOTES.txt` or another target's folder, are never checked.
+
+Move the file, or pass `--force`:
+
+```bash
+npx specemit generate --force
+```
+
+`--force` lets the run go ahead and writes everything Specemit generates. Files Specemit did not create are left as they are and are not adopted: your file stays where it is, is not added to the manifest, and the next run without `--force` refuses again. Keep your own files outside the generated target folders.
+
+### See the plan first: `--dry-run`
+
+`--dry-run` prints the files each target would create, change and delete, and writes nothing: no files, no manifest.
+
+```bash
+npx specemit generate --dry-run
+```
+
+```txt
+Dry run complete.
+Would write ./specemit
+  + sdk/README.md
+  + sdk/client.ts
+  …
+```
+
+## Commit it or ignore it
+
+You own the output. Pick one:
+
+- **Commit it.** The generated SDK, docs and collection become part of your repository, and a pull request shows exactly what a specification change does to them. Because output is deterministic, a repeat run shows no change in `git status`.
+- **Ignore it.** Add the output folder to `.gitignore` and generate it when you build or publish. This keeps the repository small but means every build must run Specemit.
+
+Either way, commit `specemit.config.ts`, and ignore the preview folder:
+
+```txt
+.specemit/
+```
+
+If you commit the output, commit `specemit.manifest.json` with it. It is what lets the next run know which files are Specemit's.
+
+## Run it without a terminal
+
+Specemit asks questions only when stdin and stdout are terminals, `CI` is not set, and neither `--yes` nor `--json` is passed. Otherwise it never prompts. A required answer that is still missing fails with exit code 2 and names the option that supplies it:
+
+```txt
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+```
+
+- `--yes` (short `-y`) forces this mode in a terminal: never prompt, fail on a missing answer.
+- `--json` prints exactly one JSON document on stdout, and progress and logs on stderr. It never prompts either.
+
+```bash
+npx specemit generate --yes --json
+```
+
+```json
+{
+  "ok": true,
+  "command": "generate",
+  "result": {
+    "outDir": "./specemit",
+    "manifest": "specemit/specemit.manifest.json",
+    "dryRun": false,
+    "written": false,
+    "targets": [
+      {
+        "target": "sdk",
+        "created": [],
+        "changed": [],
+        "deleted": [],
+        "unchanged": 36,
+        "summary": { "client": "fetch", "files": 36 }
+      }
+    ],
+    "diagnostics": []
+  }
+}
+```
+
+(Shown for a run that changed nothing, with one of three targets.) On failure the same document has `"ok": false` and an `error` with `tag`, `phase`, `message`, `exitCode` and `diagnostics`.
+
+### Exit codes
+
+| Code  | Meaning                                                                                                                               |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`   | Success, or help or version printed                                                                                                   |
+| `1`   | A target failed after the specification was accepted, or writing failed                                                               |
+| `2`   | Usage or configuration error: unknown command or option, invalid value, missing answer, invalid config, files Specemit did not create |
+| `3`   | The specification is unreachable or invalid, or a file you named with `--collection` or `<schema>` cannot be read                     |
+| `130` | A prompt was cancelled, or the run was interrupted                                                                                    |
+
+### A CI recipe
+
+This job installs Specemit, regenerates the output from `specemit.config.ts`, and fails if the result differs from what is committed. It needs `specemit.config.ts` with `input` and `targets`, and the committed `specemit/` folder.
+
+```yaml
+name: specemit
+on: [pull_request]
+
+jobs:
+  generated-output:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx specemit generate --yes
+      - run: git diff --exit-code -- specemit
+```
+
+The two `run` steps are plain shell commands, so they work in any CI system:
+
+```bash
+CI=true npx specemit generate --yes < /dev/null
+git diff --exit-code -- specemit
+```
+
+`generate --yes` exits 0 without prompting, even with stdin closed. `git diff --exit-code` then exits 0 when nothing changed, and 1 when the committed output no longer matches the specification. For a private specification URL, pass the secret from a CI secret with `--header "Authorization: Bearer $API_TOKEN"` (see [Inputs](/get-started/inputs)); it is never written to the output.
+
+To use the result in a script instead, read the `--json` document and check its `ok` field and exit code.
+
+## Next
+
+If a command fails, look up its message: [Troubleshooting](/project/troubleshooting).

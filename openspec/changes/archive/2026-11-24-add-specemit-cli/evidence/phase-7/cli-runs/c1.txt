@@ -1,0 +1,48 @@
+
+$ specemit inspect ./openapi.yaml
+specemit inspect
+Validating specification…
+Pets API 1.0.0
+Source: ./openapi.yaml (openapi-json 3.0.3)
+Operations: 1
+Schemas: 0
+Webhooks: 0
+Diagnostics: 0
+Specification is valid.
+exit 0
+
+$ specemit inspect ./openapi.yaml --no-bundle
+specemit inspect
+Validating specification…
+error: ./openapi.yaml is not a usable specification (OPENAPI_EXTERNAL_REF_BLOCKED): 1 external $ref not resolved: --no-bundle was passed.
+  - [error] OPENAPI_EXTERNAL_REF_BLOCKED at /paths/~1pets~1{id}/get/responses/200/content/application~1json/schema/$ref: External reference "./schemas.yaml#/Pet" is not resolved: --no-bundle was passed.
+exit 3
+
+$ specemit inspect ./openapi.yaml --no-bundle --json
+specemit inspect
+Validating specification…
+{
+  "ok": false,
+  "error": {
+    "tag": "Cli.SpecInvalid",
+    "phase": "input",
+    "exitCode": 3,
+    "message": "./openapi.yaml is not a usable specification (OPENAPI_EXTERNAL_REF_BLOCKED): 1 external $ref not resolved: --no-bundle was passed.",
+    "diagnostics": [
+      {
+        "code": "OPENAPI_EXTERNAL_REF_BLOCKED",
+        "severity": "error",
+        "message": "External reference \"./schemas.yaml#/Pet\" is not resolved: --no-bundle was passed.",
+        "pointer": "/paths/~1pets~1{id}/get/responses/200/content/application~1json/schema/$ref"
+      }
+    ]
+  }
+}
+exit 3
+
+$ specemit inspect -
+specemit inspect
+Validating specification…
+error: stdin is not a usable specification (OPENAPI_EXTERNAL_REF_BLOCKED): 1 external $ref not resolved: stdin has no base location; pass a file path or URL.
+  - [error] OPENAPI_EXTERNAL_REF_BLOCKED at /paths/~1pets~1{id}/get/responses/200/content/application~1json/schema/$ref: External reference "./schemas.yaml#/Pet" is not resolved: stdin has no base location; pass a file path or URL.
+exit 3

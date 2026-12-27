@@ -1,0 +1,110 @@
+## CI recipe step 1 (no terminal, stdin closed)
+specemit generate
+Validating specification…
+Generating sdk, docs, postman…
+Wrote ./specemit
+  + sdk/README.md
+  + sdk/client.ts
+  + sdk/core/ApiError.ts
+  + sdk/core/ApiRequestOptions.ts
+  + sdk/core/ApiResult.ts
+  + sdk/core/CancelablePromise.ts
+  + sdk/core/OpenAPI.ts
+  + sdk/core/request.ts
+  + sdk/docs/overview.md
+  + sdk/docs/projects.md
+  + sdk/docs/projects/get-project.md
+  + sdk/docs/projects/list-projects.md
+  + sdk/docs/reference/(api)/meta.json
+  + sdk/docs/reference/(api)/projects/get-project.mdx
+  + sdk/docs/reference/(api)/projects/list-projects.mdx
+  + sdk/docs/reference/(api)/projects/meta.json
+  + sdk/docs/reference/(api)/reports/create-project-report.mdx
+  + sdk/docs/reference/(api)/reports/meta.json
+  + sdk/docs/reference/index.mdx
+  + sdk/docs/reference/meta.json
+  + sdk/docs/reference/sdk-configuration.mdx
+  + sdk/docs/reports.md
+  + sdk/docs/reports/create-project-report.md
+  + sdk/docs/sdk-configuration.md
+  + sdk/index.ts
+  + sdk/package.json
+  + sdk/resources/projects/index.ts
+  + sdk/resources/projects/projects.schemas.ts
+  + sdk/resources/projects/projects.ts
+  + sdk/resources/projects/projects.types.ts
+  + sdk/resources/projects/reports.schemas.ts
+  + sdk/resources/projects/reports.ts
+  + sdk/resources/projects/reports.types.ts
+  + sdk/resources/resource.ts
+  + sdk/schemas.gen.ts
+  + sdk/types/tree.ts
+  + docs/blume.config.ts
+  + docs/index.mdx
+  + docs/meta.ts
+  + docs/reference/index.mdx
+  + docs/reference/meta.ts
+  + docs/reference/projects/get-project.mdx
+  + docs/reference/projects/index.mdx
+  + docs/reference/projects/list-projects.mdx
+  + docs/reference/projects/meta.ts
+  + docs/reference/reports/create-project-report.mdx
+  + docs/reference/reports/index.mdx
+  + docs/reference/reports/meta.ts
+  + docs/sdk-setup.mdx
+  + postman/atlas-upload-demo-api.postman_collection.json
+Manifest: specemit/specemit.manifest.json
+Done.
+exit 0
+## step 2: repeat then verify no drift
+generate exit 0
+git diff exit 0
+## drift: spec changes
+generate exit 0
+ specemit/sdk/docs/reference/index.mdx              |  2 +-
+ specemit/specemit.manifest.json                    | 14 ++++++-------
+ 5 files changed, 22 insertions(+), 22 deletions(-)
+git diff exit 
+## json
+{"ok":true,"command":"generate","keys":["outDir","manifest","dryRun","written","targets","diagnostics"]}
+{
+ "outDir": "./specemit",
+ "manifest": "specemit/specemit.manifest.json",
+ "dryRun": false,
+ "written": false,
+ "targets": [
+  {
+   "target": "sdk",
+   "created": [],
+   "changed": [],
+   "deleted": [],
+   "unchanged": 36,
+   "summary": {
+    "client": "fetch",
+    "files": 36
+   }
+  },
+  {
+   "target": "docs",
+   "created": [],
+   "changed": [],
+   "deleted": [],
+   "unchanged": 13,
+   "summary": {
+    "pages": 8,
+    "blumeConfig": true
+   }
+  },
+  {
+   "target": "postman",
+   "created": [],
+   "changed": [],
+   "deleted": [],
+   "unchanged": 1,
+   "summary": {
+    "file": "postman/atlas-upload-demo-api.postman_collection.json"
+   }
+  }
+ ],
+ "diagnostics": []
+}

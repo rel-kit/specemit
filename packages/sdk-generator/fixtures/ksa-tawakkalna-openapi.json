@@ -1,0 +1,894 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "Tawakklana Messaging Services",
+        "version": "v1"
+    },
+    "servers": [
+        {
+            "url": "https://external.sandbox.api.tawakkalna.sa/messaging/v1",
+            "description": "Gov QA Environment"
+        },
+        {
+            "url": "https://external.api.tawakkalna.nic.gov.sa/messaging/v1",
+            "description": "Gov Prod Environment"
+        },
+        {
+            "url": "https://sandbox.api.tawakkalna.sa/messaging/v1",
+            "description": "Non Gov QA Environment"
+        },
+        {
+            "url": "https://api.tawakkalna.nic.gov.sa/messaging/v1",
+            "description": "Non Gov Prod Environment"
+        }
+    ],
+    "paths": {
+        "/messages": {
+            "post": {
+                "tags": [
+                    "Messaging"
+                ],
+                "summary": "Send Message",
+                "description": "Sends private messages to Tawakkalna users and tracks delivery status.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "x-correlation-id",
+                        "description": "Optional for log tracking per each message, if not provided, the service will use the built-in traceId.",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The request payload",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MessageRequest"
+                            },
+                            "example": {
+                                "idempotencyId": 10006,
+                                "nationalId": 2018603478,
+                                "mobileNumber": "0500552340",
+                                "content": "نص عربي and also english"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "202": {
+                        "description": "Accepted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SuccessResponse"
+                                },
+                                "example": {
+                                    "status": 2
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponse"
+                                },
+                                "examples": {
+                                    "errorCase1": {
+                                        "summary": "Example 1",
+                                        "value": {
+                                            "error": {
+                                                "message": [
+                                                    {
+                                                        "description": "Content is required",
+                                                        "code": "400.000.001"
+                                                    }
+                                                ],
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-29T09:45:18.706",
+                                                "traceId": "dd533ad9-f8a3-285-8431-de80f81a9787"
+                                            }
+                                        }
+                                    },
+                                    "errorCase2": {
+                                        "summary": "Example 2",
+                                        "value": {
+                                            "error": {
+                                                "message": [
+                                                    {
+                                                        "description": "Mobile number must start with '05' and be exactly 10 digits",
+                                                        "code": "400.000.002"
+                                                    }
+                                                ],
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-28T11:25:39.880",
+                                                "traceId": "299be713-68ec-0e9-ac70-7b0075d2e8b1"
+                                            }
+                                        }
+                                    },
+                                    "errorCase3": {
+                                        "summary": "Example 3",
+                                        "value": {
+                                            "error": {
+                                                "message": [
+                                                    {
+                                                        "description": "Idempotency Id must be between 9,223 and 999,999,999,999,999",
+                                                        "code": "400.000.003"
+                                                    }
+                                                ],
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-29T09:45:18.706",
+                                                "traceId": "dd533ad9-f8a3-285-8431-de80f81a9787"
+                                            }
+                                        }
+                                    },
+                                    "errorCase4": {
+                                        "summary": "Example 4",
+                                        "value": {
+                                            "error": {
+                                                "message": [
+                                                    {
+                                                        "description": "Partner Id must be between 1 and 9,222",
+                                                        "code": "400.000.004"
+                                                    }
+                                                ],
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-29T09:45:18.706",
+                                                "traceId": "dd533ad9-f8a3-285-8431-de80f81a9787"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Access Denied",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Invalid Credentials",
+                                        "code": "401.101.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "examples": {
+                                    "notFoundExample1": {
+                                        "summary": "Example 1",
+                                        "value": {
+                                            "error": {
+                                                "message": "Message Request with Id: 215010006, Idempotency Id: 10006, Partner Id: 2150 and National Id: 20186034786 will not be delivered due to user not exists",
+                                                "code": "404.000.001",
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-28T13:47:32.106",
+                                                "traceId": "4bc354bd-0cb5-8ab-bb08-93b4dffa4ca9"
+                                            }
+                                        }
+                                    },
+                                    "notFoundExample2": {
+                                        "summary": "Example 2",
+                                        "value": {
+                                            "error": {
+                                                "message": "Not found",
+                                                "code": "404.100.000",
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-28T13:47:32.106",
+                                                "traceId": "4bc354bd-0cb5-8ab-bb08-93b4dffa4ca9"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too Many Requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Limit Has been reached",
+                                        "code": "429.105.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Internal Server Error",
+                                        "code": "500.000.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Circuit Breaker",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Service is unavailable. Please try again later.",
+                                        "code": "503.000.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/messages/mobileNumber": {
+            "post": {
+                "tags": [
+                    "Messaging"
+                ],
+                "summary": "Send Message by Mobile Number",
+                "description": "Sends private messages to Tawakkalna users using their mobile numbers and tracks the delivery status.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "x-correlation-id",
+                        "description": "Optional for log tracking per each message, if not provided, the service will use the built-in traceId.",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": false
+                    }
+                ],
+                "requestBody": {
+                    "description": "The request payload",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MessageRequest"
+                            },
+                            "example": {
+                                "idempotencyId": 10006,
+                                "mobileNumber": "0500552340",
+                                "content": "نص عربي and also english"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "202": {
+                        "description": "Accepted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SuccessResponse"
+                                },
+                                "example": {
+                                    "status": 2
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponse"
+                                },
+                                "examples": {
+                                    "errorCase1": {
+                                        "summary": "Example 1",
+                                        "value": {
+                                            "error": {
+                                                "message": [
+                                                    {
+                                                        "description": "Content is required",
+                                                        "code": "400.000.001"
+                                                    }
+                                                ],
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-29T09:45:18.706",
+                                                "traceId": "dd533ad9-f8a3-285-8431-de80f81a9787"
+                                            }
+                                        }
+                                    },
+                                    "errorCase2": {
+                                        "summary": "Example 2",
+                                        "value": {
+                                            "error": {
+                                                "message": [
+                                                    {
+                                                        "description": "Mobile number must start with '05' and be exactly 10 digits",
+                                                        "code": "400.000.002"
+                                                    }
+                                                ],
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-28T11:25:39.880",
+                                                "traceId": "299be713-68ec-0e9-ac70-7b0075d2e8b1"
+                                            }
+                                        }
+                                    },
+                                    "errorCase3": {
+                                        "summary": "Example 3",
+                                        "value": {
+                                            "error": {
+                                                "message": [
+                                                    {
+                                                        "description": "Idempotency Id must be between 9,223 and 999,999,999,999,999",
+                                                        "code": "400.000.003"
+                                                    }
+                                                ],
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-29T09:45:18.706",
+                                                "traceId": "dd533ad9-f8a3-285-8431-de80f81a9787"
+                                            }
+                                        }
+                                    },
+                                    "errorCase4": {
+                                        "summary": "Example 4",
+                                        "value": {
+                                            "error": {
+                                                "message": [
+                                                    {
+                                                        "description": "Partner Id must be between 1 and 9,222",
+                                                        "code": "400.000.004"
+                                                    }
+                                                ],
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-29T09:45:18.706",
+                                                "traceId": "dd533ad9-f8a3-285-8431-de80f81a9787"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Access Denied",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Invalid Credentials",
+                                        "code": "401.101.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "examples": {
+                                    "notFoundExample1": {
+                                        "summary": "Example 1",
+                                        "value": {
+                                            "error": {
+                                                "message": "Message Request with Id: 215010006, Idempotency Id: 10006, Partner Id: 2150 and National Id: 20186034786 will not be delivered due to user not exists",
+                                                "code": "404.000.001",
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-28T13:47:32.106",
+                                                "traceId": "4bc354bd-0cb5-8ab-bb08-93b4dffa4ca9"
+                                            }
+                                        }
+                                    },
+                                    "notFoundExample2": {
+                                        "summary": "Example 2",
+                                        "value": {
+                                            "error": {
+                                                "message": "Not found",
+                                                "code": "404.100.000",
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-28T13:47:32.106",
+                                                "traceId": "4bc354bd-0cb5-8ab-bb08-93b4dffa4ca9"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too Many Requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Limit Has been reached",
+                                        "code": "429.105.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Internal Server Error",
+                                        "code": "500.000.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Circuit Breaker",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Service is unavailable. Please try again later.",
+                                        "code": "503.000.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/messages/{idempotencyId}/status": {
+            "get": {
+                "tags": [
+                    "Messaging"
+                ],
+                "summary": "Get Message",
+                "description": "Retrieves the status of a previously sent message using the provided idempotencyId. This allows tracking of individual messages such as notifications.",
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "idempotencyId",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "required": true,
+                        "description": "When sending a message using the /messages endpoint, the request body includes an idempotencyId, which can be used to track the message status."
+                    },
+                    {
+                        "in": "header",
+                        "name": "x-correlation-id",
+                        "description": "Optional for log tracking per each message, if not provided, the service will use the built-in traceId.",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": false
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SuccessResponse"
+                                },
+                                "example": {
+                                    "status": 5
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": [
+                                            {
+                                                "description": "Idempotency Id must be between 9,223 and 999,999,999,999,999",
+                                                "code": "400.000.003"
+                                            }
+                                        ],
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-10-29T09:45:18.706",
+                                        "traceId": "dd533ad9-f8a3-285-8431-de80f81a9787"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Access Denied",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Invalid Credentials",
+                                        "code": "401.101.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "examples": {
+                                    "notFoundExample1": {
+                                        "summary": "Example 1",
+                                        "value": {
+                                            "error": {
+                                                "message": "Message Request with Id: 20100067, Idempotency Id: 100067 and Partner Id: 20 not found",
+                                                "code": "404.000.002",
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-28T13:47:32.106",
+                                                "traceId": "4bc354bd-0cb5-8ab-bb08-93b4dffa4ca9"
+                                            }
+                                        }
+                                    },
+                                    "notFoundExample2": {
+                                        "summary": "Example 2",
+                                        "value": {
+                                            "error": {
+                                                "message": "Not found",
+                                                "code": "404.100.000",
+                                                "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                                "time": "2024-10-28T13:47:32.106",
+                                                "traceId": "4bc354bd-0cb5-8ab-bb08-93b4dffa4ca9"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too Many Requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Limit Has been reached",
+                                        "code": "429.105.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Internal Server Error",
+                                        "code": "500.000.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Circuit Breaker",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Service is unavailable. Please try again later.",
+                                        "code": "503.000.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/token": {
+            "post": {
+                "tags": [
+                    "Messaging"
+                ],
+                "summary": "Generate token",
+                "description": "Generates access tokens required for authentication and secure interaction with the Messages APIs.",
+                "security": [
+                    {
+                        "basicAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse",
+                                    "example": {
+                                        "bearerToken": "ey1234",
+                                        "expiresAt": "1736163448",
+                                        "expiresIn": "86399",
+                                        "issuedAt": "1736077048"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Access Denied",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                },
+                                "example": {
+                                    "error": {
+                                        "message": "Unauthorized",
+                                        "code": "401.000.000",
+                                        "reference": "https://partners.tawakkalna.sa/devdocs/developer-guidelines/tawakkalna-products/messages",
+                                        "time": "2024-05-09T12:06:34.685",
+                                        "traceId": "44cfecc0-2103-e64-a8b5-c4fe1f127e50"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "MessageRequest": {
+                "type": "object",
+                "properties": {
+                    "idempotencyId": {
+                        "type": "integer",
+                        "description": "ID for ensuring message idempotency; duplication will not fail the receive but the message status will be duplicated. Range: 9,223 to 999,999,999,999,999."
+                    },
+                    "nationalId": {
+                        "type": "integer",
+                        "description": "National ID of the user."
+                    },
+                    "mobileNumber": {
+                        "type": "string",
+                        "description": "An optional field that must contain a 10-digit number starting with '05'."
+                    },
+                    "content": {
+                        "type": "string",
+                        "description": "The message body with a maximum length of 4000 characters."
+                    }
+                }
+            },
+            "TokenResponse": {
+                "type": "object",
+                "properties": {
+                    "bearerToken": {
+                        "type": "string",
+                        "description": "A token used for authentication in API requests, typically included in the Authorization header."
+                    },
+                    "expiresAt": {
+                        "type": "string",
+                        "description": "The timestamp (in Unix format) indicating when the token will expire."
+                    },
+                    "expiresIn": {
+                        "type": "string",
+                        "description": "The duration (in seconds) from the time of issue until the token expires."
+                    },
+                    "issuedAt": {
+                        "type": "string",
+                        "description": "The timestamp (in Unix format) indicating when the token was issued."
+                    }
+                }
+            },
+            "SuccessResponse": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "integer",
+                        "description": "(1 Unknown) (2 Received)  (3 Delivered) (4 UserNotExist) (5 PartnerNotExist)  (6 Duplicated)  (7 MobileNumberNotExist)  (8 MobileNumberNotValid) "
+                    }
+                }
+            },
+            "ValidationErrorResponse": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "object",
+                        "properties": {
+                            "message": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "description": {
+                                            "type": "string",
+                                            "description": "A message detailing the error."
+                                        },
+                                        "code": {
+                                            "type": "string",
+                                            "description": "A unique error code indicating the type of error."
+                                        }
+                                    }
+                                }
+                            },
+                            "reference": {
+                                "type": "string",
+                                "description": "A URL linking to documentation for more information about the error."
+                            },
+                            "time": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "The timestamp when the error occurred."
+                            },
+                            "traceId": {
+                                "type": "string",
+                                "description": "A unique identifier for tracing the request in logs."
+                            }
+                        }
+                    }
+                }
+            },
+            "ErrorResponse": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "object",
+                        "properties": {
+                            "message": {
+                                "type": "string",
+                                "description": "A message detailing the error."
+                            },
+                            "code": {
+                                "type": "string",
+                                "description": "A unique error code indicating the type of error."
+                            },
+                            "reference": {
+                                "type": "string",
+                                "description": "A URL linking to documentation for more information about the error."
+                            },
+                            "time": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "The timestamp when the error occurred."
+                            },
+                            "traceId": {
+                                "type": "string",
+                                "description": "A unique identifier for tracing the request in logs."
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer"
+            },
+            "basicAuth": {
+                "type": "http",
+                "scheme": "basic"
+            }
+        }
+    },
+    "security": [
+        {
+            "bearerAuth": []
+        },
+        {
+            "basicAuth": []
+        }
+    ]
+}

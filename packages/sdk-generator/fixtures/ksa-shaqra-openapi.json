@@ -1,0 +1,2453 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "OpenData API",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/BachelorAdmittedStudentsByCollege/{year}": {
+      "get": {
+        "tags": [
+          "BachelorAdmittedStudentsByCollege"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BachelorAdmittedStudentsByCollegeResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BachelorAdmittedStudentsByCollegeResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BachelorAdmittedStudentsByCollegeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BachelorAdmittedStudentsByCollegeAndGender/{year}": {
+      "get": {
+        "tags": [
+          "BachelorAdmittedStudentsByCollegeAndGender"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/BachelorAdmittedStudentsByCollegeAndGenderResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BachelorAdmittedStudentsByCollegeAndGenderResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BachelorAdmittedStudentsByCollegeAndGenderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/BlackboardStatistics/{year}": {
+      "get": {
+        "tags": [
+          "BlackboardStatistics"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedBlackboardStatisticsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedBlackboardStatisticsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedBlackboardStatisticsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Courses/{year}": {
+      "get": {
+        "tags": [
+          "Courses"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1444,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedCoursesResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedCoursesResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedCoursesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/DiplomaAdmittedStudentsByCollege/{year}": {
+      "get": {
+        "tags": [
+          "DiplomaAdmittedStudentsByCollege"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiplomaAdmittedStudentsByCollegeResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiplomaAdmittedStudentsByCollegeResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiplomaAdmittedStudentsByCollegeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/DiplomaAdmittedStudentsByCollegeAndGender/{year}": {
+      "get": {
+        "tags": [
+          "DiplomaAdmittedStudentsByCollegeAndGender"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdmittedStudentsByCollegeAndGenderResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdmittedStudentsByCollegeAndGenderResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdmittedStudentsByCollegeAndGenderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/DiplomaAdmittedStudentsByNationality/{year}": {
+      "get": {
+        "tags": [
+          "DiplomaAdmittedStudentsByNationality"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdmittedStudentsByNationalityResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdmittedStudentsByNationalityResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdmittedStudentsByNationalityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/EnrolledDiplomaStudentsByCollege/{year}": {
+      "get": {
+        "tags": [
+          "EnrolledDiplomaStudentsByCollege"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolledDiplomaStudentsByCollegeResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolledDiplomaStudentsByCollegeResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolledDiplomaStudentsByCollegeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/EnrolledDiplomaStudentsByCollegeGender/{year}": {
+      "get": {
+        "tags": [
+          "EnrolledDiplomaStudentsByCollegeGender"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolledDiplomaStudentsByCollegeGenderResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolledDiplomaStudentsByCollegeGenderResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolledDiplomaStudentsByCollegeGenderResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/EnrolledDiplomaStudentsByNationality/{year}": {
+      "get": {
+        "tags": [
+          "EnrolledDiplomaStudentsByNationality"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolledDiplomaStudentsByNationalityResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolledDiplomaStudentsByNationalityResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolledDiplomaStudentsByNationalityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/FacultyMembers/FacultyMembers": {
+      "get": {
+        "tags": [
+          "FacultyMembers"
+        ],
+        "parameters": [
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedFacultyMembersResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedFacultyMembersResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedFacultyMembersResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/GraduatesByFaculty/{year}": {
+      "get": {
+        "tags": [
+          "GraduatesByFaculty"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraduatesByFacultyResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraduatesByFacultyResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraduatesByFacultyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/GraduatesByGenderAndFaculty/{year}": {
+      "get": {
+        "tags": [
+          "GraduatesByGenderAndFaculty"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraduatesByGenderAndFacultyResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraduatesByGenderAndFacultyResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraduatesByGenderAndFacultyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/GraduatesByNationality/{year}": {
+      "get": {
+        "tags": [
+          "GraduatesByNationality"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1445,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraduatesByNationalityResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraduatesByNationalityResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraduatesByNationalityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Gradutes/{year}": {
+      "get": {
+        "tags": [
+          "Gradutes"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1441,
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedGraduateResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedGraduateResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedGraduateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/InternationalScholarshipByCollege/{year}": {
+      "get": {
+        "tags": [
+          "InternationalScholarshipByCollege"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1443,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedInternationalScholarshipByCollegeResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedInternationalScholarshipByCollegeResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedInternationalScholarshipByCollegeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/InternationalScholarshipByCountry/{year}": {
+      "get": {
+        "tags": [
+          "InternationalScholarshipByCountry"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1443,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedInternationalScholarshipResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedInternationalScholarshipResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedInternationalScholarshipResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Libraries/{year}": {
+      "get": {
+        "tags": [
+          "Libraries"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1443,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedLibrariesResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedLibrariesResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedLibrariesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ResearchAwards/{year}": {
+      "get": {
+        "tags": [
+          "ResearchAwards"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1444,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResearchAwardsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResearchAwardsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedResearchAwardsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ScholarshipGraduatesByCollege/{year}": {
+      "get": {
+        "tags": [
+          "ScholarshipGraduatesByCollege"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1444,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScholarshipGraduatesResponse2"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScholarshipGraduatesResponse2"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScholarshipGraduatesResponse2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ScholarshipGraduatesByCountry/{year}": {
+      "get": {
+        "tags": [
+          "ScholarshipGraduatesByCountry"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1443,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScholarshipGraduatesResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScholarshipGraduatesResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScholarshipGraduatesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ScientificAwardsAndPatents/{year}": {
+      "get": {
+        "tags": [
+          "ScientificAwardsAndPatents"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1444,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScientificAwardsAndPatentsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScientificAwardsAndPatentsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScientificAwardsAndPatentsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ScientificResearch/{year}": {
+      "get": {
+        "tags": [
+          "ScientificResearch"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1443,
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScientificResearchResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScientificResearchResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedScientificResearchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ShaqraUniversityScholarshipByCollege/{year}": {
+      "get": {
+        "tags": [
+          "ShaqraUniversityScholarshipByCollege"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1443,
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedShaqraUniversityScholarshipByCollege"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedShaqraUniversityScholarshipByCollege"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedShaqraUniversityScholarshipByCollege"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Staff/Staff": {
+      "get": {
+        "tags": [
+          "Staff"
+        ],
+        "parameters": [
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedStaffResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedStaffResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedStaffResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Students/{year}": {
+      "get": {
+        "tags": [
+          "Students"
+        ],
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1439,
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedStudentsResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedStudentsResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedStudentsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdmittedStudentCollegeAndGenderItem": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "student_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AdmittedStudentNationalityItem": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "nationality": {
+            "type": "string",
+            "nullable": true
+          },
+          "student_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AdmittedStudentsByCollegeAndGenderResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "record_Desc": {
+            "type": "string",
+            "nullable": true
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "genderSummary": {
+            "$ref": "#/components/schemas/GenderSummary"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdmittedStudentCollegeAndGenderItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AdmittedStudentsByNationalityResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "record_Desc": {
+            "type": "string",
+            "nullable": true
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdmittedStudentNationalityItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BachelorAdmittedStudentByCollegeItem": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "student_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BachelorAdmittedStudentCollegeAndGenderItem": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "student_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BachelorAdmittedStudentsByCollegeAndGenderResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "genderSummary": {
+            "$ref": "#/components/schemas/GenderSummary"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BachelorAdmittedStudentCollegeAndGenderItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BachelorAdmittedStudentsByCollegeResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BachelorAdmittedStudentByCollegeItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BlackboardStatisticsDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "count": {
+            "type": "number",
+            "format": "double"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CoursesDto": {
+        "type": "object",
+        "properties": {
+          "trainingProgramName": {
+            "type": "string",
+            "nullable": true
+          },
+          "numberOfBeneficiaries": {
+            "type": "string",
+            "nullable": true
+          },
+          "internalOrExternal": {
+            "type": "string",
+            "nullable": true
+          },
+          "field": {
+            "type": "string",
+            "nullable": true
+          },
+          "year": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DiplomaAdmittedStudentByCollegeItem": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "student_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DiplomaAdmittedStudentsByCollegeResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "record_Desc": {
+            "type": "string",
+            "nullable": true
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiplomaAdmittedStudentByCollegeItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrolledDiplomaStudentCollegeGenderItem": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "student_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrolledDiplomaStudentCollegeItem": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "student_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrolledDiplomaStudentNationalityItem": {
+        "type": "object",
+        "properties": {
+          "nationality": {
+            "type": "string",
+            "nullable": true
+          },
+          "student_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrolledDiplomaStudentsByCollegeGenderResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "genderSummary": {
+            "$ref": "#/components/schemas/GenderSummary"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnrolledDiplomaStudentCollegeGenderItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrolledDiplomaStudentsByCollegeResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnrolledDiplomaStudentCollegeItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrolledDiplomaStudentsByNationalityResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalStudents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnrolledDiplomaStudentNationalityItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FacultyMember": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "grade": {
+            "type": "string",
+            "nullable": true
+          },
+          "jobTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "jobGroup": {
+            "type": "string",
+            "nullable": true
+          },
+          "jobFamily": {
+            "type": "string",
+            "nullable": true
+          },
+          "qualification": {
+            "type": "string",
+            "nullable": true
+          },
+          "specializationName": {
+            "type": "string",
+            "nullable": true
+          },
+          "universityCountry": {
+            "type": "string",
+            "nullable": true
+          },
+          "universityName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GenderSummary": {
+        "type": "object",
+        "properties": {
+          "male": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "female": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Graduate": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "governate": {
+            "type": "string",
+            "nullable": true
+          },
+          "degree": {
+            "type": "string",
+            "nullable": true
+          },
+          "grauationYear": {
+            "maximum": 2147483647,
+            "minimum": 1441,
+            "maxLength": 4,
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GraduateFacultyItem": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "graduate_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GraduateGenderAndFacultyItem": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "graduate_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GraduateNationalityItem": {
+        "type": "object",
+        "properties": {
+          "nationality": {
+            "type": "string",
+            "nullable": true
+          },
+          "graduate_Count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GraduatesByFacultyResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalGraduate": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "record_Desc": {
+            "type": "string",
+            "nullable": true
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraduateFacultyItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GraduatesByGenderAndFacultyResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalGraduate": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "record_Desc": {
+            "type": "string",
+            "nullable": true
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "genderSummary": {
+            "$ref": "#/components/schemas/GenderSummary"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraduateGenderAndFacultyItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GraduatesByNationalityResponse": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalGraduate": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "record_Desc": {
+            "type": "string",
+            "nullable": true
+          },
+          "degree_Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraduateNationalityItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "InternationalScholarshipByCollegeDto": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "doctorateMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "doctorateFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "InternationalScholarshipDto": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "doctorateMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "doctorateFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LibrariesDto": {
+        "type": "object",
+        "properties": {
+          "subjects": {
+            "type": "string",
+            "nullable": true
+          },
+          "numberOfTitles": {
+            "type": "string",
+            "nullable": true
+          },
+          "numberOfVolumes": {
+            "type": "string",
+            "nullable": true
+          },
+          "year": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedBlackboardStatisticsResponse": {
+        "type": "object",
+        "properties": {
+          "blackboardStatisticsList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BlackboardStatisticsDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedCoursesResponse": {
+        "type": "object",
+        "properties": {
+          "coursesList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoursesDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedFacultyMembersResponse": {
+        "type": "object",
+        "properties": {
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacultyMember"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedGraduateResponse": {
+        "type": "object",
+        "properties": {
+          "graduates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Graduate"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedInternationalScholarshipByCollegeResponse": {
+        "type": "object",
+        "properties": {
+          "scholarshipGraduatesList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InternationalScholarshipByCollegeDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedInternationalScholarshipResponse": {
+        "type": "object",
+        "properties": {
+          "scholarshipGraduatesList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InternationalScholarshipDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedLibrariesResponse": {
+        "type": "object",
+        "properties": {
+          "librariesList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LibrariesDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedResearchAwardsResponse": {
+        "type": "object",
+        "properties": {
+          "researchAwardsList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ResearchAwardDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedScholarshipGraduatesResponse": {
+        "type": "object",
+        "properties": {
+          "scholarshipGraduatesList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScholarshipGraduatesDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedScholarshipGraduatesResponse2": {
+        "type": "object",
+        "properties": {
+          "scholarshipGraduatesList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScholarshipGraduatesCollegeDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedScientificAwardsAndPatentsResponse": {
+        "type": "object",
+        "properties": {
+          "scientificAwardsAndPatentsList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScientificAwardsAndPatentsDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedScientificResearchResponse": {
+        "type": "object",
+        "properties": {
+          "researches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ScientificResearch"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedShaqraUniversityScholarshipByCollege": {
+        "type": "object",
+        "properties": {
+          "scholarshipGraduatesList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShaqraUniversityScholarshipByCollegeDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedStaffResponse": {
+        "type": "object",
+        "properties": {
+          "staffList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Staff"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginatedStudentsResponse": {
+        "type": "object",
+        "properties": {
+          "students": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Student"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ResearchAwardDto": {
+        "type": "object",
+        "properties": {
+          "candidateName": {
+            "type": "string",
+            "nullable": true
+          },
+          "level": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "type": "string",
+            "nullable": true
+          },
+          "awardName": {
+            "type": "string",
+            "nullable": true
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ScholarshipGraduatesCollegeDto": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "doctorateMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "doctorateFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ScholarshipGraduatesDto": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "doctorateMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "doctorateFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ScientificAwardsAndPatentsDto": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "scientificAwards": {
+            "type": "string",
+            "nullable": true
+          },
+          "patent": {
+            "type": "string",
+            "nullable": true
+          },
+          "inventorName": {
+            "type": "string",
+            "nullable": true
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ScientificResearch": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "collegeName": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "year": {
+            "maximum": 2147483647,
+            "minimum": 1443,
+            "maxLength": 4,
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ShaqraUniversityScholarshipByCollegeDto": {
+        "type": "object",
+        "properties": {
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "doctorateMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "doctorateFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "masterFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fellowshipFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighMales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "diplomaHighFemales": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Staff": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "jobTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "jobGroup": {
+            "type": "string",
+            "nullable": true
+          },
+          "jobFamily": {
+            "type": "string",
+            "nullable": true
+          },
+          "qualification": {
+            "type": "string",
+            "nullable": true
+          },
+          "specializationName": {
+            "type": "string",
+            "nullable": true
+          },
+          "universityCountry": {
+            "type": "string",
+            "nullable": true
+          },
+          "universityName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Student": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "college": {
+            "type": "string",
+            "nullable": true
+          },
+          "governate": {
+            "type": "string",
+            "nullable": true
+          },
+          "degree": {
+            "type": "string",
+            "nullable": true
+          },
+          "acceptionYear": {
+            "maximum": 2147483647,
+            "minimum": 1439,
+            "maxLength": 4,
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

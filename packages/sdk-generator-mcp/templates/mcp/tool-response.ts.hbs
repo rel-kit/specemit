@@ -1,0 +1,74 @@
+import { ApiError } from '../sdk/index.js'
+import * as z from 'zod/v4'
+
+export type ToolErrorCode =
+  | 'API_RESPONSE_INVALID'
+  | 'REQUEST_CANCELLED'
+  | 'REQUEST_FAILED'
+  | 'REQUEST_TIMED_OUT'
+  | 'UPSTREAM_HTTP_ERROR'
+
+export interface ToolError {
+  code: ToolErrorCode
+  message: string
+}
+
+/**
+ * Returns structured data for modern MCP clients and equivalent JSON text for
+ * clients that only understand content blocks.
+ */
+export function toolSuccess<Schema extends z.ZodType>(
+  schema: Schema,
+  data: unknown,
+) {
+  const structuredContent = z.strictObject({ data: schema }).parse({ data })
+
+  return {
+    content: [
+      {
+        type: 'text' as const,
+        text: JSON.stringify(structuredContent, null, 2),
+      },
+    ],
+    structuredContent,
+  }
+}
+
+/** Converts internal failures to stable, secret-safe MCP tool errors. */
+export function toolFailure(cause: unknown) {
+  const error: ToolError =
+    cause instanceof ApiError
+      ? {
+          code: 'UPSTREAM_HTTP_ERROR',
+          message: `The upstream API returned HTTP ${cause.status}.`,
+        }
+      : cause instanceof z.ZodError || cause instanceof SyntaxError
+        ? {
+            code: 'API_RESPONSE_INVALID',
+            message: 'The upstream API response did not match its contract.',
+          }
+        : cause instanceof DOMException && cause.name === 'TimeoutError'
+          ? {
+              code: 'REQUEST_TIMED_OUT',
+              message: 'The upstream API request timed out.',
+            }
+          : cause instanceof DOMException && cause.name === 'AbortError'
+            ? {
+                code: 'REQUEST_CANCELLED',
+                message: 'The upstream API request was cancelled.',
+              }
+            : {
+                code: 'REQUEST_FAILED',
+                message: 'The upstream API request failed.',
+              }
+
+  return {
+    isError: true,
+    content: [
+      {
+        type: 'text' as const,
+        text: JSON.stringify({ error }, null, 2),
+      },
+    ],
+  }
+}

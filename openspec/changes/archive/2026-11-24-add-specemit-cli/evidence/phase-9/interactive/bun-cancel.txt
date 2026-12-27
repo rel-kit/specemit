@@ -1,0 +1,29 @@
+spawn bun <repo>/packages/cli/dist/bin.js
+┌  specemit generate
+│
+◆  Where is your OpenAPI spec?
+│  ./openapi.yaml or https://example.com/openapi.json
+└
+│  .█│  ./█│  ./p█│  ./pe█│  ./pet█│  ./pets█│  ./petst█│  ./petsto█│  ./petstor█│  ./petstore█│  ./petstore-█│  ./petstore-v█│  ./petstore-v3█│  ./petstore-v3.█│  ./petstore-v3.j█│  ./petstore-v3.js█│  ./petstore-v3.jso█│  ./petstore-v3.json█◇  Where is your OpenAPI spec?
+│  ./petstore-v3.json
+│
+◆  What should Specemit generate?
+│  ◼ sdk
+│  ◻ docs
+│  ◻ scalar
+│  ◻ postman
+│  ◻ mcp
+│  ◻ openapi
+│  ↑/↓ to navigate • Space: select • Enter: confirm
+└
+◇  What should Specemit generate?
+│  sdk
+│
+◆  Where should Specemit write the output?
+│  ./specemit█
+└
+■  Where should Specemit write the output?
+│  ./specemit
+│
+└  Cancelled.
+

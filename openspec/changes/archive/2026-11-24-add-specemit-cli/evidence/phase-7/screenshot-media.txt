@@ -1,0 +1,4 @@
+generate/docs-and-preview "[[\"/cli-preview/docs.png\",1440,1000,true]]" errors=[]
+generate/scalar "[[\"/cli-preview/scalar.png\",1440,1000,true]]" errors=[]
+generate/mcp "[[\"/cli-preview/mcp.png\",1440,1000,true]]" errors=[]
+generate/postman "[[\"/cli-preview/postman.png\",1440,1000,true]]" errors=[]

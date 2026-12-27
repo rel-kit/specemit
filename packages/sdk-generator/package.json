@@ -1,0 +1,60 @@
+{
+  "name": "@specemit/sdk-generator",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node/index.ts",
+    "./types/*": "./src/types/*.ts",
+    "./fixtures/*": "./fixtures/*",
+    "./generator/artifact-workflows/scalar": "./src/generator/artifact-workflows/scalar.ts",
+    "./node/specification": "./src/node/specification.ts",
+    "./node/mcp-runtime": "./src/node/mcp-runtime.ts"
+  },
+  "scripts": {
+    "build": "bun run typecheck",
+    "typecheck": "tsc --noEmit --project tsconfig.json",
+    "lint": "bun run typecheck",
+    "test": "bun run test:legacy && bun run test:effect",
+    "test:legacy": "bun test --timeout 30000 ./src/ ./test/ ./index.spec.ts",
+    "check": "bun run typecheck && bun run test",
+    "test:generated": "bun scripts/verify-mcp-projects.ts && bun scripts/verify-scalar-project.ts",
+    "test:artifacts": "bun test --timeout 30000 src/generator/artifact-workflows/__tests__",
+    "typecheck:effect-tests": "tsc --noEmit --project tsconfig.effect-tests.json",
+    "test:effect": "bun run typecheck:effect-tests && vitest run --root ../.. packages/sdk-generator/tests packages/sdk-generator-core/tests packages/sdk-generator-config/tests packages/sdk-generator-shared/tests packages/sdk-generator-mcp/tests packages/sdk-generator-scalar/tests --maxWorkers 1 --testTimeout 60000"
+  },
+  "dependencies": {
+    "@specemit/sdk-generator-shared": "workspace:*",
+    "@specemit/sdk-generator-config": "workspace:*",
+    "@specemit/sdk-generator-core": "workspace:*",
+    "@specemit/sdk-generator-specification": "workspace:*",
+    "@specemit/sdk-generator-postman": "workspace:*",
+    "@specemit/sdk-generator-mcp": "workspace:*",
+    "@specemit/sdk-generator-scalar": "workspace:*",
+    "effect": "4.0.1",
+    "@effect/platform-bun": "4.0.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.0.1",
+    "bun-types": "latest",
+    "prettier": "3.3.2",
+    "vitest": "5.0.3",
+    "@modelcontextprotocol/client": "2.0.0",
+    "valibot": "1.4.2",
+    "@valibot/to-json-schema": "1.7.1",
+    "typescript": "5.5.3",
+    "js-yaml": "4.3.1",
+    "hono": "4.12.8",
+    "@modelcontextprotocol/server": "2.0.0",
+    "yaml": "2.9.0",
+    "@scalar/openapi-upgrader": "0.2.15",
+    "@scalar/openapi-validator": "0.1.0",
+    "@scalar/postman-to-openapi": "0.7.18",
+    "@specemit/sdk-generator-templates": "workspace:*",
+    "handlebars": "4.7.9"
+  }
+}

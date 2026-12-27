@@ -1,0 +1,90 @@
+name: Artifact workflows
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bun install --frozen-lockfile
+      - name: Toolchain versions
+        run: node --version && bun --version && npm --version
+      - run: bun run konsistent
+      - run: bun run check:format-changed
+        env:
+          FORMAT_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD~1' }}
+      - run: bun run check:artifact-dependencies
+      - run: bun run typecheck
+      - run: bun run test:artifacts
+      # The generator package keeps two suites: bun-test specs (src/, test/) and
+      # vitest specs (tests/). `bun test ./packages/sdk-generator` loads the vitest
+      # ones too and reports 12 errors, so the package's own script runs each with
+      # its runner.
+      - name: Generator specs
+        run: bun run --cwd packages/sdk-generator test
+      - run: bun test --timeout 30000 ./tests/ui ./tests/migration ./tests/guide
+      # The CLI's own specs (vitest): every command through Command.runWith, the
+      # determinism, Node/Bun and subprocess specs. Needs bun and node on PATH.
+      - name: CLI specs
+        run: bun run --cwd packages/cli test
+      # The developer guide: typecheck, `blume validate --strict`, the guide
+      # coverage test and a full `blume build` (the build downloads theme fonts).
+      - name: Guide check
+        run: bun run --cwd apps/guide check
+      # Packs the CLI, installs the tarball with npm into an empty temporary
+      # project and runs every target under Node and under Bun (see
+      # openspec/changes/archive/2026-11-24-add-specemit-cli/design.md, "Phase 9 notes"). Needs
+      # network access to the npm registry. It never publishes.
+      - name: Packed CLI verification
+        run: bun run verify:cli-package
+      # Ubuntu 24.04 runners block unprivileged user namespaces through AppArmor,
+      # so Chrome exits with "No usable sandbox" before agent-browser can attach.
+      # Lifting that one restriction lets the browser checks below run with
+      # Chrome's sandbox still on, instead of passing --no-sandbox.
+      - name: Allow Chrome's sandbox on the runner
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: bun add --global agent-browser@0.31.2 && agent-browser install --with-deps
+      - run: bun run test:generated
+      # The landing page as a static export (apps/docs/out), as it ships.
+      - run: bun run --cwd apps/docs build
+
+  dependency-upgrade-probe:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bun install --frozen-lockfile
+      # Isolated CI checkout only: never changes reviewed pins or publishes artifacts.
+      - run: bun add --cwd packages/sdk-generator --exact orval@latest openapi-to-postmanv2@latest @scalar/postman-to-openapi@latest @scalar/openapi-upgrader@latest @scalar/openapi-validator@latest
+      - run: bun run --cwd packages/sdk-generator typecheck
+      - run: bun test --timeout 30000 ./packages/sdk-generator/src/generator/artifact-workflows/__tests__
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-upgrade-candidate
+          path: |
+            packages/sdk-generator/package.json
+            bun.lock

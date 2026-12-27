@@ -1,0 +1,5 @@
+export const catchErrorCodes = (options: ApiRequestOptions, result: ApiResult): void => {
+	if (!result.ok) {
+		throw new ApiError(options, result);
+	}
+};

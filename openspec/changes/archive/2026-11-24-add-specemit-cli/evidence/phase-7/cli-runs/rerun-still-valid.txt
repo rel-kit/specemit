@@ -1,0 +1,20 @@
+$ sdk --verify (axios from config)
+specemit sdk
+Validating specification…
+Generating the SDK…
+error: The sdk target failed during verify: Generated project did not pass strict TypeScript verification. client.ts:6 TS2307; OpenAPI.ts:1 TS2307; request.ts:1 TS2307; request.ts:2 TS2307
+  - [error] MCP_TYPECHECK_FAILED: Generated project did not pass strict TypeScript verification. client.ts:6 TS2307; OpenAPI.ts:1 TS2307; request.ts:1 TS2307; request.ts:2 TS2307
+exit 1
+$ mcp big.json
+specemit mcp
+Validating specification…
+Generating the MCP server…
+error: The mcp target failed during selection: Acknowledge the large tool count before generating more than 100 tools.
+  - [error] MCP_SELECTION_ACKNOWLEDGEMENT: Acknowledge the large tool count before generating more than 100 tools.
+exit 1
+$ generate (no targets)
+specemit generate
+error: Missing targets: pass --target or set "targets" in specemit.config.ts.
+exit 2
+$ generate (no input)
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.

@@ -1,0 +1,15 @@
+{
+  "change": "add-specemit-cli",
+  "phases": {
+    "1": { "model": "opus", "state": "done", "session": "p1-portability" },
+    "2": { "model": "opus", "state": "done", "session": "p2-cli-foundation" },
+    "3": { "model": "sonnet", "state": "done", "session": "p3-targets" },
+    "4": { "model": "opus", "state": "done", "session": "p2-cli-foundation" },
+    "5": { "model": "sonnet", "state": "done", "session": "p5-flags" },
+    "6": { "model": "opus", "state": "done", "session": "p6-landing" },
+    "7": { "model": "sonnet", "state": "done", "session": "p7-guide" },
+    "8": { "model": "sonnet", "state": "done", "session": "p8-media" },
+    "9": { "model": "sonnet", "state": "done", "session": "p9-release" },
+    "10": { "model": "opus", "state": "done", "session": "p2-cli-foundation" }
+  }
+}

@@ -1,0 +1,60 @@
+---
+title: Start here
+description: Turn an OpenAPI specification into an SDK, docs, a Scalar reference, a Postman collection and an MCP server, in a folder you own.
+---
+
+By the end of this guide you will have run Specemit on an OpenAPI specification and have one folder in your repository with generated code and documentation, plus a local site that shows all of it.
+
+## What Specemit produces
+
+Specemit is a command-line tool, `specemit`. You give it an **OpenAPI specification**: a JSON or YAML file that describes your HTTP API. It also reads Swagger 2.0 files and Postman collections. It checks the file once, then writes the outputs you ask for. Each output is called a **target**.
+
+| Target    | What you get                                                                                                        | Folder     | Guide                                          |
+| --------- | ------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------- |
+| `sdk`     | A TypeScript or JavaScript client for your API                                                                      | `sdk/`     | [SDK](/generate/sdk)                           |
+| `docs`    | API documentation as Markdown and MDX pages for [Blume](https://www.npmjs.com/package/blume), a docs site generator | `docs/`    | [Docs and preview](/generate/docs-and-preview) |
+| `scalar`  | An offline API reference built with Scalar                                                                          | `scalar/`  | [Scalar](/generate/scalar)                     |
+| `postman` | A Postman collection                                                                                                | `postman/` | [Postman](/generate/postman)                   |
+| `mcp`     | A server that exposes your API to AI assistants through the Model Context Protocol (MCP)                            | `mcp/`     | [MCP](/generate/mcp)                           |
+| `openapi` | Your specification, normalized to OpenAPI 3.1 as JSON and YAML                                                      | `openapi/` | [Inputs](/get-started/inputs)                  |
+
+All folders sit under one output folder, `./specemit` by default, next to a `specemit.manifest.json` file that records what Specemit wrote. You commit that folder like any other code. See [Output, manifest and versioning](/project/output-and-versioning).
+
+## Who it is for
+
+Specemit is for developers who own or consume an API contract and want client code, documentation or tooling from it without a hosted service. Everything runs on your machine or in your CI job. Nothing is uploaded, and there are no accounts.
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Install" href="/get-started/install" icon="download">
+    Check your Node.js or Bun version and run the command.
+  </Card>
+  <Card title="Your first run" href="/get-started/first-run" icon="rocket">
+    Go from a specification file to generated output and a running preview.
+  </Card>
+  <Card title="Inputs" href="/get-started/inputs" icon="file">
+    Read specifications from files, URLs, private servers and stdin.
+  </Card>
+  <Card title="Configuration file" href="/project/configuration" icon="settings">
+    Save your choices so `specemit generate` needs no arguments.
+  </Card>
+</CardGroup>
+
+## How this guide is organized
+
+Each page is a task. The commands and options you need for that task are explained on that page, with an example you can run. There is no separate command list: to see every option of a command while you work, run `npx specemit <command> --help`.
+
+| If you want to                                      | Read                                                              |
+| --------------------------------------------------- | ----------------------------------------------------------------- |
+| Run Specemit for the first time                     | [Your first run](/get-started/first-run)                          |
+| Check, convert or fetch a specification             | [Inputs](/get-started/inputs)                                     |
+| Generate a client for your API                      | [SDK](/generate/sdk)                                              |
+| Read or host generated docs, and preview everything | [Docs and preview](/generate/docs-and-preview)                    |
+| Get an offline API reference                        | [Scalar](/generate/scalar)                                        |
+| Create or update a Postman collection               | [Postman](/generate/postman)                                      |
+| Let AI assistants call your API                     | [MCP](/generate/mcp)                                              |
+| Convert a JSON Schema to Zod or TypeScript          | [JSON Schema](/generate/json-schema)                              |
+| Stop retyping options                               | [Configuration file](/project/configuration)                      |
+| Commit, review and automate generated output        | [Output, manifest and versioning](/project/output-and-versioning) |
+| Fix an error message                                | [Troubleshooting](/project/troubleshooting)                       |

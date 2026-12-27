@@ -1,0 +1,301 @@
+{
+  "dependencies": {
+    "handlebars": "4.7.9",
+    "orval": "8.24.0",
+    "openapi-to-postmanv2": "6.3.3",
+    "@scalar/postman-to-openapi": "0.7.18",
+    "@scalar/openapi-upgrader": "0.2.15",
+    "@scalar/openapi-validator": "0.1.0",
+    "@modelcontextprotocol/server": "2.0.0",
+    "@modelcontextprotocol/hono": "2.0.0",
+    "hono": "4.12.8",
+    "@hono/node-server": "1.19.14",
+    "yaml": "2.9.0",
+    "ajv": "8.20.0",
+    "ajv-draft-04": "1.0.0",
+    "ajv-formats": "3.0.1",
+    "valibot": "1.4.2",
+    "@valibot/to-json-schema": "1.7.1",
+    "zod": "4.4.3",
+    "typescript": "5.5.3"
+  },
+  "runtime": {
+    "bun": "1.3.10",
+    "node": "24.3.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "resourceScope": "Worker CPU and kernel peak RSS; additional processTreePeakRssKiB samples the benchmark parent, worker and compiler descendants every 50 ms. Wall time includes all phases.",
+  "rows": [
+    {
+      "name": "zod-10",
+      "action": "mcp",
+      "options": {
+        "backend": "zod",
+        "acknowledgeLargeSelection": true
+      },
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 2703.932041,
+      "durationMs": 2266.922125,
+      "cpuUserMicros": 1688502,
+      "cpuSystemMicros": 307457,
+      "peakRssKiB": 462208,
+      "phases": {
+        "queued": 458.67141699999996,
+        "canonicalize": 58.12579100000005,
+        "select": 561.752292,
+        "schemas": 5.483375000000024,
+        "orval": 178.82320800000002,
+        "verify": 999.3598340000001,
+        "archive": 4.575624999999945
+      },
+      "processTreePeakRssKiB": 756864,
+      "sourceBytes": 1962,
+      "outputBytes": 56303,
+      "fileCount": 15,
+      "sourceHash": "34c926889212ef30e3facf737aec5c5fbdbd79b3e6cb8b61c2102f40de204cbb"
+    },
+    {
+      "name": "valibot-10",
+      "action": "mcp",
+      "options": {
+        "backend": "valibot",
+        "acknowledgeLargeSelection": true
+      },
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 2001.1502079999996,
+      "durationMs": 1780.277417,
+      "cpuUserMicros": 1499665,
+      "cpuSystemMicros": 221776,
+      "peakRssKiB": 471552,
+      "phases": {
+        "queued": 275.793083,
+        "canonicalize": 51.941917000000046,
+        "select": 391.0436669999999,
+        "schemas": 2.1153750000000855,
+        "orval": 153.47508299999993,
+        "verify": 899.973917,
+        "archive": 5.743791000000101
+      },
+      "processTreePeakRssKiB": 712720,
+      "sourceBytes": 1962,
+      "outputBytes": 58338,
+      "fileCount": 14,
+      "sourceHash": "34c926889212ef30e3facf737aec5c5fbdbd79b3e6cb8b61c2102f40de204cbb"
+    },
+    {
+      "name": "zod-100",
+      "action": "mcp",
+      "options": {
+        "backend": "zod",
+        "acknowledgeLargeSelection": true
+      },
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 2628.3627500000002,
+      "durationMs": 2344.839958,
+      "cpuUserMicros": 1905097,
+      "cpuSystemMicros": 226776,
+      "peakRssKiB": 508144,
+      "phases": {
+        "queued": 257.452833,
+        "canonicalize": 66.92754200000002,
+        "select": 376.653583,
+        "schemas": 5.043333999999959,
+        "orval": 222.93254100000001,
+        "verify": 1402.3536669999999,
+        "archive": 13.33837500000027
+      },
+      "processTreePeakRssKiB": 1036256,
+      "sourceBytes": 17262,
+      "outputBytes": 429113,
+      "fileCount": 15,
+      "sourceHash": "7db3eee63ce0bcd430b3e9cab7d275a49b4745bdf0d9bf7df4579909329b97c5"
+    },
+    {
+      "name": "valibot-100",
+      "action": "mcp",
+      "options": {
+        "backend": "valibot",
+        "acknowledgeLargeSelection": true
+      },
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 2738.574334,
+      "durationMs": 2509.8652500000003,
+      "cpuUserMicros": 1865376,
+      "cpuSystemMicros": 222217,
+      "peakRssKiB": 500496,
+      "phases": {
+        "queued": 248.146333,
+        "canonicalize": 66.03383400000001,
+        "select": 379.563916,
+        "schemas": 4.9707089999999425,
+        "orval": 224.80487500000015,
+        "verify": 1573.9854579999999,
+        "archive": 12.16800000000012
+      },
+      "processTreePeakRssKiB": 1043808,
+      "sourceBytes": 17262,
+      "outputBytes": 447438,
+      "fileCount": 14,
+      "sourceHash": "7db3eee63ce0bcd430b3e9cab7d275a49b4745bdf0d9bf7df4579909329b97c5"
+    },
+    {
+      "name": "zod-500",
+      "action": "mcp",
+      "options": {
+        "backend": "zod",
+        "acknowledgeLargeSelection": true
+      },
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 5414.502875,
+      "durationMs": 5171.278875,
+      "cpuUserMicros": 2971838,
+      "cpuSystemMicros": 298027,
+      "peakRssKiB": 638784,
+      "phases": {
+        "queued": 254.318459,
+        "canonicalize": 84.38725,
+        "select": 378.22845800000005,
+        "schemas": 12.356249999999932,
+        "orval": 475.346625,
+        "verify": 3933.6160419999997,
+        "archive": 32.878333000000566
+      },
+      "processTreePeakRssKiB": 1185104,
+      "sourceBytes": 86062,
+      "outputBytes": 2087113,
+      "fileCount": 15,
+      "sourceHash": "7ba2f3b57bd9aa73953959c875cf25b7f7ae48337b60d44a0a959d254d3afda9"
+    },
+    {
+      "name": "valibot-500",
+      "action": "mcp",
+      "options": {
+        "backend": "valibot",
+        "acknowledgeLargeSelection": true
+      },
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 7143.161916999999,
+      "durationMs": 6899.746208,
+      "cpuUserMicros": 3119550,
+      "cpuSystemMicros": 285630,
+      "peakRssKiB": 629296,
+      "phases": {
+        "queued": 256.62125000000003,
+        "canonicalize": 105.14016699999996,
+        "select": 429.671958,
+        "schemas": 13.661875000000009,
+        "orval": 549.58275,
+        "verify": 5509.440125,
+        "archive": 35.45225000000028
+      },
+      "processTreePeakRssKiB": 1255840,
+      "sourceBytes": 86062,
+      "outputBytes": 2177838,
+      "fileCount": 14,
+      "sourceHash": "7ba2f3b57bd9aa73953959c875cf25b7f7ae48337b60d44a0a959d254d3afda9"
+    },
+    {
+      "name": "schema-heavy",
+      "action": "mcp",
+      "options": {},
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 2603.3679159999992,
+      "durationMs": 2383.298166,
+      "cpuUserMicros": 1749089,
+      "cpuSystemMicros": 513380,
+      "peakRssKiB": 496000,
+      "phases": {
+        "queued": 240.43120800000003,
+        "canonicalize": 68.10112499999997,
+        "select": 436.349333,
+        "schemas": 3.2958340000000135,
+        "orval": 366.8840829999999,
+        "verify": 1231.287125,
+        "archive": 36.8237079999999
+      },
+      "processTreePeakRssKiB": 1000576,
+      "sourceBytes": 44852,
+      "outputBytes": 108083,
+      "fileCount": 515,
+      "sourceHash": "c4d200e33b2b42d5487d29a4b310952392b240d1e6d32fd2a49abc50c9443d4b"
+    },
+    {
+      "name": "example-heavy",
+      "action": "postman-export",
+      "options": {},
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 571.5393750000003,
+      "durationMs": 340.001291,
+      "cpuUserMicros": 683220,
+      "cpuSystemMicros": 102131,
+      "peakRssKiB": 224544,
+      "phases": {
+        "queued": 239.30008300000003,
+        "canonicalize": 77.17779199999995,
+        "convert": 23.315916000000016
+      },
+      "processTreePeakRssKiB": 339984,
+      "sourceBytes": 1057992,
+      "outputBytes": 26421,
+      "fileCount": 1,
+      "sourceHash": "72e65e9272987e64c09a233efa511f9cf691ecb0898f54b5d3b374b68143186e"
+    },
+    {
+      "name": "recursive",
+      "action": "mcp",
+      "options": {},
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 2222.2061250000006,
+      "durationMs": 1977.9257499999999,
+      "cpuUserMicros": 1512497,
+      "cpuSystemMicros": 230502,
+      "peakRssKiB": 483840,
+      "phases": {
+        "queued": 244.254541,
+        "canonicalize": 49.19012500000002,
+        "select": 388.060834,
+        "schemas": 11.877040999999963,
+        "orval": 223.8096670000001,
+        "verify": 1056.5865419999998,
+        "archive": 4.016958000000159
+      },
+      "processTreePeakRssKiB": 1013456,
+      "sourceBytes": 2035,
+      "outputBytes": 58419,
+      "fileCount": 15,
+      "sourceHash": "8312940e33d23b18a156bc58dd42cbe42e3289145fa6f24d2f33e9bce46f1ca9"
+    },
+    {
+      "name": "nested-collection",
+      "action": "openapi-export",
+      "options": {},
+      "generatorFingerprint": "8bc915124b2aa7be622ca9f67cf1ea3a68ef3c351c6bd6e6f63e5681dd910791",
+      "status": "passed",
+      "wallMs": 576.0469169999997,
+      "durationMs": 323.950625,
+      "cpuUserMicros": 665783,
+      "cpuSystemMicros": 109461,
+      "peakRssKiB": 209648,
+      "phases": {
+        "queued": 254.472417,
+        "canonicalize": 62.166,
+        "convert": 7.13108299999999
+      },
+      "processTreePeakRssKiB": 336832,
+      "sourceBytes": 1365,
+      "outputBytes": 23663,
+      "fileCount": 2,
+      "sourceHash": "bedb684afb2aabfb9f5b519234ded497638e302a387d6fcca4fc367174d83bfc"
+    }
+  ]
+}

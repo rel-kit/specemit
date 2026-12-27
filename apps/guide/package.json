@@ -1,0 +1,19 @@
+{
+  "name": "@specemit/guide",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "blume dev --port 4500",
+    "build": "blume build",
+    "preview": "blume preview --port 4501",
+    "validate": "blume validate --strict",
+    "typecheck": "tsc --noEmit --project tsconfig.json",
+    "lint": "bun run typecheck",
+    "test": "bun test ../../tests/guide",
+    "check": "bun run typecheck && bun run validate && bun run test && bun run build"
+  },
+  "dependencies": {
+    "blume": "2.2.6"
+  }
+}

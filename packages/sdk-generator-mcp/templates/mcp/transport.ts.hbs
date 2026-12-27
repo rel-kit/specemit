@@ -1,0 +1,9 @@
+/**
+ * Returns true when the process was explicitly started in HTTP mode.
+ * Stdio remains the default because desktop MCP clients launch child processes.
+ */
+export function shouldUseHttpTransport(
+  arguments_ = process.argv.slice(2),
+): boolean {
+  return arguments_.includes('--http');
+}

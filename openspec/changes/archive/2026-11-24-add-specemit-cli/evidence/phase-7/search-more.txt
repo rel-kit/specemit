@@ -1,0 +1,5 @@
+postman sync => "[\"Postman | By the end of this page you will have a Postman collection file you can import, and know h\",\"Start here | …s your HTTP API. It also reads Swagger 2.0 files and Postman collections. It checks th\",\"Configuration file | …e to replace it: --target accepts sdk, docs, scalar, postman, mcp and openapi.\",\"Troubleshooting | …targets for generate (-t) and to the collection for postman sync: A command or op\"]"
+delete-orphans => "[]"
+orphans => "[]"
+no-bundle => "[]"
+--client => "[\"SDK | …ecurity schemes. Options Option Default What it does --client angular|axios|fetch|n\",\"Troubleshooting | …eans a module could not be found. This one came from --client axios wit\"]"

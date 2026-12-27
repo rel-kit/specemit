@@ -1,0 +1,4 @@
+Re-run after the Phase 10 CLI fixes (CLI rebuilt from the committed tree).
+Every quoted error line (and "Would write" line) in the guide was compared with captured CLI output
+(cli-runs/*.txt, not cli-runs/superseded/), split at the abridgement marker where a path or URL was shortened.
+quoted lines checked: 66 | unmatched fragments: 0

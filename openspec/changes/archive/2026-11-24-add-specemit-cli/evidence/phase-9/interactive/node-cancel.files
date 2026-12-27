@@ -1,0 +1,4 @@
+scenario: node cancel
+EXIT 130
+files written (relative to the temporary project):
+... total files (excluding the copied fixture): 0

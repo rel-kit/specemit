@@ -1,0 +1,15 @@
+openapi: 3.1.0
+info:
+  title: External Reference Upload Demo API
+  version: "1.0"
+paths:
+  /external:
+    get:
+      operationId: getExternalThing
+      responses:
+        "200":
+          description: External schema response.
+          content:
+            application/json:
+              schema:
+                $ref: ./missing-external-schema.yaml#/components/schemas/ExternalThing

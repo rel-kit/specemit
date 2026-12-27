@@ -1,0 +1,141 @@
+/**
+ * Option resolution for every target in the order flag → configuration file →
+ * default, as plain functions over the already-parsed values. Each command
+ * passes the overrides its flags supplied; `generate` passes none. Defaults
+ * live here and only here, so `--help` text, the manifest and `generate` agree.
+ * Array options treat an empty list as "not supplied".
+ */
+import type { SpecemitConfig } from '../services/config-file.types'
+import type {
+  DocsTargetOptions,
+  McpTargetOptions,
+  PostmanSyncOptions,
+  PostmanTargetOptions,
+  ScalarTargetOptions,
+  SdkTargetOptions,
+} from '../targets'
+import type {
+  DocsOverrides,
+  McpOverrides,
+  PostmanOverrides,
+  ScalarOverrides,
+  SdkOverrides,
+} from './target-options.types'
+
+/** The configuration file as the commands read it. */
+type Config = SpecemitConfig
+
+/**
+ * First list that has entries.
+ * @typeParam A - Element type.
+ * @param lists - Candidates in priority order.
+ * @returns The first non-empty list, or an empty one.
+ */
+const firstList = <A>(
+  ...lists: ReadonlyArray<ReadonlyArray<A> | undefined>
+): ReadonlyArray<A> => lists.find((list) => list && list.length > 0) ?? []
+
+/**
+ * Resolve the `sdk` options.
+ * @param flags - Values from flags.
+ * @param config - The loaded configuration.
+ * @returns Effective options; `packageName` stays unset when neither flag nor config gives one (the target derives it).
+ */
+export const resolveSdkOptions = (
+  flags: SdkOverrides,
+  config: Config,
+): SdkTargetOptions => ({
+  client: flags.client ?? config.sdk?.client ?? 'fetch',
+  language: flags.language ?? config.sdk?.language ?? 'typescript',
+  packageName: flags.packageName ?? config.sdk?.packageName,
+  tests: flags.tests ?? config.sdk?.tests ?? false,
+  format: flags.format ?? config.sdk?.format ?? 'none',
+})
+
+/**
+ * Resolve the `scalar` options.
+ * @param flags - Values from flags.
+ * @param config - The loaded configuration.
+ * @returns Effective options.
+ */
+export const resolveScalarOptions = (
+  flags: ScalarOverrides,
+  config: Config,
+): ScalarTargetOptions => ({
+  server: flags.server ?? config.scalar?.server ?? true,
+})
+
+/**
+ * Resolve the `postman` conversion options.
+ * @param flags - Values from flags.
+ * @param config - The loaded configuration.
+ * @returns Effective options.
+ */
+export const resolvePostmanOptions = (
+  flags: PostmanOverrides,
+  config: Config,
+): PostmanTargetOptions => ({
+  folders: flags.folders ?? config.postman?.folders ?? 'tags',
+  requestNames:
+    flags.requestNames ?? config.postman?.requestNames ?? 'fallback',
+  examples: flags.examples ?? config.postman?.examples ?? 'example',
+  includeAuth: flags.includeAuth ?? config.postman?.includeAuth ?? false,
+})
+
+/**
+ * Resolve the `postman sync` options.
+ * @param flags - Values from flags.
+ * @param config - The loaded configuration.
+ * @returns Effective options.
+ */
+export const resolvePostmanSyncOptions = (
+  flags: PostmanOverrides,
+  config: Config,
+): PostmanSyncOptions => ({
+  ...resolvePostmanOptions(flags, config),
+  syncExamples: flags.syncExamples ?? config.postman?.syncExamples ?? false,
+  deleteOrphans: flags.deleteOrphans ?? config.postman?.deleteOrphans ?? false,
+})
+
+/**
+ * Resolve the `mcp` options.
+ * @param flags - Values from flags.
+ * @param config - The loaded configuration.
+ * @returns Effective options.
+ */
+export const resolveMcpOptions = (
+  flags: McpOverrides,
+  config: Config,
+): McpTargetOptions => ({
+  transport: flags.transport ?? config.mcp?.transport ?? 'stdio',
+  name: flags.name ?? config.mcp?.name ?? 'generated-api-mcp',
+  tags: firstList(flags.tags, config.mcp?.tags),
+  excludeTags: firstList(flags.excludeTags, config.mcp?.excludeTags),
+  operations: firstList(flags.operations, config.mcp?.operations),
+  excludeOperations: firstList(
+    flags.excludeOperations,
+    config.mcp?.excludeOperations,
+  ),
+  methods: firstList(flags.methods, config.mcp?.methods),
+  readOnly: flags.readOnly ?? config.mcp?.readOnly ?? false,
+  includeDeprecated:
+    flags.includeDeprecated ?? config.mcp?.includeDeprecated ?? false,
+  baseUrl: flags.baseUrl ?? config.mcp?.baseUrl,
+  dockerfile: flags.dockerfile ?? config.mcp?.dockerfile ?? false,
+  allowLarge: flags.allowLarge ?? config.mcp?.allowLarge ?? false,
+})
+
+/**
+ * Resolve the `docs` options.
+ * @param flags - Values from `--title`, `--base-path` and `--no-blume-config`.
+ * @param config - The loaded configuration.
+ * @returns Effective options: the API title and no base path unless set, `blume.config.ts` written by default.
+ */
+export const resolveDocsOptions = (
+  flags: DocsOverrides,
+  config: Config,
+): DocsTargetOptions => ({
+  title: flags.title ?? config.docs?.title,
+  basePath: flags.basePath ?? config.docs?.basePath,
+  blumeConfig: flags.blumeConfig ?? config.docs?.blumeConfig ?? true,
+})

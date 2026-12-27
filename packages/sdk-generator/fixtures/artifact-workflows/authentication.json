@@ -1,0 +1,156 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Authentication contract",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://root.example.test/api"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "headerKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      },
+      "queryKey": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "api_key"
+      },
+      "basic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "paths": {
+    "/anonymous": {
+      "get": {
+        "operationId": "anonymous",
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Empty"
+          }
+        },
+        "parameters": [
+          {
+            "name": "api_key",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/and": {
+      "get": {
+        "operationId": "andKeys",
+        "security": [
+          {
+            "headerKey": [],
+            "queryKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "api_key",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/basic": {
+      "get": {
+        "operationId": "basicAuth",
+        "security": [
+          {
+            "basic": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Empty"
+          }
+        }
+      }
+    },
+    "/bearer": {
+      "get": {
+        "operationId": "bearerAuth",
+        "servers": [
+          {
+            "url": "https://{region}.example.test/v2",
+            "variables": {
+              "region": {
+                "default": "operation",
+                "enum": ["operation", "alternate"]
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/optional": {
+      "get": {
+        "operationId": "optionalAuth",
+        "security": [
+          {
+            "bearer": []
+          },
+          {}
+        ],
+        "responses": {
+          "204": {
+            "description": "Empty"
+          }
+        }
+      }
+    }
+  }
+}

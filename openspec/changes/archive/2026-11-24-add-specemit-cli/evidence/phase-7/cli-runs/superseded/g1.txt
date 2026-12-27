@@ -1,0 +1,106 @@
+
+$ specemit postman ./openapi.yaml -o ./generated
+specemit postman
+Validating specification…
+Generating the Postman collection…
+Wrote ./generated
+  + postman/atlas-upload-demo-api.postman_collection.json
+Manifest: generated/specemit.manifest.json
+Done.
+exit 0
+specemit postman
+Validating specification…
+Generating the Postman collection…
+Done.
+Wrote ./g2
+  + postman/atlas-upload-demo-api.postman_collection.json
+Manifest: g2/specemit.manifest.json
+exit 0
+
+$ specemit postman sync ./openapi.yaml --collection ./api.postman_collection.json --report ./changes.json --dry-run
+specemit postman sync
+Validating specification…
+Updating collection…
+Would update ./api.postman_collection.json
+  ~ GET /projects#1 (List projects)
+  ~ GET /projects/:projectId#1 (Get project)
+  + POST /projects/:projectId/archive#1 (Archive project)
+  ~ POST /projects/:projectId/reports#1 (Create report)
+  ~ collection (Collection settings)
+  = 0 unchanged
+Dry run complete.
+exit 0
+cat: changes.json: No such file or directory
+
+$ specemit postman sync ./openapi.yaml --collection ./api.postman_collection.json --report ./changes.json
+specemit postman sync
+Validating specification…
+Updating collection…
+Updated ./api.postman_collection.json
+  ~ GET /projects#1 (List projects)
+  ~ GET /projects/:projectId#1 (Get project)
+  + POST /projects/:projectId/archive#1 (Archive project)
+  ~ POST /projects/:projectId/reports#1 (Create report)
+  ~ collection (Collection settings)
+  = 0 unchanged
+Done.
+exit 0
+{
+  "changes": [
+    {
+      "kind": "changed",
+      "identity": "GET /projects#1",
+      "name": "List projects",
+      "pointer": "/item/0/item/0"
+    },
+    {
+      "kind": "changed",
+      "identity": "GET /projects/:projectId#1",
+      "name": "Get project",
+      "pointer": "/item/0/item/1"
+    },
+    {
+      "kind": "added",
+      "identity": "POST /projects/:projectId/archive#1",
+      "name": "Archive project",
+      "pointer": "/item/0/item/2"
+    },
+    {
+      "kind": "changed",
+      "identity": "POST /projects/:projectId/reports#1",
+      "name": "Create report",
+      "pointer": "/item/1/item/0"
+    },
+    {
+      "kind": "changed",
+      "identity": "collection",
+      "name": "Collection settings",
+      "pointer": "/"
+    }
+  ],
+  "retained": 0
+}
+
+$ specemit postman sync ./openapi.yaml --collection ./api.postman_collection.json --sync-examples --delete-orphans
+specemit postman sync
+Validating specification…
+Updating collection…
+Updated ./api.postman_collection.json
+  ~ GET /projects#1 (List projects)
+  ~ GET /projects/:projectId#1 (Get project)
+  ~ POST /projects/:projectId/archive#1 (Archive project)
+  - POST /projects/:projectId/reports#1 (Create report)
+  = 1 unchanged
+Done.
+exit 0
+
+$ specemit postman sync ./openapi.yaml
+specemit postman sync
+error: Missing collection file: pass --collection or set "postman.collection" in specemit.config.ts.
+exit 2
+
+$ specemit postman sync ./openapi.yaml --collection ./missing.json
+specemit postman sync
+Validating specification…
+error: Cannot read --collection ./missing.json: NotFound: FileSystem.readFile (<tmp>/w7/missing.json)
+exit 2

@@ -1,0 +1,172 @@
+---
+title: Docs and preview
+description: Generate API documentation as Markdown you own, then preview every generated target in one local site.
+---
+
+By the end of this page you will have API documentation as Markdown and MDX files in your repository, and a local site that shows your docs, SDK, Scalar reference, MCP server and Postman collection together.
+
+## Generate documentation: `docs`
+
+```bash
+npx specemit docs ./openapi.yaml
+```
+
+```txt
+Wrote ./specemit
+  + docs/blume.config.ts
+  + docs/index.mdx
+  + docs/meta.ts
+  + docs/reference/index.mdx
+  + docs/reference/meta.ts
+  + docs/reference/projects/get-project.mdx
+  …
+  + docs/sdk-setup.mdx
+```
+
+The pages are written for [Blume](https://www.npmjs.com/package/blume), a docs site generator that reads Markdown. They use only Blume's built-in components and import nothing, so you can read them as plain Markdown too.
+
+```txt
+specemit/docs/
+├── index.mdx             overview: operations, servers, schemas
+├── sdk-setup.mdx         how to configure the generated SDK
+├── reference/
+│   ├── index.mdx         API Reference landing page
+│   └── projects/         one folder per tag
+│       ├── index.mdx
+│       └── get-project.mdx    one page per operation
+├── meta.ts               navigation files: page order for each folder
+└── blume.config.ts       site settings: title and the Docs and API Reference tabs
+```
+
+Each operation page has its parameters, request body, responses with examples, authentication and the SDK call. Because the output is deterministic, the JSON and YAML forms of one specification give identical files.
+
+<img class="preview-shot" data-preview-theme="light" src="/cli-preview/docs-light.png" width="1440" height="1000" loading="lazy" alt="The Docs view of the preview site for the Swagger Petstore sample. A top bar lists Docs, SDK, API Reference, Scalar, MCP and Postman. The page shows the API title, a description, an API readiness table with 19 operations, 3 resource groups and 8 models, and the server URL." />
+<img class="preview-shot" data-preview-theme="dark" src="/cli-preview/docs-dark.png" width="1440" height="1000" loading="lazy" alt="The Docs view of the preview site for the Swagger Petstore sample. A top bar lists Docs, SDK, API Reference, Scalar, MCP and Postman. The page shows the API title, a description, an API readiness table with 19 operations, 3 resource groups and 8 models, and the server URL." />
+
+### Options
+
+| Option                | Default                    | What it does                                                        |
+| --------------------- | -------------------------- | ------------------------------------------------------------------- |
+| `--title <text>`      | the API title              | Site and overview title                                             |
+| `--base-path <route>` | the site root              | Mount every page under a route such as `/docs`                      |
+| `--no-blume-config`   | the config file is written | Write the pages and `meta.ts` files only, without `blume.config.ts` |
+
+Set a title and a base path:
+
+```bash
+npx specemit docs ./openapi.yaml --title "Atlas API" --base-path /docs -o ./generated
+```
+
+The title and `basePath: "/docs"` appear in `generated/docs/blume.config.ts`.
+
+Write only the content, to drop into a Blume site you already have:
+
+```bash
+npx specemit docs ./openapi.yaml --no-blume-config -o ./generated
+```
+
+### Build the docs as a site
+
+Do not run Blume inside the generated `docs/` folder. Blume writes its own `.blume/` and `dist/` folders next to its config. Specemit does not own those files, so the next `specemit docs` or `specemit generate` stops with exit code 2 and a list of files it refuses to overwrite (see [the ownership guard](/project/output-and-versioning)). The first line of the generated `blume.config.ts` says the same: regenerating replaces the folder, so preview it with `specemit preview` or copy it elsewhere and build the copy.
+
+Build a copy instead, in a project where Blume is installed. With the default config file:
+
+```bash
+cp -r specemit/docs ./site
+cd site
+npx blume build
+```
+
+Or use the content-only output as the `docs/` folder of a Blume project you already maintain. Blume must be installed in that project (`npm install blume`).
+
+The simplest way to see everything is the preview, below.
+
+## Preview every target: `preview`
+
+`preview` serves one local, view-only site for an output folder: it only reads your files and never changes them. There is no editing, sharing, publishing, upload or chat.
+
+```bash
+npx specemit generate ./openapi.yaml -t docs -t sdk -t scalar -t mcp -t postman
+npx specemit preview
+```
+
+```txt
+Composing the preview…
+Preview: http://localhost:4400
+Views: Docs, SDK, API Reference, Scalar, MCP, Postman
+Press Ctrl+C to stop.
+```
+
+Each view exists only if you generated that target: **Docs** and **API Reference** come from `docs/`; **SDK** shows install and usage steps and every generated file; **Scalar** shows the generated API reference; **MCP** and **Postman** show tools, requests, setup steps and downloads. Generate only `docs` and the site has only the Docs and API Reference views. Preview picks up changes the next time you start it, so run `generate` first and `preview` again.
+
+Press Ctrl+C to stop. The server stops, its port is freed, and the exit code is 130.
+
+### Which folder it shows
+
+`preview` takes the output folder as an optional argument (`<dir>`). Without it, Specemit uses `--out`, then `out` from your config file, then `./specemit`. If that folder has no `specemit.manifest.json`, it exits with code 2:
+
+```txt
+error: Nothing to preview: no specemit.manifest.json in …/specemit. Generate output first with `specemit generate <spec> -o ./specemit`, or pass the folder: `specemit preview <dir>`.
+```
+
+### Options
+
+| Option          | Default                                              | What it does                                              |
+| --------------- | ---------------------------------------------------- | --------------------------------------------------------- |
+| `<dir>`         | `--out`, then `out` in the config, then `./specemit` | Output folder that holds `specemit.manifest.json`         |
+| `--port <n>`    | `4400`                                               | Port for the preview server                               |
+| `--open`        | off                                                  | Open the preview in your browser                          |
+| `--install`     | off                                                  | Install Blume as a dev dependency first, if it is missing |
+| `--build <dir>` | serve instead of building                            | Write the site as static files to `<dir>`                 |
+
+```bash
+npx specemit preview ./generated --port 5000 --open
+```
+
+### Blume is a separate install
+
+The preview site is built by Blume. Blume needs Node.js 22.19 or newer, also when you run Specemit with Bun. Specemit never installs it silently. When it is missing, `preview` changes nothing and exits with code 2:
+
+```txt
+error: The preview needs Blume, which is not installed in …. Install it with `npm install --save-dev blume@^2.2.0`, or run `specemit preview --install` to install it now.
+```
+
+Run the command it prints, or pass `--install` to have Specemit run it. The command follows your lockfile: `bun.lock` uses `bun add --dev`, `pnpm-lock.yaml` uses `pnpm add --save-dev`, `yarn.lock` uses `yarn add --dev`, and otherwise it is `npm install --save-dev`. Blume has to be installed in a real `node_modules` folder, not a symlinked one.
+
+```bash
+npx specemit preview --install
+```
+
+`--install` installs Blume and then starts the preview in the same run, whether you run Specemit with Node or with Bun. The install takes a minute or two (about 750 packages) the first time. Specemit regenerates `docs/` without `--force` after a preview, because the preview is composed in `.specemit/preview/` and never touches your output folder.
+
+### Build a static site: `--build`
+
+`--build` writes the same site as plain files instead of serving it. Any static file server can host the result.
+
+```bash
+npx specemit preview --build ./site
+```
+
+```txt
+Built ./site (Docs, SDK, API Reference, Scalar, MCP, Postman)
+```
+
+If `./site` already has files, Specemit refuses and exits with code 2:
+
+```txt
+error: …/site is not empty; choose an empty folder for --build or pass --force.
+```
+
+Pass `--force` to build into it anyway.
+
+### Keep the preview folder out of Git
+
+The preview is composed in a `.specemit/` folder next to your project. Add it to `.gitignore`. `specemit init` adds it for you when a `.gitignore` already exists.
+
+```bash
+echo ".specemit/" >> .gitignore
+```
+
+## Next
+
+Look at the other targets: [Scalar](/generate/scalar), [Postman](/generate/postman) and [MCP](/generate/mcp).

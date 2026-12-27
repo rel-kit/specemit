@@ -1,0 +1,95 @@
+
+$ specemit convert ./openapi.yaml -o ./generated
+specemit convert
+Validating specification…
+Serializing OpenAPI 3.1…
+Wrote ./generated
+  + openapi/openapi.json
+  + openapi/openapi.yaml
+Manifest: generated/specemit.manifest.json
+Done.
+exit 0
+generated/specemit.manifest.json
+generated/openapi/openapi.yaml
+generated/openapi/openapi.json
+
+$ specemit convert ./api.postman_collection.json --format json -o ./from-postman
+specemit convert
+Validating specification…
+Serializing OpenAPI 3.1…
+Wrote ./from-postman
+  + openapi/openapi.json
+Manifest: from-postman/specemit.manifest.json
+Done.
+exit 0
+{
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "A compact contract with tagged operations, examples, parameters, and security metadata for SDK and docs preview generation.",
+    "title": "Atlas Upload Demo API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/projects": {
+      "get": {
+        "description": "Returns a paginated list of projects visible to the current token.",
+        "parameters": [
+          {
+            "description": "Maximum numbe
+
+$ specemit convert ./openapi.yaml --format json --provenance --dry-run -o ./gen2
+specemit convert
+Validating specification…
+Serializing OpenAPI 3.1…
+Would write ./gen2
+  + openapi/openapi.json
+Dry run: nothing was written.
+Dry run complete.
+exit 0
+
+$ specemit schema ./user.schema.json --to zod
+import { z } from "zod"
+
+export const Schema = z.object({ "id": z.string().uuid(), "email": z.string().email(), "role": z.enum(["admin","member"]).optional() })
+exit 0
+
+$ specemit schema ./user.schema.json
+import { z } from "zod"
+
+export const Schema = z.object({ "id": z.string().uuid(), "email": z.string().email(), "role": z.enum(["admin","member"]).optional() })
+
+export interface User {
+  id: string;
+  email: string;
+  role?: "admin" | "member";
+  [k: string]: unknown;
+}
+exit 0
+
+$ specemit schema ./user.schema.json --to typescript -o ./user.ts
+Wrote ./user.ts
+exit 0
+export interface User {
+  id: string;
+  email: string;
+  role?: "admin" | "member";
+  [k: string]: unknown;
+}
+ api.postman_collection.json
+ from-postman
+ generated
+ openapi.yaml
+ user.schema.json
+ user.ts
+
+$ specemit schema ./user.schema.json --to zod -o ./user.ts --dry-run
+Wrote ./user.ts
+exit 0

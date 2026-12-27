@@ -1,0 +1,32 @@
+specemit preview
+npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+
+added 749 packages, and audited 756 packages in 55s
+
+204 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (2 moderate, 4 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+Composing the preview…
+Preview: http://localhost:4422
+Views: Docs, SDK, API Reference
+Press Ctrl+C to stop.
+11:20:33 [vite] connected.
+11:20:33 [types] Generated 1ms
+11:20:34 [vite] connected.
+11:20:34 [vite] connected.
+11:20:34 [content] Syncing content
+11:20:34 [content] Synced content
+ astro  v7.4.12 ready in 4757 ms
+┃ Local    http://localhost:4422/
+┃ Network  use --host to expose
+11:20:36 watching for file changes...
+11:20:38 [200] / 223ms
+11:20:38 [200] / 11ms
+GET / 200
+exit 130

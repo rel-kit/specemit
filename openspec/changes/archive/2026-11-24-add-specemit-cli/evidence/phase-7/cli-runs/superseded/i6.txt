@@ -1,0 +1,15 @@
+specemit preview
+npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+
+added 749 packages, and audited 756 packages in 1m
+
+204 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (2 moderate, 4 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+error: Installing Blume failed: Blume is still not resolvable after installing it

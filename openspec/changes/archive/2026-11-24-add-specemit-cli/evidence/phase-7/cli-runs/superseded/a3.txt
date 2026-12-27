@@ -1,0 +1,41 @@
+## unowned file
+specemit generate
+Validating specification…
+Generating sdk, docs, scalar, postman, mcp…
+error: Refusing to overwrite files Specemit did not create: sdk/NOTES.md. Move them or pass --force.
+exit 2
+ specemit/sdk/NOTES.md
+## force
+specemit generate
+Validating specification…
+Generating sdk, docs, scalar, postman, mcp…
+Unchanged: ./specemit
+  = sdk: 36 unchanged
+  = docs: 13 unchanged
+  = scalar: 11 unchanged
+  = postman: 1 unchanged
+  = mcp: 28 unchanged
+Manifest: specemit/specemit.manifest.json
+Done.
+exit 0
+ specemit/sdk/NOTES.md
+## unowned in sibling folder (not a target being written)
+specemit sdk
+Validating specification…
+Generating the SDK…
+error: Refusing to overwrite files Specemit did not create: sdk/NOTES.md. Move them or pass --force.
+exit 2
+## json
+{
+  "ok": false,
+  "error": {
+    "tag": "Cli.OutputConflict",
+    "phase": "output",
+    "exitCode": 2,
+    "message": "Refusing to overwrite files Specemit did not create: sdk/NOTES.md. Move them or pass --force.",
+    "diagnostics": []
+  }
+}
+## manifest targets keys
+[ 'docs', 'mcp', 'postman', 'scalar', 'sdk' ]
+{"client":"fetch","format":"none","language":"typescript","packageName":"atlas-upload-demo-api-sdk","tests":false}

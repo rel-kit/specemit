@@ -1,0 +1,112 @@
+specemit sdk
+Validating specification…
+Generating the SDK…
+Done.
+  + sdk/schemas.gen.ts
+  + sdk/types/tree.ts
+Manifest: fmt/specemit.manifest.json
+exit 0
+
+# SdkClient SDK
+
+## Authentication
+
+Configure auth headers once on the SDK. Generated methods send them as plain headers on every request.
+
+- bearerAuth: Authorization: Bearer <token>
+
+```ts
+import { SdkClient } from './index';
+
+const sdk = new SdkClient({
+  baseUrl: 'https://api.example.test/v1',
+  authHeaders: {
+    Authorization: 'Bearer YOUR_BEARER_TOKEN',
+  },
+  globalHeaders: {
+    'X-Request-ID': 'req_123',
+  },
+  WITH_CREDENTIALS: true,
+  CREDENTIALS: 'include',
+});
+const token = 'YOUR_BEARER_TOKEN';
+const apiKey = 'YOUR_API_KEY';
+sdk.client.setAuthHeaders({ Authorization: `Bearer ${token}` });
+```
+
+- `authHeaders` and `setAuthHeaders` are plain request headers. Public and secured endpoints both receive them.
+- Use `authHeaders`, `setAuthHeaders`, resource auth headers, or per-call `headers` to send authentication values as plain headers.
+
+## Headers And Cookies
+
+```ts
+sdk.client.setHeaders({ 'X-Tenant-ID': 'tenant_456' });
+sdk.client.setHeaders({ 'X-Debug-Mode': null });
+```
+
+- `setHeaders` and `globalHeaders` send headers with every request. The legacy `HEADERS` resolver is still supported by the generated core client.
+- Generated resource methods accept a `headers` argument for per-call headers. Pass `null` or `undefined` for a header to remove it from the final request. Header updates are merged case-insensitively where the runtime supports it.
+- Explicit cookie parameters are passed through `options.cookies` or raw client/resource request helpers.
+- HttpOnly session cookies from Better Auth, NextAuth, and similar packages cannot be read by the SDK. Enable credentials so the browser attaches them to requests.
+- Fetch clients use `WITH_CREDENTIALS: true` and usually `CREDENTIALS: 'include'` or `CREDENTIALS: 'same-origin'`.
+
+```ts
+await sdk.client.get('/resource', {
+  headers: { 'X-Request-ID': 'req_123' },
+  query: { page: 1 },
+  cookies: { session_id: 'SESSION_ID' },
+});
+```
+
+## Resource Client Controls
+
+Every generated resource extends the shared `Resource` base. Resource headers override client headers for calls made through that resource.
+
+```ts
+sdk.api.pet.setAuthHeaders({ 'X-API-Key': apiKey });
+sdk.api.pet.setHeaders({ 'X-Request-ID': 'req_123' });
+sdk.api.pet.setQuery({ api_key: apiKey });
+sdk.api.pet.enableLogs();
+----
+import { Client, type Config } from './client';
+import { Projects } from './resources/projects/index';
+
+/** Generated SDK entrypoint with one shared client for every API domain. */
+export class SdkClient {
+  public client: Client;
+  public projects: Projects;
+
+  constructor(config: Config = {}) {
+    this.client = new Client(config);
+    this.projects = new Projects(this.client);
+  }
+}
+
+export default SdkClient;
+
+export { ApiError, Client, FetchError } from './client';
+
+export type { ApiResult, AxiosOptions, Config, ClientHeaders, ClientInterceptors, FetchArgs, FetchInput, Logger, RequestArgs, RequestOptions } from './client';
+
+export { Resource } from './resources/resource';
+
+export { Projects } from './resources/projects/index';
+
+export type { GetProjectInput, GetProjectResponse, ListProjectsInput, ListProjectsResponse } from './resources/projects/projects.types';
+
+export type { CreateProjectReportInput, CreateProjectReportResponse } from './resources/projects/reports.types';
+
+
+export type * from './types/tree';
+generated/sdk/tests:
+ projects.test.ts
+ reports.test.ts
+
+generated/sdk/resources/projects:
+ index.ts
+ projects.schemas.ts
+ projects.ts
+ projects.types.ts
+ reports.schemas.ts
+ reports.ts
+ reports.types.ts

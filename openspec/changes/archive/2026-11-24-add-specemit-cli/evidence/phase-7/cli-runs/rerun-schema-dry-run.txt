@@ -1,0 +1,4 @@
+$ schema --to zod -o ./user.ts --dry-run
+Would write ./user.ts
+exit 0
+"user.ts": No such file or directory (os error 2)

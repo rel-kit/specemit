@@ -1,0 +1,163 @@
+---
+title: Your first run
+description: Go from a specification file to generated output and a running preview with copyable commands.
+---
+
+By the end of this page you will have a `specemit/` folder with a generated SDK and API docs, a `specemit.config.ts` that remembers your choices, and a preview site running on your machine.
+
+You need [Node.js or Bun](/get-started/install) and an OpenAPI specification. If you do not have one, use the sample: [download `openapi.yaml`](/examples/openapi.yaml). It describes a small API called Atlas Upload Demo API with three operations. The output on this page comes from that file.
+
+<Steps>
+  <Step title="Put the specification in a project folder">
+    Save the file as `openapi.yaml` in an empty folder and open a terminal there. If the folder is not a Node.js project yet, run `npm init -y` so the preview step can install Blume.
+  </Step>
+
+  <Step title="Check the specification">
+    `inspect` validates the file and prints what Specemit found. It writes nothing.
+
+    ```bash
+    npx specemit inspect ./openapi.yaml
+    ```
+
+    ```txt
+    Atlas Upload Demo API 2026.05
+    Source: ./openapi.yaml (openapi-yaml 3.1.0)
+    Operations: 3
+    Schemas: 5
+    Webhooks: 0
+    Diagnostics: 0
+    Specification is valid.
+    ```
+
+    A diagnostic is a problem or warning that Specemit found in the file. See [Inputs](/get-started/inputs) for `inspect` and its `--json` output.
+
+  </Step>
+
+  <Step title="Generate output">
+    Choose one of two ways. Both write to `./specemit`.
+
+    <Tabs syncKey="flow">
+      <Tab title="Answer questions">
+        Run `specemit` with no arguments in a terminal. It asks only for what you did not supply:
+
+        ```bash
+        npx specemit
+        ```
+
+        1. **Where is your OpenAPI spec?** Type `./openapi.yaml`.
+        2. **What should Specemit generate?** Move with the arrow keys, press Space to select targets, press Enter to confirm. `sdk` is selected for you; also select `docs`.
+        3. **Where should Specemit write the output?** Press Enter to accept `./specemit`.
+        4. **Package name for the SDK?** Press Enter to accept the name Specemit derived from the API title.
+        5. After it writes the files, **Save these answers to specemit.config.ts?** Press Enter for Yes.
+
+        The run ends with a summary of every file it wrote:
+
+        ```txt
+        ◇  generate ───────────────────────────────────────────────────────╮
+        │                                                                  │
+        │  Wrote ./specemit                                                │
+        │    + sdk/README.md                                               │
+        │    + sdk/client.ts                                               │
+        │    …                                                             │
+        │  Manifest: specemit/specemit.manifest.json                       │
+        │                                                                  │
+        ├──────────────────────────────────────────────────────────────────╯
+        └  Done. Saved specemit.config.ts.
+        ```
+
+        Pressing Ctrl+C at any question writes nothing and exits with code 130.
+      </Tab>
+      <Tab title="Use flags">
+        Without a terminal, in scripts or in CI, give the answers as options. `init` writes `specemit.config.ts` from them and generates nothing. Repeat `-t` (long form `--target`) once per target:
+
+        ```bash
+        npx specemit init ./openapi.yaml -t sdk -t docs
+        ```
+
+        ```txt
+        Wrote specemit.config.ts
+        Input: ./openapi.yaml
+        Targets: sdk, docs
+        Output: ./specemit
+        Run `specemit generate` to generate.
+        ```
+
+        Then run `generate`. It reads the input and the targets from the config file and asks nothing:
+
+        ```bash
+        npx specemit generate
+        ```
+
+        ```txt
+        Validating specification…
+        Generating sdk, docs…
+        Wrote ./specemit
+          + sdk/README.md
+          + sdk/client.ts
+          …
+          + docs/sdk-setup.mdx
+        Manifest: specemit/specemit.manifest.json
+        Done.
+        ```
+
+        Pass the same choices to `generate` directly and skip `init`: `npx specemit generate ./openapi.yaml -t sdk -t docs`.
+      </Tab>
+    </Tabs>
+
+  </Step>
+
+  <Step title="Look at what you got">
+    ```txt
+    specemit/
+    ├── specemit.manifest.json   what Specemit wrote and the hashes of every file
+    ├── sdk/                     the client: index.ts, client.ts, resources/, README.md, …
+    └── docs/                    Blume pages: index.mdx, sdk-setup.mdx, reference/, …
+    ```
+
+    The `specemit.config.ts` next to your specification looks like this:
+
+    ```ts
+    import { defineConfig } from 'specemit'
+
+    export default defineConfig({
+      input: './openapi.yaml',
+      out: './specemit',
+      targets: ['sdk', 'docs'],
+      sdk: { packageName: 'atlas-upload-demo-api-sdk' },
+    })
+    ```
+
+    Run `npx specemit generate` again. Nothing changes, and Specemit says so:
+
+    ```txt
+    Unchanged: ./specemit
+      = sdk: 36 unchanged
+      = docs: 13 unchanged
+    ```
+
+  </Step>
+
+  <Step title="Open the preview">
+    `preview` serves one local, view-only site for everything in `./specemit`. It needs [Blume](https://www.npmjs.com/package/blume), which Specemit never installs unless you ask. Add `--install` to install it as a dev dependency first and start the preview in the same run:
+
+    ```bash
+    npx specemit preview --install
+    ```
+
+    ```txt
+    Composing the preview…
+    Preview: http://localhost:4400
+    Views: Docs, SDK, API Reference
+    Press Ctrl+C to stop.
+    ```
+
+    Open `http://localhost:4400`. The first run installs about 750 packages and takes a minute or two; later runs need no `--install`. Press Ctrl+C to stop; Specemit frees the port and exits with code 130. Without `--install` and without Blume, Specemit prints the exact install command for your package manager and exits with code 2.
+
+  </Step>
+</Steps>
+
+## What you can do next
+
+- Add more targets. Run `npx specemit generate -t sdk -t docs -t scalar -t postman -t mcp`, or edit `targets` in `specemit.config.ts`. Each is explained in the Generate guides: [SDK](/generate/sdk), [Docs and preview](/generate/docs-and-preview), [Scalar](/generate/scalar), [Postman](/generate/postman) and [MCP](/generate/mcp).
+- Use your own specification from a URL or a private server: [Inputs](/get-started/inputs).
+- Commit the output and run Specemit in CI: [Output, manifest and versioning](/project/output-and-versioning).

@@ -1,0 +1,118 @@
+---
+title: Postman
+description: Generate a Postman collection from your specification and keep an existing collection up to date.
+---
+
+By the end of this page you will have a Postman collection file you can import, and know how to update a collection you already use when your API changes.
+
+A **Postman collection** is a file that holds a set of ready-to-send API requests that you can import into Postman.
+
+## Generate a collection: `postman`
+
+```bash
+npx specemit postman ./openapi.yaml
+```
+
+```txt
+Wrote ./specemit
+  + postman/atlas-upload-demo-api.postman_collection.json
+Manifest: specemit/specemit.manifest.json
+Done.
+```
+
+In Postman, choose **Import** and select the file. Requests are grouped into folders, and the base URL is a variable, `{{baseUrl}}`.
+
+<img class="preview-shot" data-preview-theme="light" src="/cli-preview/postman-light.png" width="1440" height="1000" loading="lazy" alt="The Postman view of the preview site for the Swagger Petstore sample. It shows 19 requests in 3 folders, a table of folders with request counts, and a table of requests with method, name, URL and folder." />
+<img class="preview-shot" data-preview-theme="dark" src="/cli-preview/postman-dark.png" width="1440" height="1000" loading="lazy" alt="The Postman view of the preview site for the Swagger Petstore sample. It shows 19 requests in 3 folders, a table of folders with request counts, and a table of requests with method, name, URL and folder." />
+
+### Options
+
+| Option                          | Default    | What it does                                                                      |
+| ------------------------------- | ---------- | --------------------------------------------------------------------------------- |
+| `--folders tags\|paths`         | `tags`     | Group requests into folders by tag or by path                                     |
+| `--request-names fallback\|url` | `fallback` | Name requests with a fallback name or with the URL                                |
+| `--examples example\|schema`    | `example`  | Take example values from the specification's examples, or build them from schemas |
+| `--include-auth`                | off        | Include authentication information in the examples                                |
+
+```bash
+npx specemit postman ./openapi.yaml --folders paths --request-names url --examples schema --include-auth -o ./generated
+```
+
+## Update a collection: `postman sync`
+
+When your API changes, `postman sync` updates a collection you already have, in place. It keeps what you added, such as scripts and custom content, adds new requests, and lists what changed. It writes no manifest.
+
+```bash
+npx specemit postman sync ./openapi.yaml --collection ./api.postman_collection.json --report ./changes.json
+```
+
+```txt
+Updated ./api.postman_collection.json
+  ~ GET /projects#1 (List projects)
+  ~ GET /projects/:projectId#1 (Get project)
+  + POST /projects/:projectId/archive#1 (Archive project)
+  ~ POST /projects/:projectId/reports#1 (Create report)
+  ~ collection (Collection settings)
+  = 0 unchanged
+```
+
+`+` is added, `~` is changed, `-` is removed and `=` is unchanged. The first time you sync a collection that Specemit did not produce, it marks every request it rewrites as changed, so look for `+` and `-` lines to find real additions and removals.
+
+`--report` also writes the same changes as JSON, so a script can read them:
+
+```json
+{
+  "changes": [
+    { "kind": "added", "identity": "POST /projects/:projectId/archive#1", "name": "Archive project", "pointer": "/item/0/item/2" }
+  ],
+  "retained": 0
+}
+```
+
+(The real file lists every change; one is shown.)
+
+### Options
+
+| Option                | Default                                 | What it does                                                      |
+| --------------------- | --------------------------------------- | ----------------------------------------------------------------- |
+| `--collection <file>` | `postman.collection` in the config file | The collection to update. Required                                |
+| `--sync-examples`     | off                                     | Refresh the collection's example responses from the specification |
+| `--delete-orphans`    | off                                     | Delete requests that the specification no longer has              |
+| `--report <file>`     | none                                    | Write the added, changed and removed requests to this JSON file   |
+
+Without `--delete-orphans`, a request that you removed from the specification stays in the collection. Pass it to delete such requests; they are then listed with `-`:
+
+```bash
+npx specemit postman sync ./openapi.yaml --collection ./api.postman_collection.json --sync-examples --delete-orphans
+```
+
+```txt
+Updated ./api.postman_collection.json
+  ~ GET /projects#1 (List projects)
+  ~ GET /projects/:projectId#1 (Get project)
+  ~ POST /projects/:projectId/archive#1 (Archive project)
+  - POST /projects/:projectId/reports#1 (Create report)
+  = 1 unchanged
+```
+
+Use `--dry-run` to see the changes without writing the collection or the report:
+
+```bash
+npx specemit postman sync ./openapi.yaml --collection ./api.postman_collection.json --dry-run
+```
+
+Without `--collection`, Specemit exits with code 2:
+
+```txt
+error: Missing collection file: pass --collection or set "postman.collection" in specemit.config.ts.
+```
+
+If the collection file does not exist, it exits with code 3, before it reads the specification:
+
+```txt
+error: Cannot read ./missing.json: file not found. Check the path given for --collection.
+```
+
+## Next
+
+Let AI assistants call your API: [MCP](/generate/mcp).

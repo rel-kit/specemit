@@ -1,0 +1,123 @@
+---
+title: Configuration file
+description: Save your input, output folder, targets and per-target options in specemit.config.ts so commands need no arguments.
+---
+
+By the end of this page you will have a `specemit.config.ts` that makes `npx specemit generate` produce the same output every time, with no questions and no long command lines.
+
+## The file
+
+Specemit looks for `specemit.config.ts` (also `.mts`, `.js`, `.mjs` or `.json`) in the folder where you run it. Wrap the settings in `defineConfig`, which Specemit exports so your editor can complete keys and check values:
+
+```ts
+import { defineConfig } from 'specemit'
+
+export default defineConfig({
+  input: './openapi.yaml',
+  out: './generated',
+  targets: ['sdk', 'postman'],
+  sdk: { client: 'axios', tests: true },
+  postman: { folders: 'paths' },
+})
+```
+
+Then run it with no arguments:
+
+```bash
+npx specemit generate
+```
+
+The config loads even where `specemit` is not installed, for example under `npx`.
+
+### Create it with `init`
+
+`init` writes the file from your answers and generates nothing. In a terminal it asks for the specification, the targets and the output folder. In scripts, pass them as options (repeat `-t`, long form `--target`, for each target):
+
+```bash
+npx specemit init ./openapi.yaml -t sdk -t docs -o ./generated
+```
+
+```txt
+Wrote specemit.config.ts
+Input: ./openapi.yaml
+Targets: sdk, docs
+Output: ./generated
+Run `specemit generate` to generate.
+```
+
+If a config file already exists, `init` stops and asks you to pass `--force` to replace it:
+
+```txt
+error: specemit.config.ts already exists; pass --force to replace it.
+```
+
+`--target` accepts `sdk`, `docs`, `scalar`, `postman`, `mcp` and `openapi`. The same `-t` option works on `generate`, which loads the specification once and writes every target you name in one run, with one manifest:
+
+```bash
+npx specemit generate ./openapi.yaml -t sdk -t docs -t postman -t openapi -o ./generated
+```
+
+To save answers from an interactive `generate`, answer Yes when it offers to save them to `specemit.config.ts`.
+
+### Use another file or a JSON file
+
+`--config <path>` reads a different file. JSON works without TypeScript:
+
+```json
+{ "input": "./openapi.yaml", "out": "./from-json", "targets": ["openapi"] }
+```
+
+```bash
+npx specemit generate --config ./alt.config.json
+```
+
+`init --config ./specemit.config.json` writes JSON instead of TypeScript.
+
+## What each setting does
+
+| Key       | Same as                                                                                                                                                                                             | Default                       |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `input`   | the `<spec>` argument                                                                                                                                                                               | none: asked for in a terminal |
+| `out`     | `-o`, `--out`                                                                                                                                                                                       | `./specemit`                  |
+| `targets` | `-t`, `--target`                                                                                                                                                                                    | none: asked for in a terminal |
+| `bundle`  | `--no-bundle` when `false`                                                                                                                                                                          | `true`                        |
+| `timeout` | `--timeout`                                                                                                                                                                                         | `30` seconds                  |
+| `openapi` | options of [`convert`](/get-started/inputs): `format`, `provenance`                                                                                                                                 | `both`, off                   |
+| `sdk`     | options of [`sdk`](/generate/sdk): `client`, `language`, `packageName`, `tests`, `format`                                                                                                           | as on the SDK page            |
+| `docs`    | options of [`docs`](/generate/docs-and-preview): `title`, `basePath`, `blumeConfig`                                                                                                                 | the API title, root, `true`   |
+| `scalar`  | options of [`scalar`](/generate/scalar): `server`                                                                                                                                                   | `true`                        |
+| `postman` | options of [`postman`](/generate/postman) and [`postman sync`](/generate/postman): `folders`, `requestNames`, `examples`, `includeAuth`, `collection`, `syncExamples`, `deleteOrphans`              | as on the Postman page        |
+| `mcp`     | options of [`mcp`](/generate/mcp): `transport`, `name`, `tags`, `excludeTags`, `operations`, `excludeOperations`, `methods`, `readOnly`, `includeDeprecated`, `baseUrl`, `dockerfile`, `allowLarge` | as on the MCP page            |
+
+Each target block uses the names of its command's options, in camelCase. Headers for private specifications are never read from the file, so a secret cannot end up in your repository: pass [`--header`](/get-started/inputs) on the command line.
+
+## Which value wins
+
+For every setting the order is **flag, then config file, then default**. A flag always overrides the file, and the file overrides the default. In a terminal, Specemit asks a question only when none of the three supplies the answer.
+
+With the config above, this run uses the `fetch` client from the flag and still takes `tests: true` from the file:
+
+```bash
+npx specemit sdk --client fetch -o ./g2
+```
+
+The manifest records the effective options:
+
+```json
+{"client":"fetch","format":"none","language":"typescript","packageName":"atlas-upload-demo-api-sdk","tests":true}
+```
+
+## When the file is wrong
+
+Unknown keys and invalid values are rejected with the key named, and exit code 2. Nothing is written.
+
+```txt
+error: Invalid configuration ./bad1.json at "targets[0]": Expected "sdk" | "docs" | "scalar" | "postman" | "mcp" | "openapi"
+error: Invalid configuration ./bad2.json at "sdk.client": Expected "angular" | "axios" | "fetch" | "node" | "xhr"
+error: Invalid configuration ./bad3.json at "colour": Expected no excess property
+error: Invalid configuration ./missing.json at "(file)": file not found
+```
+
+## Next
+
+See what Specemit writes and how to keep it in version control: [Output, manifest and versioning](/project/output-and-versioning).

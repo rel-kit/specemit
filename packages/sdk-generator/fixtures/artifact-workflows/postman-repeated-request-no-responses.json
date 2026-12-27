@@ -1,0 +1,36 @@
+{
+  "info": {
+    "name": "Repeated requests without saved responses",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Pending case",
+      "request": {
+        "method": "POST",
+        "url": "https://api.example.test/cases/update",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"pending\"}",
+          "options": { "raw": { "language": "json" } }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Completed case",
+      "request": {
+        "method": "POST",
+        "url": "https://api.example.test/cases/update",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"completed\"}",
+          "options": { "raw": { "language": "json" } }
+        }
+      },
+      "response": []
+    }
+  ]
+}

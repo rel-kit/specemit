@@ -1,0 +1,27 @@
+spawn node <repo>/packages/cli/dist/bin.js inspect http://127.0.0.1:8899/private.yaml
+┌  specemit inspect
+│
+│
+◆  http://127.0.0.1:8899/private.yaml answered 401. Enter a header ("Name: value", or a value sent 
+as Authorization)
+│  _
+└
+◒  Validating specification◐  Validating specification◓  Validating specification◑  Validating specification◒  Validating specification◐  Validating specification◓  Validating specification◑  Validating specification◒  Validating specification.◐  Validating specification.◓  Validating specification.◑  Validating specification.B│  ▪_e│  ▪▪_a│  ▪▪▪_r│  ▪▪▪▪_e│  ▪▪▪▪▪_r│  ▪▪▪▪▪▪_ │  ▪▪▪▪▪▪▪_d│  ▪▪▪▪▪▪▪▪_e│  ▪▪▪▪▪▪▪▪▪_m│  ▪▪▪▪▪▪▪▪▪▪_o│  ▪▪▪▪▪▪▪▪▪▪▪_-│  ▪▪▪▪▪▪▪▪▪▪▪▪_t│  ▪▪▪▪▪▪▪▪▪▪▪▪▪_o│  ▪▪▪▪▪▪▪▪▪▪▪▪▪▪_k│  ▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪_e│  ▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪_n│  ▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪_
+◇  http://127.0.0.1:8899/private.yaml answered 401. Enter a header ("Name: value", or a value sent 
+as Authorization)
+│  ▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪
+◇  Validating specification
+│
+◇  inspect ─────────────────────────────────────────────────────────╮
+│                                                                   │
+│  Atlas Upload Demo API 2026.05                                    │
+│  Source: http://127.0.0.1:8899/private.yaml (openapi-yaml 3.1.0)  │
+│  Operations: 3                                                    │
+│  Schemas: 5                                                       │
+│  Webhooks: 0                                                      │
+│  Diagnostics: 0                                                   │
+│                                                                   │
+├───────────────────────────────────────────────────────────────────╯
+│
+└  Specification is valid.
+

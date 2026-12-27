@@ -1,0 +1,65 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreDependencies": ["bun-types", "prettier"],
+  "ignoreExportsUsedInFile": {
+    "interface": true,
+    "type": true
+  },
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.ts", "tests/**/*.test.ts"],
+      "project": ["scripts/**/*.ts", "tests/**/*.ts"]
+    },
+    "apps/docs": {
+      "bun": false,
+      "entry": [
+        "app/**/{page,layout,route,loading,error,not-found,global-error,template,default}.{js,jsx,ts,tsx}",
+        "next.config.{js,mjs,ts}",
+        "app/**/*.spec.ts"
+      ],
+      "project": ["app/**/*.{js,jsx,ts,tsx}", "app/**/*.css", "*.d.ts", "*.ts"]
+    },
+    "apps/guide": {
+      "entry": ["blume.config.ts", "docs/**/meta.ts"],
+      "project": ["*.ts", "docs/**/*.ts"]
+    },
+    "packages/cli": {
+      "entry": [
+        "src/bin.ts",
+        "src/index.ts",
+        "tests/**/*.spec.ts",
+        "tsup.config.ts"
+      ],
+      "project": ["src/**/*.ts", "tests/**/*.ts", "tsup.config.ts"],
+      "ignoreDependencies": [
+        "blume",
+        "@effect/platform-node-shared",
+        "@modelcontextprotocol/server",
+        "@scalar/openapi-upgrader",
+        "@scalar/openapi-validator",
+        "@scalar/postman-to-openapi",
+        "ajv-draft-04",
+        "ajv-formats",
+        "camelcase",
+        "handlebars",
+        "json-schema-to-typescript",
+        "json-schema-to-zod",
+        "jsonc-parser",
+        "openapi-sampler",
+        "openapi-to-postmanv2",
+        "yaml",
+        "zod"
+      ]
+    },
+    "packages/sdk-generator": {
+      "entry": ["src/**/*.spec.ts", "src/**/__tests__/**/*.ts", "test/**/*.ts"],
+      "project": ["**/*.ts"]
+    },
+    "packages/sdk-generator-templates": {
+      "project": ["src/**/*.ts"]
+    },
+    "packages/ui": {
+      "project": ["src/**/*.{ts,tsx}"]
+    }
+  }
+}

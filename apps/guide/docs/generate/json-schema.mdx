@@ -1,0 +1,98 @@
+---
+title: JSON Schema
+description: Convert a JSON Schema file to a Zod schema, TypeScript types, or both.
+---
+
+By the end of this page you will have a Zod schema or TypeScript types for a JSON Schema file, printed to your terminal or written to a file.
+
+A **JSON Schema** describes the shape of a JSON value. **Zod** is a TypeScript library that validates values against a schema you write in code. `schema` is separate from the OpenAPI commands: it takes a JSON Schema file, not a specification.
+
+## Convert a file: `schema`
+
+Save this as `user.schema.json`:
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "User",
+  "type": "object",
+  "required": ["id", "email"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "email": { "type": "string", "format": "email" },
+    "role": { "enum": ["admin", "member"] }
+  }
+}
+```
+
+Run it. With no options you get both outputs, Zod first:
+
+```bash
+npx specemit schema ./user.schema.json
+```
+
+```ts
+import { z } from "zod"
+
+export const Schema = z.object({ "id": z.string().uuid(), "email": z.string().email(), "role": z.enum(["admin","member"]).optional() })
+
+export interface User {
+  id: string;
+  email: string;
+  role?: "admin" | "member";
+  [k: string]: unknown;
+}
+```
+
+## Options
+
+| Option                       | Default | What it does                                                                |
+| ---------------------------- | ------- | --------------------------------------------------------------------------- |
+| `--to zod\|typescript\|both` | `both`  | Which output to print: the Zod module, the TypeScript declarations, or both |
+| `-o`, `--out <file>`         | stdout  | Write to this file instead of the terminal                                  |
+
+Here `-o` names an **output file**, not a folder as it does for the other commands. `schema` writes no manifest and no `specemit/` folder.
+
+Only the Zod schema:
+
+```bash
+npx specemit schema ./user.schema.json --to zod
+```
+
+```ts
+import { z } from "zod"
+
+export const Schema = z.object({ "id": z.string().uuid(), "email": z.string().email(), "role": z.enum(["admin","member"]).optional() })
+```
+
+Only the TypeScript types, written to a file:
+
+```bash
+npx specemit schema ./user.schema.json --to typescript -o ./user.ts
+```
+
+```txt
+Wrote ./user.ts
+```
+
+With `--dry-run`, Specemit says what it would write and writes nothing:
+
+```bash
+npx specemit schema ./user.schema.json --to zod -o ./user.ts --dry-run
+```
+
+```txt
+Would write ./user.ts
+```
+
+A file that does not exist fails with exit code 3:
+
+```txt
+error: Cannot read ./nope.json: file not found. Check the path given for <schema>.
+```
+
+A file that is not a JSON object fails with exit code 2. A conversion failure exits with 1.
+
+## Next
+
+Stop retyping options: [Configuration file](/project/configuration).

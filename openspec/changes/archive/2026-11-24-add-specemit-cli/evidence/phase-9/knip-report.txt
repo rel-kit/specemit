@@ -1,0 +1,195 @@
+Unused files (139)
+apps/docs/app/artifacts/session-workspace-tools.tsx                                 
+apps/docs/app/upload-demo/recent-projects-list.tsx                                  
+apps/docs/app/upload-demo/remembered-docs-list.tsx                                  
+packages/sdk-generator-scalar/templates/scalar/server.ts                            
+packages/sdk-generator-scalar/templates/scalar/viewer.js                            
+packages/sdk-generator/examples/composition.ts                                      
+packages/sdk-generator/src/generator/artifact-workflows/jobs.ts                     
+packages/sdk-generator/src/generator/artifact-workflows/mcp-options.ts              
+packages/sdk-generator/src/generator/artifact-workflows/sdk-projection.ts           
+packages/sdk-generator/src/generator/artifact-workflows/sdk.ts                      
+packages/sdk-generator/src/generator/compiler/classes.ts                            
+packages/sdk-generator/src/generator/compiler/convert.ts                            
+packages/sdk-generator/src/generator/compiler/function.ts                           
+packages/sdk-generator/src/generator/compiler/module.ts                             
+packages/sdk-generator/src/generator/compiler/return.ts                             
+packages/sdk-generator/src/generator/compiler/transform.ts                          
+packages/sdk-generator/src/generator/compiler/typedef.ts                            
+packages/sdk-generator/src/generator/compiler/types.ts                              
+packages/sdk-generator/src/generator/compiler/utils.ts                              
+packages/sdk-generator/src/generator/effect-core/ArtifactService.ts                 
+packages/sdk-generator/src/generator/effect-core/ArtifactWriterService.ts           
+packages/sdk-generator/src/generator/effect-core/ClientParserService.ts             
+packages/sdk-generator/src/generator/effect-core/GenerationIssueService.ts          
+packages/sdk-generator/src/generator/effect-core/GeneratorErrors.ts                 
+packages/sdk-generator/src/generator/effect-core/GeneratorPolicies.ts               
+packages/sdk-generator/src/generator/effect-core/GeneratorRuntime.ts                
+packages/sdk-generator/src/generator/effect-core/GeneratorService.ts                
+packages/sdk-generator/src/generator/effect-core/GeneratorTracing.ts                
+packages/sdk-generator/src/generator/effect-core/OpenApiInputService.ts             
+packages/sdk-generator/src/generator/effect-core/OutputProcessorService.ts          
+packages/sdk-generator/src/generator/effect-core/TemplatePackService.ts             
+packages/sdk-generator/src/generator/generate/artifactLanguage.ts                   
+packages/sdk-generator/src/generator/generate/client.ts                             
+packages/sdk-generator/src/generator/generate/codeFormat.ts                         
+packages/sdk-generator/src/generator/generate/docs/artifacts.ts                     
+packages/sdk-generator/src/generator/generate/docs/ids.ts                           
+packages/sdk-generator/src/generator/generate/docs/materialize.ts                   
+packages/sdk-generator/src/generator/generate/docs/model.ts                         
+packages/sdk-generator/src/generator/generate/docs/preview.ts                       
+packages/sdk-generator/src/generator/generate/examples.ts                           
+packages/sdk-generator/src/generator/generate/issues.ts                             
+packages/sdk-generator/src/generator/generate/languageArtifacts.ts                  
+packages/sdk-generator/src/generator/generate/oop.ts                                
+packages/sdk-generator/src/generator/generate/packageJson.ts                        
+packages/sdk-generator/src/generator/generate/sdkArtifactFamilies.ts                
+packages/sdk-generator/src/generator/generate/security.ts                           
+packages/sdk-generator/src/generator/generate/tests.ts                              
+packages/sdk-generator/src/generator/generate/transformers.ts                       
+packages/sdk-generator/src/generator/generate/utils/getHttpRequestName.ts           
+packages/sdk-generator/src/generator/generate/validateExport.ts                     
+packages/sdk-generator/src/openapi/common/interfaces/client.ts                      
+packages/sdk-generator/src/openapi/common/interfaces/Dictionary.ts                  
+packages/sdk-generator/src/openapi/common/interfaces/OpenApi.ts                     
+packages/sdk-generator/src/openapi/common/interfaces/Type.ts                        
+packages/sdk-generator/src/openapi/common/interfaces/WithEnumExtension.ts           
+packages/sdk-generator/src/openapi/common/parser/getDefault.ts                      
+packages/sdk-generator/src/openapi/common/parser/getEnums.ts                        
+packages/sdk-generator/src/openapi/common/parser/pathParameters.ts                  
+packages/sdk-generator/src/openapi/common/utils/postprocess.ts                      
+packages/sdk-generator/src/openapi/v2/interfaces/Extensions/WithNullableExtension.ts
+packages/sdk-generator/src/openapi/v2/interfaces/Model.ts                           
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApi.ts                         
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiContact.ts                  
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiExample.ts                  
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiExternalDocs.ts             
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiHeader.ts                   
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiInfo.ts                     
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiItems.ts                    
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiLicense.ts                  
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiOperation.ts                
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiParameter.ts                
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiPath.ts                     
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiReference.ts                
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiResponse.ts                 
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiResponses.ts                
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiSchema.ts                   
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiSecurityRequirement.ts      
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiSecurityScheme.ts           
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiTag.ts                      
+packages/sdk-generator/src/openapi/v2/interfaces/OpenApiXml.ts                      
+packages/sdk-generator/src/openapi/v2/parser/getModel.ts                            
+packages/sdk-generator/src/openapi/v2/parser/getModelComposition.ts                 
+packages/sdk-generator/src/openapi/v2/parser/getModelProperties.ts                  
+packages/sdk-generator/src/openapi/v2/parser/getModels.ts                           
+packages/sdk-generator/src/openapi/v2/parser/getOperation.ts                        
+packages/sdk-generator/src/openapi/v2/parser/getOperationParameter.ts               
+packages/sdk-generator/src/openapi/v2/parser/getOperationParameters.ts              
+packages/sdk-generator/src/openapi/v2/parser/getOperationResponse.ts                
+packages/sdk-generator/src/openapi/v2/parser/getOperationResponses.ts               
+packages/sdk-generator/src/openapi/v2/parser/getRequiredPropertiesFromComposition.ts
+packages/sdk-generator/src/openapi/v3/interfaces/Model.ts                           
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApi.ts                         
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiCallback.ts                 
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiComponents.ts               
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiContact.ts                  
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiDiscriminator.ts            
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiEncoding.ts                 
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiExample.ts                  
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiExternalDocs.ts             
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiHeader.ts                   
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiInfo.ts                     
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiLicense.ts                  
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiLink.ts                     
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiMediaType.ts                
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiOAuthFlow.ts                
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiOAuthFlows.ts               
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiOperation.ts                
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiParameter.ts                
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiPath.ts                     
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiPaths.ts                    
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiReference.ts                
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiRequestBody.ts              
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiResponse.ts                 
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiResponses.ts                
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiSchema.ts                   
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiSecurityRequirement.ts      
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiSecurityScheme.ts           
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiServer.ts                   
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiServerVariable.ts           
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiTag.ts                      
+packages/sdk-generator/src/openapi/v3/interfaces/OpenApiXml.ts                      
+packages/sdk-generator/src/openapi/v3/parser/discriminator.ts                       
+packages/sdk-generator/src/openapi/v3/parser/getContent.ts                          
+packages/sdk-generator/src/openapi/v3/parser/getModelComposition.ts                 
+packages/sdk-generator/src/openapi/v3/parser/getModelProperties.ts                  
+packages/sdk-generator/src/openapi/v3/parser/getModels.ts                           
+packages/sdk-generator/src/openapi/v3/parser/getOperationParameter.ts               
+packages/sdk-generator/src/openapi/v3/parser/getOperationParameters.ts              
+packages/sdk-generator/src/openapi/v3/parser/getOperationRequestBody.ts             
+packages/sdk-generator/src/openapi/v3/parser/getOperationResponse.ts                
+packages/sdk-generator/src/openapi/v3/parser/getOperationResponses.ts               
+packages/sdk-generator/src/openapi/v3/parser/getRequiredPropertiesFromComposition.ts
+packages/sdk-generator/src/openapi/v3/parser/inferType.ts                           
+packages/sdk-generator/src/openapi/v3/parser/operation.ts                           
+packages/sdk-generator/src/openapi/v3/parser/parameter.ts                           
+packages/sdk-generator/src/utils/core/const.ts                                      
+packages/sdk-generator/src/utils/core/meta.ts                                       
+packages/sdk-generator/src/utils/core/transform.ts                                  
+packages/sdk-generator/src/utils/core/type.ts                                       
+Unused dependencies (10)
+@orpc/server                apps/docs/package.json:25:6                    
+@supabase/supabase-js       apps/docs/package.json:31:6                    
+node-diff3                  apps/docs/package.json:52:6                    
+handlebars                  package.json:40:6                              
+handlebars                  packages/sdk-generator-core/package.json:28:6  
+zod                         packages/sdk-generator-core/package.json:30:6  
+@modelcontextprotocol/hono  packages/sdk-generator-mcp/package.json:27:6   
+@hono/node-server           packages/sdk-generator-mcp/package.json:28:6   
+hono                        packages/sdk-generator-mcp/package.json:29:6   
+@scalar/api-reference       packages/sdk-generator-scalar/package.json:22:6
+Unused devDependencies (3)
+typescript      packages/sdk-generator-core/package.json:37:6         
+@effect/vitest  packages/sdk-generator-postman/package.json:33:6      
+@effect/vitest  packages/sdk-generator-specification/package.json:27:6
+Unlisted dependencies (9)
+packages/sdk-generator/src/openapi/common/interfaces/…  …/sdk-generator-core/src/generator/generate/docs/model.ts:704:26
+next/link                                               packages/ui/src/components/hero-header.tsx:9:18                 
+next/link                                               packages/ui/src/components/hero-section-1.tsx:11:18             
+@modelcontextprotocol/server                            tests/integration/petstore-artifacts.test.ts:7:51               
+react-dom/server                                        tests/ui/cloud-links.test.tsx:13:38                             
+react                                                   tests/ui/landing-preview-media.test.ts:12:31                    
+react-dom/server                                        tests/ui/landing-preview-media.test.ts:13:38                    
+react                                                   tests/ui/upload-docs-landing.test.ts:12:31                      
+react-dom/server                                        tests/ui/upload-docs-landing.test.ts:13:38                      
+Unused exports (16)
+CompatibilityReport             apps/docs/app/artifacts/artifact-workbench.tsx:68:14           
+artifactMetricsSchema           apps/docs/app/artifacts/operations-model.ts:2:14               
+useSessionWorkspaceSource       apps/docs/app/artifacts/use-artifact-workflow.ts:946:14        
+RecentProjectsSection           apps/docs/app/components/landing/index.ts:9:10                 
+RememberedDocsSection           apps/docs/app/components/landing/index.ts:10:10                
+RecentProjectsSection           apps/docs/app/components/landing/recent-projects.tsx:8:14      
+RememberedDocsSection           apps/docs/app/components/landing/remembered-docs.tsx:8:14      
+closedRouteResponse             apps/docs/app/feature-flags.guard.ts:83:14                     
+createDocsProject               apps/docs/app/upload-demo/orpc-client.ts:130:14                
+createProjectSdkFileTree        apps/docs/app/upload-demo/public-project-route.ts:134:14       
+createPublicProjectSession      apps/docs/app/upload-demo/public-project-route.ts:224:14       
+downloadGeneratedDocumentation  apps/docs/app/upload-demo/sdk-download.ts:122:14               
+activateGeneratedDocsSession    apps/docs/app/upload-demo/upload-session.ts:270:14             
+compilePetTypes                 packages/sdk-generator-core/examples/compiler.ts:9:14          
+fixturePath                     packages/sdk-generator/tests/platform/platform-harness.ts:31:14
+isPortFree                      scripts/capture-cli-previews/preview-server.port.ts:20:14      
+Unused exported types (1)
+CaptureError  type  scripts/capture-cli-previews/capture.errors.ts:74:13
+Duplicate exports (1)
+forgetRecentProject|deleteRecentProject  apps/docs/app/upload-demo/recent-projects.ts
+Configuration hints (8)
+packages/sdk-generator               …p.json  Add entry and/or refine project files in workspaces["packages/sdk-generat…
+apps/docs                            …p.json  Add entry and/or refine project files in workspaces["apps/docs"] (3 unuse…
+…es/sdk-generator-scalar             …p.json  Add entry and/or refine project files in workspaces["packages/sdk-generat…
+yaml                      …ages/cli  …p.json  Remove from ignoreDependencies                                            
+src/bin.ts                …ages/cli  …p.json  Remove redundant entry pattern                                            
+src/index.ts              …ages/cli  …p.json  Remove redundant entry pattern                                            
+tsup.config.ts            …ages/cli  …p.json  Remove redundant entry pattern                                            
+tsup.config.ts            …ages/cli  …p.json  Remove redundant project pattern                                          

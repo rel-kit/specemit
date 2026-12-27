@@ -1,0 +1,17 @@
+specemit preview
+Composing the preview…
+Preview: http://localhost:4412
+Views: Docs, SDK, API Reference
+Press Ctrl+C to stop.
+03:38:12 [vite] connected.
+03:38:12 [types] Generated 1ms
+03:38:13 [vite] connected.
+03:38:13 [vite] connected.
+03:38:13 [content] Syncing content
+03:38:13 [content] Astro config changed
+03:38:13 [content] Clearing content store
+03:38:13 [content] Synced content
+ astro  v7.4.12 ready in 2088 ms
+┃ Local    http://localhost:4412/
+┃ Network  use --host to expose
+03:38:14 watching for file changes...

@@ -1,0 +1,213 @@
+spawn bun <repo>/packages/cli/dist/bin.js
+[90m┌[39m  specemit generate
+[?25l[90m│[39m
+[36m◆[39m  Where is your OpenAPI spec?
+[36m│[39m  [7m.[27m[2m/openapi.yaml or https://example.com/openapi.json[22m
+[36m└[39m
+[999D[4A[2B[2K[G[36m│[39m  h█[2B[999D[4A[2B[2K[G[36m│[39m  ht█[2B[999D[4A[2B[2K[G[36m│[39m  htt█[2B[999D[4A[2B[2K[G[36m│[39m  http█[2B[999D[4A[2B[2K[G[36m│[39m  https█[2B[999D[4A[2B[2K[G[36m│[39m  https:█[2B[999D[4A[2B[2K[G[36m│[39m  https:/█[2B[999D[4A[2B[2K[G[36m│[39m  https://█[2B[999D[4A[2B[2K[G[36m│[39m  https://p█[2B[999D[4A[2B[2K[G[36m│[39m  https://pe█[2B[999D[4A[2B[2K[G[36m│[39m  https://pet█[2B[999D[4A[2B[2K[G[36m│[39m  https://pets█[2B[999D[4A[2B[2K[G[36m│[39m  https://petst█[2B[999D[4A[2B[2K[G[36m│[39m  https://petsto█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstor█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.s█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.sw█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swa█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swag█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagg█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagge█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.i█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/a█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/ap█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/o█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/op█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/ope█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/open█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/opena█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/openap█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/openapi█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/openapi.█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/openapi.j█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/openapi.js█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/openapi.jso█[2B[999D[4A[2B[2K[G[36m│[39m  https://petstore3.swagger.io/api/v3/openapi.json█[2B[999D[4A[1B[J[32m◇[39m  Where is your OpenAPI spec?
+[90m│[39m  [2mhttps://petstore3.swagger.io/api/v3/openapi.json[22m
+[?25h[?25l[90m│[39m
+[36m◆[39m  What should Specemit generate?
+[36m│[39m  [32m◼[39m sdk
+[36m│[39m  [2m◻[22m [2mdocs[22m
+[36m│[39m  [2m◻[22m [2mscalar[22m
+[36m│[39m  [2m◻[22m [2mpostman[22m
+[36m│[39m  [2m◻[22m [2mmcp[22m
+[36m│[39m  [2m◻[22m [2mopenapi[22m
+[36m│[39m  [2m↑/↓[22m to navigate • [2mSpace:[22m select • [2mEnter:[22m confirm
+[36m└[39m
+[999D[10A[3B[J[36m│[39m  [32m◼[39m [2mdocs[22m
+[36m│[39m  [32m◼[39m [2mscalar[22m
+[36m│[39m  [32m◼[39m [2mpostman[22m
+[36m│[39m  [32m◼[39m [2mmcp[22m
+[36m│[39m  [32m◼[39m [2mopenapi[22m
+[36m│[39m  [2m↑/↓[22m to navigate • [2mSpace:[22m select • [2mEnter:[22m confirm
+[36m└[39m
+[999D[10A[1B[J[32m◇[39m  What should Specemit generate?
+[90m│[39m  [2msdk[22m[2m, [22m[2mdocs[22m[2m, [22m[2mscalar[22m[2m, [22m[2mpostman[22m[2m, [22m[2mmcp[22m[2m, [22m[2mopenapi[22m
+[?25h[?25l[90m│[39m
+[36m◆[39m  Where should Specemit write the output?
+[36m│[39m  ./specemit█
+[36m└[39m
+[999D[4A[1B[J[32m◇[39m  Where should Specemit write the output?
+[90m│[39m  [2m./specemit[22m
+[?25h[?25l[90m│[39m
+[35m◒[39m  Validating specification[1G[J[35m◐[39m  Validating specification[1G[J[35m◓[39m  Validating specification[1G[J[35m◑[39m  Validating specification[1G[J[35m◒[39m  Validating specification[1G[J[35m◐[39m  Validating specification[1G[J[35m◓[39m  Validating specification[1G[J[35m◑[39m  Validating specification[1G[J[35m◒[39m  Validating specification.[1G[J[35m◐[39m  Validating specification.[1G[J[35m◓[39m  Validating specification.[1G[J[35m◑[39m  Validating specification.[1G[J[32m◇[39m  Validating specification
+[?25h[?25l[90m│[39m
+[36m◆[39m  Package name for the SDK?
+[36m│[39m  swagger-petstore-openapi-3-0-sdk█
+[36m└[39m
+[999D[4A[1B[J[32m◇[39m  Package name for the SDK?
+[90m│[39m  [2mswagger-petstore-openapi-3-0-sdk[22m
+[?25h[?25l[90m│[39m
+[35m◒[39m  Generating sdk, docs, scalar, postman, mcp, openapi[1G[J[32m◇[39m  Generating sdk, docs, scalar, postman, mcp, openapi
+[?25h[90m│[39m
+[32m◇[39m  [0mgenerate[0m [90m───────────────────────────────────────────────────────────╮[39m
+[90m│[39m                                                                      [90m│[39m
+[90m│[39m  Wrote ./specemit                                                    [90m│[39m
+[90m│[39m    + sdk/README.md                                                   [90m│[39m
+[90m│[39m    + sdk/client.ts                                                   [90m│[39m
+[90m│[39m    + sdk/core/ApiError.ts                                            [90m│[39m
+[90m│[39m    + sdk/core/ApiRequestOptions.ts                                   [90m│[39m
+[90m│[39m    + sdk/core/ApiResult.ts                                           [90m│[39m
+[90m│[39m    + sdk/core/CancelablePromise.ts                                   [90m│[39m
+[90m│[39m    + sdk/core/OpenAPI.ts                                             [90m│[39m
+[90m│[39m    + sdk/core/request.ts                                             [90m│[39m
+[90m│[39m    + sdk/docs/overview.md                                            [90m│[39m
+[90m│[39m    + sdk/docs/pet.md                                                 [90m│[39m
+[90m│[39m    + sdk/docs/pet/add-pet.md                                         [90m│[39m
+[90m│[39m    + sdk/docs/pet/delete-pet.md                                      [90m│[39m
+[90m│[39m    + sdk/docs/pet/find-pets-by-status.md                             [90m│[39m
+[90m│[39m    + sdk/docs/pet/find-pets-by-tags.md                               [90m│[39m
+[90m│[39m    + sdk/docs/pet/get-pet-by-id.md                                   [90m│[39m
+[90m│[39m    + sdk/docs/pet/update-pet-with-form.md                            [90m│[39m
+[90m│[39m    + sdk/docs/pet/update-pet.md                                      [90m│[39m
+[90m│[39m    + sdk/docs/pet/upload-file.md                                     [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/meta.json                              [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/pet/add-pet.mdx                        [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/pet/delete-pet.mdx                     [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/pet/find-pets-by-status.mdx            [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/pet/find-pets-by-tags.mdx              [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/pet/get-pet-by-id.mdx                  [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/pet/meta.json                          [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/pet/update-pet-with-form.mdx           [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/pet/update-pet.mdx                     [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/pet/upload-file.mdx                    [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/store/delete-order.mdx                 [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/store/get-inventory.mdx                [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/store/get-order-by-id.mdx              [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/store/meta.json                        [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/store/place-order.mdx                  [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/user/create-user.mdx                   [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/user/create-users-with-list-input.mdx  [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/user/delete-user.mdx                   [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/user/get-user-by-name.mdx              [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/user/login-user.mdx                    [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/user/logout-user.mdx                   [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/user/meta.json                         [90m│[39m
+[90m│[39m    + sdk/docs/reference/(api)/user/update-user.mdx                   [90m│[39m
+[90m│[39m    + sdk/docs/reference/index.mdx                                    [90m│[39m
+[90m│[39m    + sdk/docs/reference/meta.json                                    [90m│[39m
+[90m│[39m    + sdk/docs/reference/sdk-configuration.mdx                        [90m│[39m
+[90m│[39m    + sdk/docs/sdk-configuration.md                                   [90m│[39m
+[90m│[39m    + sdk/docs/store.md                                               [90m│[39m
+[90m│[39m    + sdk/docs/store/delete-order.md                                  [90m│[39m
+[90m│[39m    + sdk/docs/store/get-inventory.md                                 [90m│[39m
+[90m│[39m    + sdk/docs/store/get-order-by-id.md                               [90m│[39m
+[90m│[39m    + sdk/docs/store/place-order.md                                   [90m│[39m
+[90m│[39m    + sdk/docs/user.md                                                [90m│[39m
+[90m│[39m    + sdk/docs/user/create-user.md                                    [90m│[39m
+[90m│[39m    + sdk/docs/user/create-users-with-list-input.md                   [90m│[39m
+[90m│[39m    + sdk/docs/user/delete-user.md                                    [90m│[39m
+[90m│[39m    + sdk/docs/user/get-user-by-name.md                               [90m│[39m
+[90m│[39m    + sdk/docs/user/login-user.md                                     [90m│[39m
+[90m│[39m    + sdk/docs/user/logout-user.md                                    [90m│[39m
+[90m│[39m    + sdk/docs/user/update-user.md                                    [90m│[39m
+[90m│[39m    + sdk/index.ts                                                    [90m│[39m
+[90m│[39m    + sdk/package.json                                                [90m│[39m
+[90m│[39m    + sdk/resources/pet/index.ts                                      [90m│[39m
+[90m│[39m    + sdk/resources/pet/pet.schemas.ts                                [90m│[39m
+[90m│[39m    + sdk/resources/pet/pet.ts                                        [90m│[39m
+[90m│[39m    + sdk/resources/pet/pet.types.ts                                  [90m│[39m
+[90m│[39m    + sdk/resources/resource.ts                                       [90m│[39m
+[90m│[39m    + sdk/resources/store/index.ts                                    [90m│[39m
+[90m│[39m    + sdk/resources/store/store.schemas.ts                            [90m│[39m
+[90m│[39m    + sdk/resources/store/store.ts                                    [90m│[39m
+[90m│[39m    + sdk/resources/store/store.types.ts                              [90m│[39m
+[90m│[39m    + sdk/resources/user/index.ts                                     [90m│[39m
+[90m│[39m    + sdk/resources/user/user.schemas.ts                              [90m│[39m
+[90m│[39m    + sdk/resources/user/user.ts                                      [90m│[39m
+[90m│[39m    + sdk/resources/user/user.types.ts                                [90m│[39m
+[90m│[39m    + sdk/schemas.gen.ts                                              [90m│[39m
+[90m│[39m    + sdk/types/tree.ts                                               [90m│[39m
+[90m│[39m    + docs/blume.config.ts                                            [90m│[39m
+[90m│[39m    + docs/index.mdx                                                  [90m│[39m
+[90m│[39m    + docs/meta.ts                                                    [90m│[39m
+[90m│[39m    + docs/reference/index.mdx                                        [90m│[39m
+[90m│[39m    + docs/reference/meta.ts                                          [90m│[39m
+[90m│[39m    + docs/reference/pet/add-pet.mdx                                  [90m│[39m
+[90m│[39m    + docs/reference/pet/delete-pet.mdx                               [90m│[39m
+[90m│[39m    + docs/reference/pet/find-pets-by-status.mdx                      [90m│[39m
+[90m│[39m    + docs/reference/pet/find-pets-by-tags.mdx                        [90m│[39m
+[90m│[39m    + docs/reference/pet/get-pet-by-id.mdx                            [90m│[39m
+[90m│[39m    + docs/reference/pet/index.mdx                                    [90m│[39m
+[90m│[39m    + docs/reference/pet/meta.ts                                      [90m│[39m
+[90m│[39m    + docs/reference/pet/update-pet-with-form.mdx                     [90m│[39m
+[90m│[39m    + docs/reference/pet/update-pet.mdx                               [90m│[39m
+[90m│[39m    + docs/reference/pet/upload-file.mdx                              [90m│[39m
+[90m│[39m    + docs/reference/store/delete-order.mdx                           [90m│[39m
+[90m│[39m    + docs/reference/store/get-inventory.mdx                          [90m│[39m
+[90m│[39m    + docs/reference/store/get-order-by-id.mdx                        [90m│[39m
+[90m│[39m    + docs/reference/store/index.mdx                                  [90m│[39m
+[90m│[39m    + docs/reference/store/meta.ts                                    [90m│[39m
+[90m│[39m    + docs/reference/store/place-order.mdx                            [90m│[39m
+[90m│[39m    + docs/reference/user/create-user.mdx                             [90m│[39m
+[90m│[39m    + docs/reference/user/create-users-with-list-input.mdx            [90m│[39m
+[90m│[39m    + docs/reference/user/delete-user.mdx                             [90m│[39m
+[90m│[39m    + docs/reference/user/get-user-by-name.mdx                        [90m│[39m
+[90m│[39m    + docs/reference/user/index.mdx                                   [90m│[39m
+[90m│[39m    + docs/reference/user/login-user.mdx                              [90m│[39m
+[90m│[39m    + docs/reference/user/logout-user.mdx                             [90m│[39m
+[90m│[39m    + docs/reference/user/meta.ts                                     [90m│[39m
+[90m│[39m    + docs/reference/user/update-user.mdx                             [90m│[39m
+[90m│[39m    + docs/sdk-setup.mdx                                              [90m│[39m
+[90m│[39m    + scalar/README.md                                                [90m│[39m
+[90m│[39m    + scalar/SCALAR-LICENSE.txt                                       [90m│[39m
+[90m│[39m    + scalar/compatibility-report.json                                [90m│[39m
+[90m│[39m    + scalar/index.html                                               [90m│[39m
+[90m│[39m    + scalar/manifest.json                                            [90m│[39m
+[90m│[39m    + scalar/openapi.json                                             [90m│[39m
+[90m│[39m    + scalar/package.json                                             [90m│[39m
+[90m│[39m    + scalar/scalar.js                                                [90m│[39m
+[90m│[39m    + scalar/server.ts                                                [90m│[39m
+[90m│[39m    + scalar/tsconfig.json                                            [90m│[39m
+[90m│[39m    + scalar/viewer.js                                                [90m│[39m
+[90m│[39m    + postman/swagger-petstore---openapi-3-0.postman_collection.json  [90m│[39m
+[90m│[39m    + mcp/.env.example                                                [90m│[39m
+[90m│[39m    + mcp/README.md                                                   [90m│[39m
+[90m│[39m    + mcp/package.json                                                [90m│[39m
+[90m│[39m    + mcp/src/index.ts                                                [90m│[39m
+[90m│[39m    + mcp/src/mcp/tool-registrar.ts                                   [90m│[39m
+[90m│[39m    + mcp/src/mcp/tool-response.ts                                    [90m│[39m
+[90m│[39m    + mcp/src/sdk/client.ts                                           [90m│[39m
+[90m│[39m    + mcp/src/sdk/core/ApiError.ts                                    [90m│[39m
+[90m│[39m    + mcp/src/sdk/core/ApiRequestOptions.ts                           [90m│[39m
+[90m│[39m    + mcp/src/sdk/core/ApiResult.ts                                   [90m│[39m
+[90m│[39m    + mcp/src/sdk/core/CancelablePromise.ts                           [90m│[39m
+[90m│[39m    + mcp/src/sdk/core/OpenAPI.ts                                     [90m│[39m
+[90m│[39m    + mcp/src/sdk/core/request.ts                                     [90m│[39m
+[90m│[39m    + mcp/src/sdk/index.ts                                            [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/pet/index.ts                              [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/pet/pet.schemas.ts                        [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/pet/pet.tools.ts                          [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/pet/pet.ts                                [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/pet/pet.types.ts                          [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/resource.ts                               [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/store/index.ts                            [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/store/store.schemas.ts                    [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/store/store.tools.ts                      [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/store/store.ts                            [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/store/store.types.ts                      [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/user/index.ts                             [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/user/user.schemas.ts                      [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/user/user.tools.ts                        [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/user/user.ts                              [90m│[39m
+[90m│[39m    + mcp/src/sdk/resources/user/user.types.ts                        [90m│[39m
+[90m│[39m    + mcp/src/server.ts                                               [90m│[39m
+[90m│[39m    + mcp/src/utils/http.ts                                           [90m│[39m
+[90m│[39m    + mcp/src/utils/transport.ts                                      [90m│[39m
+[90m│[39m    + mcp/tsconfig.json                                               [90m│[39m
+[90m│[39m    + openapi/openapi.json                                            [90m│[39m
+[90m│[39m    + openapi/openapi.yaml                                            [90m│[39m
+[90m│[39m  Manifest: specemit/specemit.manifest.json                           [90m│[39m
+[90m│[39m                                                                      [90m│[39m
+[90m├──────────────────────────────────────────────────────────────────────╯[39m
+[?25l[90m│[39m
+[36m◆[39m  Save these answers to specemit.config.ts?
+[36m│[39m  [32m●[39m Yes [2m/[22m [2m○[22m [2mNo[22m
+[36m└[39m
+[999D[4A[1B[J[32m◇[39m  Save these answers to specemit.config.ts?
+[90m│[39m  [2mYes[22m
+[?25h[90m│[39m
+[90m└[39m  Done. Saved specemit.config.ts.
+

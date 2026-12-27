@@ -1,0 +1,92 @@
+import { createHash, timingSafeEqual } from 'node:crypto'
+
+const defaultAllowedHosts = ['127.0.0.1', 'localhost', '[::1]']
+const maxRequestBytes = 10 * 1024 * 1024
+
+const environmentList = (value: string | undefined, defaults: string[]) =>
+  value
+    ?.split(',')
+    .map((item) => item.trim())
+    .filter(Boolean) ?? defaults
+
+/** Reads and validates the generated MCP server's HTTP configuration. */
+export function httpConfigFromEnvironment(env = process.env) {
+  const host = env.SPECEMIT_MCP_HOST || '127.0.0.1'
+  const port = Number(env.SPECEMIT_MCP_PORT || 8787)
+
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error('Invalid HTTP port.')
+  }
+
+  return {
+    host,
+    port,
+    token: env.SPECEMIT_MCP_TOKEN,
+    allowedHosts: environmentList(
+      env.SPECEMIT_MCP_ALLOWED_HOSTS,
+      defaultAllowedHosts,
+    ),
+    allowedOrigins: environmentList(
+      env.SPECEMIT_MCP_ALLOWED_ORIGINS,
+      defaultAllowedHosts,
+    ),
+  }
+}
+
+/** Validates the optional bearer token without leaking a matching prefix. */
+export function hasValidBearerToken(
+  authorization: string | undefined,
+  token: string | undefined,
+): boolean {
+  if (!token) {
+    return true
+  }
+
+  const digest = (value: string) => createHash('sha256').update(value).digest()
+
+  return timingSafeEqual(digest(authorization ?? ''), digest(`Bearer ${token}`))
+}
+
+/** Rebuilds a request only after its streamed body passes the memory limit. */
+export async function readLimitedRequest(
+  request: Request,
+  limit = maxRequestBytes,
+): Promise<Request | null> {
+  const reader = request.body?.getReader()
+
+  if (!reader) {
+    return request
+  }
+
+  const chunks: Uint8Array[] = []
+  let received = 0
+
+  try {
+    while (true) {
+      const result = await reader.read()
+
+      if (result.done) {
+        break
+      }
+
+      received += result.value.byteLength
+
+      if (received > limit) {
+        return null
+      }
+
+      chunks.push(result.value)
+    }
+  } finally {
+    await reader.cancel()
+    reader.releaseLock()
+  }
+
+  const headers = new Headers(request.headers)
+  headers.delete('content-length')
+
+  return new Request(request, {
+    body: Buffer.concat(chunks),
+    headers,
+  })
+}

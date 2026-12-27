@@ -1,0 +1,87 @@
+---
+title: Install
+description: Check your runtime, run specemit with npx or bunx, and confirm it works.
+---
+
+By the end of this page you will have run `specemit --version` and know whether to install the package or run it on demand.
+
+## Check your runtime
+
+Specemit runs on **Node.js 22.19 or newer** and on **Bun 1.3.10 or newer**. The commands behave the same on both: the same specification and options write identical files.
+
+```bash
+node --version
+```
+
+```bash
+bun --version
+```
+
+You need one of them. You only need Node.js 22.19 or newer if you also use [`specemit preview`](/generate/docs-and-preview), because the preview site is built by Blume, which runs on Node.js even when you start Specemit with Bun.
+
+## Run it without installing
+
+Use your package runner. Nothing is added to your project.
+
+<Tabs syncKey="runner">
+  <Tab title="npx">
+    ```bash
+    npx specemit --version
+    ```
+  </Tab>
+  <Tab title="bunx">
+    ```bash
+    bunx specemit --version
+    ```
+  </Tab>
+</Tabs>
+
+Either command prints the version:
+
+```txt
+specemit v0.1.0
+```
+
+The rest of this guide writes `npx specemit`. Use `bunx specemit` instead if you prefer Bun.
+
+## Install it in a project
+
+Install it as a dev dependency when you run it often or in CI, so every machine uses the same version:
+
+```bash
+npm install --save-dev specemit
+```
+
+Then call it through your package runner, or from a package script:
+
+```bash
+npx specemit --help
+```
+
+:::note
+`specemit` is built from the Specemit repository and is not published to npm yet. Until the first release is published, build it from a checkout and run the built file instead of `npx specemit`: run `bun run build` in `packages/cli`, then `node packages/cli/dist/bin.js <command>`. Every example in this guide was run that way.
+:::
+
+## Get help and completions
+
+Every command lists its arguments, options and defaults. `--help` (or `-h`) works on the root command and on every subcommand:
+
+```bash
+npx specemit --help
+npx specemit sdk --help
+npx specemit postman sync --help
+```
+
+`--version` (or `-v`) prints the version, as shown above.
+
+`--completions` prints a shell completion script for `bash`, `zsh`, `fish` or `sh`, so your shell can complete commands and options:
+
+```bash
+npx specemit --completions zsh
+```
+
+Follow your shell's instructions to load the script, for example by adding it to your shell profile.
+
+## Next
+
+Run it on a specification: [Your first run](/get-started/first-run).

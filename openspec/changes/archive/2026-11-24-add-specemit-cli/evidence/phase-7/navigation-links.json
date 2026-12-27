@@ -1,0 +1,70 @@
+[
+  {
+    "label": "Start here",
+    "path": "/"
+  },
+  {
+    "label": "Install",
+    "path": "/get-started/install"
+  },
+  {
+    "label": "Your first run",
+    "path": "/get-started/first-run"
+  },
+  {
+    "label": "Inputs",
+    "path": "/get-started/inputs"
+  },
+  {
+    "label": "SDK",
+    "path": "/generate/sdk"
+  },
+  {
+    "label": "Docs and preview",
+    "path": "/generate/docs-and-preview"
+  },
+  {
+    "label": "Scalar",
+    "path": "/generate/scalar"
+  },
+  {
+    "label": "Postman",
+    "path": "/generate/postman"
+  },
+  {
+    "label": "MCP",
+    "path": "/generate/mcp"
+  },
+  {
+    "label": "JSON Schema",
+    "path": "/generate/json-schema"
+  },
+  {
+    "label": "Configuration file",
+    "path": "/project/configuration"
+  },
+  {
+    "label": "Output, manifest and versioning",
+    "path": "/project/output-and-versioning"
+  },
+  {
+    "label": "Troubleshooting",
+    "path": "/project/troubleshooting"
+  },
+  {
+    "label": "What Specemit produces",
+    "path": "/"
+  },
+  {
+    "label": "Who it is for",
+    "path": "/"
+  },
+  {
+    "label": "Where to go next",
+    "path": "/"
+  },
+  {
+    "label": "How this guide is organized",
+    "path": "/"
+  }
+]

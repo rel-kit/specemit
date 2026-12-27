@@ -1,0 +1,234 @@
+
+$ specemit generate
+specemit generate
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+exit 2
+
+$ specemit generate --yes
+specemit generate
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+exit 2
+
+$ specemit generate -t sdk
+specemit generate
+error: Missing specification location: pass the <spec> argument or set "input" in specemit.config.ts.
+exit 2
+
+$ specemit sdk ./nope.yaml
+specemit sdk
+Validating specification…
+error: Cannot read ./nope.yaml: file not found
+exit 3
+
+$ specemit inspect inv/malformed-json.json
+specemit inspect
+Validating specification…
+error: inv/malformed-json.json is not a usable specification (MALFORMED_SPECIFICATION): Invalid JSON document.
+  - [error] MALFORMED_SPECIFICATION: Invalid JSON document.
+exit 3
+
+$ specemit inspect inv/malformed-yaml.yaml
+specemit inspect
+Validating specification…
+error: inv/malformed-yaml.yaml is not a usable specification (MALFORMED_SPECIFICATION): Invalid YAML document.
+  - [error] MALFORMED_SPECIFICATION: Invalid YAML document.
+exit 3
+
+$ specemit inspect inv/empty-operations.json
+specemit inspect
+Validating specification…
+error: inv/empty-operations.json is not a usable specification (EMPTY_OPERATIONS): The specification defines no operations.
+  - [error] EMPTY_OPERATIONS at /paths: Add at least one operation under paths.
+exit 3
+
+$ specemit inspect inv/unresolved-external-reference.yaml
+specemit inspect
+Validating specification…
+error: inv/unresolved-external-reference.yaml is not a usable specification (OPENAPI_EXTERNAL_REF_UNRESOLVED): Error reading file "<tmp>/w2/inv/missing-external-schema.yaml"
+exit 3
+
+$ specemit inspect inv/unsupported-openapi-version.json
+specemit inspect
+Validating specification…
+Legacy Upload Demo API 1.0.0
+Source: inv/unsupported-openapi-version.json (swagger-json 2.0)
+Operations: 1
+Schemas: 0
+Webhooks: 0
+Diagnostics: 0
+Specification is valid.
+exit 0
+
+$ specemit frobnicate
+DESCRIPTION
+  Generate SDKs, docs, Scalar references, Postman collections and MCP servers from an OpenAPI specification.
+
+USAGE
+  specemit <subcommand> [flags]
+
+FLAGS
+  --config string        Configuration file (default: specemit.config.{ts,mts,js,mjs,json} in the working directory)
+  --out, -o string       Output folder (default: ./specemit, or "out" in the config file)
+  --header, -H string    Header sent when fetching a specification URL, "Name: value"; repeatable; never saved
+  --timeout integer      Seconds to wait for a specification URL (default: 30)
+  --no-bundle            Do not resolve external $refs; a specification that has them fails
+  --force                Write even when target folders hold files Specemit did not create
+  --dry-run              Print the files that would be created, changed and deleted; write nothing
+  --verify               Type-check generated SDK, Scalar and MCP output with TypeScript (needs typescript resolvable; default: off)
+  --yes, -y              Never prompt; missing answers fail with the flag that supplies them
+  --json                 Print one JSON result document to stdout and progress to stderr; never prompt
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+
+SUBCOMMANDS
+  init        Write specemit.config.ts from your answers without generating
+  generate    Generate several targets from one specification
+  sdk         Generate a TypeScript SDK client
+  docs        Generate Blume-ready Markdown/MDX API documentation
+  scalar      Generate an offline Scalar API reference
+  postman     Generate a Postman collection
+  mcp         Generate an MCP server project
+  convert     Write the normalized OpenAPI 3.1 document as JSON, YAML or both
+  inspect     Validate a specification and report its title, version, operations and diagnostics
+  schema      Convert a JSON Schema file to Zod and/or TypeScript types
+  preview     Serve one view-only site for every generated target
+
+ERROR
+  Unknown subcommand "frobnicate" for "specemit"
+exit 2
+
+$ specemit sdk --nope
+DESCRIPTION
+  Generate a TypeScript SDK client
+
+USAGE
+  specemit sdk [flags] [<spec>]
+
+ARGUMENTS
+  spec string    Specification file, http(s) URL, or - for stdin (default: "input" in the config) (optional)
+
+FLAGS
+  --config string          Configuration file (default: specemit.config.{ts,mts,js,mjs,json} in the working directory)
+  --out, -o string         Output folder (default: ./specemit, or "out" in the config file)
+  --header, -H string      Header sent when fetching a specification URL, "Name: value"; repeatable; never saved
+  --timeout integer        Seconds to wait for a specification URL (default: 30)
+  --no-bundle              Do not resolve external $refs; a specification that has them fails
+  --force                  Write even when target folders hold files Specemit did not create
+  --dry-run                Print the files that would be created, changed and deleted; write nothing
+  --verify                 Type-check generated SDK, Scalar and MCP output with TypeScript (needs typescript resolvable; default: off)
+  --yes, -y                Never prompt; missing answers fail with the flag that supplies them
+  --json                   Print one JSON result document to stdout and progress to stderr; never prompt
+  --client choice          HTTP client (default: fetch, or "sdk.client" in the config) (choices: angular, axios, fetch, node, xhr)
+  --language choice        Output language (default: typescript) (choices: typescript, javascript)
+  --package-name string    Name in the SDK package.json (default: derived from the API title)
+  --tests                  Include generated tests (default: off)
+  --format choice          Formatter to run on the output: prettier, biome or none (default: none) (choices: prettier, biome, none)
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+
+EXAMPLES
+  # Generate an axios SDK with tests
+  specemit sdk ./openapi.json --client axios --tests
+
+ERROR
+  Unrecognized flag: --nope in command specemit sdk
+exit 2
+
+$ specemit sdk ./x --client grpc
+DESCRIPTION
+  Generate a TypeScript SDK client
+
+USAGE
+  specemit sdk [flags] [<spec>]
+
+ARGUMENTS
+  spec string    Specification file, http(s) URL, or - for stdin (default: "input" in the config) (optional)
+
+FLAGS
+  --config string          Configuration file (default: specemit.config.{ts,mts,js,mjs,json} in the working directory)
+  --out, -o string         Output folder (default: ./specemit, or "out" in the config file)
+  --header, -H string      Header sent when fetching a specification URL, "Name: value"; repeatable; never saved
+  --timeout integer        Seconds to wait for a specification URL (default: 30)
+  --no-bundle              Do not resolve external $refs; a specification that has them fails
+  --force                  Write even when target folders hold files Specemit did not create
+  --dry-run                Print the files that would be created, changed and deleted; write nothing
+  --verify                 Type-check generated SDK, Scalar and MCP output with TypeScript (needs typescript resolvable; default: off)
+  --yes, -y                Never prompt; missing answers fail with the flag that supplies them
+  --json                   Print one JSON result document to stdout and progress to stderr; never prompt
+  --client choice          HTTP client (default: fetch, or "sdk.client" in the config) (choices: angular, axios, fetch, node, xhr)
+  --language choice        Output language (default: typescript) (choices: typescript, javascript)
+  --package-name string    Name in the SDK package.json (default: derived from the API title)
+  --tests                  Include generated tests (default: off)
+  --format choice          Formatter to run on the output: prettier, biome or none (default: none) (choices: prettier, biome, none)
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+
+EXAMPLES
+  # Generate an axios SDK with tests
+  specemit sdk ./openapi.json --client axios --tests
+
+ERROR
+  Invalid value for flag --client: "grpc". Expected: "angular" | "axios" | "fetch" | "node" | "xhr"
+exit 2
+
+$ specemit mcp --transport smoke
+DESCRIPTION
+  Generate an MCP server project
+
+USAGE
+  specemit mcp <subcommand> [flags] [<spec>]
+
+ARGUMENTS
+  spec string    Specification file, http(s) URL, or - for stdin (default: "input" in the config) (optional)
+
+FLAGS
+  --config string               Configuration file (default: specemit.config.{ts,mts,js,mjs,json} in the working directory)
+  --out, -o string              Output folder (default: ./specemit, or "out" in the config file)
+  --header, -H string           Header sent when fetching a specification URL, "Name: value"; repeatable; never saved
+  --timeout integer             Seconds to wait for a specification URL (default: 30)
+  --no-bundle                   Do not resolve external $refs; a specification that has them fails
+  --force                       Write even when target folders hold files Specemit did not create
+  --dry-run                     Print the files that would be created, changed and deleted; write nothing
+  --verify                      Type-check generated SDK, Scalar and MCP output with TypeScript (needs typescript resolvable; default: off)
+  --yes, -y                     Never prompt; missing answers fail with the flag that supplies them
+  --json                        Print one JSON result document to stdout and progress to stderr; never prompt
+  --transport choice            Transport the project starts with (default: stdio) (choices: stdio, streamable-http, both)
+  --name string                 Project and server name, lower-case with hyphens (default: generated-api-mcp)
+  --tag string                  Only operations with this tag; repeatable
+  --exclude-tag string          Never operations with this tag; repeatable
+  --operation string            Only this operation id; repeatable
+  --exclude-operation string    Never this operation id; repeatable
+  --method choice               Only operations with this HTTP method; repeatable (choices: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS, TRACE)
+  --read-only                   Only read operations: GET, HEAD and OPTIONS (default: off)
+  --include-deprecated          Include deprecated operations (default: off)
+  --base-url string             Base URL of the API the tools call (default: the specification server)
+  --dockerfile                  Add a Dockerfile to the project (default: off)
+  --allow-large                 Accept a selection larger than the tool limit (default: off)
+
+GLOBAL FLAGS
+  --help, -h                                                          Show help information
+  --version, -v                                                       Show version information
+  --completions <bash|zsh|fish|sh>                                    Print shell completion script (choices: bash, zsh, fish, sh)
+  --log-level <all|trace|debug|info|warn|warning|error|fatal|none>    Sets the minimum log level (choices: all, trace, debug, info, warn, warning, error, fatal, none)
+
+SUBCOMMANDS
+  serve    Serve MCP tools over HTTP from a specification
+EXAMPLES
+  # Only read operations tagged pets
+  specemit mcp ./openapi.json --read-only --tag pets
+
+ERROR
+  Invalid value for flag --transport: "smoke". Expected: "stdio" | "streamable-http" | "both"
+exit 2
