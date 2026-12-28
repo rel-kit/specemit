@@ -43,7 +43,9 @@
             "required": ["api_key"]
           },
           {
-            "properties": { "kind": { "type": "string", "enum": ["OAUTH_CLIENT"] } },
+            "properties": {
+              "kind": { "type": "string", "enum": ["OAUTH_CLIENT"] }
+            },
             "required": ["client_id"]
           }
         ]
