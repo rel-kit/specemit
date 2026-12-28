@@ -7,6 +7,16 @@ import type {
 export type { SchemaBackend } from './schemaEmitter.types'
 import camelCase from 'camelcase'
 import { emitTupleSchema } from './schemaEmitter.tuple'
+import { noteWidenedSchema } from './schemaEmitter.diagnostics'
+import {
+  dropRestatedDefaults,
+  inertKeywords,
+  inferSchemaType,
+  isUnicodePattern,
+  projectedSchemaKeywords,
+  withEnumType,
+} from './schemaEmitter.keywords'
+import { takeRefinements } from './schemaEmitter.refinements'
 
 /**
  * Test record under the SDK generation contract.
@@ -231,30 +241,18 @@ export const createMcpSchemaEmitter = (
       : call('pipe', schema, call(check, literal(argument)))
 
   /**
-   * Unsupported for SDK generation.
-   * @param keyword - Schema or TypeScript keyword selecting the emitted representation.
+   * Report a constraint the emitted schema leaves out. The schema is widened
+   * and generation continues; a narrowing keyword never fails a target.
+   * @param subject - What was left out, as the start of a sentence.
    * @param pointer - JSON Pointer identifying the relevant source location.
    * @param direction - Request or response projection direction for schema constraints.
-   * @returns Completion after the synchronous state change or validation.
+   * @returns Completion after the warning is recorded.
    */
   const unsupported = (
-    keyword: string,
+    subject: string,
     pointer: string,
     direction: Direction,
-  ): void => {
-    if (direction === 'input')
-      throw failure(
-        `Input constraint ${keyword} cannot be faithfully supported.`,
-        pointer,
-      )
-    diagnostics.push({
-      code: 'MCP_OUTPUT_SCHEMA_DEGRADED',
-      phase: 'mcp-schema',
-      severity: 'warning',
-      message: `Output constraint ${keyword} is not enforced by the generated schema.`,
-      pointer,
-    })
-  }
+  ): void => noteWidenedSchema(diagnostics, subject, pointer, direction)
 
   /**
    * Emit for SDK generation.
@@ -270,8 +268,10 @@ export const createMcpSchemaEmitter = (
   ): string => {
     if (raw === false) return call('never')
     if (raw === true || raw === undefined) return unknown()
-    if (!isRecord(raw))
-      throw failure('Expected a JSON Schema object or boolean.', pointer)
+    if (!isRecord(raw)) {
+      unsupported('schema that is not an object or boolean', pointer, direction)
+      return unknown()
+    }
     const schema = { ...raw }
     if (schema['x-specemit-binary'] === true) {
       const binarySchema = call(
@@ -280,13 +280,25 @@ export const createMcpSchemaEmitter = (
       )
       return binarySchema
     }
+    dropRestatedDefaults(schema)
+    // `not`, `propertyNames` and `dependentRequired` become runtime checks
+    // around whatever the rest of the schema emits.
+    const refine = takeRefinements(backend, schema, (child, keyword) =>
+      emit(child, direction, `${pointer}/${keyword}`),
+    )
+    if (refine) return refine(emit(schema, direction, pointer))
     for (const key of Object.keys(schema))
       if (
         !supportedKeywords.has(key) &&
         !annotationKeywords.has(key) &&
+        !inertKeywords.has(key) &&
         !key.startsWith('x-')
       )
-        unsupported(key, `${pointer}/${pointerToken(key)}`, direction)
+        unsupported(
+          `constraint ${key}`,
+          `${pointer}/${pointerToken(key)}`,
+          direction,
+        )
     if (typeof schema.$ref === 'string') {
       const reference = schema.$ref
       const name = referenceName(reference, direction)
@@ -382,7 +394,10 @@ export const createMcpSchemaEmitter = (
       )
       const { enum: _enum, ...rest } = schema
       return Object.keys(rest).some((key) => supportedKeywords.has(key))
-        ? intersect([enumSchema, emit(rest, direction, pointer)])
+        ? intersect([
+            enumSchema,
+            emit(withEnumType(rest, schema.enum), direction, pointer),
+          ])
         : enumSchema
     }
 
@@ -399,9 +414,11 @@ export const createMcpSchemaEmitter = (
       const branches = (schema[composition] as unknown[]).map((branch, index) =>
         emit(branch, direction, `${pointer}/${composition}/${index}`),
       )
-      if (!branches.length)
-        throw failure('Schema compositions cannot be empty.', pointer)
       delete schema[composition]
+      if (!branches.length) {
+        unsupported(`empty ${composition}`, pointer, direction)
+        return emit(schema, direction, pointer)
+      }
       let result =
         composition === 'allOf' ? intersect(branches) : union(branches)
       if (composition === 'oneOf') {
@@ -423,13 +440,7 @@ export const createMcpSchemaEmitter = (
         : result
     }
     let result: string
-    const type =
-      schema.type ??
-      (schema.properties || schema.additionalProperties !== undefined
-        ? 'object'
-        : schema.items || schema.prefixItems
-          ? 'array'
-          : undefined)
+    const type = schema.type ?? inferSchemaType(schema)
     switch (type) {
       case 'object': {
         const required = Array.isArray(schema.required) ? schema.required : []
@@ -560,12 +571,16 @@ export const createMcpSchemaEmitter = (
           result = constrain(result, 'minLength', 'min', schema.minLength)
         if (typeof schema.maxLength === 'number')
           result = constrain(result, 'maxLength', 'max', schema.maxLength)
-        if (typeof schema.pattern === 'string') {
-          try {
-            new RegExp(schema.pattern, 'u')
-          } catch {
-            throw failure('Invalid schema regular expression.', pointer)
-          }
+        if (
+          typeof schema.pattern === 'string' &&
+          !isUnicodePattern(schema.pattern)
+        )
+          unsupported(
+            'pattern that is not a valid ECMAScript regular expression',
+            `${pointer}/pattern`,
+            direction,
+          )
+        else if (typeof schema.pattern === 'string') {
           result =
             backend === 'zod'
               ? `${result}.regex(new RegExp(${literal(schema.pattern)}, 'u'))`
@@ -611,14 +626,15 @@ export const createMcpSchemaEmitter = (
       case undefined:
         if (Object.keys(schema).some((key) => supportedKeywords.has(key)))
           unsupported(
-            'constraints without an explicit or inferred type',
+            'schema whose keywords imply no single type',
             pointer,
             direction,
           )
         result = unknown()
         break
       default:
-        throw failure('Unknown schema type.', pointer)
+        unsupported(`type ${literal(type)}`, `${pointer}/type`, direction)
+        result = unknown()
     }
     return result
   }
@@ -684,8 +700,7 @@ export const createMcpSchemaEmitter = (
           Array.isArray(child)
         )
           result[key] = child.map(project)
-        else if (key === 'items' || key === 'additionalProperties')
-          result[key] = project(child)
+        else if (projectedSchemaKeywords.has(key)) result[key] = project(child)
         else if (supportedKeywords.has(key) && key !== 'nullable')
           result[key] = child
       }
@@ -714,11 +729,18 @@ export const createMcpSchemaEmitter = (
     emit,
     diagnostics,
     /**
+     * Tell whether an emitted schema calls the `stableValue` helper.
+     * @returns True once a `uniqueItems` or structured `const` check was emitted.
+     */
+    usesStableValue: () => needsStableValue,
+    /**
      * Preamble for SDK generation.
+     * @param stableValue - Whether to declare the `stableValue` helper; pass
+     * true when another emitter writing to the same module needs it.
      * @returns The `string` result.
      */
-    preamble: () =>
-      `${backend === 'zod' ? "import * as z from 'zod/v4';" : "import * as v from 'valibot';\nimport { toStandardJsonSchema } from '@valibot/to-json-schema';"}${needsStableValue ? "\n\nconst stableValue = (value: unknown): string => JSON.stringify(value, (_key, child: unknown) => child && typeof child === 'object' && !Array.isArray(child) ? Object.fromEntries(Object.entries(child).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) : child, 2);" : ''}\n`,
+    preamble: (stableValue: boolean = needsStableValue) =>
+      `${backend === 'zod' ? "import * as z from 'zod/v4';" : "import * as v from 'valibot';\nimport { toStandardJsonSchema } from '@valibot/to-json-schema';"}${stableValue ? "\n\nconst stableValue = (value: unknown): string => JSON.stringify(value, (_key, child: unknown) => child && typeof child === 'object' && !Array.isArray(child) ? Object.fromEntries(Object.entries(child).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) : child, 2);" : ''}\n`,
     /**
      * Definitions for SDK generation.
      * @returns The `string` result.

@@ -1,0 +1,6 @@
+{
+  "schema": { "type": "string", "pattern": "(?i)^[a-z]+$" },
+  "accepts": ["abc", "ABC 1"],
+  "rejects": [1],
+  "warnings": ["/schema/pattern"]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": {
+    "type": "object",
+    "dependentRequired": { "card": ["billing_address"] }
+  },
+  "accepts": [{}, { "card": "1", "billing_address": "a" }],
+  "rejects": [{ "card": "1" }],
+  "warnings": []
+}

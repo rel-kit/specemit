@@ -1,0 +1,12 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": { "kind": { "type": "string" } },
+    "if": { "required": ["kind"] },
+    "then": { "required": ["name"] },
+    "else": { "required": ["id"] }
+  },
+  "accepts": [{ "kind": "a" }, {}],
+  "rejects": [{ "kind": 1 }],
+  "warnings": ["/schema/if", "/schema/then", "/schema/else"]
+}

@@ -1,0 +1,6 @@
+{
+  "schema": { "minimum": 1, "maxLength": 3 },
+  "accepts": [0, "long text"],
+  "rejects": [],
+  "warnings": ["/schema"]
+}

@@ -2,6 +2,7 @@ import type { Enum, Model } from '../../openapi/index'
 import { ensureValidTypeScriptJavaScriptIdentifier } from '../../openapi/common/parser/sanitize'
 import { unescapeName } from './escape'
 import { sort } from './sort'
+import { safeTypeAliasName } from './typeAliasName'
 import { unique } from './unique'
 
 /**
@@ -92,6 +93,8 @@ export const enumMeta = (model: Model): Required<Model>['meta'] => {
     .join('&')
   return {
     $ref: `enum/${model.name}/${serialized}`,
-    name: ensureValidTypeScriptJavaScriptIdentifier(unescapeName(model.name)),
+    name: safeTypeAliasName(
+      ensureValidTypeScriptJavaScriptIdentifier(unescapeName(model.name)),
+    ),
   }
 }

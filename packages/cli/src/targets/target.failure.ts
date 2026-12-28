@@ -104,6 +104,7 @@ export const issuesFailed =
             code: issue.code,
             severity: issue.severity === 'error' ? 'error' : 'warning',
             message: issue.message,
+            pointer: issue.sourceLocation?.pointer,
           })),
         })
       : stepFailed(target, 'configure')(error)

@@ -32,6 +32,20 @@ const commitLines = (result: CommitResult): ReadonlyArray<string> => [
 ]
 
 /**
+ * Render the warnings a target raised while planning.
+ * @param plan - Plan whose generator may have widened schemas.
+ * @returns JSON records naming the target, with the pointer when one is known.
+ */
+const planDiagnostics = (plan: TargetPlan): ReadonlyArray<JsonRecord> =>
+  (plan.diagnostics ?? []).map((d) => ({
+    code: d.code,
+    severity: d.severity,
+    message: d.message,
+    target: plan.target,
+    ...(d.pointer === undefined ? {} : { pointer: d.pointer }),
+  }))
+
+/**
  * Commit plans and report the outcome.
  * @param command - Command name for the result.
  * @param plans - Plans to write in one transaction.
@@ -67,11 +81,14 @@ export const writePlans = Effect.fn('cli.writePlans')(function* (
       unchanged: t.unchanged,
       summary: plans[index]?.summary ?? {},
     })),
-    diagnostics: spec.canonical.diagnostics.map((d) => ({
-      code: d.code,
-      severity: d.severity,
-      message: d.message,
-    })),
+    diagnostics: [
+      ...spec.canonical.diagnostics.map((d) => ({
+        code: d.code,
+        severity: d.severity,
+        message: d.message,
+      })),
+      ...plans.flatMap((plan) => planDiagnostics(plan)),
+    ],
   }
   yield* reporter.result({ command, lines: commitLines(result), data })
   return result

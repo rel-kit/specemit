@@ -88,6 +88,12 @@ export class ParseError extends Data.TaggedError('ParseError')<{
   /**
    * Reason retained by the portable generator contract.
    */
+  /**
+   * JSON Pointer of the operation or schema the parser was reading when it
+   * failed; absent when the failure could not be located.
+   */
+  readonly pointer?: string | undefined
+
   readonly reason: 'parse-failed' | 'parse-timeout'
 
   /**
@@ -476,7 +482,7 @@ export const toGenerationIssuesError = (
         issue(
           'sdk-parse-failed',
           error.message,
-          { kind: 'openapi' },
+          { kind: 'openapi', pointer: error.pointer },
           causeDetails(error),
         ),
       ])

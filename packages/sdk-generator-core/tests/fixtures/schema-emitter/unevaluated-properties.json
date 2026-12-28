@@ -1,0 +1,10 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": { "id": { "type": "string" } },
+    "unevaluatedProperties": false
+  },
+  "accepts": [{ "id": "1" }, { "id": "1", "extra": true }],
+  "rejects": [{ "id": 1 }],
+  "warnings": ["/schema/unevaluatedProperties"]
+}

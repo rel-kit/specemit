@@ -1,3 +1,7 @@
+import {
+  locateParseFailure,
+  pointerSegment,
+} from '../../common/parser/parseLocation'
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { ParserOptions } from '@specemit/sdk-generator-shared/types/config'
 import { getParametersMeta, getSchemasMeta } from '../../../utils/core/meta'
@@ -29,14 +33,18 @@ export const getModels = (
     ([definitionName, definition]) => {
       const meta = getSchemasMeta(definitionName, options)
       types[meta.name] = meta
-      const model = getModel({
-        definition,
-        isDefinition: true,
-        meta,
-        openApi,
-        options,
-        types,
-      })
+      const model = locateParseFailure(
+        `/components/schemas/${pointerSegment(definitionName)}`,
+        () =>
+          getModel({
+            definition,
+            isDefinition: true,
+            meta,
+            openApi,
+            options,
+            types,
+          }),
+      )
       models = [...models, model]
     },
   )

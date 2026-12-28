@@ -1,0 +1,10 @@
+{
+  "schema": {
+    "type": "object",
+    "propertyNames": { "type": "string", "maxLength": 4 },
+    "additionalProperties": { "type": "string" }
+  },
+  "accepts": [{}, { "team": "core" }],
+  "rejects": [{ "department": "core" }],
+  "warnings": []
+}

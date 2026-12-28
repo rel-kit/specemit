@@ -1,0 +1,10 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": { "region": { "type": "string" } },
+    "not": { "required": ["region"] }
+  },
+  "accepts": [{}, { "name": "a" }],
+  "rejects": [{ "region": "nyc3" }],
+  "warnings": []
+}

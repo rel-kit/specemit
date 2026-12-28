@@ -259,14 +259,24 @@ describe('MCP schema backend parity', () => {
         await rm(directory, { recursive: true, force: true })
       }
     })
-  test('blocks unsupported input constraints and reports output degradation', () => {
+  test('warns about unenforced constraints instead of blocking generation', () => {
     for (const backend of ['zod', 'valibot'] as const) {
       const emitter = createMcpSchemaEmitter({}, backend)
-      expect(() =>
-        emitter.emit({ type: 'string', not: { const: 'x' } }, 'input', '/s'),
-      ).toThrow('cannot be faithfully supported')
-      emitter.emit({ type: 'string', not: { const: 'x' } }, 'output', '/s')
-      expect(emitter.diagnostics[0]?.code).toBe('MCP_OUTPUT_SCHEMA_DEGRADED')
+      const schema = { type: 'object', patternProperties: { '^x-': {} } }
+      expect(() => emitter.emit(schema, 'input', '/s')).not.toThrow()
+      emitter.emit(schema, 'output', '/s')
+      expect(emitter.diagnostics).toEqual([
+        expect.objectContaining({
+          code: 'SCHEMA_INPUT_CONSTRAINT_NOT_ENFORCED',
+          severity: 'warning',
+          pointer: '/s/patternProperties',
+        }),
+        expect.objectContaining({
+          code: 'MCP_OUTPUT_SCHEMA_DEGRADED',
+          severity: 'warning',
+          pointer: '/s/patternProperties',
+        }),
+      ])
     }
   })
   test('inherits referenced types for sibling constraints and accepts custom formats', () => {

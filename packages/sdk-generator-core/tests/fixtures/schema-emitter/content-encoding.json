@@ -1,0 +1,6 @@
+{
+  "schema": { "type": "string", "contentEncoding": "base64" },
+  "accepts": ["aGVsbG8="],
+  "rejects": [1],
+  "warnings": []
+}
