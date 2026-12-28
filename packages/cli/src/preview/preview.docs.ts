@@ -33,7 +33,9 @@ const statusHeading = /^#### (\d{3}|\dXX|default)\b/gm
  */
 const readFrontmatter = (markdown: string) => {
   const block = /^---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)?.[1]
-  return Effect.try(() => parse(block ?? '{}')).pipe(
+  // `failsafe` reads every value as text: a page titled `404` or a tag `2024`
+  // must not become a number, which would cost the page its operation.
+  return Effect.try(() => parse(block ?? '{}', { schema: 'failsafe' })).pipe(
     Effect.flatMap(Schema.decodeUnknownEffect(DocsFrontmatter)),
     Effect.orElseSucceed((): typeof DocsFrontmatter.Type => ({})),
   )

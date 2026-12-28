@@ -46,7 +46,7 @@ export const docsCommand = Command.make(
     })
   }),
 ).pipe(
-  Command.withDescription('Generate MDX API documentation for Fumadocs'),
+  Command.withDescription('Generate Markdown API documentation'),
   Command.withExamples([
     {
       command: 'specemit docs ./openapi.yaml -o ./generated',

@@ -708,7 +708,11 @@ const yamlScalar = (value: unknown): string => {
     return '""'
   }
 
-  if (/^[A-Za-z0-9_./ -]+$/.test(text) && !/^(true|false|null)$/i.test(text)) {
+  // Text that starts with a digit or `-` may read back as a number, a date or a list.
+  if (
+    /^[A-Za-z_/][A-Za-z0-9_./ -]*$/.test(text) &&
+    !/^(true|false|null)$/i.test(text)
+  ) {
     return text
   }
 
