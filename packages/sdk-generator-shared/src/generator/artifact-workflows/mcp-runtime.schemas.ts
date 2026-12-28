@@ -15,6 +15,8 @@ export const mcpRuntimeOperationSchema = z.strictObject({
   parameters: z.array(
     z.strictObject({
       name: z.string(),
+      // Input property when it differs from the identifier of `name`.
+      inputName: z.string().min(1).optional(),
       in: z.enum(['path', 'query', 'header', 'cookie']),
       style: z.string().optional(),
       explode: z.boolean().optional(),

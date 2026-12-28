@@ -33,8 +33,18 @@ export type McpTargetOptions = {
   readonly baseUrl?: string | undefined
   /** Add a Dockerfile. */
   readonly dockerfile: boolean
-  /** Accept a large selection. */
+  /** Accept a selection of more than 100 tools (at most 500). */
   readonly allowLarge: boolean
+  /** Fail when an operation cannot become a tool instead of skipping it. */
+  readonly strict: boolean
+}
+
+/** The runtime definition `mcp serve` serves, with what to tell the user about it. */
+export type McpServedDefinition = {
+  /** Tools, schemas and operations. */
+  readonly definition: McpRuntimeDefinition
+  /** Warnings for people, such as skipped operations. */
+  readonly notices: ReadonlyArray<string>
 }
 
 /** Plans the `mcp/` folder and builds the definition `mcp serve` serves. */
@@ -59,4 +69,13 @@ export type McpTargetShape = {
     canonical: CanonicalOpenApi,
     options: McpTargetOptions,
   ) => Effect.Effect<McpRuntimeDefinition, TargetFailed>
+  /**
+   * Build the runtime definition together with the warnings about it.
+   * @param canonical - Canonical specification.
+   * @param options - Effective options; only the selection fields matter.
+   */
+  readonly served: (
+    canonical: CanonicalOpenApi,
+    options: McpTargetOptions,
+  ) => Effect.Effect<McpServedDefinition, TargetFailed>
 }

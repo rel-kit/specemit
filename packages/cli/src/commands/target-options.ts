@@ -123,6 +123,7 @@ export const resolveMcpOptions = (
   baseUrl: flags.baseUrl ?? config.mcp?.baseUrl,
   dockerfile: flags.dockerfile ?? config.mcp?.dockerfile ?? false,
   allowLarge: flags.allowLarge ?? config.mcp?.allowLarge ?? false,
+  strict: flags.strict ?? config.mcp?.strict ?? false,
 })
 
 /**

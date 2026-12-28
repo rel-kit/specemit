@@ -58,10 +58,13 @@ export const mcpServeCommand = Command.make(
       (yield* SpecSource).load(input, context.loadOptions),
     )
     const mcp = yield* McpTarget
-    const definition = yield* reporter.task(
+    const { definition, notices } = yield* reporter.task(
       'Building MCP tools',
-      mcp.definition(loaded.canonical, options),
+      mcp.served(loaded.canonical, options),
     )
+    yield* Effect.forEach(notices, (notice) => reporter.warn(notice), {
+      discard: true,
+    })
     yield* Effect.scoped(
       Effect.gen(function* () {
         const address = yield* serveMcp({

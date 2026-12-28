@@ -2,7 +2,9 @@
  * `specemit mcp [spec]`: generates a standalone MCP server project into
  * `<out>/mcp/`, with one tool per selected operation. Options resolve flag →
  * `mcp` block in the config → default (`stdio`, all operations, no Dockerfile).
- * `--allow-large` accepts a selection above the generator's tool limit. The
+ * `--allow-large` accepts a selection of more than 100 tools, up to the fixed
+ * limit of 500. An operation that cannot become a tool is skipped with a
+ * warning unless `--strict` or `--operation` names it. The
  * `serve` subcommand (`mcp-serve.ts`) serves the same tools without writing a
  * project.
  */
@@ -38,7 +40,7 @@ const mcpFlags = {
   ),
   allowLarge: Flag.Boolean('allow-large').pipe(
     Flag.withDescription(
-      'Accept a selection larger than the tool limit (default: off)',
+      'Accept a selection of more than 100 tools; 500 is the fixed limit (default: off)',
     ),
     Flag.optional,
   ),

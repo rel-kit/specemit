@@ -264,18 +264,61 @@ selected operation.
 npx specemit mcp ./openapi.json --read-only --tag pet -o ./generated
 ```
 
-| Option                                          | Default                    | Effect                                             |
-| ----------------------------------------------- | -------------------------- | -------------------------------------------------- |
-| `--transport stdio\|streamable-http\|both`      | `stdio`                    | Transport the project starts with                  |
-| `--name <name>`                                 | `generated-api-mcp`        | Project name (lower-case letters, digits, hyphens) |
-| `--tag <tag>` / `--exclude-tag <tag>`           | all; repeatable            | Only / never operations with the tag               |
-| `--operation <id>` / `--exclude-operation <id>` | all; repeatable            | Only / never the operation id                      |
-| `--method <METHOD>`                             | all; repeatable            | Only operations using the HTTP method              |
-| `--read-only`                                   | off                        | Only GET, HEAD and OPTIONS operations              |
-| `--include-deprecated`                          | off                        | Include deprecated operations                      |
-| `--base-url <url>`                              | the specification's server | Base URL of the API the tools call                 |
-| `--dockerfile`                                  | off                        | Add a Dockerfile                                   |
-| `--allow-large`                                 | off                        | Accept a selection of more than 100 tools          |
+| Option                                          | Default                    | Effect                                                              |
+| ----------------------------------------------- | -------------------------- | ------------------------------------------------------------------- |
+| `--transport stdio\|streamable-http\|both`      | `stdio`                    | Transport the project starts with                                   |
+| `--name <name>`                                 | `generated-api-mcp`        | Project name (lower-case letters, digits, hyphens)                  |
+| `--tag <tag>` / `--exclude-tag <tag>`           | all; repeatable            | Only / never operations with the tag                                |
+| `--operation <id>` / `--exclude-operation <id>` | all; repeatable            | Only / never the operation id                                       |
+| `--method <METHOD>`                             | all; repeatable            | Only operations using the HTTP method                               |
+| `--read-only`                                   | off                        | Only GET, HEAD and OPTIONS operations                               |
+| `--include-deprecated`                          | off                        | Include deprecated operations                                       |
+| `--base-url <url>`                              | the specification's server | Base URL of the API the tools call                                  |
+| `--dockerfile`                                  | off                        | Add a Dockerfile                                                    |
+| `--allow-large`                                 | off                        | Accept a selection of more than 100 tools (at most 500)             |
+| `--strict`                                      | off                        | Fail when an operation cannot become a tool, instead of skipping it |
+
+A selection has two size limits. More than 100 operations need `--allow-large`,
+because a server with that many tools is hard for an assistant to use. More
+than 500 are refused whatever flags are passed: `--allow-large` does not lift
+this limit. The error states how many operations were selected:
+
+```text
+error: The mcp target failed during selection: 606 operations are selected, but one MCP server holds at most 500 tools. Narrow the selection with --tag, --operation, --method, --read-only or --exclude-tag. --allow-large only lifts the 100-tool acknowledgement; 500 is a fixed limit.
+```
+
+For a specification that large, generate one server per area of the API, for
+example `specemit mcp ./stripe.json --read-only --allow-large` or
+`specemit mcp ./github.json --tag issues --tag pulls --allow-large`.
+
+### Operations that cannot become tools
+
+Some operations have no faithful tool mapping: a binary response, a request
+body in a media type other than JSON, form, multipart, text or octet-stream,
+or a required parameter whose serialization is ambiguous. Such an operation is
+skipped and the server is generated from the rest. Each skipped operation is a
+`warning` diagnostic in `--json` output, with the operation id and pointer,
+`summary.skipped` holds the count, and the first five are listed on stderr:
+
+```text
+warning: mcp: skipped 4 of 297 operations that cannot become tools:
+  - GET /files/{file_id}/content: MCP_RESPONSE_MEDIA_TYPE_UNSUPPORTED
+  …
+  --json lists each one with its reason; --strict fails instead of skipping.
+```
+
+The run fails only when no operation is left, when you named the operation
+with `--operation`, or with `--strict`. Three defects are mapped instead of
+skipped, each with a diagnostic:
+
+- Parameters whose names differ only in punctuation get distinct input names
+  (`StartTime`, `StartTime<` and `StartTime>` become `startTime`,
+  `startTimeLt` and `startTimeGt`; a name repeated in another location gets
+  the location, as in `idQuery`). The name sent to the API is unchanged.
+- A path variable with no declared parameter (`/orders/{order_id}/track`)
+  becomes a required string input.
+- An optional parameter that cannot be serialized is left out of its tool.
+  With `--strict` the operation fails instead.
 
 ### Serve tools without a project: `specemit mcp serve`
 
@@ -395,6 +438,22 @@ exits 1 with the install command. The SDK is checked with `zod` linked in, so
 clients that need their own package (such as `axios`) fail verification unless
 that package resolves too.
 
+The compiler gets 30 seconds plus 4 seconds per megabyte of generated files,
+at most 15 minutes. Set `SPECEMIT_VERIFY_TIMEOUT` to a duration such as
+`"10 minutes"` to use an exact limit instead, and `SPECEMIT_VERIFY_MEMORY` to
+the compiler's heap in megabytes (for example `8192`) for very large SDKs.
+When a limit is reached the run exits 1 and nothing is written, but the
+failure says that verification did not complete; it is not a type error:
+
+```text
+error: The sdk target failed during verify: Verification did not complete: the type-check was stopped after its 30s time limit (2116 files, 74.0 MB; limit scaled to the output size). This is not a type error; the generated files were not checked. Set SPECEMIT_VERIFY_TIMEOUT to a longer duration, for example "10 minutes", or run without --verify.
+  - [error] SDK_TYPECHECK_TIMEOUT: …
+```
+
+The codes are `SDK_TYPECHECK_TIMEOUT` and `SDK_TYPECHECK_OUT_OF_MEMORY`
+(`MCP_…` and `SCALAR_…` for those targets); a real type error stays
+`SDK_TYPECHECK_FAILED`.
+
 Answers come from a flag first, then the config file, then a prompt. Specemit
 prompts only when stdin and stdout are terminals, `CI` is not set, and
 neither `--yes` nor `--json` was passed.
@@ -424,7 +483,8 @@ Each target block takes the same names as its command's options (`sdk`:
 `server`; `postman`: `folders`, `requestNames`, `examples`, `includeAuth`,
 `collection`, `syncExamples`, `deleteOrphans`; `mcp`: `transport`, `name`,
 `tags`, `excludeTags`, `operations`, `excludeOperations`, `methods`,
-`readOnly`, `includeDeprecated`, `baseUrl`, `dockerfile`, `allowLarge`;
+`readOnly`, `includeDeprecated`, `baseUrl`, `dockerfile`, `allowLarge`,
+`strict`;
 `docs`: `title`).
 
 Unknown keys and invalid values are rejected with the key named and exit code 2. Flags override the file.

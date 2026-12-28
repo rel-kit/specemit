@@ -8,6 +8,7 @@ import { getDefault } from '../../common/parser/getDefault'
 import { getPattern } from '../../common/parser/getPattern'
 import { getRef } from '../../common/parser/getRef'
 import { getType, transformTypeKeyName } from '../../common/parser/type'
+import { declaredMcpInputName } from '@specemit/sdk-generator-shared/generator/artifact-workflows/mcp-input-names'
 import type { OpenApi } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApi'
 import type { OpenApiParameter } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApiParameter'
 import type { OpenApiSchema } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApiSchema'
@@ -69,9 +70,12 @@ export const getOperationParameter = ({
     isRequired: parameter.required === true,
     link: null,
     mediaType: null,
-    name: isStandaloneClient(options.client)
-      ? parameter.name
-      : transformTypeKeyName(parameter.name, options),
+    // MCP generation records a disambiguated input name; the wire name stays in `prop`.
+    name:
+      declaredMcpInputName({ ...parameter }) ??
+      (isStandaloneClient(options.client)
+        ? parameter.name
+        : transformTypeKeyName(parameter.name, options)),
     prop: parameter.name,
     properties: [],
     template: null,

@@ -37,6 +37,8 @@ export const mcpOptionsSchema = z.strictObject({
   includeInternal: z.boolean().default(false),
   readOnly: z.boolean().default(false),
   acknowledgeLargeSelection: z.boolean().default(false),
+  // Fail instead of skipping an operation that cannot become a tool; unset keeps the manifest unchanged.
+  strict: z.boolean().optional(),
   includeSource: z.boolean().default(false),
   includeDockerfile: z.boolean().default(false),
   baseUrl: z

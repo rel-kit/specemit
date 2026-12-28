@@ -2,7 +2,9 @@
  * The step every generating command ends with: commit target plans through
  * `OutputWriter` and report what changed. `convert` uses it for the `openapi`
  * target; each target command adds a plan and calls the same helper, and
- * `generate` passes several plans so one manifest records them all.
+ * `generate` passes several plans so one manifest records them all. A plan's
+ * notices (such as MCP operations that were skipped) are printed as warnings
+ * before the result.
  */
 import * as Effect from 'effect/Effect'
 import type { JsonRecord } from '../json.types'
@@ -43,6 +45,7 @@ const planDiagnostics = (plan: TargetPlan): ReadonlyArray<JsonRecord> =>
     message: d.message,
     target: plan.target,
     ...(d.pointer === undefined ? {} : { pointer: d.pointer }),
+    ...(d.operationId === undefined ? {} : { operationId: d.operationId }),
   }))
 
 /**
@@ -90,6 +93,11 @@ export const writePlans = Effect.fn('cli.writePlans')(function* (
       ...plans.flatMap((plan) => planDiagnostics(plan)),
     ],
   }
+  yield* Effect.forEach(
+    plans.flatMap((plan) => plan.notices ?? []),
+    (notice) => reporter.warn(notice),
+    { discard: true },
+  )
   yield* reporter.result({ command, lines: commitLines(result), data })
   return result
 })
