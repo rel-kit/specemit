@@ -51,6 +51,8 @@ export const McpOptionsBlock = Schema.Struct({
   baseUrl: Schema.optionalKey(Schema.String),
   /** Add a Dockerfile to the generated project; defaults to `false`. */
   dockerfile: Schema.optionalKey(Schema.Boolean),
-  /** Accept a selection larger than the generator's tool limit; defaults to `false`. */
+  /** Accept a selection of more than 100 tools, up to the fixed limit of 500; defaults to `false`. */
   allowLarge: Schema.optionalKey(Schema.Boolean),
+  /** Fail when an operation cannot become a tool instead of skipping it; defaults to `false`. */
+  strict: Schema.optionalKey(Schema.Boolean),
 })

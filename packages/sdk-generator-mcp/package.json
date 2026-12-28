@@ -30,6 +30,7 @@
     "@types/node": "20.12.14"
   },
   "devDependencies": {
+    "@specemit/sdk-generator-specification": "workspace:*",
     "@effect/vitest": "4.0.1",
     "vitest": "5.0.3",
     "bun-types": "latest",

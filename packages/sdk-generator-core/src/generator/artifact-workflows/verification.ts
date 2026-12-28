@@ -4,7 +4,10 @@
  * and type packages, runs `tsc --noEmit` in a child process and maps every
  * outcome to `ArtifactWorkflowError`. The file system and process spawner come
  * from the caller's `GeneratorPlatform` (Bun by default); the scope removes the
- * directory after the child process is finalized.
+ * directory after the child process is finalized. The compiler's time limit
+ * scales with the output size and both it and the compiler heap can be set
+ * from the environment (`verification-limit.ts`); reaching either limit is
+ * reported as an incomplete verification, not as a type error.
  */
 import { createRequire } from 'node:module'
 import path from 'node:path'
@@ -24,6 +27,14 @@ import {
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/core'
 import type { ArtifactFile } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { BunGeneratorPlatform } from '../effect-core/GeneratorPlatform.bun'
+import {
+  compilerMemoryArguments,
+  compilerRanOutOfMemory,
+  readVerificationSettings,
+  verificationLimit,
+  verificationOutOfMemory,
+  verificationTimedOut,
+} from './verification-limit'
 import type { GeneratorPlatform } from '../effect-core/GeneratorPlatform.types'
 
 /**
@@ -42,6 +53,7 @@ export const makeVerificationLive = (
       const fs = yield* FileSystem.FileSystem
       const spawner = yield* ChildProcessSpawner
       const require = createRequire(import.meta.url)
+      const settings = yield* readVerificationSettings
       const roots = yield* Effect.try({
         /**
          * Run the boundary operation so the owning Effect can translate its exception or rejection.
@@ -132,6 +144,7 @@ export const makeVerificationLive = (
                   ChildProcess.make(
                     'node',
                     [
+                      ...compilerMemoryArguments(settings),
                       require.resolve('typescript/bin/tsc'),
                       '--noEmit',
                       '--project',
@@ -166,7 +179,7 @@ export const makeVerificationLive = (
                           workflowFailure(
                             'MCP_TYPECHECK_INTERRUPTED',
                             'verify',
-                            'Generated project verification was interrupted.',
+                            'Verification did not complete: the compiler printed more than 64 KB of output and was stopped.',
                             undefined,
                             504,
                           ),
@@ -178,29 +191,27 @@ export const makeVerificationLive = (
                         })
                   },
                 )
-                const [code, captured] = yield* Effect.all(
-                  [child.exitCode, output],
-                  { concurrency: 'unbounded' },
-                ).pipe(
+                const limit = verificationLimit(files, settings)
+                // A compiler killed by a signal (V8 aborts when its heap is full) has no exit code; its output still says why.
+                const exitCode = child.exitCode.pipe(
+                  Effect.map(Number),
+                  Effect.orElseSucceed(() => -1),
+                )
+                const [code, captured] = yield* Effect.all([exitCode, output], {
+                  concurrency: 'unbounded',
+                }).pipe(
                   Effect.timeoutOrElse({
-                    duration: '30 seconds',
+                    duration: limit.duration,
                     /**
                      * Produce the domain failure associated with an elapsed operation deadline.
                      * @returns A lazy `Effect.Effect<never, ArtifactWorkflowError, never>`; execution and interruption belong to the caller's runtime.
                      */
-                    orElse: () =>
-                      Effect.fail(
-                        workflowFailure(
-                          'MCP_TYPECHECK_INTERRUPTED',
-                          'verify',
-                          'Generated project verification was interrupted.',
-                          undefined,
-                          504,
-                        ),
-                      ),
+                    orElse: () => Effect.fail(verificationTimedOut(limit)),
                   }),
                 )
                 if (Number(code) !== 0) {
+                  if (compilerRanOutOfMemory(captured.text))
+                    return yield* Effect.fail(verificationOutOfMemory(limit))
                   /**
                    * Compiler codes for SDK generation.
                    */

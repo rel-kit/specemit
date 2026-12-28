@@ -31,6 +31,8 @@ export type SpecDiagnostic = {
   readonly message: string
   /** JSON pointer into the specification, when the generator knows the location. */
   readonly pointer?: string | undefined
+  /** Operation the diagnostic is about, when it concerns a single one. */
+  readonly operationId?: string | undefined
 }
 
 /** Where the specification came from, safe to print and to record in the manifest. */

@@ -5,8 +5,10 @@
  * Templates are read through `AssetLocator` (default: this package's
  * `templates/mcp`), and `makeMcpLive(platform)` composes the generation
  * service with templates, verification and the embedded SDK generator over a
- * caller-selected platform; `McpLive` is the Bun default. Failures surface as
- * `ArtifactWorkflowError`.
+ * caller-selected platform; `McpLive` is the Bun default. An operation with
+ * no faithful tool mapping is skipped with a warning by `mcp-tool-mapping.ts`
+ * and listed under `skipped`, unless `strict` or an explicit operation id
+ * makes it an error. Failures surface as `ArtifactWorkflowError`.
  */
 import type { McpRuntimeDefinition } from '@specemit/sdk-generator-shared/generator/artifact-workflows/mcp-runtime.types'
 import * as Cache from 'effect/Cache'
@@ -36,7 +38,6 @@ import {
   mcpRuntimeDefinitionSchema,
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/mcp-runtime.schemas'
 import {
-  mcpAuthentication,
   mcpServerEnvironment,
   mcpPublicParameters,
   mcpOptionsSchema,
@@ -45,6 +46,12 @@ import {
   type AuthMapping,
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/mcp-options'
 import { selectMcpOperations } from '@specemit/sdk-generator-shared/generator/artifact-workflows/selection'
+import {
+  declaredMcpInputName,
+  mcpInputName,
+} from '@specemit/sdk-generator-shared/generator/artifact-workflows/mcp-input-names'
+import { mapMcpTools } from './mcp-tool-mapping'
+import { parameterProblem, scalarParameter } from './mcp-parameter-support'
 import { resolveObject } from '@specemit/sdk-generator-shared/specification.utils'
 import {
   generateMcpSdk,
@@ -128,43 +135,6 @@ const inputDocument = (document: JsonObject): JsonObject => {
 }
 
 /**
- * Scalar parameter for MCP generation and execution.
- * @param document - Contract object whose OpenAPI structure and extension data must be retained.
- * @param value - Value examined or transformed by the declared operation.
- * @param seen - Invocation-local visited identities used to avoid repeated traversal.
- * @returns True when the documented predicate holds; false otherwise.
- */
-const scalarParameter = (
-  document: JsonObject,
-  value: unknown,
-  seen = new Set<unknown>(),
-): boolean => {
-  if (seen.has(value)) return false
-  const next = new Set(seen).add(value)
-  const schema = resolveObject(document, value)
-  const types = Array.isArray(schema.type) ? schema.type : [schema.type]
-  if (
-    schema.type === undefined &&
-    !Array.isArray(schema.enum) &&
-    !Object.hasOwn(schema, 'const') &&
-    !['allOf', 'anyOf', 'oneOf'].some((key) => Array.isArray(schema[key]))
-  )
-    return false
-  if (
-    types.some((type) => ['object', 'array'].includes(String(type))) ||
-    schema.properties ||
-    schema.items ||
-    schema.additionalProperties
-  )
-    return false
-  return ['allOf', 'anyOf', 'oneOf'].every(
-    (key) =>
-      !Array.isArray(schema[key]) ||
-      schema[key].every((child) => scalarParameter(document, child, next)),
-  )
-}
-
-/**
  * Operation schemas for MCP generation and execution.
  * @param operation - Operation identity or model selected by the owning workflow.
  * @param auth - Auth supplied to this operation under its declared contract.
@@ -188,54 +158,17 @@ const operationSchemas = (
       (parameter) => parameter.in === location,
     )
     for (const parameter of parameters) {
-      const styles =
-        location === 'path'
-          ? ['simple', 'label', 'matrix']
-          : location === 'query'
-            ? ['form', 'spaceDelimited', 'pipeDelimited', 'deepObject']
-            : location === 'header'
-              ? ['simple']
-              : ['form']
-      if (
-        parameter.content ||
-        parameter.allowReserved === true ||
-        (parameter.style !== undefined &&
-          !styles.includes(String(parameter.style)))
-      )
+      const problem = parameterProblem(document, parameter)
+      if (problem)
         throw workflowFailure(
-          'MCP_PARAMETER_SERIALIZATION_UNSUPPORTED',
+          problem.code,
           'mcp-schema',
-          'Parameter serialization is unsupported.',
-          operation.pointer,
-        )
-      const schema = resolveObject(document, parameter.schema)
-      const nested =
-        schema.type === 'array'
-          ? !scalarParameter(document, schema.items)
-          : schema.type === 'object'
-            ? (schema.additionalProperties !== false &&
-                !scalarParameter(document, schema.additionalProperties)) ||
-              Object.values(record(schema.properties)).some(
-                (value) => !scalarParameter(document, value),
-              )
-            : !scalarParameter(document, schema)
-      if (
-        nested ||
-        (parameter.style === 'deepObject' && schema.type !== 'object') ||
-        (['spaceDelimited', 'pipeDelimited'].includes(
-          String(parameter.style),
-        ) &&
-          (schema.type !== 'array' || parameter.explode === true))
-      )
-        throw workflowFailure(
-          'MCP_PARAMETER_SHAPE_UNSUPPORTED',
-          'mcp-schema',
-          'This parameter shape has no supported unambiguous wire serialization.',
+          problem.message,
           operation.pointer,
         )
     }
     for (const parameter of parameters) {
-      const name = toIdentifier(String(parameter.name), 'parameter')
+      const name = mcpInputName(parameter)
       if (Object.hasOwn(properties, name))
         throw workflowFailure(
           'MCP_PARAMETER_NAME_COLLISION',
@@ -663,32 +596,46 @@ export const generateMcpProgram = Effect.fn('mcp.generate')(
       return yield* Effect.fail(
         workflowFailure(blocking.code, blocking.phase, blocking.message),
       )
+    // Operations with no faithful tool mapping are skipped here, or fail the run in strict mode.
+    const mapping = yield* mapMcpTools({
+      canonical,
+      operations: selection.selected,
+      policy: {
+        strict: options.strict === true,
+        explicitOperationIds: options.operationIds ?? [],
+      },
+      document: canonical.document,
+      toModel: (operation, auth) =>
+        operationSchemas(operation, auth, canonical.document),
+    })
+    const selected = mapping.tools.map((tool) => tool.operation)
     const prepared = yield* Effect.try({
       /**
        * Run the boundary operation so the owning Effect can translate its exception or rejection.
        * @returns The computed result under the existing MCP generation and execution contract.
        */
       try: () => {
-        const auth = mcpAuthentication(canonical, selection.selected)
+        const auth = mapping.auth
 
         /**
          * Server environment for MCP generation and execution.
          */
         const serverEnvironment = mcpServerEnvironment(
-          selection.selected.flatMap((operation) => operation.servers),
+          selected.flatMap((operation) => operation.servers),
         )
-        const operationDiagnostics: ArtifactDiagnostic[] = []
+        const operationDiagnostics: ArtifactDiagnostic[] = [
+          ...mapping.diagnostics,
+        ]
         const runtimeTools: McpRuntimeDefinition['tools'] = []
         onPhase('schemas')
-        const operationNames = resolveSdkOperationNames(selection.selected)
+        const operationNames = resolveSdkOperationNames(selected)
         const operationModels = new Map<
           string,
           ReturnType<typeof operationSchemas>
         >()
         const requestMediaTypes = new Map<string, string>()
-        for (const operation of selection.selected) {
+        for (const { operation, model } of mapping.tools) {
           const name = operationNames.get(operation.key)!
-          const model = operationSchemas(operation, auth, canonical.document)
           operationModels.set(operation.key, model)
           if (model.bodyMediaType)
             requestMediaTypes.set(operation.key, model.bodyMediaType)
@@ -699,6 +646,9 @@ export const generateMcpProgram = Effect.fn('mcp.generate')(
             path: operation.path,
             parameters: operation.parameters.map((parameter) => ({
               name: parameter.name,
+              ...(declaredMcpInputName(parameter) === undefined
+                ? {}
+                : { inputName: declaredMcpInputName(parameter) }),
               in: parameter.in,
               ...(parameter.style ? { style: parameter.style } : {}),
               ...(parameter.explode !== undefined
@@ -758,7 +708,7 @@ export const generateMcpProgram = Effect.fn('mcp.generate')(
         /**
          * Projected operations for MCP generation and execution.
          */
-        const projectedOperations = selection.selected.map((operation) => {
+        const projectedOperations = selected.map((operation) => {
           const media = requestMediaTypes.get(operation.key)
           const definition = record(
             Object.entries(record(operation.requestBody?.content)).find(
@@ -1064,9 +1014,7 @@ ${domainRegistrations.join('\n\n')}
         const requiresRuntimeConfiguration =
           auth.length > 0 ||
           (!options.baseUrl &&
-            selection.selected.some(
-              (operation) => operation.servers.length === 0,
-            ))
+            selected.some((operation) => operation.servers.length === 0))
         if (requiresRuntimeConfiguration)
           files.push({
             path: '.env.example',
@@ -1090,7 +1038,7 @@ ${domainRegistrations.join('\n\n')}
           path: 'README.md',
           content: `# ${options.name}
 
-Generated from the canonical OpenAPI contract with ${selection.selected.length} tools.
+Generated from the canonical OpenAPI contract with ${selected.length} tools.
 
 ## Install and run
 
@@ -1177,7 +1125,7 @@ To expose another generated SDK operation, add its method name to the domain's s
           options,
           files,
           diagnostics,
-          includedOperationIds: selection.selected.map(
+          includedOperationIds: selected.map(
             (operation) => operation.operationId,
           ),
         })
@@ -1186,6 +1134,7 @@ To expose another generated SDK operation, add its method name to the domain's s
           manifest,
           diagnostics,
           authentication: auth,
+          skipped: mapping.skipped,
           runtimeDefinition,
           filename: `${options.name}.zip`,
           archive: createStoredZipArchive(files),

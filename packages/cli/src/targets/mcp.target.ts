@@ -2,10 +2,12 @@
  * The `mcp` target behind `specemit mcp` and `mcp serve`. Both call
  * `McpGenerationService.generate`: `plan` plans the generated project from its
  * `files` (never the zip), `definition` returns the `runtimeDefinition` the
- * HTTP server serves. This file maps the CLI's option names (`mcp.schemas.ts`)
- * to the generator's, including `--allow-large` as
- * `acknowledgeLargeSelection`. Without `--verify` the generated project is not
- * type-checked. Failures become `TargetFailed` (exit 1).
+ * HTTP server serves, and `served` adds the warnings about it. This file maps
+ * the CLI's option names (`mcp.schemas.ts`) to the generator's, including
+ * `--allow-large` as `acknowledgeLargeSelection`. Operations the generator
+ * skipped are reported through `mcp.report.ts`. Without `--verify` the
+ * generated project is not type-checked. Failures become `TargetFailed`
+ * (exit 1).
  */
 import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'
@@ -19,6 +21,7 @@ import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
 import { GeneratorRuntime } from './generator-runtime'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
+import { explainSelection, mcpReport } from './mcp.report'
 import type { McpTargetOptions, McpTargetShape } from './mcp.target.types'
 import { workflowFailed } from './target.failure'
 import type { TargetPlan, TargetRun } from './target.types'
@@ -53,6 +56,8 @@ const toGeneratorOptions = (
   includeDeprecated: options.includeDeprecated,
   readOnly: options.readOnly,
   acknowledgeLargeSelection: options.allowLarge,
+  // Only set when on, so the generator's recorded options stay as they were.
+  ...(options.strict ? { strict: true } : {}),
   includeDockerfile: dockerfile,
   ...(options.baseUrl === undefined ? {} : { baseUrl: options.baseUrl }),
 })
@@ -77,7 +82,7 @@ const generate = Effect.fn('McpTarget.generate')(function* (
     return yield* mcp.generate(canonical, options)
   }).pipe(
     Effect.provide(runtime.mcp(verify)),
-    Effect.mapError(workflowFailed('mcp')),
+    Effect.mapError((error) => explainSelection(workflowFailed('mcp')(error))),
   )
 })
 
@@ -102,6 +107,8 @@ const plan = Effect.fn('McpTarget.plan')(
       toGeneratorOptions(options, options.dockerfile),
       run.verify,
     )
+    const tools = result.runtimeDefinition.tools.length
+    const report = mcpReport({ ...result, tools })
     return {
       target: 'mcp',
       options: {
@@ -117,25 +124,27 @@ const plan = Effect.fn('McpTarget.plan')(
         baseUrl: options.baseUrl ?? null,
         dockerfile: options.dockerfile,
         allowLarge: options.allowLarge,
+        strict: options.strict,
       },
       files: result.files,
-      summary: {
-        tools: result.runtimeDefinition.tools.length,
-        files: result.files.length,
-      },
+      summary: { tools, files: result.files.length, skipped: report.skipped },
+      ...(report.diagnostics.length > 0
+        ? { diagnostics: report.diagnostics }
+        : {}),
+      ...(report.notices.length > 0 ? { notices: report.notices } : {}),
     } satisfies TargetPlan
   },
   (effect) => observeOperation('McpTarget.plan', effect, 'Debug'),
 )
 
 /**
- * Build the definition `mcp serve` serves.
+ * Build the definition `mcp serve` serves, with the warnings about it.
  * @param runtime - Generator Layers for this run.
  * @param canonical - Canonical specification.
  * @param options - Effective MCP options; the selection decides the tools.
- * @returns The runtime definition; `TargetFailed` when the selection is invalid or too large.
+ * @returns The runtime definition and notices; `TargetFailed` when the selection is invalid or too large.
  */
-const definition = Effect.fn('McpTarget.definition')(
+const served = Effect.fn('McpTarget.served')(
   function* (
     runtime: GeneratorRuntimeShape,
     canonical: CanonicalOpenApi,
@@ -147,9 +156,11 @@ const definition = Effect.fn('McpTarget.definition')(
       toGeneratorOptions(options, false),
       false,
     )
-    return result.runtimeDefinition satisfies McpRuntimeDefinition
+    const definition: McpRuntimeDefinition = result.runtimeDefinition
+    const tools = definition.tools.length
+    return { definition, notices: mcpReport({ ...result, tools }).notices }
   },
-  (effect) => observeOperation('McpTarget.definition', effect, 'Debug'),
+  (effect) => observeOperation('McpTarget.served', effect, 'Debug'),
 )
 
 /** Plans the MCP project and serves its tools; see `McpTargetShape`. */
@@ -162,7 +173,11 @@ export class McpTarget extends Context.Service<McpTarget, McpTargetShape>()(
         plan: (canonical, options, run) =>
           plan(runtime, canonical, options, run),
         definition: (canonical, options) =>
-          definition(runtime, canonical, options),
+          Effect.map(
+            served(runtime, canonical, options),
+            (result) => result.definition,
+          ),
+        served: (canonical, options) => served(runtime, canonical, options),
       } satisfies McpTargetShape
     }),
   },

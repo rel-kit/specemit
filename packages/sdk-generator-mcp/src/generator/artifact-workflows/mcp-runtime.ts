@@ -460,7 +460,8 @@ const prepareOperationRequest = (
     ),
   )
   for (const parameter of operation.parameters) {
-    const value = args[toIdentifier(parameter.name, 'parameter')]
+    const value =
+      args[parameter.inputName ?? toIdentifier(parameter.name, 'parameter')]
     if (value === undefined) continue
     const protectedHeader =
       [

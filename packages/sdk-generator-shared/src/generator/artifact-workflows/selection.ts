@@ -76,11 +76,14 @@ export const selectMcpOperations = <
   if (!selected.length)
     error('MCP_EMPTY_SELECTION', 'Select at least one operation.')
   if (selected.length > artifactLimits.tools)
-    error('MCP_TOOL_LIMIT', 'Select at most 500 operations.')
+    error(
+      'MCP_TOOL_LIMIT',
+      `${selected.length} operations are selected, but one MCP server holds at most ${artifactLimits.tools} tools.`,
+    )
   if (selected.length > 100 && !options.acknowledgeLargeSelection)
     error(
       'MCP_SELECTION_ACKNOWLEDGEMENT',
-      'Acknowledge the large tool count before generating more than 100 tools.',
+      `${selected.length} operations are selected. Acknowledge the large tool count before generating more than 100 tools (at most ${artifactLimits.tools}).`,
     )
   if (selected.length > 50)
     diagnostics.push({

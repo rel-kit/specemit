@@ -1,6 +1,7 @@
 /**
  * Flags the `mcp` and `mcp serve` commands share: how operations become tools
- * (tags, operation ids, methods, read-only, deprecated) and the API base URL.
+ * (tags, operation ids, methods, read-only, deprecated, strictness) and the API
+ * base URL.
  * `selectionOverrides` turns parsed flags into the overrides `resolveMcpOptions`
  * merges with the config's `mcp` block.
  */
@@ -41,6 +42,12 @@ export const selectionFlags = {
     Flag.withDescription('Include deprecated operations (default: off)'),
     Flag.optional,
   ),
+  strict: Flag.Boolean('strict').pipe(
+    Flag.withDescription(
+      'Fail when an operation cannot become a tool instead of skipping it (default: off)',
+    ),
+    Flag.optional,
+  ),
   baseUrl: Flag.String('base-url').pipe(
     Flag.withDescription(
       'Base URL of the API the tools call (default: the specification server)',
@@ -58,6 +65,7 @@ type SelectionValues = {
   readonly method: ReadonlyArray<typeof McpMethod.Type>
   readonly readOnly: Option.Option<boolean>
   readonly includeDeprecated: Option.Option<boolean>
+  readonly strict: Option.Option<boolean>
   readonly baseUrl: Option.Option<string>
 }
 
@@ -74,5 +82,6 @@ export const selectionOverrides = (flags: SelectionValues): McpOverrides => ({
   methods: flags.method,
   readOnly: Option.getOrUndefined(flags.readOnly),
   includeDeprecated: Option.getOrUndefined(flags.includeDeprecated),
+  strict: Option.getOrUndefined(flags.strict),
   baseUrl: Option.getOrUndefined(flags.baseUrl),
 })

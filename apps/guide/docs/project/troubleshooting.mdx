@@ -190,11 +190,28 @@ Loosen `--tag`, `--operation`, `--method` or `--read-only`. Tag names are case-s
 **The MCP selection is larger than 100 tools:**
 
 ```txt
-error: The mcp target failed during selection: Acknowledge the large tool count before generating more than 100 tools.
-  - [error] MCP_SELECTION_ACKNOWLEDGEMENT: Acknowledge the large tool count before generating more than 100 tools.
+error: The mcp target failed during selection: 148 operations are selected. Acknowledge the large tool count before generating more than 100 tools (at most 500). Pass --allow-large (or set mcp.allowLarge in the config) to accept up to 500 tools. Narrow the selection with --tag, --operation, --method, --read-only or --exclude-tag.
+  - [error] MCP_SELECTION_ACKNOWLEDGEMENT: 148 operations are selected. Acknowledge the large tool count before generating more than 100 tools (at most 500).
 ```
 
 Narrow the selection, or pass `--allow-large`.
+
+**The MCP selection is larger than 500 tools:**
+
+```txt
+error: The mcp target failed during selection: 606 operations are selected, but one MCP server holds at most 500 tools. Narrow the selection with --tag, --operation, --method, --read-only or --exclude-tag. --allow-large only lifts the 100-tool acknowledgement; 500 is a fixed limit.
+  - [error] MCP_TOOL_LIMIT: 606 operations are selected, but one MCP server holds at most 500 tools.
+```
+
+`--allow-large` does not lift this limit. Generate one server per area of the API with `--tag`, `--method` or `--read-only`.
+
+**`--verify` did not finish:**
+
+```txt
+error: The sdk target failed during verify: Verification did not complete: the type-check was stopped after its 30s time limit (2116 files, 74.0 MB; limit scaled to the output size). This is not a type error; the generated files were not checked. Set SPECEMIT_VERIFY_TIMEOUT to a longer duration, for example "10 minutes", or run without --verify.
+```
+
+The generated files were not checked; this is a time limit, not a type error. The limit is 30 seconds plus 4 seconds per megabyte of output, at most 15 minutes. Set `SPECEMIT_VERIFY_TIMEOUT="10 minutes"` to allow more, and `SPECEMIT_VERIFY_MEMORY=8192` if the compiler runs out of memory (`SDK_TYPECHECK_OUT_OF_MEMORY`).
 
 **The formatter is missing:**
 

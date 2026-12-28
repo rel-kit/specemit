@@ -72,7 +72,8 @@ By default every operation becomes a tool. Narrow it down with these options. Re
 | `--include-deprecated`                     | off                        | Include deprecated operations                                                                                                 |
 | `--base-url <url>`                         | the specification's server | The base URL of the API the tools call                                                                                        |
 | `--dockerfile`                             | off                        | Add a `Dockerfile` to the project                                                                                             |
-| `--allow-large`                            | off                        | Accept a selection of more than 100 tools                                                                                     |
+| `--allow-large`                            | off                        | Accept a selection of more than 100 tools (at most 500)                                                                       |
+| `--strict`                                 | off                        | Fail when an operation cannot become a tool, instead of skipping it                                                           |
 
 Only read operations tagged `Projects`, as a named project with a Dockerfile:
 
@@ -94,10 +95,12 @@ error: The mcp target failed during selection: Select at least one operation.
 A server with more than 100 tools is hard for an assistant to use, so Specemit stops until you acknowledge it with `--allow-large`:
 
 ```txt
-error: The mcp target failed during selection: Acknowledge the large tool count before generating more than 100 tools.
+error: The mcp target failed during selection: 148 operations are selected. Acknowledge the large tool count before generating more than 100 tools (at most 500). Pass --allow-large (or set mcp.allowLarge in the config) to accept up to 500 tools. Narrow the selection with --tag, --operation, --method, --read-only or --exclude-tag.
 ```
 
-Prefer a narrower selection with the options above.
+Prefer a narrower selection with the options above. One server holds at most 500 tools, and `--allow-large` does not lift that limit: for a larger specification, generate one server per area of the API with `--tag`, `--method` or `--read-only`.
+
+An operation that cannot become a tool (for example one that returns a binary file) is skipped with a warning, and the server is generated from the rest. `--json` lists each skipped operation with its reason. The run fails only when no operation is left, when you named the operation with `--operation`, or when you pass `--strict`.
 
 ## Serve tools without a project: `mcp serve`
 
