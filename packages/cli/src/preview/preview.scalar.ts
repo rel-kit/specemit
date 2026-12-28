@@ -1,6 +1,6 @@
 /**
  * The preview's own Scalar viewer files. They load the generated bundle
- * (copied unchanged into `public/assets/scalar/`) with the controls a
+ * (copied unchanged into `scalar/`) with the controls a
  * view-only preview must not show turned off. Pure: returns file contents.
  */
 

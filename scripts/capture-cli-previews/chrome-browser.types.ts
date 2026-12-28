@@ -6,27 +6,20 @@ import type {
   CaptureFailed,
   CommandFailed,
 } from './capture.errors'
-import type {
-  CapturedImage,
-  PreviewTheme,
-  PreviewView,
-  ProjectPaths,
-} from './capture.types'
+import type { CapturedImage, PreviewView, ProjectPaths } from './capture.types'
 
 /** A running headless Chrome that can photograph preview views. */
 export interface BrowserHandle {
   /**
-   * Capture one view in one theme at the fixed viewport.
+   * Capture one view at the fixed viewport.
    * @param origin - Preview origin such as `http://localhost:47213`.
    * @param view - View to capture.
-   * @param theme - Appearance to emulate.
    * @param paths - The temporary project; none of its paths may appear on the page.
-   * @returns The PNG; fails with `CaptureFailed` when the page does not settle or shows the wrong theme.
+   * @returns The PNG; fails with `CaptureFailed` when the page does not settle.
    */
   readonly capture: (
     origin: string,
     view: PreviewView,
-    theme: PreviewTheme,
     paths: ProjectPaths,
   ) => Effect.Effect<CapturedImage, CaptureFailed>
 }

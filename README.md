@@ -28,7 +28,7 @@ node packages/cli/dist/bin.js inspect packages/sdk-generator/fixtures/petstore-v
 node packages/cli/dist/bin.js generate packages/sdk-generator/fixtures/petstore-v3.json -t sdk -t docs -t scalar -t postman -t mcp --yes -o build/specemit-demo
 ```
 
-Run `node packages/cli/dist/bin.js` with no arguments in a terminal for the interactive flow: it asks where the specification is, which outputs you want and where to write them, then offers to save the answers to `specemit.config.ts`. Flags and the config file give the same result without a terminal, for scripts and CI. Serve everything you generated as one read-only site (Docs, API Reference, SDK, Scalar, MCP, Postman) with `preview`, which needs Blume resolvable from your project (it is installed in this checkout) and composes its site in `.specemit/preview/` in the working directory (delete it when you are done; `init` git-ignores it in a project):
+Run `node packages/cli/dist/bin.js` with no arguments in a terminal for the interactive flow: it asks where the specification is, which outputs you want and where to write them, then offers to save the answers to `specemit.config.ts`. Flags and the config file give the same result without a terminal, for scripts and CI. Serve everything you generated as one read-only site (Docs, API Reference, Scalar, MCP, Postman) with `preview`:
 
 ```sh
 node packages/cli/dist/bin.js preview build/specemit-demo
@@ -44,7 +44,7 @@ node packages/cli/dist/bin.js preview build/specemit-demo
 | `specemit convert <spec>`              | Write the normalized OpenAPI 3.1 document as JSON, YAML or both                    |
 | `specemit generate <spec> -t <target>` | Generate several targets from one specification, in one run                        |
 | `specemit sdk <spec>`                  | Generate a TypeScript SDK client (fetch, axios and more)                           |
-| `specemit docs <spec>`                 | Generate Blume-ready Markdown/MDX API documentation                                |
+| `specemit docs <spec>`                 | Generate Markdown API documentation                                                |
 | `specemit scalar <spec>`               | Generate an offline Scalar API reference                                           |
 | `specemit postman <spec>`              | Generate a Postman collection                                                      |
 | `specemit postman sync <spec>`         | Update an existing collection in place from a changed specification                |
@@ -80,8 +80,9 @@ Applications live under `apps/*`; shared packages live under `packages/*`. Appli
 | `@specemit/guide`                       | `apps/guide`                           | The Blume developer guide                                                                                                                        |
 | `@specemit/docs`                        | `apps/docs`                            | Next.js website: the CLI landing page, built as a static export (`apps/docs/out`) for Cloudflare Pages                                           |
 | `@specemit/ui`                          | `packages/ui`                          | Shared shadcn/ui-compatible components, utilities and styles                                                                                     |
+| `@specemit/preview-viewer`              | `packages/preview-viewer`              | The site `specemit preview` serves (Vite, React, Fumadocs UI); built into the CLI package                                                        |
 | `@specemit/sdk-generator`               | `packages/sdk-generator`               | Generator entry points, fixtures (`fixtures/`) and the generator test suites                                                                     |
-| `@specemit/sdk-generator-core`          | `packages/sdk-generator-core`          | Effect runtime, OpenAPI compiler and the SDK, docs and Blume rendering pipeline                                                                  |
+| `@specemit/sdk-generator-core`          | `packages/sdk-generator-core`          | Effect runtime, OpenAPI compiler and the SDK and docs rendering pipeline                                                                         |
 | `@specemit/sdk-generator-specification` | `packages/sdk-generator-specification` | Specification parsing, validation, canonicalization and the 3.1 upgrade                                                                          |
 | `@specemit/sdk-generator-templates`     | `packages/sdk-generator-templates`     | TypeScript Handlebars template package for the SDK                                                                                               |
 | `@specemit/sdk-generator-scalar`        | `packages/sdk-generator-scalar`        | Offline Scalar reference generation                                                                                                              |

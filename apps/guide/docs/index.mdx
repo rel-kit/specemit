@@ -9,14 +9,14 @@ By the end of this guide you will have run Specemit on an OpenAPI specification 
 
 Specemit is a command-line tool, `specemit`. You give it an **OpenAPI specification**: a JSON or YAML file that describes your HTTP API. It also reads Swagger 2.0 files and Postman collections. It checks the file once, then writes the outputs you ask for. Each output is called a **target**.
 
-| Target    | What you get                                                                                                        | Folder     | Guide                                          |
-| --------- | ------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------- |
-| `sdk`     | A TypeScript or JavaScript client for your API                                                                      | `sdk/`     | [SDK](/generate/sdk)                           |
-| `docs`    | API documentation as Markdown and MDX pages for [Blume](https://www.npmjs.com/package/blume), a docs site generator | `docs/`    | [Docs and preview](/generate/docs-and-preview) |
-| `scalar`  | An offline API reference built with Scalar                                                                          | `scalar/`  | [Scalar](/generate/scalar)                     |
-| `postman` | A Postman collection                                                                                                | `postman/` | [Postman](/generate/postman)                   |
-| `mcp`     | A server that exposes your API to AI assistants through the Model Context Protocol (MCP)                            | `mcp/`     | [MCP](/generate/mcp)                           |
-| `openapi` | Your specification, normalized to OpenAPI 3.1 as JSON and YAML                                                      | `openapi/` | [Inputs](/get-started/inputs)                  |
+| Target    | What you get                                                                             | Folder     | Guide                                          |
+| --------- | ---------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------- |
+| `sdk`     | A TypeScript or JavaScript client for your API                                           | `sdk/`     | [SDK](/generate/sdk)                           |
+| `docs`    | API documentation as Markdown pages                                                      | `docs/`    | [Docs and preview](/generate/docs-and-preview) |
+| `scalar`  | An offline API reference built with Scalar                                               | `scalar/`  | [Scalar](/generate/scalar)                     |
+| `postman` | A Postman collection                                                                     | `postman/` | [Postman](/generate/postman)                   |
+| `mcp`     | A server that exposes your API to AI assistants through the Model Context Protocol (MCP) | `mcp/`     | [MCP](/generate/mcp)                           |
+| `openapi` | Your specification, normalized to OpenAPI 3.1 as JSON and YAML                           | `openapi/` | [Inputs](/get-started/inputs)                  |
 
 All folders sit under one output folder, `./specemit` by default, next to a `specemit.manifest.json` file that records what Specemit wrote. You commit that folder like any other code. See [Output, manifest and versioning](/project/output-and-versioning).
 

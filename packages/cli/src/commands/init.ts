@@ -18,7 +18,6 @@ import type {
 import { Prompter } from '../services/prompter.service'
 import { Reporter } from '../services/reporter.service'
 import { commandContext } from './context'
-import { ignorePreviewFolder } from './init.gitignore'
 import type { CommandContext } from './context.types'
 import { specArgument } from './inspect'
 import { resolveInput, resolveOutDir } from './resolve'
@@ -126,7 +125,6 @@ export const initCommand = Command.make(
     )
     const write = replace && !context.flags.dryRun
     if (write) yield* configFile.write(path, config)
-    const ignoredPreview = write ? yield* ignorePreviewFolder() : false
     yield* reporter.result({
       command: 'init',
       lines: [
@@ -134,12 +132,10 @@ export const initCommand = Command.make(
         `Input: ${input}`,
         `Targets: ${targets.join(', ')}`,
         `Output: ${out}`,
-        ...(ignoredPreview ? ['Added .specemit/ to .gitignore'] : []),
       ],
       data: {
         path,
         written: write,
-        gitignore: ignoredPreview,
         config: { input, out, targets: [...targets] },
       },
     })

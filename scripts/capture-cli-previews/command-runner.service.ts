@@ -5,7 +5,7 @@
  * server, Chrome) into the caller's scope, drains its output into a bounded
  * tail so the pipes never fill, and stops it on scope close with SIGINT, then
  * SIGKILL after five seconds. The spawner's process-group handling also stops
- * grandchildren such as the Blume dev server.
+ * grandchildren such as Chrome's helper processes.
  */
 import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'
@@ -95,7 +95,7 @@ const startProcess = Effect.fn('CommandRunner.start')(function* (
     Effect.ignore(drainInto(tail, handle)),
     scope,
   )
-  // Stop with SIGINT so the CLI shuts Blume down itself; SIGKILL is the backstop.
+  // Stop with SIGINT so the CLI closes its server itself; SIGKILL is the backstop.
   yield* Effect.addFinalizer(() =>
     Effect.ignore(
       handle.kill({ killSignal: 'SIGINT', forceKillAfter: '5 seconds' }),

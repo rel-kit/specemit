@@ -1,83 +1,40 @@
 /**
- * Types for the unified preview: the views a site offers, the files composed
- * into `.specemit/preview/`, the inputs each generated page is rendered from,
- * and the `PreviewSite` service contract the `preview` command calls.
+ * Types for the unified preview: the files a site is made of, the inputs it is
+ * composed from, and the `PreviewSite` service contract the `preview` command
+ * calls. The shape of `preview-data.json` belongs to `@specemit/preview-viewer`.
  */
 import type * as Effect from 'effect/Effect'
 import type * as FileSystem from 'effect/FileSystem'
 import type * as Path from 'effect/Path'
+import type { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner'
 import type {
-  McpToolsView,
-  PostmanRequestView,
-} from '@specemit/sdk-generator-shared/artifact-views'
-import type { OutputWriteFailed, PreviewFailed, UsageError } from '../errors'
+  ManifestInvalid,
+  OutputWriteFailed,
+  PreviewFailed,
+  ServeFailed,
+  UsageError,
+} from '../errors'
 import type { ManifestDocument } from '../manifest/manifest.types'
+import type { HttpListenerShape } from '../services/http-listener.types'
+import type { ReporterShape } from '../services/reporter.types'
 import type { SpecSourceShape } from '../services/spec-source.types'
 import type { McpTargetShape } from '../targets/mcp.target.types'
 
-/** A header tab of the preview site. */
-export type PreviewTab = {
-  /** Tab label: Docs, API Reference, SDK, Scalar, MCP, Postman or OpenAPI. */
-  readonly label: string
-  /** Route the tab scopes, such as `/sdk`. */
-  readonly path: string
-}
-
-/** One file of the composed site. */
+/** One file of the site, with its path relative to the site root. */
 export type PreviewFile =
   | { readonly path: string; readonly content: string }
   | { readonly path: string; readonly copyFrom: string }
 
-/** What the SDK page shows. */
-export type SdkPageInput = {
-  /** Install path relative to the project, such as `./specemit/sdk`. */
-  readonly installPath: string
-  /** Package name from the manifest options. */
-  readonly packageName: string
-  /** Page subtitle, from `viewSubtitle`. */
-  readonly subtitle: string
-  /** The generated README, if any. */
-  readonly readme: string | undefined
-  /** Every generated source file, sorted by path. */
-  readonly files: ReadonlyArray<{
-    readonly path: string
-    readonly content: string
-  }>
+/** A site's files by path, as the server looks them up. */
+export type SiteFiles = ReadonlyMap<string, PreviewFile>
+
+/** A failed bind of a `node:net` server, with its system code. */
+export type BindError = Error & {
+  /** System code, such as `EADDRINUSE`. */
+  readonly code?: string
 }
 
-/** What the MCP page shows. */
-export type McpPageInput = {
-  /** Server name from the manifest options. */
-  readonly name: string
-  /** Page subtitle, from `viewSubtitle`. */
-  readonly subtitle: string
-  /** Transport from the manifest options. */
-  readonly transport: 'stdio' | 'streamable-http' | 'both'
-  /** Tools, or none when the canonical document could not be found. */
-  readonly tools: McpToolsView | undefined
-  /** Variables the generated `.env.example` declares. */
-  readonly environment: ReadonlyArray<string>
-  /** Project folder relative to the project, such as `./specemit/mcp`. */
-  readonly projectPath: string
-  /** Project files offered for download, relative to `mcp/`. */
-  readonly downloads: ReadonlyArray<string>
-}
-
-/** What the Postman / OpenAPI page shows. */
-export type PostmanPageInput = {
-  /** Collection file name under `postman/`, if the target was generated. */
-  readonly collectionFile: string | undefined
-  /** Collection name. */
-  readonly collectionName: string | undefined
-  /** Page subtitle, from `viewSubtitle`. */
-  readonly subtitle: string
-  /** Requests flattened out of the collection. */
-  readonly requests: ReadonlyArray<PostmanRequestView>
-  /** OpenAPI files offered for download, relative to the site's downloads. */
-  readonly openapiFiles: ReadonlyArray<string>
-}
-
-/** Where the preview reads from and writes to. */
+/** Where the preview reads from. */
 export type ComposeInput = {
   /** Absolute output folder holding the manifest. */
   readonly outDir: string
@@ -85,66 +42,80 @@ export type ComposeInput = {
   readonly outDisplay: string
   /** The decoded manifest. */
   readonly manifest: ManifestDocument
-  /** Absolute preview folder, `<cwd>/.specemit/preview`. */
-  readonly root: string
 }
 
 /** The composed site. */
 export type ComposedSite = {
-  /** Absolute preview folder. */
-  readonly root: string
-  /** Tabs in display order; only targets the manifest lists have one. */
-  readonly tabs: ReadonlyArray<PreviewTab>
+  /** Absolute output folder it was composed from. */
+  readonly outDir: string
+  /** Labels of the header tabs, in display order. */
+  readonly views: ReadonlyArray<string>
+  /** Every file: the viewer, its data, and what the views load or offer for download. */
+  readonly files: ReadonlyArray<PreviewFile>
 }
 
-/** Failures composing or running the preview. */
-export type PreviewError = UsageError | PreviewFailed | OutputWriteFailed
+/** What a `--build` destination holds, compared with the record of an earlier build. */
+export type FolderContents = {
+  /** Files of the earlier build that are still there, relative with `/` separators. */
+  readonly built: ReadonlyArray<string>
+  /** One entry Specemit did not build, or `undefined` when there is none. */
+  readonly foreign: string | undefined
+}
+
+/** Failures composing, serving or building the preview. */
+export type PreviewError =
+  | UsageError
+  | ManifestInvalid
+  | PreviewFailed
+  | ServeFailed
+  | OutputWriteFailed
 
 /** Options of `PreviewSite.serve`. */
 export type ServeOptions = {
-  /** Port for `blume dev`. */
+  /** Port to bind; `0` picks a free one. */
   readonly port: number
   /** Open a browser when the server is ready. */
   readonly open: boolean
+  /** Composes the site again; runs whenever a browser loads the page, so edits show on reload. */
+  readonly recompose: Effect.Effect<ComposedSite, PreviewError>
+  /** Runs once with the address, when the server accepts connections. */
+  readonly onReady: (url: string) => Effect.Effect<void>
+}
+
+/** Options of `PreviewSite.build`. */
+export type BuildOptions = {
+  /** Absolute destination folder; it must be new, empty or, with `force`, hold only an earlier build. */
+  readonly destination: string
+  /** Replace an earlier build. */
+  readonly force: boolean
 }
 
 /** Composes and runs the preview site; see `PreviewSite`. */
 export type PreviewSiteShape = {
   /**
-   * Find Blume from the project, installing it first when allowed.
-   * @param install - Whether `--install` was passed; otherwise a missing Blume is a usage error naming the install command.
-   */
-  readonly engine: (install: boolean) => Effect.Effect<string, PreviewError>
-  /**
-   * Write the site for a manifest into the preview folder; the output folder is only read.
-   * @param input - Output folder, manifest and preview folder.
+   * Compose the site for a manifest; nothing is written.
+   * @param input - Output folder and manifest.
    */
   readonly compose: (
     input: ComposeInput,
   ) => Effect.Effect<ComposedSite, PreviewError>
   /**
-   * Run `blume dev` on the composed site until it exits or the scope is interrupted.
+   * Serve a site on the loopback interface until interrupted.
    * @param site - Composed site.
-   * @param engine - Blume executable from `engine`.
-   * @param options - Port and whether to open a browser.
+   * @param options - Port, browser and callbacks.
    */
   readonly serve: (
     site: ComposedSite,
-    engine: string,
     options: ServeOptions,
-  ) => Effect.Effect<void, PreviewError>
+  ) => Effect.Effect<never, PreviewError>
   /**
-   * Run `blume build` and copy the static site to a folder.
+   * Write a site as static files; never over the project or its output folder.
    * @param site - Composed site.
-   * @param engine - Blume executable from `engine`.
-   * @param destination - Absolute destination folder; it must not hold files unless `force`.
-   * @param force - Replace a non-empty destination.
+   * @param options - Destination, and whether an earlier build may be replaced.
    */
   readonly build: (
     site: ComposedSite,
-    engine: string,
-    destination: string,
-    force: boolean,
+    options: BuildOptions,
   ) => Effect.Effect<void, PreviewError>
 }
 
@@ -154,6 +125,12 @@ export type PreviewDeps = {
   readonly fs: FileSystem.FileSystem
   /** Platform path service. */
   readonly path: Path.Path
+  /** Starts the command that opens a browser. */
+  readonly spawner: ChildProcessSpawner['Service']
+  /** Binds the preview port. */
+  readonly listener: HttpListenerShape
+  /** Shows warnings. */
+  readonly reporter: ReporterShape
   /** Loads the normalized document the MCP tools are rebuilt from. */
   readonly specSource: SpecSourceShape
   /** Rebuilds the MCP runtime definition. */

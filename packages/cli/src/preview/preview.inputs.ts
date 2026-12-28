@@ -1,6 +1,6 @@
 /**
- * Reads what the generated-target pages need from the output folder, which is
- * never written: SDK sources and README, the MCP `.env.example` and its tools
+ * Reads what the generated-target views need from the output folder, which is
+ * never written: the MCP `.env.example` and its tools
  * (rebuilt with `McpTarget.definition` from the normalized OpenAPI document
  * the manifest records — the `openapi/` or `scalar/` JSON whose hash equals
  * `source.canonicalSha256`), and the Postman collection. A missing generated
@@ -17,9 +17,11 @@ import {
 } from '@specemit/sdk-generator-shared/artifact-views'
 import { UsageError } from '../errors'
 import { resolveMcpOptions } from '../commands/target-options'
-import type { ManifestTargetRecord } from '../manifest/manifest.types'
-import { McpOptionsBlock } from '../targets/mcp.schemas'
-import type { ManifestDocument } from '../manifest/manifest.types'
+import type {
+  ManifestDocument,
+  ManifestTargetRecord,
+} from '../manifest/manifest.types'
+import { JsonObjectText, McpManifestOptions } from './preview.inputs.schemas'
 import type { ComposeInput, PreviewDeps, PreviewFile } from './preview.types'
 
 /**
@@ -30,13 +32,14 @@ import type { ComposeInput, PreviewDeps, PreviewFile } from './preview.types'
  * @param file - Path relative to the target folder.
  * @returns The text; `UsageError` naming the file when it is missing.
  */
-export const readGenerated = (
+export const readGenerated = Effect.fn('PreviewSite.readGenerated')(function* (
   deps: PreviewDeps,
   input: ComposeInput,
   target: string,
   file: string,
-) =>
-  deps.fs.readFileString(deps.path.join(input.outDir, target, file)).pipe(
+) {
+  const { fs, path } = deps
+  return yield* fs.readFileString(path.join(input.outDir, target, file)).pipe(
     Effect.mapError(
       () =>
         new UsageError({
@@ -44,11 +47,6 @@ export const readGenerated = (
         }),
     ),
   )
-
-/** The `mcp` manifest options: the config block plus `baseUrl`, which the manifest stores as `null` when unset. */
-const McpManifestOptions = Schema.Struct({
-  ...McpOptionsBlock.fields,
-  baseUrl: Schema.optionalKey(Schema.NullOr(Schema.String)),
 })
 
 /**
@@ -58,12 +56,12 @@ const McpManifestOptions = Schema.Struct({
  * @param record - The manifest's `mcp` record.
  * @returns The tools, or none when no normalized document is in the output or it cannot be loaded.
  */
-export const mcpTools = (
-  deps: PreviewDeps,
-  input: ComposeInput,
-  record: ManifestTargetRecord,
-) =>
-  Effect.gen(function* () {
+export const mcpTools = Effect.fn('PreviewSite.mcpTools')(
+  function* (
+    deps: PreviewDeps,
+    input: ComposeInput,
+    record: ManifestTargetRecord,
+  ) {
     const { canonicalSha256 } = input.manifest.source
     const candidates = (['openapi', 'scalar'] as const).flatMap((target) =>
       (input.manifest.targets[target]?.files ?? [])
@@ -90,62 +88,55 @@ export const mcpTools = (
     })
     const definition = yield* deps.mcp.definition(loaded.canonical, options)
     return Option.some(mcpToolViews(definition))
-  }).pipe(
-    // The tools table is best effort: the page explains how to get it when this fails.
-    Effect.orElseSucceed(() => Option.none()),
-  )
+  },
+  // The tools table is best effort: the view explains how to get it when this fails.
+  Effect.catch((error) =>
+    Effect.logDebug('MCP tools could not be read').pipe(
+      Effect.annotateLogs({ error: error._tag }),
+      Effect.as(Option.none()),
+    ),
+  ),
+)
 
 /**
  * Read and flatten the Postman collection.
  * @param deps - Platform services.
  * @param input - Output folder.
  * @param file - Collection path relative to `postman/`.
- * @returns The collection name and requests.
+ * @returns The collection name and requests; `UsageError` when the file is missing or not a JSON object.
  */
-export const postmanCollection = (
-  deps: PreviewDeps,
-  input: ComposeInput,
-  file: string,
-) =>
-  readGenerated(deps, input, 'postman', file).pipe(
-    Effect.flatMap((text) =>
-      Schema.decodeUnknownEffect(
-        Schema.fromJsonString(Schema.Record(Schema.String, Schema.Json)),
-      )(text).pipe(
-        Effect.mapError(
-          () =>
-            new UsageError({
-              detail: `${input.outDisplay}/postman/${file} is not valid JSON; regenerate it.`,
-            }),
-        ),
+export const postmanCollection = Effect.fn('PreviewSite.postmanCollection')(
+  function* (deps: PreviewDeps, input: ComposeInput, file: string) {
+    const text = yield* readGenerated(deps, input, 'postman', file)
+    const collection = yield* Schema.decodeEffect(JsonObjectText)(text).pipe(
+      Effect.mapError(
+        () =>
+          new UsageError({
+            detail: `${input.outDisplay}/postman/${file} is not valid JSON; regenerate it.`,
+          }),
       ),
-    ),
-    Effect.map((collection) => {
-      const name = objectValue(collection.info).name
-      return {
-        name: typeof name === 'string' ? name : undefined,
-        requests: postmanRequestViews(collection),
-      }
-    }),
-  )
+    )
+    const name = objectValue(collection.info).name
+    return {
+      name: typeof name === 'string' ? name : undefined,
+      requests: postmanRequestViews(collection),
+    }
+  },
+)
 
 /**
  * Copies of every file a target lists, under a site folder.
  * @param input - Output folder and manifest.
  * @param target - Target name.
- * @param into - Site folder, such as `content` or `public/assets/scalar`.
- * @param skip - Paths to leave out.
+ * @param into - Site folder, such as `scalar` or `downloads/mcp`.
  * @returns Copy entries.
  */
 export const copies = (
   input: ComposeInput,
   target: keyof ManifestDocument['targets'],
   into: string,
-  skip: ReadonlySet<string> = new Set(),
 ): PreviewFile[] =>
-  (input.manifest.targets[target]?.files ?? [])
-    .filter((file) => !skip.has(file.path))
-    .map((file) => ({
-      path: `${into}/${file.path}`,
-      copyFrom: `${input.outDir}/${target}/${file.path}`,
-    }))
+  (input.manifest.targets[target]?.files ?? []).map((file) => ({
+    path: `${into}/${file.path}`,
+    copyFrom: `${input.outDir}/${target}/${file.path}`,
+  }))

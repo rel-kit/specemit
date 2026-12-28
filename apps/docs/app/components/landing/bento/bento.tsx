@@ -122,20 +122,15 @@ const Printed = ({
 const Shot = ({ id }: { id: string }) => {
   const shot = previewShots.find((entry) => entry.id === id)
   return shot ? (
-    <>
-      {(['light', 'dark'] as const).map((theme) => (
-        <Image
-          key={theme}
-          src={shot.src[theme]}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          sizes="(max-width: 1024px) 100vw, 820px"
-          className={`h-56 w-full rounded-lg border border-border object-cover object-top ${theme === 'light' ? 'block dark:hidden' : 'hidden dark:block'}`}
-          draggable={false}
-        />
-      ))}
-    </>
+    <Image
+      src={shot.src}
+      alt={shot.alt}
+      width={shot.width}
+      height={shot.height}
+      sizes="(max-width: 1024px) 100vw, 820px"
+      className="block h-56 w-full rounded-lg border border-border object-cover object-top"
+      draggable={false}
+    />
   ) : null
 }
 
@@ -183,10 +178,10 @@ export const Bento = () => {
         <Tile
           wide
           title="Preview it all in one local site"
-          text="Docs, SDK, API reference, Scalar, MCP and Postman, side by side."
+          text="Docs, API reference, Scalar, MCP and Postman, side by side."
           command={cliCommands.preview}
         >
-          <Shot id="api-reference" />
+          <Shot id="docs" />
         </Tile>
       </div>
     </section>

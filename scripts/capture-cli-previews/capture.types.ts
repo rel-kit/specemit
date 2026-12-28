@@ -1,17 +1,14 @@
 /**
- * Shared types for the CLI preview capture program: the views and themes it
+ * Shared types for the CLI preview capture program: the views it
  * photographs, the fixed capture settings, the paths of the temporary project,
  * and the JSON shapes the browser protocol client sends. Pure declarations;
  * the services in this folder import them and nothing here runs.
  */
 
-/** Appearance a capture is taken in; Blume follows `prefers-color-scheme`. */
-export type PreviewTheme = 'light' | 'dark'
-
-/** Stable id of one `specemit preview` view, also the file name stem. */
+/** Stable id of one captured `specemit preview` page, also the file name stem. */
 export type ViewId =
   | 'docs'
-  | 'sdk'
+  | 'operation'
   | 'api-reference'
   | 'scalar'
   | 'mcp'
@@ -19,7 +16,7 @@ export type ViewId =
 
 /** One preview view and where its captures are published. */
 export interface PreviewView {
-  /** Stable id and file name stem (`<id>-light.png`, `<id>-dark.png`). */
+  /** Stable id and file name stem (`<id>.png`). */
   readonly id: ViewId
   /** Route on the preview server. */
   readonly route: string
@@ -31,17 +28,21 @@ export interface PreviewView {
 
 /** Viewport and pixel density every capture uses. */
 export interface CaptureSettings {
+  /** Viewport width in CSS pixels. */
   readonly width: number
+  /** Viewport height in CSS pixels. */
   readonly height: number
+  /** Image pixels per CSS pixel. */
   readonly deviceScaleFactor: number
 }
 
 /** One finished PNG, before it is written. */
 export interface CapturedImage {
+  /** The view it shows, which decides where it is published. */
   readonly view: PreviewView
-  readonly theme: PreviewTheme
-  /** File name such as `docs-dark.png`. */
+  /** File name such as `docs.png`. */
   readonly fileName: string
+  /** The PNG file. */
   readonly bytes: Uint8Array
 }
 
@@ -59,6 +60,7 @@ export interface ProjectPaths {
 export interface PreviewEndpoint {
   /** Origin without a trailing slash, such as `http://localhost:47213`. */
   readonly origin: string
+  /** Port it listens on. */
   readonly port: number
 }
 

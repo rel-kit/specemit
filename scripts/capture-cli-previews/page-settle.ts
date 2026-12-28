@@ -4,7 +4,7 @@
  * its own scripts: it finishes CSS animations and transitions instantly, so
  * reveal animations end in their final state instead of being frozen halfway,
  * and hides the text caret. `settleExpression` is evaluated repeatedly after
- * navigation: it returns an empty string until fonts, images and (for Scalar)
+ * navigation: it returns an empty string until the viewer, fonts, images and (for Scalar)
  * the embedded reference have finished, then a fingerprint of the layout; the
  * caller captures only when two fingerprints in a row agree.
  */
@@ -33,17 +33,14 @@ export const settleExpression = (view: PreviewView): string => `(async () => {
     await doc.fonts.ready
     return [...doc.images].every((image) => image.complete)
   }
-  if (!(await ready(document))) return ''
+  if (!(await ready(document)) || !document.querySelector('main')) return ''
   const frame = ${view.embedsScalar ? "document.querySelector('iframe')" : 'null'}
   const inner = frame ? frame.contentDocument : null
   if (${view.embedsScalar} && !(await ready(inner))) return ''
   if (${view.embedsScalar} && !inner.querySelector('.scalar-app .section, .scalar-app [id^="tag/"]')) return ''
   const size = (doc) => doc.documentElement.scrollHeight + ':' + doc.body.innerText.length
-  return [size(document), inner ? size(inner) : '-', document.documentElement.dataset.theme].join('|')
+  return [size(document), inner ? size(inner) : '-'].join('|')
 })()`
-
-/** Expression returning the theme Blume applied to the page. */
-export const themeExpression = 'document.documentElement.dataset.theme ?? ""'
 
 /**
  * Expression that finds machine-specific text in the page: the preview prints project-relative paths, so none of these strings may appear.

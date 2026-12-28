@@ -47,6 +47,7 @@ const expectedWorkspaces = [
     expectedName: '@specemit/sdk-generator-templates',
     path: 'packages/sdk-generator-templates',
   },
+  { expectedName: '@specemit/preview-viewer', path: 'packages/preview-viewer' },
   { expectedName: '@specemit/ui', path: 'packages/ui' },
 ] as const
 
@@ -60,6 +61,7 @@ const expectedEdges = {
   '@specemit/docs': ['@specemit/ui'],
   '@specemit/guide': [],
   specemit: [
+    '@specemit/preview-viewer',
     '@specemit/sdk-generator',
     '@specemit/sdk-generator-config',
     '@specemit/sdk-generator-core',
@@ -97,6 +99,7 @@ const expectedEdges = {
   '@specemit/sdk-generator-shared': [],
   '@specemit/sdk-generator-specification': ['@specemit/sdk-generator-shared'],
   '@specemit/sdk-generator-templates': [],
+  '@specemit/preview-viewer': ['@specemit/ui'],
   '@specemit/ui': [],
 } satisfies Record<
   (typeof expectedWorkspaces)[number]['expectedName'],

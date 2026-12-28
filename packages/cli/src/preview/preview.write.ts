@@ -1,37 +1,60 @@
 /**
- * Writes a composed site into `.specemit/preview/`. The folders the preview
- * owns (`content/`, `public/`) and its `blume.config.ts` are recreated on every
- * run, so the site always reflects the files on disk; Blume's own `.blume/`
- * cache and `dist/` are left alone. Copies read from the output folder, which
- * is never written. A platform failure is `OutputWriteFailed` (exit 1).
+ * Writes a composed site as static files for `specemit preview --build`,
+ * after `preview.destination.ts` has checked that nothing of the project, its
+ * output or the user is lost. Only files an earlier build recorded are
+ * deleted, never the folder itself, so a file that appears after the check and
+ * a destination that is a link both survive; folders left empty stay. A
+ * platform failure is `OutputWriteFailed` (exit 1).
  */
 import * as Effect from 'effect/Effect'
 import { OutputWriteFailed } from '../errors'
-import type { PreviewDeps, PreviewFile } from './preview.types'
+import { requireDestination } from './preview.destination'
+import { buildRecord, buildRecordFile } from './preview.record'
+import type { BuildOptions, ComposedSite, PreviewDeps } from './preview.types'
 
 /**
- * Recreate the preview folder's owned files.
+ * Write a site.
  * @param deps - Platform services.
- * @param root - Absolute preview folder.
- * @param files - Files to write, paths relative to `root`.
- * @returns A lazy write.
+ * @param site - Composed site.
+ * @param options - Absolute destination folder, and whether an earlier build may be replaced.
+ * @returns A lazy write; `UsageError` when the destination must not be replaced, `OutputWriteFailed` when a file cannot be written.
  */
 export const writeSite = Effect.fn('PreviewSite.write')(function* (
   deps: PreviewDeps,
-  root: string,
-  files: ReadonlyArray<PreviewFile>,
+  site: ComposedSite,
+  options: BuildOptions,
 ) {
   const { fs, path } = deps
+  const { destination } = options
+  const earlier = yield* requireDestination(deps, site, options)
   const failed = (target: string) => (error: { readonly message: string }) =>
     new OutputWriteFailed({ path: target, detail: error.message })
-  for (const owned of ['content', 'public', 'blume.config.ts'])
-    yield* fs
-      .remove(path.join(root, owned), { recursive: true, force: true })
-      .pipe(Effect.mapError(failed(owned)))
+  // Encoded before anything is deleted, so a site that cannot be recorded changes nothing.
+  const record = yield* buildRecord(site).pipe(
+    Effect.mapError(failed(buildRecordFile)),
+  )
+  // The record goes last of the old files and first of the new ones, so a
+  // build stopped at any point still counts as an earlier build.
   yield* Effect.forEach(
-    files,
+    earlier.filter((file) => file !== buildRecordFile),
+    (file) =>
+      fs
+        .remove(path.join(destination, ...file.split('/')), { force: true })
+        .pipe(Effect.mapError(failed(file))),
+    { concurrency: 8, discard: true },
+  )
+  yield* fs
+    .makeDirectory(destination, { recursive: true })
+    .pipe(
+      Effect.andThen(
+        fs.writeFileString(path.join(destination, buildRecordFile), record),
+      ),
+      Effect.mapError(failed(destination)),
+    )
+  yield* Effect.forEach(
+    site.files,
     (file) => {
-      const target = path.join(root, ...file.path.split('/'))
+      const target = path.join(destination, ...file.path.split('/'))
       const write =
         'content' in file
           ? fs.writeFileString(target, file.content)

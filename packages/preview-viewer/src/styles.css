@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import 'fumadocs-ui/css/shadcn.css';
+@import 'fumadocs-ui/css/lib/shiki.css';
+@import '@specemit/ui/styles';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/jetbrains-mono';
+
+@source '../../ui/src/components/{alert,badge,button,collapsible,dialog,input,kbd,label,table,tabs,textarea}.tsx';
+@source '../../ui/src/components/ai-elements/{code-block,file-tree}.tsx';
+
+@theme inline {
+  --color-background: var(--specemit-background);
+  --color-foreground: var(--specemit-foreground);
+  --color-muted: var(--specemit-muted);
+  --color-muted-foreground: var(--specemit-muted-foreground);
+  --color-border: var(--specemit-border);
+  --color-input: var(--specemit-input);
+  --color-ring: var(--specemit-ring);
+  --color-primary: var(--specemit-primary);
+  --color-primary-foreground: var(--specemit-primary-foreground);
+  --color-secondary: var(--specemit-secondary);
+  --color-secondary-foreground: var(--specemit-secondary-foreground);
+  --color-destructive: var(--specemit-destructive);
+  --color-destructive-foreground: var(--specemit-destructive-foreground);
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-sm: calc(var(--specemit-radius) - 2px);
+  --radius-md: var(--specemit-radius);
+  --radius-lg: calc(var(--specemit-radius) + 2px);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

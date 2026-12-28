@@ -42,6 +42,7 @@ import {
   normalizeMarkdownText,
   slugifyDocsSegment,
 } from '@specemit/sdk-generator-shared/generator/generate/docs/markdown'
+import { escapeMdx } from '@specemit/sdk-generator-shared/generator/generate/docs/mdx'
 import {
   createOperationExampleComment,
   getSdkExampleClassName,
@@ -708,7 +709,11 @@ const yamlScalar = (value: unknown): string => {
     return '""'
   }
 
-  if (/^[A-Za-z0-9_./ -]+$/.test(text) && !/^(true|false|null)$/i.test(text)) {
+  // Text that starts with a digit or `-` may read back as a number, a date or a list.
+  if (
+    /^[A-Za-z_/][A-Za-z0-9_./ -]*$/.test(text) &&
+    !/^(true|false|null)$/i.test(text)
+  ) {
     return text
   }
 
@@ -1127,9 +1132,9 @@ const renderReferenceUserJourney = (): string[] => [
   '',
   '```mermaid title="User Journey"',
   'journey',
-  '    title From OpenAPI upload to publishable docs',
-  '    section Upload',
-  '      Upload OpenAPI document: 5: User',
+  '    title From OpenAPI document to publishable docs',
+  '    section Provide',
+  '      Pass the OpenAPI document to Specemit: 5: User',
   '      Validate source and show feedback: 4: Generator',
   '    section Generate',
   '      Parse operations and schemas: 4: Generator',
@@ -1140,7 +1145,7 @@ const renderReferenceUserJourney = (): string[] => [
   '      Open diagram image for a clean view: 5: User',
   '```',
   '',
-  'The user journey stays visible in the generated overview so reviewers can confirm the upload, generation, and documentation review path without reading the raw Mermaid source.',
+  'The user journey stays visible in the generated overview so reviewers can confirm the input, generation, and documentation review path without reading the raw Mermaid source.',
   '',
 ]
 
@@ -1595,10 +1600,12 @@ const createReferenceOperationDoc = ({
   )
 
   return {
-    content: `${lines
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()}\n`,
+    content: escapeMdx(
+      `${lines
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()}\n`,
+    ),
     kind: 'documentation',
     path: artifactPath,
     publishable: false,
@@ -1862,7 +1869,7 @@ const createReferenceOverviewDoc = ({
       title: openApi.info.title,
       description: summary || description,
     }),
-    `> API reference ready: ${operationDocs.length} operations were converted from OpenAPI${openApi.info.version ? ` ${openApi.info.version}` : ''} into API reference pages with SDK examples, request schemas, and response examples.`,
+    `> API reference ready: ${operationDocs.length} operations${openApi.info.version ? ` of API version ${openApi.info.version}` : ''} were converted from OpenAPI into API reference pages with SDK examples, request schemas, and response examples.`,
     '',
     `# ${openApi.info.title}`,
     '',
@@ -1924,10 +1931,12 @@ const createReferenceOverviewDoc = ({
   lines.push(...renderReferenceNextReads(operationDocs))
 
   return {
-    content: `${lines
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()}\n`,
+    content: escapeMdx(
+      `${lines
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()}\n`,
+    ),
     kind: 'documentation',
     path: 'docs/reference/index.mdx',
     publishable: false,
@@ -1985,10 +1994,12 @@ const createReferenceSdkConfigurationDoc = (
   ]
 
   return {
-    content: `${lines
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()}\n`,
+    content: escapeMdx(
+      `${lines
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()}\n`,
+    ),
     kind: 'documentation',
     path: 'docs/reference/sdk-configuration.mdx',
     publishable: false,

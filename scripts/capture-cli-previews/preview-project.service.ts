@@ -4,12 +4,10 @@
  * into it, exactly as a user's `specemit generate` would.
  *
  * The folder lives under the repository's git-ignored `build/` directory, not
- * the system temp directory, because `specemit preview` needs Blume resolvable
- * from the project: Node resolution walks up to the repository's
- * `node_modules`, and Astro refuses a symlinked `node_modules` outside the
- * project root. The folder and the `build/` directory (when this run created
- * it) are removed when the caller's scope closes, after the preview server and
- * the browser, which are scoped later, have stopped.
+ * the system temp directory, so everything a run writes stays in the checkout.
+ * The folder and the `build/` directory (when this run created it) are removed
+ * when the caller's scope closes, after the preview server and the browser,
+ * which are scoped later, have stopped.
  */
 import path from 'node:path'
 import * as Context from 'effect/Context'
@@ -25,9 +23,13 @@ export type * from './preview-project.types'
 /** Petstore specification the previews are generated from. */
 const fixture = 'packages/sdk-generator/fixtures/petstore-v3.json'
 
+/** The checkout this script belongs to. */
 const repository = path.resolve(import.meta.dirname, '..', '..')
 
-/** Build the CLI that the preview and the generate run use. */
+/**
+ * Build the CLI that the preview and the generate run use.
+ * @returns Nothing; fails with `CommandFailed` when the build fails or takes over five minutes.
+ */
 const buildCli = Effect.fn('PreviewProject.buildCli')(function* () {
   const runner = yield* CommandRunner
   yield* Effect.logInfo('Building the CLI')
@@ -62,6 +64,7 @@ const makeProject = Effect.fn('PreviewProject.makeProject')(function* () {
 /**
  * Generate every preview target from the Petstore fixture into `<project>/specemit`, the CLI's default output folder.
  * @param project - The temporary project folder, used as the working directory.
+ * @returns Nothing; fails with `CommandFailed` when `specemit generate` fails.
  */
 const generate = Effect.fn('PreviewProject.generate')(function* (
   project: string,
@@ -84,7 +87,10 @@ const generate = Effect.fn('PreviewProject.generate')(function* (
   })
 })
 
-/** Build, create the project folder and generate into it. */
+/**
+ * Build, create the project folder and generate into it.
+ * @returns The project's paths; its folder is removed when the scope closes.
+ */
 const prepareProject = Effect.fn('PreviewProject.prepare')(function* () {
   yield* buildCli()
   const project = yield* makeProject().pipe(

@@ -1,138 +1,124 @@
 /**
- * Composes the preview site for a manifest: one tab per generated target in
- * the hosted viewer's order (Docs, SDK, API Reference, Scalar, MCP,
- * Postman/OpenAPI) and the files that render them under `.specemit/preview/`.
- * `docs/` is copied into `content/` as is; the other pages are rendered from
- * the generated files, and static files (the Scalar bundle, downloads) are
- * copied into `public/`. A target the manifest does not list gets no tab and
- * no page. Nothing here writes to the output folder.
+ * Composes the preview site for a manifest: the viewer's files, the
+ * `preview-data.json` it renders, the Scalar bundle, and the downloads. A
+ * target the manifest does not list gets no view. The output folder is only
+ * read, and nothing is written here.
  */
 import * as Effect from 'effect/Effect'
-import type { ManifestDocument } from '../manifest/manifest.types'
-import { copies, readGenerated } from './preview.inputs'
-import { mcpFiles, postmanFiles } from './preview.compose.targets'
+import type { PreviewData } from '@specemit/preview-viewer'
+import { UsageError } from '../errors'
 import {
-  landingPage,
-  previewConfig,
-  scalarPage,
-  sdkPage,
-} from './preview.pages'
+  downloadFolder,
+  downloads,
+  mcpData,
+  postmanData,
+} from './preview.compose.targets'
+import { readDocs } from './preview.docs'
+import { copies } from './preview.inputs'
+import { requireInside } from './preview.paths'
 import { scalarPreviewViewer } from './preview.scalar'
-import { viewSubtitle } from './preview.subtitles'
-import type {
-  ComposeInput,
-  PreviewDeps,
-  PreviewFile,
-  PreviewTab,
-} from './preview.types'
+import type { ComposeInput, PreviewDeps, PreviewFile } from './preview.types'
+import { viewerFiles } from './preview.viewer'
+
+/** Where the viewer loads its data from, relative to the site root. */
+export const previewDataFile = 'preview-data.json'
 
 /**
- * The tabs a manifest gives, in the hosted viewer's order.
- * @param manifest - Decoded manifest.
- * @returns Tabs for the targets it lists.
+ * Label of the last header tab: the Postman collection, or the OpenAPI files
+ * when there is no collection.
+ * @param data - Preview data.
+ * @returns At most one label.
  */
-const tabsFor = (manifest: ManifestDocument): PreviewTab[] => {
-  const t = manifest.targets
-  return [
-    ...(t.docs ? [{ label: 'Docs', path: '/' }] : []),
-    ...(t.sdk ? [{ label: 'SDK', path: '/sdk' }] : []),
-    ...(t.docs ? [{ label: 'API Reference', path: '/reference' }] : []),
-    ...(t.scalar ? [{ label: 'Scalar', path: '/scalar' }] : []),
-    ...(t.mcp ? [{ label: 'MCP', path: '/mcp' }] : []),
-    ...(t.postman
-      ? [{ label: 'Postman', path: '/postman' }]
-      : t.openapi
-        ? [{ label: 'OpenAPI', path: '/postman' }]
-        : []),
-  ]
+const downloadLabels = (data: PreviewData): string[] => {
+  if (data.postman) return ['Postman']
+  return data.openapi ? ['OpenAPI'] : []
 }
 
 /**
- * Files of the SDK view.
- * @param deps - Platform services.
- * @param input - Output folder and manifest.
- * @returns The SDK page.
+ * Header tabs the viewer shows for some data, in its order.
+ * @param data - Preview data.
+ * @returns Tab labels.
  */
-const sdkFiles = Effect.fn('PreviewSite.sdk')(function* (
+const viewLabels = (data: PreviewData): string[] => [
+  ...(data.docs ? ['Docs', 'API Reference'] : []),
+  ...(data.scalar ? ['Scalar'] : []),
+  ...(data.mcp ? ['MCP'] : []),
+  ...downloadLabels(data),
+]
+
+/**
+ * Files copied from the output folder, and the page that shows Scalar.
+ * @param input - Output folder and manifest.
+ * @returns Copies and rendered files.
+ */
+const targetFiles = (input: ComposeInput): PreviewFile[] => [
+  ...copies(input, 'scalar', 'scalar'),
+  ...(input.manifest.targets.scalar
+    ? scalarPreviewViewer().map(({ path, content }) => ({
+        path: `scalar/${path}`,
+        content,
+      }))
+    : []),
+  ...(['mcp', 'postman', 'openapi'] as const).flatMap((target) =>
+    copies(input, target, downloadFolder(target)),
+  ),
+]
+
+/**
+ * Collect what the viewer renders.
+ * @param deps - Platform services, `SpecSource` and `McpTarget`.
+ * @param input - Output folder and manifest.
+ * @returns The data; a view is present only when its target was generated.
+ */
+const composeData = Effect.fn('PreviewSite.composeData')(function* (
   deps: PreviewDeps,
   input: ComposeInput,
 ) {
-  const record = input.manifest.targets.sdk
-  if (!record) return []
-  const files = yield* Effect.forEach(record.files, (file) =>
-    Effect.map(readGenerated(deps, input, 'sdk', file.path), (content) => ({
-      path: file.path,
-      content,
-    })),
-  )
-  const packageName =
-    typeof record.options.packageName === 'string'
-      ? record.options.packageName
-      : 'sdk'
-  const readme = files.find((file) => file.path === 'README.md')?.content
-  const language =
-    record.options.language === 'javascript' ? 'JavaScript' : 'TypeScript'
-  const page = sdkPage({
-    installPath: `${input.outDisplay}/sdk`,
-    packageName,
-    subtitle: viewSubtitle(
-      `${language} SDK ${packageName}`,
-      input.manifest.api.title,
-    ),
-    readme,
-    files: files.filter((f) => f.path !== 'README.md'),
-  })
-  return [{ path: 'content/sdk/index.mdx', content: page }]
+  const { api, targets } = input.manifest
+  const docs = targets.docs && (yield* readDocs(deps, input, targets.docs))
+  const mcp = targets.mcp && (yield* mcpData(deps, input, targets.mcp))
+  const postman = yield* postmanData(deps, input)
+  const openapi = downloads(input.manifest, 'openapi')
+  const operationCount = docs
+    ? docs.pages.filter(({ kind }) => kind === 'operation').length
+    : postman?.requests.length
+  return {
+    title: api.title || 'API',
+    ...(operationCount === undefined ? {} : { operationCount }),
+    ...(docs ? { docs } : {}),
+    ...(targets.scalar ? { scalar: 'scalar/preview.html' } : {}),
+    ...(mcp ? { mcp } : {}),
+    ...(postman ? { postman } : {}),
+    ...(openapi.length > 0 ? { openapi } : {}),
+  } satisfies PreviewData
 })
 
 /**
- * Every file of the site for a manifest.
+ * Compose the site for a manifest.
  * @param deps - Platform services, `SpecSource` and `McpTarget`.
- * @param input - Output folder, manifest and preview folder.
- * @returns The tabs and files, in a fixed order.
+ * @param input - Output folder and manifest.
+ * @returns The views and files; `UsageError` when no generated target has a view or a file links out of the output folder.
  */
-export const composeFiles = Effect.fn('PreviewSite.composeFiles')(function* (
+export const composeSite = Effect.fn('PreviewSite.composeSite')(function* (
   deps: PreviewDeps,
   input: ComposeInput,
 ) {
-  const tabs = tabsFor(input.manifest)
-  const home: PreviewFile[] = input.manifest.targets.docs
-    ? copies(input, 'docs', 'content', new Set(['blume.config.ts']))
-    : [
-        {
-          path: 'content/index.mdx',
-          content: landingPage(input.manifest.api.title, tabs),
-        },
-      ]
-  const scalar: PreviewFile[] = input.manifest.targets.scalar
-    ? [
-        {
-          path: 'content/scalar/index.mdx',
-          content: scalarPage(
-            '/assets/scalar/preview.html',
-            viewSubtitle(
-              'Offline Scalar API reference',
-              input.manifest.api.title,
-            ),
-          ),
-        },
-        ...copies(input, 'scalar', 'public/assets/scalar'),
-        ...scalarPreviewViewer().map((file) => ({
-          path: `public/assets/scalar/${file.path}`,
-          content: file.content,
-        })),
-      ]
-    : []
+  const copied = targetFiles(input)
+  yield* requireInside(
+    deps,
+    input,
+    copied.flatMap((file) => ('copyFrom' in file ? [file.copyFrom] : [])),
+  )
+  const data = yield* composeData(deps, input)
+  const views = viewLabels(data)
+  if (views.length === 0)
+    return yield* new UsageError({
+      detail: `Nothing to preview: ${input.outDisplay} holds only ${Object.keys(input.manifest.targets).join(', ') || 'a manifest'}, which has no preview. Generate more with \`specemit generate <spec> -t docs -t scalar\`.`,
+    })
   const files: PreviewFile[] = [
-    {
-      path: 'blume.config.ts',
-      content: previewConfig(input.manifest.api.title || 'API', tabs),
-    },
-    ...home,
-    ...(yield* sdkFiles(deps, input)),
-    ...scalar,
-    ...(yield* mcpFiles(deps, input)),
-    ...(yield* postmanFiles(deps, input)),
+    { path: previewDataFile, content: JSON.stringify(data) },
+    ...(yield* viewerFiles(deps)),
+    ...copied,
   ]
-  return { tabs, files }
+  return { outDir: input.outDir, views, files }
 })

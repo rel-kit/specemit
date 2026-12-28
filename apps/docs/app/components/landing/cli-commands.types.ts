@@ -14,7 +14,6 @@ export type CliCommandId =
   | CliOutputTarget
   | 'generate'
   | 'preview'
-  | 'previewInstall'
   | 'postmanSync'
   | 'mcpServe'
   | 'generateFromConfig'

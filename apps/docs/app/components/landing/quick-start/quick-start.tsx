@@ -34,8 +34,8 @@ const steps: ReadonlyArray<Step> = [
   },
   {
     title: 'Preview them locally',
-    text: 'One local site for everything. The install flag adds Blume, which builds it, the first time.',
-    command: cliCommands.previewInstall,
+    text: 'One local site for everything. Reload the page to see changes.',
+    command: cliCommands.preview,
   },
   {
     title: 'Commit, then re-run',

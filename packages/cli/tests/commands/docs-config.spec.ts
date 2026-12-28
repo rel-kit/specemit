@@ -1,43 +1,14 @@
 /**
- * Spec for `specemit docs` beyond the flags: the `docs` config block as
- * defaults that flags override, a usage error for a bad base path, byte-
- * identical output for the JSON and YAML forms of the upload fixture, and
+ * Spec for `specemit docs` output that must not depend on how it was asked
+ * for: byte-identical pages for the JSON and YAML forms of one contract, and
  * `generate` writing `docs` beside other targets in one manifest.
  */
 import { expect, it, vi } from '@effect/vitest'
 import * as Effect from 'effect/Effect'
-import {
-  fixture,
-  runCommand,
-  snapshot,
-  tempDir,
-  writeFiles,
-} from '../support/harness'
+import { fixture, runCommand, snapshot, tempDir } from '../support/harness'
 
 /** These specs run the SDK parser behind the documentation model: 180 s per test. */
 vi.setConfig({ testTimeout: 180_000 })
-
-it.effect(
-  'the docs config block sets defaults that flags override, and a bad base path exits 2',
-  () =>
-    Effect.gen(function* () {
-      const cwd = yield* tempDir
-      yield* writeFiles(cwd, {
-        'specemit.config.json': JSON.stringify({
-          input: fixture('petstore-v3.json'),
-          out: 'gen',
-          docs: { blumeConfig: false, title: 'From config' },
-        }),
-      })
-      expect((yield* runCommand(['docs'], { cwd })).code).toBe(0)
-      const fromConfig = yield* snapshot(`${cwd}/gen/docs`)
-      expect(Object.keys(fromConfig)).not.toContain('blume.config.ts')
-      expect(fromConfig['index.mdx']).toContain('title: "From config"')
-      const bad = yield* runCommand(['docs', '--base-path', 'docs/'], { cwd })
-      expect(bad.code).toBe(2)
-      expect(bad.stderr).toContain('--base-path')
-    }),
-)
 
 it.effect(
   'the JSON and YAML forms of the upload fixture give byte-identical docs',
@@ -82,6 +53,6 @@ it.effect('generate writes docs beside the other targets in one manifest', () =>
     expect(Object.keys(manifest.targets)).toEqual(['docs', 'openapi'])
     expect(
       manifest.targets.docs.files.map((f: { path: string }) => f.path),
-    ).toContain('reference/pet/add-pet.mdx')
+    ).toContain('reference/(api)/pet/add-pet.mdx')
   }),
 )

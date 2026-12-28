@@ -32,7 +32,6 @@
       ],
       "project": ["src/**/*.ts", "tests/**/*.ts", "tsup.config.ts"],
       "ignoreDependencies": [
-        "blume",
         "@effect/platform-node-shared",
         "@modelcontextprotocol/server",
         "@scalar/openapi-upgrader",
@@ -57,6 +56,10 @@
     },
     "packages/sdk-generator-templates": {
       "project": ["src/**/*.ts"]
+    },
+    "packages/preview-viewer": {
+      "entry": ["src/main.tsx", "src/index.ts", "tests/**/*.spec.ts"],
+      "project": ["src/**/*.{ts,tsx,css}", "tests/**/*.ts"]
     },
     "packages/ui": {
       "project": ["src/**/*.{ts,tsx}"]

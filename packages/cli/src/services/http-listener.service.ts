@@ -1,7 +1,7 @@
 /**
- * The `HttpListener` service: how `mcp serve` binds a port. The Node and Bun
- * platform modules each provide the Layer built on their own HTTP server
- * (`NodeHttpServer`, `BunHttpServer`), so the command never imports a
+ * The `HttpListener` service: how `mcp serve` and `preview` bind a port. The
+ * Node and Bun platform modules each provide the Layer built on their own HTTP
+ * server (`NodeHttpServer`, `BunHttpServer`), so the commands never import a
  * runtime. The server lives in the caller's `Scope`: closing it, or
  * interrupting the run, stops accepting connections and frees the port.
  */

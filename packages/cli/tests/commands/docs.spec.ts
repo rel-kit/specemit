@@ -1,169 +1,171 @@
 /**
- * Spec for `specemit docs` and the Blume materializer behind it: the page set
- * and `meta.ts` navigation for petstore v3, MDX that imports nothing, the
- * files each option writes (`--title`, `--base-path`, `--no-blume-config`,
- * the `docs` config block), a usage error for a bad base path, and
- * byte-identical output for the JSON and YAML forms of the upload fixture.
+ * Spec for `specemit docs`: the page set and `meta.json` navigation for
+ * petstore v3, what an operation page and the overview carry, the title from
+ * the flag and the config block, and rejected options of older versions.
  */
 import { expect, it, vi } from '@effect/vitest'
 import * as Effect from 'effect/Effect'
-import { fixture, runCommand, snapshot, tempDir } from '../support/harness'
+import {
+  fixture,
+  runCommand,
+  snapshot,
+  tempDir,
+  writeFiles,
+} from '../support/harness'
 
 /** These specs run the SDK parser behind the documentation model: 180 s per test. */
 vi.setConfig({ testTimeout: 180_000 })
 
-/** Paths under `docs/`, without the folder prefix. */
-const docsPaths = (files: Readonly<Record<string, string>>) =>
-  Object.keys(files)
-    .filter((path) => path.startsWith('docs/'))
-    .map((path) => path.slice(5))
-    .sort()
-
-/** Petstore's tags and operation slugs in path order, as the documentation model orders them. */
+/** Petstore's tags and operation slugs in sidebar order. */
 const petstoreOperations = {
   pet: [
-    'update-pet',
     'add-pet',
+    'delete-pet',
     'find-pets-by-status',
     'find-pets-by-tags',
     'get-pet-by-id',
     'update-pet-with-form',
-    'delete-pet',
+    'update-pet',
     'upload-file',
   ],
-  store: ['get-inventory', 'place-order', 'get-order-by-id', 'delete-order'],
+  store: ['delete-order', 'get-inventory', 'get-order-by-id', 'place-order'],
   user: [
     'create-user',
     'create-users-with-list-input',
+    'delete-user',
+    'get-user-by-name',
     'login-user',
     'logout-user',
-    'get-user-by-name',
     'update-user',
-    'delete-user',
   ],
 }
 
 /** Every file `docs` writes for petstore, sorted. */
-const expectedPetstorePages = [
-  'blume.config.ts',
-  'index.mdx',
-  'meta.ts',
+const expectedPetstoreFiles = [
   'reference/index.mdx',
-  'reference/meta.ts',
-  'sdk-setup.mdx',
-  ...Object.entries(petstoreOperations).flatMap(([tag, ops]) => [
-    `reference/${tag}/index.mdx`,
-    `reference/${tag}/meta.ts`,
-    ...ops.map((op) => `reference/${tag}/${op}.mdx`),
+  'reference/meta.json',
+  'reference/sdk-configuration.mdx',
+  'reference/(api)/meta.json',
+  ...Object.entries(petstoreOperations).flatMap(([tag, operations]) => [
+    `reference/(api)/${tag}/meta.json`,
+    ...operations.map((slug) => `reference/(api)/${tag}/${slug}.mdx`),
   ]),
 ].sort()
 
 /**
- * Parse a generated `meta.ts` (a JSON object after `export default`).
- * @param text - File content.
- * @returns The meta object.
+ * Generate petstore's documentation.
+ * @param flags - Extra arguments.
+ * @returns Snapshot of the output folder.
  */
-const readMeta = (text: string | undefined) =>
-  JSON.parse((text ?? '').replace('export default ', ''))
-
-it.effect(
-  'writes the overview, SDK setup, tag and operation pages with meta.ts navigation',
-  () =>
-    Effect.gen(function* () {
-      const cwd = yield* tempDir
-      const run = yield* runCommand(
-        ['docs', fixture('petstore-v3.json'), '-o', 'out'],
-        { cwd },
-      )
-      expect(run.code).toBe(0)
-      const files = yield* snapshot(`${cwd}/out`)
-      expect(docsPaths(files)).toEqual(expectedPetstorePages)
-      expect(readMeta(files['docs/meta.ts'])).toEqual({
-        pages: ['index', 'sdk-setup', 'reference'],
-      })
-      expect(readMeta(files['docs/reference/meta.ts'])).toEqual({
-        title: 'API Reference',
-        pages: ['pet', 'store', 'user'],
-      })
-      for (const [tag, ops] of Object.entries(petstoreOperations))
-        expect(readMeta(files[`docs/reference/${tag}/meta.ts`]).pages).toEqual(
-          ops,
-        )
-      const mdx = Object.entries(files).filter(([path]) =>
-        path.endsWith('.mdx'),
-      )
-      for (const [, content] of mdx) expect(content).not.toMatch(/^import /m)
-      const manifest = JSON.parse(files['specemit.manifest.json'] ?? '{}')
-      expect(manifest.targets.docs.options).toEqual({
-        title: null,
-        basePath: null,
-        blumeConfig: true,
-      })
-    }),
-)
-
-it.effect(
-  'operation pages carry parameters, responses, authentication and the SDK call',
-  () =>
-    Effect.gen(function* () {
-      const cwd = yield* tempDir
-      expect(
-        (yield* runCommand(['docs', fixture('petstore-v3.json'), '-o', 'out'], {
-          cwd,
-        })).code,
-      ).toBe(0)
-      const page =
-        (yield* snapshot(`${cwd}/out/docs/reference/pet`))[
-          'find-pets-by-status.mdx'
-        ] ?? ''
-      expect(page).toContain('title: "Finds Pets by status"')
-      expect(page).toContain('<ParamField query={"status"}>')
-      expect(page).toContain('<ResponseExample>')
-      expect(page).toContain(':::info[Authentication]')
-      expect(page).toContain('Bearer &lt;token>')
-      expect(page).toContain(
-        "sdk.pet.findPetsByStatus({ status: 'available' })",
-      )
-    }),
-)
-
-it.effect('--title, --base-path and --no-blume-config shape the files', () =>
+const petstoreDocs = (...flags: ReadonlyArray<string>) =>
   Effect.gen(function* () {
     const cwd = yield* tempDir
-    const input = fixture('petstore-v3.json')
-    const titled = yield* runCommand(
-      [
-        'docs',
-        input,
-        '-o',
-        'a',
-        '--title',
-        'Acme {API}',
-        '--base-path',
-        '/docs',
-      ],
+    const run = yield* runCommand(
+      ['docs', fixture('petstore-v3.json'), '-o', 'out', ...flags],
       { cwd },
     )
-    const bare = yield* runCommand(
-      ['docs', input, '-o', 'b', '--no-blume-config'],
-      { cwd },
-    )
-    expect([titled.code, bare.code]).toEqual([0, 0])
-    const a = yield* snapshot(`${cwd}/a/docs`)
-    const b = yield* snapshot(`${cwd}/b/docs`)
-    expect(a['blume.config.ts']).toContain('"title": "Acme {API}"')
-    expect(a['blume.config.ts']).toContain('"basePath": "/docs"')
-    // The comment never sends users to run Blume inside the generated folder.
-    expect(a['blume.config.ts']?.split('\n')[0]).toBe(
-      '// Generated by Specemit; regenerating replaces this folder. Preview it with `npx specemit preview`, or copy the folder elsewhere and run `npx blume build` in the copy.',
-    )
-    expect(a['blume.config.ts']).not.toContain('blume dev')
-    expect(a['index.mdx']).toContain('title: "Acme {API}"')
-    expect(Object.keys(b)).not.toContain('blume.config.ts')
-    expect(Object.keys(b).sort()).toEqual(
-      Object.keys(a)
-        .filter((path) => path !== 'blume.config.ts')
-        .sort(),
+    expect(run.code).toBe(0)
+    return yield* snapshot(`${cwd}/out`)
+  })
+
+it.effect('writes the overview, SDK and operation pages with navigation', () =>
+  Effect.gen(function* () {
+    const files = yield* petstoreDocs()
+    const paths = Object.keys(files)
+      .filter((path) => path.startsWith('docs/'))
+      .map((path) => path.slice('docs/'.length))
+    expect(paths.sort()).toEqual(expectedPetstoreFiles)
+    const pagesOf = (folder: string) =>
+      JSON.parse(files[`docs/reference/${folder}meta.json`] ?? '{}').pages
+    expect(pagesOf('')).toEqual([
+      'index',
+      'sdk-configuration',
+      '---API Reference---',
+      '...(api)',
+    ])
+    expect(pagesOf('(api)/')).toEqual(['pet', 'store', 'user'])
+    for (const [tag, operations] of Object.entries(petstoreOperations))
+      expect(pagesOf(`(api)/${tag}/`)).toEqual(operations)
+    const manifest = JSON.parse(files['specemit.manifest.json'] ?? '{}')
+    expect(manifest.targets.docs.options).toEqual({ title: null })
+  }),
+)
+
+it.effect('operation pages carry the SDK call, parameters and responses', () =>
+  Effect.gen(function* () {
+    const files = yield* petstoreDocs()
+    const page = files['docs/reference/(api)/pet/find-pets-by-status.mdx'] ?? ''
+    expect(page).toContain('title: Finds Pets by status')
+    expect(page).toContain('sdk.pet.findPetsByStatus(')
+    expect(page).toContain('| `status` | query |')
+    // How to call the operation comes first, then its details.
+    const order = [
+      '## Endpoint',
+      '## SDK Usage',
+      '## Authentication',
+      '## Parameters',
+      '### Success responses',
+      '### Error responses',
+    ].map((heading) => page.indexOf(heading))
+    expect(order).not.toContain(-1)
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+  }),
+)
+
+it.effect(
+  'the overview has the guide, its diagrams and no upload wording',
+  () =>
+    Effect.gen(function* () {
+      const files = yield* petstoreDocs()
+      const page = files['docs/reference/index.mdx'] ?? ''
+      for (const section of [
+        '## How generation works',
+        '```mermaid',
+        '## User Journey',
+        '## Generated resources',
+        '## SDK Request Configuration',
+        '## Reference File Tree',
+        '## What to read next',
+      ])
+        expect(page).toContain(section)
+      expect(page).not.toMatch(/upload OpenAPI|OpenAPI upload/i)
+    }),
+)
+
+it.effect('the title comes from --title, then the docs config block', () =>
+  Effect.gen(function* () {
+    const cwd = yield* tempDir
+    yield* writeFiles(cwd, {
+      'specemit.config.json': JSON.stringify({
+        input: fixture('petstore-v3.json'),
+        out: 'gen',
+        docs: { title: 'From config' },
+      }),
+    })
+    const overview = Effect.fnUntraced(function* (
+      ...flags: ReadonlyArray<string>
+    ) {
+      expect((yield* runCommand(['docs', ...flags], { cwd })).code).toBe(0)
+      return (yield* snapshot(`${cwd}/gen/docs/reference`))['index.mdx']
+    })
+    expect(yield* overview()).toContain('# From config')
+    expect(yield* overview('--title', 'From flag')).toContain('# From flag')
+  }),
+)
+
+it.effect('options of the older Blume output are rejected by name', () =>
+  Effect.gen(function* () {
+    const cwd = yield* tempDir
+    yield* writeFiles(cwd, {
+      'specemit.config.json': JSON.stringify({
+        input: fixture('petstore-v3.json'),
+        docs: { basePath: '/docs' },
+      }),
+    })
+    const run = yield* runCommand(['docs'], { cwd })
+    expect(run.code).toBe(2)
+    expect(run.stderr).toContain(
+      '"docs.basePath": this option was removed; delete it',
     )
   }),
 )
