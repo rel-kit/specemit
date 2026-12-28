@@ -1,0 +1,37 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Recursive anchor", "version": "1.0.0" },
+  "paths": {
+    "/filters": {
+      "get": {
+        "operationId": "getFilter",
+        "responses": {
+          "200": {
+            "description": "A filter.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CompoundFilter" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CompoundFilter": {
+        "$recursiveAnchor": true,
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "array",
+            "items": {
+              "oneOf": [{ "type": "string" }, { "$recursiveRef": "#" }]
+            }
+          }
+        }
+      }
+    }
+  }
+}

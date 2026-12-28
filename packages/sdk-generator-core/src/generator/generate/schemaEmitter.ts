@@ -6,6 +6,7 @@ import type {
 } from './schemaEmitter.types'
 export type { SchemaBackend } from './schemaEmitter.types'
 import camelCase from 'camelcase'
+import { emitTupleSchema } from './schemaEmitter.tuple'
 
 /**
  * Test record under the SDK generation contract.
@@ -112,6 +113,7 @@ const supportedKeywords = new Set([
   'required',
   'additionalProperties',
   'items',
+  'prefixItems',
   'allOf',
   'anyOf',
   'oneOf',
@@ -425,7 +427,7 @@ export const createMcpSchemaEmitter = (
       schema.type ??
       (schema.properties || schema.additionalProperties !== undefined
         ? 'object'
-        : schema.items
+        : schema.items || schema.prefixItems
           ? 'array'
           : undefined)
     switch (type) {
@@ -495,10 +497,18 @@ export const createMcpSchemaEmitter = (
         break
       }
       case 'array':
-        result = call(
-          'array',
-          emit(schema.items, direction, `${pointer}/items`),
-        )
+        result = Array.isArray(schema.prefixItems)
+          ? emitTupleSchema(
+              backend,
+              schema.prefixItems.map((position, index) =>
+                emit(position, direction, `${pointer}/prefixItems/${index}`),
+              ),
+              // `items: false` closes the tuple; an absent `items` accepts anything.
+              schema.items === false
+                ? undefined
+                : emit(schema.items, direction, `${pointer}/items`),
+            )
+          : call('array', emit(schema.items, direction, `${pointer}/items`))
         if (typeof schema.minItems === 'number')
           result = constrain(result, 'minLength', 'min', schema.minItems)
         if (typeof schema.maxItems === 'number')
@@ -670,7 +680,7 @@ export const createMcpSchemaEmitter = (
               .map(([name, property]) => [name, project(property)]),
           )
         } else if (
-          ['allOf', 'anyOf', 'oneOf'].includes(key) &&
+          ['allOf', 'anyOf', 'oneOf', 'prefixItems'].includes(key) &&
           Array.isArray(child)
         )
           result[key] = child.map(project)

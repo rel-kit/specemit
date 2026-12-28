@@ -1,0 +1,21 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Operation transport fields", "version": "1.0.0" },
+  "host": "cluster.example.test",
+  "paths": {
+    "/version": {
+      "get": {
+        "operationId": "getVersion",
+        "schemes": ["https"],
+        "produces": ["application/json"],
+        "consumes": ["application/json"],
+        "responses": {
+          "200": {
+            "description": "Version.",
+            "schema": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
