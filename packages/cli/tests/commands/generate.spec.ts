@@ -25,7 +25,11 @@ const allTargets = ['sdk', 'scalar', 'postman', 'mcp', 'openapi'].flatMap(
   (name) => ['-t', name],
 )
 
-/** Top-level folders of a snapshot. */
+/**
+ * Top-level folders of a snapshot.
+ * @param files - File contents by path.
+ * @returns Their names, sorted.
+ */
 const folders = (files: Readonly<Record<string, string>>) =>
   [...new Set(Object.keys(files).map((path) => path.split('/')[0]))].sort()
 
@@ -141,7 +145,7 @@ it.effect(
       const run = yield* runCommand(['generate'], { cwd })
       expect(run.code).toBe(0)
       const files = yield* snapshot(`${cwd}/specemit`)
-      expect(Object.keys(files)).toContain('docs/index.mdx')
+      expect(Object.keys(files)).toContain('docs/reference/index.mdx')
       expect(Object.keys(files)).toContain('sdk/package.json')
     }),
 )

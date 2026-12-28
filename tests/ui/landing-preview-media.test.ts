@@ -23,22 +23,18 @@ const pngSize = async (path: string) => {
 }
 
 describe('landing preview media', () => {
-  test('every screenshot has alternative text and a size that matches both captures', async () => {
+  test('every screenshot has alternative text and a size that matches the file', async () => {
     for (const shot of previewShots) {
       expect(shot.alt.length).toBeGreaterThan(40)
-      expect(shot.src).toEqual({
-        light: `/cli-preview/${shot.id}-light.png`,
-        dark: `/cli-preview/${shot.id}-dark.png`,
+      expect(shot.src).toBe(`/cli-preview/${shot.id}.png`)
+      expect(await pngSize(`apps/docs/public${shot.src}`)).toEqual({
+        width: shot.width,
+        height: shot.height,
       })
-      for (const src of Object.values(shot.src))
-        expect(await pngSize(`apps/docs/public${src}`)).toEqual({
-          width: shot.width,
-          height: shot.height,
-        })
     }
   })
 
-  test('the docs showcase shows the reference page with a theme choice', () => {
+  test('the docs showcase shows the reference page', () => {
     const html = renderToStaticMarkup(createElement(HomePage))
     const showcase =
       html.match(/<section id="docs"[\s\S]*?<\/section>/)?.[0] ?? ''
@@ -47,6 +43,5 @@ describe('landing preview media', () => {
     expect(showcase).toContain(`width="${shot?.width}"`)
     expect(showcase).toContain(`height="${shot?.height}"`)
     expect(showcase).toContain(`localhost:4400${shot?.route}`)
-    expect(showcase.match(/aria-pressed="(true|false)"/g)).toHaveLength(2)
   })
 })

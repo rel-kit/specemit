@@ -1,9 +1,9 @@
 /**
- * The `docs` target: Blume-ready Markdown/MDX documentation. It builds the
- * same documentation model the hosted viewer uses — from a dry-run SDK client
+ * The `docs` target: a Fumadocs content folder (MDX pages and `meta.json`
+ * navigation). It builds the documentation model from a dry-run SDK client
  * (`createClientFromCanonicalProgram`, so pages carry parameters and SDK call
- * examples) and `createDocumentationModel` — and hands it to the core Blume
- * materializer. It only plans files; `OutputWriter.commit` writes them under
+ * examples) with `createDocumentationModel`, and renders it with the core
+ * `materializeDocumentationModel`. It only plans files; `OutputWriter.commit` writes them under
  * `docs/`. A generator failure becomes `TargetFailed` (exit 1). `--verify`
  * does not apply: nothing here is compiled.
  */
@@ -11,8 +11,9 @@ import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'
 import * as Layer from 'effect/Layer'
 import { createClientFromCanonicalProgram } from '@specemit/sdk-generator-core'
-import { materializeBlumeDocumentation } from '@specemit/sdk-generator-core/generator/generate/docs/blume'
+import { materializeDocumentationModel } from '@specemit/sdk-generator-core/generator/generate/docs/materialize'
 import { createDocumentationModel } from '@specemit/sdk-generator-core/generator/generate/docs/model'
+import { objectValue } from '@specemit/sdk-generator-shared/artifact-views'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
 import type {
@@ -27,14 +28,37 @@ import type { TargetPlan } from './target.types'
 export type * from './docs.target.types'
 
 /**
+ * Files of the model to write, by their path below `docs/`. The model also
+ * renders the plain Markdown guide that ships inside an SDK package, which
+ * the pages under `reference/` already cover.
+ */
+const contentFile = /^docs\/(reference\/.+)$/
+
+/**
+ * The document the pages are written from.
+ * @param document - Canonical OpenAPI document.
+ * @param title - Title that replaces the API title, if any.
+ * @returns The document, with its `info.title` replaced when a title is given.
+ */
+const withTitle = (
+  document: CanonicalOpenApi['document'],
+  title: string | undefined,
+): CanonicalOpenApi['document'] =>
+  title === undefined
+    ? document
+    : { ...document, info: { ...objectValue(document.info), title } }
+
+/**
  * Build the documentation model from a dry-run SDK client.
  * @param deps - Generator runtime.
  * @param canonical - Canonical specification.
+ * @param title - Title that replaces the API title on the pages, if any.
  * @returns The model; `TargetFailed` when the SDK parse or the model fails.
  */
 const documentationModel = Effect.fn('DocsTarget.model')(function* (
   deps: DocsDependencies,
   canonical: CanonicalOpenApi,
+  title: string | undefined,
 ) {
   yield* deps.runtime.alignLogging
   const output = { format: false, lint: false, path: 'sdk' } as const
@@ -59,7 +83,7 @@ const documentationModel = Effect.fn('DocsTarget.model')(function* (
     try: () =>
       createDocumentationModel({
         client,
-        openApi: canonical.document,
+        openApi: withTitle(canonical.document, title),
         config: { client: { name: 'fetch' }, name: undefined, output },
       }),
     catch: (cause) =>
@@ -71,10 +95,10 @@ const documentationModel = Effect.fn('DocsTarget.model')(function* (
 })
 
 /**
- * Plan the Blume documentation folder.
+ * Plan the documentation folder.
  * @param deps - Generator runtime.
  * @param canonical - Canonical specification.
- * @param options - Title, base path and `blume.config.ts`.
+ * @param options - Title.
  * @returns The plan; `TargetFailed` when generation or rendering fails.
  */
 const plan = Effect.fn('DocsTarget.plan')(
@@ -83,9 +107,13 @@ const plan = Effect.fn('DocsTarget.plan')(
     canonical: CanonicalOpenApi,
     options: DocsTargetOptions,
   ) {
-    const model = yield* documentationModel(deps, canonical)
+    const model = yield* documentationModel(deps, canonical, options.title)
     const files = yield* Effect.try({
-      try: () => materializeBlumeDocumentation(model, options),
+      try: () =>
+        materializeDocumentationModel(model).artifacts.flatMap((file) => {
+          const path = contentFile.exec(file.path)?.[1]
+          return path === undefined ? [] : [{ path, content: file.content }]
+        }),
       catch: (cause) =>
         stepFailed(
           'docs',
@@ -94,15 +122,10 @@ const plan = Effect.fn('DocsTarget.plan')(
     })
     return {
       target: 'docs',
-      options: {
-        title: options.title ?? null,
-        basePath: options.basePath ?? null,
-        blumeConfig: options.blumeConfig,
-      },
+      options: { title: options.title ?? null },
       files,
       summary: {
         pages: files.filter((file) => file.path.endsWith('.mdx')).length,
-        blumeConfig: options.blumeConfig,
       },
     } satisfies TargetPlan
   },

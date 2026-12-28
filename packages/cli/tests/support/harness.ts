@@ -4,7 +4,8 @@
  * services over temporary folders, `Stdio` that records stdout and stderr and
  * serves canned stdin, a stub terminal and process spawner, an
  * `HttpClient` that answers from a route table and records every request, and
- * Node's `HttpListener` (the only real network use, for `mcp serve` specs).
+ * Node's `HttpListener` (the only real network use, for the `mcp serve` and
+ * `preview` specs).
  * `runCommand` drives the real command tree through `runWithSession` with
  * `Prompter.scripted` (or disabled) and `Reporter.json` (or plain).
  */
@@ -13,6 +14,7 @@ import * as BunPath from '@effect/platform-bun/BunPath'
 import * as NodeFileSystem from '@effect/platform-node/NodeFileSystem'
 import * as NodePath from '@effect/platform-node/NodePath'
 import * as Effect from 'effect/Effect'
+import { identity } from 'effect/Function'
 import * as HttpClient from 'effect/http/HttpClient'
 import * as HttpClientResponse from 'effect/http/HttpClientResponse'
 import * as Layer from 'effect/Layer'
@@ -23,6 +25,7 @@ import * as Stream from 'effect/Stream'
 import * as Terminal from 'effect/Terminal'
 import { fileURLToPath } from 'node:url'
 import { runCli, runWithSession } from '../../src/main'
+import { PreviewViewerFolder } from '../../src/preview/preview.viewer'
 import { nodeHttpListener } from '../../src/services/http-listener.node'
 import { Prompter } from '../../src/services/prompter.service'
 import { Reporter } from '../../src/services/reporter.service'
@@ -156,6 +159,9 @@ export const runCommand = (argv: ReadonlyArray<string>, options: RunOptions) =>
     }).pipe(
       Effect.provide(platform.layer),
       Effect.provideService(WorkingDirectory, options.cwd),
+      options.viewer === undefined
+        ? identity
+        : Effect.provideService(PreviewViewerFolder, [options.viewer]),
     )
     const outcome: RunOutcome = {
       code,

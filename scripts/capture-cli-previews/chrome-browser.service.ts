@@ -23,7 +23,11 @@ import type { BrowserHandle, ChromeBrowserShape } from './chrome-browser.types'
 import { CommandRunner } from './command-runner.service'
 export type * from './chrome-browser.types'
 
-/** Chrome flags that make rendering reproducible and keep the run self-contained. */
+/**
+ * Chrome flags that make rendering reproducible and keep the run self-contained.
+ * @param profile - The run's own profile folder.
+ * @returns Command-line arguments.
+ */
 const chromeFlags = (profile: string): ReadonlyArray<string> => [
   '--headless=new',
   '--remote-debugging-port=0',
@@ -104,8 +108,8 @@ const launchChrome = Effect.fn('ChromeBrowser.launch')(function* () {
   const connection = yield* openCdp(yield* readEndpoint(profile))
   yield* Effect.logInfo('Chrome is running headless')
   const handle: BrowserHandle = {
-    capture: (origin, view, theme, paths) =>
-      capturePage(connection, origin, view, theme, paths),
+    capture: (origin, view, paths) =>
+      capturePage(connection, origin, view, paths),
   }
   return handle
 })

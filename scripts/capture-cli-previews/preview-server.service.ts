@@ -3,8 +3,8 @@
  * project as a scoped child process and waits until `GET /` answers 200. The
  * server is raced against its own exit, so a crash during startup fails fast
  * with the server's last output instead of waiting out the deadline. Stopping
- * is the scope's job (see `CommandRunner.start`): SIGINT lets the CLI end the
- * Blume dev server it spawned, so the port is free when the scope has closed.
+ * is the scope's job (see `CommandRunner.start`): SIGINT lets the CLI
+ * close its server, so the port is free when the scope has closed.
  */
 import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'

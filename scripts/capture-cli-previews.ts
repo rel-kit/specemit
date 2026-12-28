@@ -2,10 +2,9 @@
  * Regenerates the `specemit preview` screenshots used by the landing page and
  * the guide: `bun run capture:cli-previews`. It builds the CLI, generates every
  * target from the Petstore fixture into a temporary project, serves it with
- * `specemit preview` and photographs the six views in light and dark at
- * 1440×1000 with headless Chrome, writing `<view>-light.png` and
- * `<view>-dark.png` into `apps/docs/public/cli-preview/` (all six views) and
- * `apps/guide/public/cli-preview/` (docs, scalar, mcp, postman).
+ * `specemit preview` and photographs the five views at 1440×1000 with headless
+ * Chrome, writing `<view>.png` into `apps/docs/public/cli-preview/` (every
+ * view) and `apps/guide/public/cli-preview/` (docs, scalar, mcp, postman).
  *
  * Options (environment): `CHROME_PATH` for a Chrome other than the macOS
  * default, `CAPTURE_PREVIEW_PORT` for a fixed preview port. Nothing is left
@@ -24,10 +23,13 @@ import { CommandRunner } from './capture-cli-previews/command-runner.service'
 import { PreviewProject } from './capture-cli-previews/preview-project.service'
 import { PreviewServer } from './capture-cli-previews/preview-server.service'
 
+/** Bun's file system and paths. */
 const platform = Layer.mergeAll(BunFileSystem.layer, BunPath.layer)
+/** Runs the CLI build and `specemit generate`. */
 const runner = CommandRunner.layer.pipe(
   Layer.provide(BunChildProcessSpawner.layer.pipe(Layer.provide(platform))),
 )
+/** Everything the capture workflow needs. */
 const services = Layer.mergeAll(
   PreviewProject.layer,
   PreviewServer.layer,
@@ -35,6 +37,7 @@ const services = Layer.mergeAll(
   CaptureOutput.layer,
 ).pipe(Layer.provideMerge(runner), Layer.provideMerge(platform))
 
+/** Capture every view, then print one line per written image. */
 const program = captureCliPreviews().pipe(
   Effect.flatMap((files) =>
     Effect.forEach(files, (file) =>

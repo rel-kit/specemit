@@ -10,18 +10,14 @@ import type { TargetPlan } from './target.types'
 
 /** Effective options after flag → config → default resolution. */
 export type DocsTargetOptions = {
-  /** Site and overview title; `undefined` uses the API title. */
+  /** Title of the overview; `undefined` uses the API title. */
   readonly title: string | undefined
-  /** Route segment for `blume.config.ts` `basePath`; `undefined` mounts at the root. */
-  readonly basePath: string | undefined
-  /** Whether to write `blume.config.ts`. */
-  readonly blumeConfig: boolean
 }
 
 /** Plans the `docs/` folder. */
 export type DocsTargetShape = {
   /**
-   * Plan the Blume documentation folder.
+   * Plan the documentation folder.
    * @param canonical - Canonical specification.
    * @param options - Effective options.
    */

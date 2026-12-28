@@ -1,9 +1,8 @@
 /**
- * The screenshots the landing page uses. `previewShots`
- * are the six `specemit preview` views of the Swagger Petstore example, each
- * in a light and a dark capture at stable paths under `public/cli-preview/`
- * (`<id>-light.png`, `<id>-dark.png`, 1440×1000). `bun run capture:cli-previews`
- * regenerates every file from the fixture.
+ * The screenshots the landing page uses. `previewShots` are the five
+ * `specemit preview` views of the Swagger Petstore example at stable paths
+ * under `public/cli-preview/` (`<id>.png`, 1440×1000). `bun run
+ * capture:cli-previews` regenerates every file from the fixture.
  */
 import type { PreviewShot } from './preview-media.types'
 export type * from './preview-media.types'
@@ -11,64 +10,46 @@ export type * from './preview-media.types'
 /** Size every screenshot is captured at. */
 const shotSize = { width: 1440, height: 1000 } as const
 
-/**
- * The light and dark captures of one view.
- * @param id - The view id, which is also the file name stem.
- * @returns Public paths of `<id>-light.png` and `<id>-dark.png`.
- */
-const captures = (id: PreviewShot['id']): PreviewShot['src'] => ({
-  light: `/cli-preview/${id}-light.png`,
-  dark: `/cli-preview/${id}-dark.png`,
-})
-
-/** One screenshot pair per preview view, in the preview site's navigation order. */
+/** One screenshot per preview view, in the preview site's navigation order. */
 export const previewShots: ReadonlyArray<PreviewShot> = [
   {
     id: 'docs',
     label: 'Docs',
     route: '/',
-    src: captures('docs'),
+    src: '/cli-preview/docs.png',
     ...shotSize,
-    alt: 'Docs view of the generated Swagger Petstore documentation: the API overview with an API readiness table of operations, resource groups, models, servers and authentication.',
-  },
-  {
-    id: 'sdk',
-    label: 'SDK',
-    route: '/sdk',
-    src: captures('sdk'),
-    ...shotSize,
-    alt: 'SDK view: install command for the generated TypeScript SDK and a usage example that creates an SdkClient with a base URL and authentication headers.',
+    alt: 'Docs view of the generated Swagger Petstore documentation: a sidebar of pages and resources, and the API overview with its operations, resource groups and servers.',
   },
   {
     id: 'api-reference',
     label: 'API Reference',
-    route: '/reference/pet/find-pets-by-status',
-    src: captures('api-reference'),
+    route: '/?view=reference',
+    src: '/cli-preview/api-reference.png',
     ...shotSize,
-    alt: 'API Reference view of the “Finds Pets by status” operation: method, path and SDK method, its query parameter, responses, and an example JSON response.',
+    alt: 'API Reference view: a card per resource and a table of every operation with its method, path, name and responses.',
   },
   {
     id: 'scalar',
     label: 'Scalar',
-    route: '/scalar',
-    src: captures('scalar'),
+    route: '/?view=scalar',
+    src: '/cli-preview/scalar.png',
     ...shotSize,
     alt: 'Scalar view: the interactive Scalar reference with operations grouped by tag, the server URL, authentication and client library examples.',
   },
   {
     id: 'mcp',
     label: 'MCP',
-    route: '/mcp',
-    src: captures('mcp'),
+    route: '/?view=mcp',
+    src: '/cli-preview/mcp.png',
     ...shotSize,
-    alt: 'MCP view: the generated MCP server’s tools table listing each tool’s name, HTTP method, path and description.',
+    alt: 'MCP view: numbered steps to install and build the generated MCP server and connect an MCP client to it.',
   },
   {
     id: 'postman',
     label: 'Postman',
-    route: '/postman',
-    src: captures('postman'),
+    route: '/?view=postman',
+    src: '/cli-preview/postman.png',
     ...shotSize,
-    alt: 'Postman view: the generated collection’s 19 requests in 3 folders, with each request’s method, name, URL and folder.',
+    alt: 'Postman view: a download card for the generated collection of 19 requests in 3 folders, import steps and the list of requests.',
   },
 ]

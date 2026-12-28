@@ -1,5 +1,5 @@
 /**
- * The FAQ for the CLI: inputs, CI, re-runs, the preview's Blume dependency,
+ * The FAQ for the CLI: inputs, CI, re-runs, what the preview needs,
  * Postman updates and serving MCP tools. Answers restate the CLI README. A
  * command an answer names is looked up in `cli-commands.ts` (so the command
  * spec covers it) and rendered as code.
@@ -39,9 +39,9 @@ export const faqItems: ReadonlyArray<FaqItem> = [
   {
     question: 'What does the preview need?',
     answer: [
-      'The preview site is built with Blume, an optional dev dependency Specemit never installs on its own. Without it, ',
+      'Nothing else. ',
       { command: 'preview' },
-      ' prints the install command for your package manager and changes nothing.',
+      ' ships with Specemit, runs on your machine only, and reads your generated files without changing them.',
     ],
   },
   {

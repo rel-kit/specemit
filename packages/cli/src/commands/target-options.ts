@@ -127,15 +127,13 @@ export const resolveMcpOptions = (
 
 /**
  * Resolve the `docs` options.
- * @param flags - Values from `--title`, `--base-path` and `--no-blume-config`.
+ * @param flags - Values from `--title`.
  * @param config - The loaded configuration.
- * @returns Effective options: the API title and no base path unless set, `blume.config.ts` written by default.
+ * @returns Effective options; `title` stays unset when neither flag nor config gives one (the target uses the API title).
  */
 export const resolveDocsOptions = (
   flags: DocsOverrides,
   config: Config,
 ): DocsTargetOptions => ({
   title: flags.title ?? config.docs?.title,
-  basePath: flags.basePath ?? config.docs?.basePath,
-  blumeConfig: flags.blumeConfig ?? config.docs?.blumeConfig ?? true,
 })

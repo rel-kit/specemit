@@ -73,7 +73,7 @@ Fix the key or value it names. An unknown key is reported as an excess property.
 error: Refusing to overwrite files Specemit did not create: sdk/NOTES.md. Move them or pass --force.
 ```
 
-Move the file out of the target folder. `--force` lets the run proceed, but your file is left as it is and is not adopted, so the same error returns without `--force`. If the list is long and names a `.blume/` or `dist/` folder, you ran Blume inside the generated `docs/` folder; delete those two folders or build a copy instead (see [Docs and preview](/generate/docs-and-preview)).
+Move the file out of the target folder. `--force` lets the run proceed, but your file is left as it is and is not adopted, so the same error returns without `--force`.
 
 **`init` will not replace a config file:**
 
@@ -89,16 +89,11 @@ error: Nothing to preview: no specemit.manifest.json in …/specemit. Generate o
 
 Run `generate` first, or pass the folder that holds `specemit.manifest.json`.
 
-**Blume is missing for `preview`:**
+**A `--build` folder already has files:**
 
 ```txt
-error: The preview needs Blume, which is not installed in …. Install it with `npm install --save-dev blume@^2.2.0`, or run `specemit preview --install` to install it now.
-```
-
-**A `--build` folder is not empty:**
-
-```txt
-error: …/site is not empty; choose an empty folder for --build or pass --force.
+error: …/site holds an earlier build; pass --force to replace it.
+error: …/src holds files that Specemit did not build, such as index.ts; choose a new or empty folder for --build.
 ```
 
 ## Specification (exit code 3)

@@ -3,17 +3,24 @@
  * owns in an output folder. `manifest.ts` decodes the existing file with it
  * before any write and encodes new manifests deterministically. The manifest
  * holds hashes, relative paths and effective options only: no timestamps,
- * absolute paths, header values or other secrets.
+ * absolute paths, header values or other secrets. A file path that leaves its
+ * target folder is refused when reading: the CLI deletes, copies and serves the
+ * files a manifest lists, and the manifest may come from someone else.
  */
 import * as Schema from 'effect/Schema'
+import { isSafeRelativePath } from '../services/output-writer.plan'
 
 /** The manifest format this CLI reads and writes. */
 export const currentManifestVersion = 1
 
 /** One generated file. */
 const ManifestFile = Schema.Struct({
-  /** Path relative to the target folder, with `/` separators. */
-  path: Schema.String,
+  /** Path relative to the target folder, with `/` separators; never outside it. */
+  path: Schema.String.check(
+    Schema.makeFilter(isSafeRelativePath, {
+      expected: 'a file path inside its target folder',
+    }),
+  ),
   /** SHA-256 of the file's bytes, lowercase hex. */
   sha256: Schema.String,
 })

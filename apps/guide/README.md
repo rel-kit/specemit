@@ -12,16 +12,15 @@ The guide's four preview images (Docs, Scalar, MCP, Postman) and the landing pag
 bun run capture:cli-previews
 ```
 
-It builds the CLI, generates every target from `packages/sdk-generator/fixtures/petstore-v3.json` into a temporary folder under the git-ignored `build/` directory, starts `specemit preview` on a free port in the 47000–48999 range and photographs each of the six views in light and dark at 1440×1000 (device scale factor 1) with the installed Google Chrome, headless and with its own throw-away profile. It stops Chrome and the server and deletes the temporary folder, whether it succeeds or fails.
+It builds the CLI, generates every target from `packages/sdk-generator/fixtures/petstore-v3.json` into a temporary folder under the git-ignored `build/` directory, starts `specemit preview` on a free port in the 47000–48999 range and photographs each of the five views at 1440×1000 (device scale factor 1) with the installed Google Chrome, headless and with its own throw-away profile. It stops Chrome and the server and deletes the temporary folder, whether it succeeds or fails.
 
 - Needs Google Chrome (the macOS application path is the default; set `CHROME_PATH` for another Chrome or Chromium) and, for the build, a normal `bun install`. `CAPTURE_PREVIEW_PORT` fixes the preview port.
-- Output: `<view>-light.png` and `<view>-dark.png` for `docs`, `sdk`, `api-reference`, `scalar`, `mcp` and `postman` in `apps/docs/public/cli-preview/`, and the four the guide shows (`docs`, `scalar`, `mcp`, `postman`) in `apps/guide/public/cli-preview/`. A file whose bytes did not change is left alone, so an unchanged repository gives an empty `git status`.
+- Output: `<view>.png` for `docs`, `api-reference`, `scalar`, `mcp` and `postman` in `apps/docs/public/cli-preview/`, and the four the guide shows (`docs`, `scalar`, `mcp`, `postman`) in `apps/guide/public/cli-preview/`. A file whose bytes did not change is left alone, so an unchanged repository gives an empty `git status`.
 - The program prints the SHA-256 of every file. Two runs on one machine give identical bytes. Different Chrome versions or operating systems can render text slightly differently; that shows up as a changed file, not a failure.
-- The temporary project's output folder is `specemit`, the CLI's default, so the SDK view shows the install command a first-time user sees (`npm install ./specemit/sdk`). The capture fails if the home folder, the repository path or the temporary project path appears anywhere on a page (including the Scalar frame).
+- The temporary project's output folder is `specemit`, the CLI's default, so the MCP view shows the paths a first-time user sees (`./specemit/mcp`). The capture fails if the home folder, the repository path or the temporary project path appears anywhere on a page (including the Scalar frame).
 
-A guide page shows both captures, and `theme.css` shows the one that matches Blume's theme (`data-theme` on the page). When a capture changes what is visible, update the alternative text on the page:
+When a capture changes what is visible, update the alternative text on the page:
 
 ```html
-<img class="preview-shot" data-preview-theme="light" src="/cli-preview/docs-light.png" width="1440" height="1000" loading="lazy" alt="…" />
-<img class="preview-shot" data-preview-theme="dark" src="/cli-preview/docs-dark.png" width="1440" height="1000" loading="lazy" alt="…" />
+<img class="preview-shot" src="/cli-preview/docs.png" width="1440" height="1000" loading="lazy" alt="…" />
 ```

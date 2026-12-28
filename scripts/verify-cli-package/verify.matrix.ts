@@ -57,6 +57,9 @@ export const requiredFiles: ReadonlyArray<string> = [
   'dist/bin.js',
   'dist/index.js',
   'dist/index.d.ts',
+  'dist/assets/preview/index.html',
+  'dist/assets/preview/licenses.md',
+  'dist/assets/preview/font-licenses.txt',
   'dist/assets/scalar/index.html',
   'dist/assets/scalar/api-reference/standalone.js',
 ]
@@ -66,6 +69,7 @@ export const requiredFolders: ReadonlyArray<string> = [
   'dist/assets/sdk/',
   'dist/assets/mcp/',
   'dist/assets/scalar/',
+  'dist/assets/preview/assets/',
 ]
 
 /** Path fragments that must not appear anywhere in the tarball. */

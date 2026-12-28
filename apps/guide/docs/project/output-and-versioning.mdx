@@ -20,7 +20,7 @@ specemit/
 └── openapi/    from `specemit convert`
 ```
 
-Generated files go only inside the output folder, and nothing is uploaded: Specemit has no accounts and no hosted service. The only network access is fetching a specification URL you pass, and installing Blume when you pass `--install`.
+Generated files go only inside the output folder, and nothing is uploaded: Specemit has no accounts and no hosted service. The only network access is fetching a specification URL you pass.
 
 (`specemit schema` and `specemit postman sync` write files you name, not an output folder, and no manifest.)
 
@@ -41,10 +41,10 @@ Generated files go only inside the output folder, and nothing is uploaded: Spece
   "api": { "title": "Atlas Upload Demo API", "version": "2026.05" },
   "targets": {
     "docs": {
-      "options": { "basePath": null, "blumeConfig": true, "title": null },
+      "options": { "title": null },
       "files": [
-        { "path": "blume.config.ts", "sha256": "4e85853a…" },
-        { "path": "index.mdx", "sha256": "f37d4ed9…" }
+        { "path": "reference/(api)/meta.json", "sha256": "4e85853a…" },
+        { "path": "reference/index.mdx", "sha256": "f37d4ed9…" }
       ]
     }
   }
@@ -149,11 +149,7 @@ You own the output. Pick one:
 - **Commit it.** The generated SDK, docs and collection become part of your repository, and a pull request shows exactly what a specification change does to them. Because output is deterministic, a repeat run shows no change in `git status`.
 - **Ignore it.** Add the output folder to `.gitignore` and generate it when you build or publish. This keeps the repository small but means every build must run Specemit.
 
-Either way, commit `specemit.config.ts`, and ignore the preview folder:
-
-```txt
-.specemit/
-```
+Either way, commit `specemit.config.ts`.
 
 If you commit the output, commit `specemit.manifest.json` with it. It is what lets the next run know which files are Specemit's.
 

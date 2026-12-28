@@ -1,6 +1,6 @@
 /**
  * The capture workflow: prepare the temporary project, serve it with
- * `specemit preview`, launch Chrome, capture the six views in light and dark
+ * `specemit preview`, launch Chrome, capture the five views
  * one after another (the page and the server are the shared resource, and a
  * stable capture matters more than speed), and publish the PNGs. Everything
  * acquired here (project folder, preview server, Chrome and its profile) lives
@@ -10,16 +10,11 @@
  */
 import * as Effect from 'effect/Effect'
 import { loadCaptureOptions } from './capture.config'
-import { previewThemes, previewViews } from './capture.views'
+import { previewViews } from './capture.views'
 import { CaptureOutput } from './capture-output.service'
 import { ChromeBrowser } from './chrome-browser.service'
 import { PreviewProject } from './preview-project.service'
 import { PreviewServer } from './preview-server.service'
-
-/** Every view and theme pair, in a fixed order. */
-const jobs = previewViews.flatMap((view) =>
-  previewThemes.map((theme) => ({ view, theme })),
-)
 
 /**
  * Run the whole capture.
@@ -36,12 +31,10 @@ export const captureCliPreviews = Effect.fn('captureCliPreviews')(function* () {
       const paths = yield* project.prepare()
       const { origin } = yield* server.start(paths, options.previewPort)
       const chrome = yield* browser.launch()
-      const images = yield* Effect.forEach(jobs, ({ view, theme }) =>
+      const images = yield* Effect.forEach(previewViews, (view) =>
         chrome
-          .capture(origin, view, theme, paths)
-          .pipe(
-            Effect.tap(() => Effect.logInfo(`Captured ${view.id}-${theme}`)),
-          ),
+          .capture(origin, view, paths)
+          .pipe(Effect.tap(() => Effect.logInfo(`Captured ${view.id}`))),
       )
       return yield* output.publish(project.repository, images)
     }),

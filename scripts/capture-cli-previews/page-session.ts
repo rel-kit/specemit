@@ -1,15 +1,13 @@
 /**
  * A page inside an isolated browser context, driven through a `CdpConnection`:
- * `openPage` creates the context (so no storage, cache or theme choice leaks
+ * `openPage` creates the context (so no storage or cache leaks
  * between captures), a blank page in it at the fixed viewport with
- * `prefers-color-scheme` and reduced motion emulated and the stabilising style
+ * a light color scheme and reduced motion emulated and the stabilising style
  * injected into every document, and `evaluate` runs page JavaScript that
  * returns a string. Closing the caller's scope disposes the context.
  */
 import * as Effect from 'effect/Effect'
-import * as Schema from 'effect/Schema'
 import { BrowserFailed } from './capture.errors'
-import type { CdpParams, PreviewTheme } from './capture.types'
 import { captureSettings } from './capture.views'
 import type { CdpConnection } from './cdp.connection'
 import {
@@ -19,16 +17,9 @@ import {
   StringEvaluation,
   TargetResult,
 } from './cdp.schemas'
+import type { PageSession } from './page-session.types'
 import { stableStyleSource } from './page-settle'
-
-/** A page session: `send` addresses the page rather than the browser. */
-export interface PageSession {
-  readonly send: <A>(
-    method: string,
-    params: CdpParams,
-    result: Schema.Codec<A>,
-  ) => Effect.Effect<A, BrowserFailed>
-}
+export type * from './page-session.types'
 
 /**
  * Evaluate an async expression that returns a string.
@@ -36,22 +27,28 @@ export interface PageSession {
  * @param expression - JavaScript resolving to a string.
  * @returns The string; fails with `BrowserFailed` when the page throws.
  */
-export const evaluate = (page: PageSession, expression: string) =>
-  Effect.gen(function* () {
-    const reply = yield* page.send(
-      'Runtime.evaluate',
-      { expression, awaitPromise: true, returnByValue: true },
-      StringEvaluation,
-    )
-    if (reply.exceptionDetails)
-      return yield* new BrowserFailed({
-        step: 'Runtime.evaluate',
-        detail: reply.exceptionDetails.text,
-      })
-    return reply.result.value ?? ''
-  })
+export const evaluate = Effect.fn('pageSession.evaluate')(function* (
+  page: PageSession,
+  expression: string,
+) {
+  const reply = yield* page.send(
+    'Runtime.evaluate',
+    { expression, awaitPromise: true, returnByValue: true },
+    StringEvaluation,
+  )
+  if (reply.exceptionDetails)
+    return yield* new BrowserFailed({
+      step: 'Runtime.evaluate',
+      detail: reply.exceptionDetails.text,
+    })
+  return reply.result.value ?? ''
+})
 
-/** Create an isolated context and attach to a blank page in it. */
+/**
+ * Create an isolated context and attach to a blank page in it.
+ * @param connection - The browser connection.
+ * @returns A session for the page; the context is disposed when the scope closes.
+ */
 const attachPage = Effect.fn('pageSession.attach')(function* (
   connection: CdpConnection,
 ) {
@@ -90,12 +87,10 @@ const attachPage = Effect.fn('pageSession.attach')(function* (
 /**
  * Open a configured page.
  * @param connection - The browser connection.
- * @param theme - Appearance to emulate.
  * @returns The page session; its context is disposed when the scope closes.
  */
 export const openPage = Effect.fn('pageSession.open')(function* (
   connection: CdpConnection,
-  theme: PreviewTheme,
 ) {
   const page = yield* attachPage(connection)
   yield* page.send(
@@ -107,7 +102,7 @@ export const openPage = Effect.fn('pageSession.open')(function* (
     'Emulation.setEmulatedMedia',
     {
       features: [
-        { name: 'prefers-color-scheme', value: theme },
+        { name: 'prefers-color-scheme', value: 'light' },
         { name: 'prefers-reduced-motion', value: 'reduce' },
       ],
     },

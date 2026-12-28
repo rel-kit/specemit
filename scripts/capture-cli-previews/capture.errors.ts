@@ -46,9 +46,9 @@ export class BrowserFailed extends Data.TaggedError('Capture.BrowserFailed')<{
   }
 }
 
-/** A view did not settle or showed the wrong theme. */
+/** A view did not settle or showed a path of this machine. */
 export class CaptureFailed extends Data.TaggedError('Capture.CaptureFailed')<{
-  /** View id and theme, such as `docs-dark`. */
+  /** View id, such as `docs`. */
   readonly capture: string
   /** What was wrong with the page. */
   readonly detail: string

@@ -1,16 +1,13 @@
 /**
- * Spec for `specemit preview`: a missing manifest names the folder and how to
- * generate (exit 2); a missing Blume prints the exact install command for the
- * project's package manager and changes nothing (exit 2); `--install` is the
- * only way anything is installed; `--build` refuses a non-empty folder; and an
- * interrupted preview stops its server process and frees the port; the output
- * folder can be regenerated after a preview without `--force`. Blume is a
- * fake package, so nothing here needs the network or a real site build.
+ * Spec for `specemit preview` as a server: it prints its address, serves only
+ * the site's own files on `127.0.0.1` and `localhost`, refuses requests that
+ * name another host, shows edits on the next
+ * page load, and frees the port when interrupted. The viewer is a fake page.
  */
 import { expect, it, vi } from '@effect/vitest'
 import * as Effect from 'effect/Effect'
 import * as Fiber from 'effect/Fiber'
-import { installFakeBlume } from '../support/fake-blume'
+import { fakeViewer, fakeViewerPage } from '../support/fake-viewer'
 import {
   fixture,
   runCommand,
@@ -18,149 +15,96 @@ import {
   tempDir,
   writeFiles,
 } from '../support/harness'
-import { freePort, portIsFree, waitForHealth } from '../support/port'
-import {
-  realSpawner,
-  recordingSpawner,
-  type SpawnedCommand,
-} from '../support/spawner'
+import { fetchText, freePort, portIsFree, statusForHost } from '../support/port'
 
 /** Generating docs runs the SDK parser: 180 s per test. */
 vi.setConfig({ testTimeout: 180_000 })
 
+/** The page the specs edit, relative to the output folder. */
+const editedPage = 'docs/reference/(api)/pet/add-pet.mdx'
+
 /**
- * A project with generated docs in `out/`.
- * @returns The project folder.
+ * Generate petstore's docs into `out/` and preview them.
+ * @returns The project folder, the port and the running command.
  */
-const projectWithDocs = Effect.gen(function* () {
+const startPreview = Effect.gen(function* () {
   const cwd = yield* tempDir
-  expect(
-    (yield* runCommand(['docs', fixture('petstore-v3.json'), '-o', 'out'], {
-      cwd,
-    })).code,
-  ).toBe(0)
-  return cwd
+  const docs = ['docs', fixture('petstore-v3.json'), '-o', 'out']
+  expect((yield* runCommand(docs, { cwd })).code).toBe(0)
+  const port = yield* freePort
+  const viewer = yield* fakeViewer
+  const fiber = yield* Effect.forkChild(
+    runCommand(['preview', 'out', '--port', String(port)], { cwd, viewer }),
+  )
+  return { cwd, port, fiber }
 })
 
-it.effect(
-  'no manifest exits 2 naming the folder searched and how to generate',
-  () =>
-    Effect.gen(function* () {
-      const cwd = yield* tempDir
-      const run = yield* runCommand(['preview'], { cwd })
-      expect(run.code).toBe(2)
-      expect(run.stderr).toContain(`${cwd}/specemit`)
-      expect(run.stderr).toContain('specemit generate <spec> -o ./specemit')
-    }),
-)
-
-it.effect(
-  'a missing Blume prints the install command and changes nothing',
-  () =>
-    Effect.gen(function* () {
-      const cwd = yield* projectWithDocs
-      const before = yield* snapshot(cwd)
-      const calls: Array<SpawnedCommand> = []
-      const npm = yield* runCommand(['preview', 'out'], {
-        cwd,
-        spawner: recordingSpawner(calls),
-      })
-      expect(npm.code).toBe(2)
-      expect(npm.stderr).toContain('`npm install --save-dev blume@^2.2.0`')
-      expect(npm.stderr).toContain('specemit preview --install')
-      expect(calls).toEqual([])
-      expect(yield* snapshot(cwd)).toEqual(before)
-      yield* writeFiles(cwd, { 'bun.lock': '' })
-      const bun = yield* runCommand(['preview', 'out'], { cwd })
-      expect(bun.stderr).toContain('`bun add --dev blume@^2.2.0`')
-    }),
-)
-
-it.effect('--install runs the install command and only then', () =>
+it.live('serves the site on both loopback names, then frees the port', () =>
   Effect.gen(function* () {
-    const cwd = yield* projectWithDocs
-    const calls: Array<SpawnedCommand> = []
-    const run = yield* runCommand(['preview', 'out', '--install'], {
-      cwd,
-      spawner: recordingSpawner(calls),
+    const { port, fiber } = yield* startPreview
+    const page = yield* fetchText(`http://127.0.0.1:${port}/`)
+    expect(page).toEqual({
+      status: 200,
+      type: 'text/html; charset=utf-8',
+      body: fakeViewerPage,
     })
-    // The recorded install installs nothing, so Blume is still missing afterwards (exit 1).
-    expect(run.code).toBe(1)
-    expect(calls).toEqual([
-      { command: 'npm', args: ['install', '--save-dev', 'blume@^2.2.0'] },
-    ])
-    expect(run.stderr).toContain('still not resolvable')
-  }),
-)
-
-it.effect(
-  '--build refuses a non-empty folder without --force and fills an empty one',
-  () =>
-    Effect.gen(function* () {
-      const cwd = yield* projectWithDocs
-      yield* installFakeBlume(cwd)
-      yield* writeFiles(cwd, { 'site/keep.txt': 'mine' })
-      const refused = yield* runCommand(['preview', 'out', '--build', 'site'], {
-        cwd,
-        spawner: realSpawner,
-      })
-      expect(refused.code).toBe(2)
-      expect((yield* snapshot(`${cwd}/site`))['keep.txt']).toBe('mine')
-      const built = yield* runCommand(['preview', 'out', '--build', 'fresh'], {
-        cwd,
-        spawner: realSpawner,
-      })
-      expect(built.code).toBe(0)
-      expect((yield* snapshot(`${cwd}/fresh`))['index.html']).toContain(
-        'fake blume',
-      )
-    }),
-)
-
-it.effect('rejects a port outside 1–65535 with exit 2', () =>
-  Effect.gen(function* () {
-    const cwd = yield* tempDir
-    const run = yield* runCommand(['preview', '--port', '70000'], { cwd })
-    expect(run.code).toBe(2)
-    expect(run.stderr).toContain('--port')
-  }),
-)
-
-it.live('serves until interrupted, prints its URL, then frees the port', () =>
-  Effect.gen(function* () {
-    const cwd = yield* projectWithDocs
-    yield* installFakeBlume(cwd)
-    const port = yield* freePort
-    const fiber = yield* Effect.forkChild(
-      runCommand(['preview', 'out', '--port', String(port)], {
-        cwd,
-        spawner: realSpawner,
-      }),
-    )
-    expect(yield* waitForHealth(port)).toBe('ok')
-    // The server binds 127.0.0.1; localhost reaches it too.
-    expect(yield* waitForHealth(port, 'localhost')).toBe('ok')
+    expect((yield* fetchText(`http://localhost:${port}/`)).status).toBe(200)
+    const data = yield* fetchText(`http://localhost:${port}/preview-data.json`)
+    expect(data.type).toBe('application/json; charset=utf-8')
+    expect(JSON.parse(data.body).operationCount).toBe(19)
     yield* Fiber.interrupt(fiber)
     expect(yield* portIsFree(port)).toBe(true)
     expect(yield* portIsFree(port, '[::1]')).toBe(true)
   }),
 )
 
-it.effect('regenerating after a preview needs no --force', () =>
+it.live('answers 404 for anything that is not part of the site', () =>
   Effect.gen(function* () {
-    const cwd = yield* projectWithDocs
-    yield* installFakeBlume(cwd)
-    const before = yield* snapshot(`${cwd}/out`)
-    const built = yield* runCommand(['preview', 'out', '--build', 'site'], {
-      cwd,
-      spawner: realSpawner,
-    })
-    expect(built.code).toBe(0)
-    const again = yield* runCommand(
-      ['docs', fixture('petstore-v3.json'), '-o', 'out'],
-      { cwd },
+    const { port, fiber } = yield* startPreview
+    for (const path of [
+      'missing.html',
+      'specemit.manifest.json',
+      '..%2F..%2Fout%2Fspecemit.manifest.json',
+      '%E0%A4%A',
+      '/',
+    ])
+      expect(
+        (yield* fetchText(`http://127.0.0.1:${port}/${path}`)).status,
+      ).toBe(404)
+    yield* Fiber.interrupt(fiber)
+  }),
+)
+
+it.live('refuses requests addressed to another host', () =>
+  Effect.gen(function* () {
+    const { port, fiber } = yield* startPreview
+    yield* fetchText(`http://127.0.0.1:${port}/`)
+    for (const host of ['evil.example', 'localhost.evil.example'])
+      expect(yield* statusForHost(port, `${host}:${port}`)).toBe(403)
+    for (const host of ['localhost', 'app.localhost', '127.0.0.1', '[::1]'])
+      expect(yield* statusForHost(port, `${host}:${port}`)).toBe(200)
+    yield* Fiber.interrupt(fiber)
+  }),
+)
+
+it.live('a page load shows files as they are on disk', () =>
+  Effect.gen(function* () {
+    const { cwd, port, fiber } = yield* startPreview
+    const load = fetchText(`http://127.0.0.1:${port}/preview-data.json`)
+    const addPet = Effect.map(load, ({ body }) =>
+      JSON.parse(body).docs.pages.find(
+        (page: { id: string }) => page.id === 'pet/add-pet',
+      ),
     )
-    expect(again.code).toBe(0)
-    expect(yield* snapshot(`${cwd}/out`)).toEqual(before)
+    expect(yield* addPet).not.toHaveProperty('editedAt')
+    const original = (yield* snapshot(`${cwd}/out`))[editedPage] ?? ''
+    yield* writeFiles(`${cwd}/out`, { [editedPage]: `${original}\nMy note\n` })
+    const edited = yield* addPet
+    expect(edited.markdown).toContain('My note')
+    expect(edited.editedAt).toMatch(/^\d{4}-\d\d-\d\dT/)
+    // A broken output folder is explained instead of served stale.
+    yield* writeFiles(`${cwd}/out`, { 'specemit.manifest.json': '{' })
+    expect(yield* load).toMatchObject({ status: 500 })
+    yield* Fiber.interrupt(fiber)
   }),
 )

@@ -3,8 +3,7 @@
 /**
  * The generated docs in one screenshot, on a page whose menu lists every
  * operation. Hub block `ovr-gallery-2` (7Ovr, MIT-0, see LICENSE.txt): its
- * browser frame and enlarge dialog. The shot follows the page theme until a
- * visitor picks the other one here.
+ * browser frame and enlarge dialog.
  */
 import {
   Dialog,
@@ -15,24 +14,12 @@ import {
 } from '@specemit/ui/dialog'
 import { Maximize2 } from 'lucide-react'
 import Image from 'next/image'
-import { useState } from 'react'
 import { previewShots } from '../preview-media'
-import { usePageTheme } from '../theme-switch/use-page-theme'
 import { gutter } from '../gutter'
 
 const shot = previewShots.find(({ id }) => id === 'api-reference')
 
-const themes = [
-  { id: 'light', label: 'Light' },
-  { id: 'dark', label: 'Dark' },
-] as const
-
 export const DocsShowcase = () => {
-  const pageTheme = usePageTheme()
-  const [choice, setChoice] = useState({ page: pageTheme, theme: pageTheme })
-  // Changing the page theme brings the shot back in line with it.
-  const theme = choice.page === pageTheme ? choice.theme : pageTheme
-
   if (!shot) return null
 
   return (
@@ -60,23 +47,6 @@ export const DocsShowcase = () => {
           <span className="min-w-0 flex-1 truncate rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs text-muted-foreground">
             localhost:4400{shot.route}
           </span>
-          <div
-            role="group"
-            aria-label="Screenshot theme"
-            className="flex shrink-0 rounded-md border border-border bg-background p-0.5"
-          >
-            {themes.map(({ id, label }) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={theme === id}
-                onClick={() => setChoice({ page: pageTheme, theme: id })}
-                className="min-h-8 cursor-pointer rounded-[4px] px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-pressed:bg-foreground aria-pressed:text-background motion-reduce:transition-none"
-              >
-                {label}
-              </button>
-            ))}
-          </div>
         </div>
 
         <Dialog>
@@ -85,7 +55,7 @@ export const DocsShowcase = () => {
             className="group relative block w-full cursor-zoom-in bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
           >
             <Image
-              src={shot.src[theme]}
+              src={shot.src}
               alt={shot.alt}
               width={shot.width}
               height={shot.height}
@@ -105,7 +75,7 @@ export const DocsShowcase = () => {
                 Generated docs
               </DialogTitle>
               <DialogDescription className="sr-only">
-                The reference page of one Petstore operation.
+                The API reference of the Petstore spec.
               </DialogDescription>
             </div>
             {/* Keeps the shot readable on a phone, where it scrolls sideways. */}
@@ -116,7 +86,7 @@ export const DocsShowcase = () => {
               className="overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
             >
               <Image
-                src={shot.src[theme]}
+                src={shot.src}
                 alt={shot.alt}
                 width={shot.width}
                 height={shot.height}

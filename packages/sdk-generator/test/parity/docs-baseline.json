@@ -202,8 +202,8 @@
           "path": "docs/reference/(api)/user/update-user.mdx"
         },
         {
-          "bytes": 13245,
-          "contentSha256": "f8c18be2870f2e3f3cbf433f02a4c48687989224e23539b73ad1857700f42d74",
+          "bytes": 13276,
+          "contentSha256": "4965fb5547ea215c69b38b78648b5718698fd4a2d6b46de092b5aea666aefcc4",
           "kind": "docs",
           "path": "docs/reference/index.mdx"
         },
@@ -761,8 +761,8 @@
           "path": "docs/reference/(api)/reports/meta.json"
         },
         {
-          "bytes": 9764,
-          "contentSha256": "64fa98d4bc28a6ecc067ba70d5addd5576ee73c9f19c4dd7a705d355286b930e",
+          "bytes": 9795,
+          "contentSha256": "e85f5af790ae7d65945e1014d5ef5a55d0f3962e8d53db0e1a28271289980b46",
           "kind": "docs",
           "path": "docs/reference/index.mdx"
         },

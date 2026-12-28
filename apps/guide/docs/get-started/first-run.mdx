@@ -9,7 +9,7 @@ You need [Node.js or Bun](/get-started/install) and an OpenAPI specification. If
 
 <Steps>
   <Step title="Put the specification in a project folder">
-    Save the file as `openapi.yaml` in an empty folder and open a terminal there. If the folder is not a Node.js project yet, run `npm init -y` so the preview step can install Blume.
+    Save the file as `openapi.yaml` in an empty folder and open a terminal there.
   </Step>
 
   <Step title="Check the specification">
@@ -95,7 +95,7 @@ You need [Node.js or Bun](/get-started/install) and an OpenAPI specification. If
           + sdk/README.md
           + sdk/client.ts
           …
-          + docs/sdk-setup.mdx
+          + docs/reference/sdk-configuration.mdx
         Manifest: specemit/specemit.manifest.json
         Done.
         ```
@@ -111,7 +111,7 @@ You need [Node.js or Bun](/get-started/install) and an OpenAPI specification. If
     specemit/
     ├── specemit.manifest.json   what Specemit wrote and the hashes of every file
     ├── sdk/                     the client: index.ts, client.ts, resources/, README.md, …
-    └── docs/                    Blume pages: index.mdx, sdk-setup.mdx, reference/, …
+    └── docs/                    API docs: reference/index.mdx, reference/(api)/, …
     ```
 
     The `specemit.config.ts` next to your specification looks like this:
@@ -138,20 +138,20 @@ You need [Node.js or Bun](/get-started/install) and an OpenAPI specification. If
   </Step>
 
   <Step title="Open the preview">
-    `preview` serves one local, view-only site for everything in `./specemit`. It needs [Blume](https://www.npmjs.com/package/blume), which Specemit never installs unless you ask. Add `--install` to install it as a dev dependency first and start the preview in the same run:
+    `preview` serves one local, view-only site for everything in `./specemit`:
 
     ```bash
-    npx specemit preview --install
+    npx specemit preview
     ```
 
     ```txt
     Composing the preview…
     Preview: http://localhost:4400
-    Views: Docs, SDK, API Reference
-    Press Ctrl+C to stop.
+    Views: Docs, API Reference
+    Reload the page to see changes. Press Ctrl+C to stop.
     ```
 
-    Open `http://localhost:4400`. The first run installs about 750 packages and takes a minute or two; later runs need no `--install`. Press Ctrl+C to stop; Specemit frees the port and exits with code 130. Without `--install` and without Blume, Specemit prints the exact install command for your package manager and exits with code 2.
+    Open `http://localhost:4400`. Press Ctrl+C to stop; Specemit frees the port and exits with code 130.
 
   </Step>
 </Steps>

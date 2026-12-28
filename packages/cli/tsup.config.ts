@@ -5,7 +5,8 @@
  * source is inlined; every other package stays external and must be declared
  * in `package.json` (the build fails otherwise). Generator templates and the
  * Scalar browser bundle are copied to `dist/assets/{sdk,mcp,scalar}` in the
- * layout `AssetLocator.fromRoot` reads, and the generator fingerprint is fixed
+ * layout `AssetLocator.fromRoot` reads, the preview viewer (built first by the
+ * package's `build` script) to `dist/assets/preview`, and the generator fingerprint is fixed
  * at build time. Run it with `bun --bun tsup` so the fingerprint module is
  * imported from workspace source. This file is build configuration, exempt
  * from the Effect conventions (design decision 13).
@@ -85,8 +86,15 @@ const assertDeclaredExternals = (): void => {
   rmSync(join(packageRoot, 'dist/metafile-esm.json'))
 }
 
-/** Copy generator assets into the `AssetLocator.fromRoot` layout. */
+/** Copy generator assets into the `AssetLocator.fromRoot` layout, and the built preview viewer beside them. */
 const copyAssets = (): void => {
+  cpSync(
+    join(packagesRoot, 'preview-viewer/dist'),
+    join(assetsRoot, 'preview'),
+    {
+      recursive: true,
+    },
+  )
   cpSync(
     join(packagesRoot, 'sdk-generator-templates/src/typescript/templates'),
     join(assetsRoot, 'sdk'),

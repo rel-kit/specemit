@@ -48,6 +48,8 @@ export type RunOptions = {
   readonly terminal?: boolean
   /** Process spawner; defaults to one that dies, so only specs that need `--verify` or `--format` provide one. */
   readonly spawner?: Layer.Layer<ChildProcessSpawner>
+  /** Folder of the built preview viewer; defaults to the one the CLI finds itself. */
+  readonly viewer?: string
   /** Replacement generator Layers, to simulate a missing compiler. */
   readonly generators?: SessionLayers['generators']
 }

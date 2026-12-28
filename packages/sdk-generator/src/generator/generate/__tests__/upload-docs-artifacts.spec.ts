@@ -278,7 +278,7 @@ describe('upload docs generated artifact collection', () => {
     )
     expect(referenceOverview?.content).toContain('journey')
     expect(referenceOverview?.content).toContain(
-      'Upload OpenAPI document: 5: User',
+      'Pass the OpenAPI document to Specemit: 5: User',
     )
     expect(referenceOverview?.content).toContain(
       'Generate API reference pages: 5: Generator',

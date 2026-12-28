@@ -43,6 +43,9 @@ jobs:
       # determinism, Node/Bun and subprocess specs. Needs bun and node on PATH.
       - name: CLI specs
         run: bun run --cwd packages/cli test
+      # The site `specemit preview` serves.
+      - name: Preview viewer specs
+        run: bun run --cwd packages/preview-viewer test
       # The developer guide: typecheck, `blume validate --strict`, the guide
       # coverage test and a full `blume build` (the build downloads theme fonts).
       - name: Guide check

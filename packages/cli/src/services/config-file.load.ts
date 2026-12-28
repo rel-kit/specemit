@@ -51,6 +51,26 @@ const offendingKey = (message: string): string => {
 }
 
 /**
+ * Keys older versions accepted. A configuration that still has one needs the
+ * key deleted, which the schema's own message does not say.
+ */
+const removedKeys: ReadonlySet<string> = new Set([
+  'docs.basePath',
+  'docs.blumeConfig',
+])
+
+/**
+ * Explain a schema failure.
+ * @param key - Offending key in dotted form.
+ * @param message - Formatted schema error.
+ * @returns What is wrong with the key, on one line.
+ */
+const explain = (key: string, message: string): string =>
+  removedKeys.has(key)
+    ? 'this option was removed; delete it'
+    : message.split('\n')[0] ?? message
+
+/**
  * Validate a loaded object, naming the first offending key.
  * @param display - Path shown in errors.
  * @returns A decoder from the untrusted export to the validated configuration.
@@ -59,14 +79,14 @@ const decodeConfig = (display: string) => {
   const decode = Schema.decodeUnknownEffect(SpecemitConfigSchema)
   return (raw: Parameters<typeof decode>[0]) =>
     decode(raw, { onExcessProperty: 'error' }).pipe(
-      Effect.mapError(
-        (error) =>
-          new ConfigInvalid({
-            path: display,
-            key: offendingKey(error.message),
-            detail: error.message.split('\n')[0] ?? error.message,
-          }),
-      ),
+      Effect.mapError((error) => {
+        const key = offendingKey(error.message)
+        return new ConfigInvalid({
+          path: display,
+          key,
+          detail: explain(key, error.message),
+        })
+      }),
     )
 }
 

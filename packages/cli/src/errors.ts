@@ -157,7 +157,7 @@ export class TargetFailed extends Data.TaggedError('Cli.TargetFailed')<{
   }
 }
 
-/** The MCP HTTP server could not start or stopped with an error (exit 1). */
+/** The MCP HTTP server or the preview server could not start or stopped with an error (exit 1). */
 export class ServeFailed extends Data.TaggedError('Cli.ServeFailed')<{
   /** Host the server tried to bind. */
   readonly host: string
@@ -171,19 +171,12 @@ export class ServeFailed extends Data.TaggedError('Cli.ServeFailed')<{
   }
 }
 
-/** The preview's site engine (Blume) failed to install, start or build (exit 1). */
+/** The preview could not start or lost its page (exit 1). */
 export class PreviewFailed extends Data.TaggedError('Cli.PreviewFailed')<{
-  /** What was running: installing Blume, `blume dev` or `blume build`. */
-  readonly step: 'install' | 'dev' | 'build'
-  /** Exit status or platform explanation. */
+  /** What went wrong and how to fix it. */
   readonly detail: string
 }> {
   override get message(): string {
-    const what = {
-      install: 'Installing Blume',
-      dev: 'The preview server',
-      build: 'Building the preview site',
-    }[this.step]
-    return `${what} failed: ${this.detail}`
+    return `The preview failed: ${this.detail}`
   }
 }

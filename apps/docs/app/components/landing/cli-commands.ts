@@ -37,11 +37,6 @@ export const cliCommands = {
     ],
   },
   preview: { id: 'preview', path: ['preview'], args: [] },
-  previewInstall: {
-    id: 'previewInstall',
-    path: ['preview'],
-    args: ['--install'],
-  },
   postmanSync: {
     id: 'postmanSync',
     path: ['postman', 'sync'],
@@ -127,7 +122,7 @@ export const commandReference: ReadonlyArray<CliReferenceGroup> = [
       },
       {
         id: 'docs',
-        summary: 'Write Blume pages to docs/.',
+        summary: 'Write Markdown API docs to docs/.',
       },
       {
         id: 'scalar',

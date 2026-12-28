@@ -15,6 +15,7 @@ const applicationPackages = ['@specemit/docs', '@specemit/guide'] as const
 /** The published CLI composes the shared packages and nothing may depend on it. */
 const cliPackage = { name: 'specemit', path: 'packages/cli' } as const
 const sharedPackages = [
+  '@specemit/preview-viewer',
   '@specemit/sdk-generator',
   '@specemit/sdk-generator-config',
   '@specemit/sdk-generator-core',
