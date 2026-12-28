@@ -21,7 +21,7 @@ import {
 import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'
 import * as Layer from 'effect/Layer'
-import converter, { type Callback } from 'openapi-to-postmanv2'
+import converter from 'openapi-to-postmanv2'
 import { collectDocsExamples } from '@specemit/sdk-generator-shared/generator/generate/docs/examples'
 import { stringify } from 'yaml'
 import { z } from 'zod'
@@ -31,7 +31,6 @@ import {
   stableJson,
   workflowError,
   workflowFailure,
-  type ArtifactWorkflowError,
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/core'
 import { sha256 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/hash'
 import {
@@ -40,6 +39,10 @@ import {
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/manifest'
 import { collectionRequests, validatePostmanCollection } from './postman-input'
 import { withConversionRandom } from './conversion-random'
+import {
+  convertCollection,
+  dropEmptyServerOverrides,
+} from './postman-conversion'
 import type {
   ArtifactDiagnostic,
   CanonicalOpenApi,
@@ -55,36 +58,6 @@ import {
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/contracts'
 export { postmanOptionsSchema } from '@specemit/sdk-generator-shared/generator/artifact-workflows/contracts'
 export type { PostmanOptions } from '@specemit/sdk-generator-shared/generator/artifact-workflows/contracts'
-
-/**
- * Callback result for postman conversion.
- * @param start - Start supplied to this operation under its declared contract.
- * @param phase - Workflow phase used for public progress or diagnostic attribution.
- * @returns A lazy `Effect.Effect<JsonObject, ArtifactWorkflowError, never>`; execution and interruption belong to the caller's runtime.
- */
-const callbackResult = (start: (callback: Callback) => void, phase: string) =>
-  Effect.callback<JsonObject, ArtifactWorkflowError>((resume) => {
-    try {
-      start((error, result) => {
-        const collection = result?.output?.find(
-          (output) => output.type === 'collection',
-        )?.data
-        if (error || !result?.result || !isRecord(collection))
-          resume(
-            Effect.fail(
-              workflowFailure(
-                'POSTMAN_CONVERSION_FAILED',
-                phase,
-                'Postman conversion could not produce a valid collection.',
-              ),
-            ),
-          )
-        else resume(Effect.succeed(collection))
-      })
-    } catch (error) {
-      resume(Effect.fail(workflowError(error, phase)))
-    }
-  })
 
 /**
  * Normalize only converter-owned IDs, never example payload fields named `id`.
@@ -360,15 +333,18 @@ export const exportPostman = Effect.fn('postman.export')(
         ]),
       )
     }
+    // A path-level `servers: []` crashes the converter; it declares no override.
+    dropEmptyServerOverrides(working)
     const collection = yield* withConversionRandom(
       canonical.canonicalSha256,
-      callbackResult(
-        (callback) =>
+      convertCollection(
+        (data) => (callback) =>
           converter.convert(
-            { type: 'json', data: working },
+            { type: 'json', data },
             { ...options, optimizeConversion: false, stackLimit: 10 },
             callback,
           ),
+        working,
         'postman-export',
       ),
     )
@@ -622,12 +598,14 @@ export const syncPostmanCollection = Effect.fn('postman.sync')(
        */
       catch: (error) => workflowError(error, 'postman-sync'),
     })
+    // A path-level `servers: []` crashes the converter; it declares no override.
+    dropEmptyServerOverrides(working)
     const converted = yield* withConversionRandom(
       canonical.canonicalSha256,
-      callbackResult(
-        (callback) =>
+      convertCollection(
+        (data) => (callback) =>
           converter.syncCollection(
-            { type: 'json', data: working },
+            { type: 'json', data },
             {
               ...options.conversion,
               optimizeConversion: false,
@@ -640,6 +618,7 @@ export const syncPostmanCollection = Effect.fn('postman.sync')(
             },
             callback,
           ),
+        working,
         'postman-sync',
       ),
     )
@@ -786,7 +765,8 @@ export const serializeCanonicalOpenApiEffect = Effect.fn('postman.serialize')(
          * @param cause - Original failure value retained for typed recovery and diagnostics.
          * @returns The `ArtifactWorkflowError` result.
          */
-        catch: (cause) => workflowError(cause, 'postman-export'),
+        // Serialization is its own step; it is not a Postman export.
+        catch: (cause) => workflowError(cause, 'openapi-serialize'),
       }),
     ),
 )

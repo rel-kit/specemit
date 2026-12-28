@@ -54,6 +54,7 @@ import {
   isRedundantResourceName,
   toIdentifier,
 } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
+import { chooseSdkExampleCall, sdkExampleLines } from '../sdkExampleCall'
 import { renderSdkUsageCall } from '../sdkUsageSnippet'
 import { createSdkInitialization } from './sdkSetup'
 import {
@@ -891,11 +892,13 @@ const authSetupLines = (
  * Sdk configuration for sdk documentation.
  * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
  * @param options - Options controlling this operation under the owning domain contract.
+ * @param operations - Operation entries of the previewed client; they supply the example call.
  * @returns The computed result under the existing sdk documentation contract.
  */
 const sdkConfiguration = (
   openApi: OpenApi | Record<string, unknown>,
   options: DocsPreviewOptions,
+  operations: readonly RawOperationEntry[],
 ): {
   /**
    * Client defaults retained by the sdk documentation contract.
@@ -970,13 +973,25 @@ const sdkConfiguration = (
     },
   }).split('\n')
   const isAxiosClient = options.client.name === 'axios'
+  // Examples use a call this client really exposes, not a fixed sample path.
+  const example = chooseSdkExampleCall(
+    operations,
+    (entry) => ({
+      method: entry.method,
+      inputs:
+        (entry.operation.parameters ?? []).length +
+        (entry.operation.requestBody ? 1 : 0),
+    }),
+    (entry) => sdkUsageLines(openApi, entry),
+  )
+  const resource = example.resourcePath
 
   return {
     clientDefaults,
     errorFormat: [
       "import { ApiError } from './index';",
       'try {',
-      '  await sdk.api.pet.getPetById({ petId: 1 });',
+      ...sdkExampleLines(example, '', 2),
       '} catch (error) {',
       '  if (error instanceof ApiError) {',
       '    console.error(error.status, error.body);',
@@ -1003,6 +1018,7 @@ const sdkConfiguration = (
       '`interceptors.before` and `interceptors.after` provide dynamic request/response hooks.',
       'Default methods resolve response bodies; `services.response: response` resolves ApiResult objects.',
       '`ApiError` exposes `url`, `status`, `statusText`, `body`, and generated request options for failed responses.',
+      "`validateResponses` (`'throw'`, `'warn'` or `'off'`, on the client or per call) decides what a schema mismatch does; `'throw'` raises `ResponseValidationError`.",
       '`sdk.client.fetch` keeps client defaults available for fully custom methods.',
       '`sdk.client.get`, `sdk.client.post`, and the other HTTP verb helpers cover raw requests with fixed methods.',
     ],
@@ -1014,16 +1030,15 @@ const sdkConfiguration = (
       '});',
     ],
     resourceControls: [
-      "sdk.api.pet.setAuthHeaders({ 'X-API-Key': apiKey });",
-      "sdk.api.pet.setHeaders({ 'X-Request-ID': 'req_123' });",
-      'sdk.api.pet.enableLogs();',
-      'sdk.api.pet.interceptors.before.use((request) => request);',
-      'const petId = 1;',
-      'await sdk.api.pet.getPetById({ petId });',
+      `${resource}.setAuthHeaders({ 'X-API-Key': apiKey });`,
+      `${resource}.setHeaders({ 'X-Request-ID': 'req_123' });`,
+      `${resource}.enableLogs();`,
+      `${resource}.interceptors.before.use((request) => request);`,
+      ...sdkExampleLines(example, ''),
     ],
     responseFormat: [
-      'const pet = await sdk.api.pet.getPetById({ petId: 1 });',
-      'const response = await sdk.api.pet.getPetById({ petId: 1 });',
+      ...sdkExampleLines(example, 'result'),
+      ...sdkExampleLines(example, 'response'),
       'console.log(response.url, response.ok, response.status, response.statusText, response.body);',
     ],
     runtime: [
@@ -1436,7 +1451,7 @@ const createOverviewPage = ({
       },
       security: collectSecurity({}, openApi),
       servers,
-      sdkConfiguration: sdkConfiguration(openApi, options),
+      sdkConfiguration: sdkConfiguration(openApi, options, operations),
       startHere: createStartHereItems(),
       summary:
         typeof info.summary === 'string'
@@ -1539,16 +1554,18 @@ const createOperationPage = ({
  * @param artifacts - Rendered artifacts whose paths, languages and content determine downstream metadata.
  * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
  * @param options - Options controlling this operation under the owning domain contract.
+ * @param operations - Operation entries of the previewed client; they supply the example call.
  * @returns The `RenderedDocsPage` result.
  */
 const createSdkConfigurationPage = (
   artifacts: readonly UploadPreviewArtifact[],
   openApi: OpenApi | Record<string, unknown>,
   options: DocsPreviewOptions,
+  operations: readonly RawOperationEntry[],
 ): RenderedDocsPage => ({
   content: {
     authSetup: authSetupLines(openApi, options),
-    sdkConfiguration: sdkConfiguration(openApi, options),
+    sdkConfiguration: sdkConfiguration(openApi, options, operations),
   },
   id: 'sdk-configuration',
   kind: 'overview',
@@ -1654,6 +1671,7 @@ export const createRenderedDocsPreview = ({
     artifacts,
     openApi,
     options,
+    operations,
   )
 
   return {

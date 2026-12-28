@@ -37,6 +37,20 @@ import { operationTypeNames } from './operationTypeNames'
 import { collectSecurityRequirements, formatSecurityUsage } from './security'
 import { toTypeScriptLiteral } from './sdkUsageSnippet'
 import {
+  responseValidationClientSource,
+  responseValidationReadmeLines,
+  responseValidationResourceMethod,
+  responseValidationReturn,
+  responseValidationTypeExports,
+  responseValidationValueExports,
+} from './responseValidation'
+import {
+  fallbackSdkExampleCall,
+  sdkExampleLines,
+  sdkExampleWithOptions,
+} from './sdkExampleCall'
+import { chooseOperationExampleCall } from './sdkExampleCall.operations'
+import {
   getOperationNamespaceName,
   getOperationResourceName,
   getSdkClassName,
@@ -1093,7 +1107,7 @@ const operationComment = (
 ): string => {
   const parameterLines = [
     ' * @param input Validated operation input.',
-    ' * @param options Per-request headers and cancellation signal.',
+    ' * @param options Per-request headers, cancellation signal and response validation mode.',
   ]
 
   /**
@@ -1155,7 +1169,7 @@ const operationMethod = (
     `  const response = await this.${operation.method.toLowerCase()}(${operationUrl(operation, openApi)}, {`,
     indent(optionLines.join('\n'), 4),
     '  });\n',
-    `  return ${schemaRegistry}.${operation.name}.output.parse(response ?? null);`,
+    responseValidationReturn(schemaRegistry, operation.name),
     '}',
   ]
     .filter((line): line is string => Boolean(line))
@@ -1367,11 +1381,14 @@ export type Logger = {
   warn: (...messages: unknown[]) => void;
 };
 
-${axiosTypeExport}
+${responseValidationClientSource}${axiosTypeExport}
 
 export type RequestArgs<T = unknown> = Partial<Omit<ApiRequestOptions<T>, 'url' | 'method' | 'resourceAuthHeaders' | 'resourceHeaders'>>;
 
-export type RequestOptions = Pick<RequestArgs, 'headers' | 'signal'>;
+export type RequestOptions = Pick<RequestArgs, 'headers' | 'signal'> & {
+  /** Overrides the client's response validation mode for this call. */
+  validateResponses?: ResponseValidationMode;
+};
 
 export type FetchArgs<T = unknown> = RequestArgs<T> & {
   method?: ApiRequestOptions<T>['method'];
@@ -1389,6 +1406,8 @@ export type Config = OpenAPIConfigInput & {
   logger?: Logger;
   serverVariables?: Record<string, string>;
   timeoutMs?: number;
+  /** What to do when a response does not match its schema; defaults to 'throw'. */
+  validateResponses?: ResponseValidationMode;
 ${axiosConfigProperty}${angularConfigProperty}};
 
 export type ClientInterceptors = {
@@ -1460,6 +1479,7 @@ export class Client {
   public baseUrl?: string;
   public serverVariables: Record<string, string> = {};
   public logger: Logger;
+  public validateResponses: ResponseValidationMode = 'throw';
   public readonly interceptors: ClientInterceptors;
 
   private debug: boolean;
@@ -1482,7 +1502,7 @@ ${beforeInterceptorAssignment}      after: this.config.interceptors.response,
   }
 
   setConfig(config: ${isAngularClient ? 'Partial<Config>' : 'Config'} = {}): OpenAPIConfig {
-    const { authHeaders, baseUrl, debug, fetch, globalHeaders, globalQuery, interceptors, ${angularDestructure}${axiosDestructure}logger, serverVariables, timeoutMs, ...openApiConfig } = config;
+    const { authHeaders, baseUrl, debug, fetch, globalHeaders, globalQuery, interceptors, ${angularDestructure}${axiosDestructure}logger, serverVariables, timeoutMs, validateResponses, ...openApiConfig } = config;
 
 ${angularSetConfig}    if (logger !== undefined) {
       this.rawLogger = logger;
@@ -1492,6 +1512,9 @@ ${angularSetConfig}    if (logger !== undefined) {
     }
     if (logger !== undefined || debug !== undefined) {
       this.logger = createLogger(this.rawLogger, this.debug);
+    }
+    if (validateResponses !== undefined) {
+      this.validateResponses = validateResponses;
     }
 
     Object.assign(this.config, openApiConfig);
@@ -1679,6 +1702,17 @@ const createReadmeArtifact = (
           '- Axios options are merged before generated request values. Use them for defaults such as `timeout`, `adapter`, and `withCredentials`.',
         ]
       : []
+  // Examples use a call this client really exposes, not a fixed sample path.
+  const example = chooseOperationExampleCall(
+    openApi,
+    [...buildGroups(client, config).values()]
+      .sort((left, right) => left.fileSegment.localeCompare(right.fileSegment))
+      .flatMap((namespace) => [...namespace.resources.values()])
+      .flatMap((group) => group.operations.map(({ operation }) => operation)),
+    config,
+  )
+  const usesResource = example !== fallbackSdkExampleCall
+  const resource = example.resourcePath
 
   return {
     content: [
@@ -1729,16 +1763,19 @@ const createReadmeArtifact = (
       'Every generated resource extends the shared `Resource` base. Resource headers override client headers for calls made through that resource.',
       '',
       '```ts',
-      "sdk.api.pet.setAuthHeaders({ 'X-API-Key': apiKey });",
-      "sdk.api.pet.setHeaders({ 'X-Request-ID': 'req_123' });",
-      'sdk.api.pet.setQuery({ api_key: apiKey });',
-      'sdk.api.pet.enableLogs();',
-      'sdk.api.pet.interceptors.before.use((request) => request);',
-      'await sdk.api.pet.findPetsByTags(query, {',
-      '  Authorization: `Bearer ${oneCallToken}`,',
-      '});',
-      'const petId = 1;',
-      'await sdk.api.pet.getPetById({ petId });',
+      `${resource}.setAuthHeaders({ 'X-API-Key': apiKey });`,
+      `${resource}.setHeaders({ 'X-Request-ID': 'req_123' });`,
+      ...(usesResource ? [`${resource}.setQuery({ api_key: apiKey });`] : []),
+      `${resource}.enableLogs();`,
+      `${resource}.interceptors.before.use((request) => request);`,
+      ...(usesResource
+        ? [
+            sdkExampleWithOptions(
+              example,
+              "{ headers: { 'X-Request-ID': 'req_456' } }",
+            ),
+          ]
+        : sdkExampleLines(example, '')),
       '```',
       '',
       'Resource auth headers and query values apply to calls made through that resource. Per-call values win over resource and client defaults.',
@@ -1765,13 +1802,13 @@ const createReadmeArtifact = (
       'By default, generated methods resolve with the response body typed from the OpenAPI success response.',
       '',
       '```ts',
-      'const pet = await sdk.api.pet.getPetById({ petId: 1 });',
+      ...sdkExampleLines(example, 'result'),
       '```',
       '',
       "When the generator is configured with `services.response: 'response'`, generated methods resolve an `ApiResult<T>` object with `url`, `ok`, `status`, `statusText`, and `body`.",
       '',
       '```ts',
-      'const response = await sdk.api.pet.getPetById({ petId: 1 });',
+      ...sdkExampleLines(example, 'response'),
       'if (response.ok) {',
       '  console.log(response.status, response.body);',
       '}',
@@ -1781,7 +1818,7 @@ const createReadmeArtifact = (
       '',
       '```ts',
       'try {',
-      '  await sdk.api.pet.getPetById({ petId: 1 });',
+      ...sdkExampleLines(example, '', 2),
       '} catch (error) {',
       '  if (error instanceof ApiError) {',
       '    console.error(error.status, error.body);',
@@ -1789,6 +1826,11 @@ const createReadmeArtifact = (
       '}',
       '```',
       '',
+      ...responseValidationReadmeLines(
+        '## Response Validation',
+        sdkClassName,
+        example,
+      ),
     ].join('\n'),
     kind: 'source',
     path: 'README.md',
@@ -1830,6 +1872,7 @@ const createResourceBaseArtifact = (
 
   return {
     content: `import type { CancelablePromise } from '../core/CancelablePromise';
+import { ResponseValidationError } from '../client';
 import type {
   ${axiosTypeImport}Client,
   ClientHeaders,
@@ -1839,6 +1882,8 @@ import type {
   FetchInput,
   Logger,
   RequestArgs,
+  ResponseSchema,
+  ResponseValidationMode,
 } from '../client';
 
 /** Merges resource headers case-insensitively over client defaults. */
@@ -1920,6 +1965,7 @@ export abstract class Resource {
     this.query = {};
   }
 
+${responseValidationResourceMethod}
   protected encodePathParam(value: unknown): string {
     const encodePath = this.client.config.ENCODE_PATH ?? encodeURIComponent;
     return encodePath(String(value));
@@ -2552,9 +2598,9 @@ ${assignments}
 
 export default ${sdkClassName};
 
-export { ApiError, Client, FetchError } from './client';
+export { ApiError, Client, FetchError, ${responseValidationValueExports.join(', ')} } from './client';
 
-export type { ApiResult, ${axiosTypeExport}Config, ClientHeaders, ClientInterceptors, FetchArgs, FetchInput, Logger, RequestArgs, RequestOptions } from './client';
+export type { ApiResult, ${axiosTypeExport}Config, ClientHeaders, ClientInterceptors, FetchArgs, FetchInput, Logger, RequestArgs, RequestOptions, ${responseValidationTypeExports.join(', ')} } from './client';
 
 export { Resource } from './resources/resource';
 

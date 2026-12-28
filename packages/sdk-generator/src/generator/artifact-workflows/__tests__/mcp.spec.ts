@@ -739,7 +739,9 @@ test('the Petstore contract generates readable pet, store, and user domains', as
   )?.content
   expect(petResource).toContain("this.post('/pet', {")
   expect(petResource).not.toContain('<unknown>')
-  expect(petResource).toContain('.output.parse(response ?? null)')
+  expect(petResource).toContain(
+    "return this.validateResponse(\n      'addPet',\n      petSchemas.addPet.output,\n      response ?? null,\n      options.validateResponses,\n    )",
+  )
   for (const transport of [resource, client]) {
     expect(transport).toContain('put<T = unknown>')
     expect(transport).toContain('fetch<T = unknown>')

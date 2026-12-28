@@ -16,6 +16,10 @@ import {
   McpGenerationService,
   type McpRuntimeDefinition,
 } from '@specemit/sdk-generator-mcp'
+import {
+  ArchivePolicy,
+  omittedArchive,
+} from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive-policy'
 import type { McpOptions } from '@specemit/sdk-generator-shared/generator/artifact-workflows/contracts'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
@@ -82,6 +86,8 @@ const generate = Effect.fn('McpTarget.generate')(function* (
     return yield* mcp.generate(canonical, options)
   }).pipe(
     Effect.provide(runtime.mcp(verify)),
+    // The project is written to a folder, so no zip is built or size-limited.
+    Effect.provideService(ArchivePolicy, omittedArchive),
     Effect.mapError((error) => explainSelection(workflowFailed('mcp')(error))),
   )
 })

@@ -20,7 +20,7 @@ import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner'
 import { VerificationService } from '@specemit/sdk-generator-shared/verification.service'
 import { resolveDependencyRoot } from '@specemit/sdk-generator-shared/dependencies.node'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
-import { validateArchiveEntries } from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive'
+import { validateArtifactPaths } from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive-limits'
 import {
   ArtifactWorkflowError,
   workflowFailure,
@@ -94,7 +94,8 @@ export const makeVerificationLive = (
                    * Run the boundary operation so the owning Effect can translate its exception or rejection.
                    * @returns Completion after the synchronous state change or validation.
                    */
-                  try: () => validateArchiveEntries(files),
+                  // Paths only: the project is written to a temporary folder, not zipped.
+                  try: () => validateArtifactPaths(files),
 
                   /**
                    * Translate the external failure into the owning domain’s typed error while retaining its cause.

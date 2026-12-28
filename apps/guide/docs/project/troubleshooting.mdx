@@ -213,6 +213,14 @@ error: The sdk target failed during verify: Verification did not complete: the t
 
 The generated files were not checked; this is a time limit, not a type error. The limit is 30 seconds plus 4 seconds per megabyte of output, at most 15 minutes. Set `SPECEMIT_VERIFY_TIMEOUT="10 minutes"` to allow more, and `SPECEMIT_VERIFY_MEMORY=8192` if the compiler runs out of memory (`SDK_TYPECHECK_OUT_OF_MEMORY`).
 
+**The Postman collection cannot be built:**
+
+```txt
+error: The postman target failed during postman-export: Postman conversion could not produce a valid collection: Cannot read properties of undefined (reading 'variables') (while converting /paths/~1accounts)
+```
+
+The message gives the converter's own reason. When one path alone causes the failure, the message and the `POSTMAN_CONVERSION_FAILED` diagnostic name it with a JSON Pointer; fix or remove that path in the specification. The other targets do not use this converter and are not affected.
+
 **The formatter is missing:**
 
 ```txt

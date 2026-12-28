@@ -10,6 +10,10 @@ import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'
 import * as Layer from 'effect/Layer'
 import { ScalarGenerationService } from '@specemit/sdk-generator-scalar'
+import {
+  ArchivePolicy,
+  omittedArchive,
+} from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive-policy'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
 import { GeneratorRuntime } from './generator-runtime'
@@ -42,6 +46,8 @@ const plan = Effect.fn('ScalarTarget.plan')(
       return yield* scalar.generate(canonical)
     }).pipe(
       Effect.provide(runtime.scalar(run.verify)),
+      // Only `files` is used, so the generator builds no zip and applies no archive limit.
+      Effect.provideService(ArchivePolicy, omittedArchive),
       Effect.mapError(workflowFailed('scalar')),
     )
     const files = result.files.filter(

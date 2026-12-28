@@ -1,4 +1,4 @@
-import { ApiError } from '../sdk/index.js'
+import { ApiError, ResponseValidationError } from '../sdk/index.js'
 import * as z from 'zod/v4'
 
 export type ToolErrorCode =
@@ -42,7 +42,9 @@ export function toolFailure(cause: unknown) {
           code: 'UPSTREAM_HTTP_ERROR',
           message: `The upstream API returned HTTP ${cause.status}.`,
         }
-      : cause instanceof z.ZodError || cause instanceof SyntaxError
+      : cause instanceof ResponseValidationError ||
+          cause instanceof z.ZodError ||
+          cause instanceof SyntaxError
         ? {
             code: 'API_RESPONSE_INVALID',
             message: 'The upstream API response did not match its contract.',

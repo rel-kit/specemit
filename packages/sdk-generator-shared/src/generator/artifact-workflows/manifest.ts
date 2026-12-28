@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
 import packageJson from '../../../package.json'
-import { validateArchiveEntries } from './archive'
+import { validateArtifactPaths } from './archive-limits'
 import { stableJson } from './core'
 import { sha256 } from './hash'
 import type {
@@ -171,7 +171,7 @@ export const safeArtifactName = (value: string): string =>
  * Build deterministic artifact metadata from the canonical contract and actual generated file digests.
  * @param input - Canonical source, selected operations, normalized options and actual emitted file contents.
  * @returns A deterministic manifest whose artifact ID hashes its source, generator, selection and sorted file digests.
- * @throws Error when archive entries contain unsafe paths, duplicates or exceed protocol limits.
+ * @throws Error when file paths are unsafe, overlong or duplicated. Output size is not limited here.
  */
 export const createArtifactManifest = (input: {
   /**
@@ -204,7 +204,8 @@ export const createArtifactManifest = (input: {
    */
   includedOperationIds?: readonly string[]
 }): ArtifactManifest => {
-  validateArchiveEntries(input.files)
+  // The manifest only records digests; the zip size limit belongs to archive creation.
+  validateArtifactPaths(input.files)
   const {
     sourceFormat,
     sourceVersion,
