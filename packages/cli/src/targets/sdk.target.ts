@@ -20,6 +20,7 @@ import { observeOperation } from '@specemit/sdk-generator-shared/observability'
 import { VerificationService } from '@specemit/sdk-generator-shared/verification.service'
 import { GeneratorRuntime } from './generator-runtime'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
+import { issueDiagnostics } from './generation-issues'
 import { formatSdkFiles } from './sdk.format'
 import { defaultPackageName } from './sdk.package-name'
 import { verificationFiles } from './sdk.verify'
@@ -37,7 +38,7 @@ export type * from './sdk.target.types'
  * @param runtime - Generator Layers for this run.
  * @param canonical - Canonical specification.
  * @param options - Effective options with the package name resolved.
- * @returns The generator's planned files, in generator order.
+ * @returns The generator's planned files, in generator order, and its warnings.
  */
 const generate = Effect.fn('SdkTarget.generate')(function* (
   runtime: GeneratorRuntimeShape,
@@ -53,9 +54,12 @@ const generate = Effect.fn('SdkTarget.generate')(function* (
     outputLanguage: options.language,
     package: { name: options.packageName },
   }).pipe(Effect.provide(runtime.sdk), Effect.mapError(issuesFailed('sdk')))
-  return (client?.generatedArtifacts ?? []).map(
-    ({ path, content }): TargetFile => ({ path, content }),
-  )
+  return {
+    files: (client?.generatedArtifacts ?? []).map(
+      ({ path, content }): TargetFile => ({ path, content }),
+    ),
+    diagnostics: issueDiagnostics(client?.issues),
+  }
 })
 
 /**
@@ -100,11 +104,11 @@ const plan = Effect.fn('SdkTarget.plan')(
     })
     const files =
       options.format === 'none'
-        ? generated
+        ? generated.files
         : yield* formatSdkFiles(
             deps.fs,
             deps.path,
-            generated,
+            generated.files,
             options.format,
           ).pipe(
             Effect.provide(runtime.formatter),
@@ -123,6 +127,7 @@ const plan = Effect.fn('SdkTarget.plan')(
       },
       files,
       summary: { client: options.client, files: files.length },
+      diagnostics: generated.diagnostics,
     } satisfies TargetPlan
   },
   (effect) => observeOperation('SdkTarget.plan', effect, 'Debug'),

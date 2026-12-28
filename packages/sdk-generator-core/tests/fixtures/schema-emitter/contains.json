@@ -1,0 +1,11 @@
+{
+  "schema": {
+    "type": "array",
+    "items": { "type": "number" },
+    "contains": { "const": 1 },
+    "minContains": 2
+  },
+  "accepts": [[1, 1], [2]],
+  "rejects": [["a"]],
+  "warnings": ["/schema/contains", "/schema/minContains"]
+}

@@ -1,0 +1,6 @@
+{
+  "schema": { "enum": ["company", "individual"], "maxLength": 5000 },
+  "accepts": ["company"],
+  "rejects": ["other", 1],
+  "warnings": []
+}

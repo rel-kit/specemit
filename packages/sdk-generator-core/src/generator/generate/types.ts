@@ -1,3 +1,4 @@
+import { visitReferencedModels } from './types.referencedModels'
 import type {
   TypesProps,
   GenerateTypesMode,
@@ -401,26 +402,21 @@ export const collectSharedTypeImports = (
   const refs = new Set<string>()
   const imports = new Set<string>()
   const seen = new Set<Model>()
-  const importedModels = new Set<Model>()
-
   models.forEach((model) => collectModelRefs(model, refs, imports, seen))
 
-  for (const ref of refs) {
-    /**
-     * Model for SDK generation.
-     */
-    const model = client.models.find((model) => model.meta?.$ref === ref)
-    if (!model || importedModels.has(model)) {
-      continue
-    }
-    importedModels.add(model)
-    collectModelRefs(model, refs, imports, seen)
-  }
+  // Dictionaries name their value type in `imports` only, so follow both.
+  const importedModels = visitReferencedModels(
+    client.models,
+    refs,
+    imports,
+    (model) => collectModelRefs(model, refs, imports, seen),
+  )
 
   /**
    * Imported model names for SDK generation.
    */
   const importedModelNames = [...importedModels]
+    .filter((model) => model.meta)
     .map(
       (model) =>
         setUniqueTypeName({

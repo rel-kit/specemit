@@ -1,0 +1,23 @@
+{
+  "document": {
+    "components": {
+      "schemas": {
+        "AppItem": {
+          "type": "object",
+          "required": ["id"],
+          "properties": { "id": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "schema": {
+    "allOf": [
+      { "$ref": "#/components/schemas/AppItem" },
+      { "description": "The app item." }
+    ],
+    "nullable": false
+  },
+  "accepts": [{ "id": "1" }],
+  "rejects": [{}, null],
+  "warnings": []
+}

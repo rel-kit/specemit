@@ -161,7 +161,7 @@ describe('getModel', () => {
     })
   })
 
-  it('blocks JSON Schema not until its semantics are supported', () => {
+  it('reports JSON Schema not as a non-blocking warning', () => {
     const issues = getUnsupportedOpenApiIssues({
       ...openApi,
       components: {
@@ -176,7 +176,8 @@ describe('getModel', () => {
 
     expect(issues).toContainEqual(
       expect.objectContaining({
-        blocking: true,
+        blocking: false,
+        severity: 'warning',
         code: 'unsupported-schema-feature',
         sourceLocation: expect.objectContaining({
           pointer: '/components/schemas/NotString/not',

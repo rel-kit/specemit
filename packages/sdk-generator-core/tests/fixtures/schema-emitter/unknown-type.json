@@ -1,0 +1,6 @@
+{
+  "schema": { "type": "file" },
+  "accepts": ["anything", 1],
+  "rejects": [],
+  "warnings": ["/schema/type"]
+}

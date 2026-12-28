@@ -1,0 +1,77 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Narrowing and annotation keywords", "version": "1.0.0" },
+  "paths": {
+    "/firewalls": {
+      "post": {
+        "operationId": "createFirewall",
+        "tags": ["firewalls"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Firewall" }
+            }
+          }
+        },
+        "callbacks": {
+          "created": {
+            "{$request.body#/callback}": {
+              "post": { "responses": { "204": { "description": "Received." } } }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CounterSet" }
+              }
+            },
+            "links": {
+              "self": { "operationId": "createFirewall" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Firewall": {
+        "type": "object",
+        "not": { "required": ["region"] },
+        "properties": {
+          "default": { "type": "string", "enum": ["allow", "deny"] },
+          "object": { "type": "string", "enum": ["firewall"] },
+          "icon": { "type": "string", "contentEncoding": "base64" },
+          "holder": { "enum": ["company", "individual"], "maxLength": 5000 },
+          "labels": {
+            "type": "object",
+            "patternProperties": { "^x-": { "type": "string" } }
+          }
+        }
+      },
+      "CounterSet": {
+        "type": "object",
+        "properties": {
+          "counters": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/components/schemas/Counter" }
+          }
+        }
+      },
+      "Counter": {
+        "type": "object",
+        "properties": {
+          "policy": { "$ref": "#/components/schemas/CounterPolicy" }
+        }
+      },
+      "CounterPolicy": {
+        "type": "object",
+        "properties": { "limit": { "type": "integer" } }
+      }
+    }
+  }
+}

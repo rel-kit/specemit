@@ -21,6 +21,7 @@ import type {
   DocsTargetOptions,
   DocsTargetShape,
 } from './docs.target.types'
+import { issueDiagnostics } from './generation-issues'
 import { GeneratorRuntime } from './generator-runtime'
 import { defaultPackageName } from './sdk.package-name'
 import { issuesFailed, stepFailed } from './target.failure'
@@ -53,7 +54,7 @@ const withTitle = (
  * @param deps - Generator runtime.
  * @param canonical - Canonical specification.
  * @param title - Title that replaces the API title on the pages, if any.
- * @returns The model; `TargetFailed` when the SDK parse or the model fails.
+ * @returns The model and the SDK parser's warnings; `TargetFailed` when the SDK parse or the model fails.
  */
 const documentationModel = Effect.fn('DocsTarget.model')(function* (
   deps: DocsDependencies,
@@ -78,7 +79,8 @@ const documentationModel = Effect.fn('DocsTarget.model')(function* (
       'docs',
       'generate',
     )(new Error('The SDK parser returned no client.'))
-  return yield* Effect.try({
+  const diagnostics = issueDiagnostics(client.issues)
+  const model = yield* Effect.try({
     // No source file name: JSON and YAML forms of one contract must give the same pages.
     try: () =>
       createDocumentationModel({
@@ -92,6 +94,7 @@ const documentationModel = Effect.fn('DocsTarget.model')(function* (
         'model',
       )(cause instanceof Error ? cause : new Error(String(cause))),
   })
+  return { model, diagnostics }
 })
 
 /**
@@ -107,7 +110,11 @@ const plan = Effect.fn('DocsTarget.plan')(
     canonical: CanonicalOpenApi,
     options: DocsTargetOptions,
   ) {
-    const model = yield* documentationModel(deps, canonical, options.title)
+    const { model, diagnostics } = yield* documentationModel(
+      deps,
+      canonical,
+      options.title,
+    )
     const files = yield* Effect.try({
       try: () =>
         materializeDocumentationModel(model).artifacts.flatMap((file) => {
@@ -127,6 +134,7 @@ const plan = Effect.fn('DocsTarget.plan')(
       summary: {
         pages: files.filter((file) => file.path.endsWith('.mdx')).length,
       },
+      diagnostics,
     } satisfies TargetPlan
   },
   (effect) => observeOperation('DocsTarget.plan', effect, 'Debug'),

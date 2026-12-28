@@ -1,0 +1,9 @@
+{
+  "schema": {
+    "type": "object",
+    "patternProperties": { "^x-": { "type": "string" } }
+  },
+  "accepts": [{ "x-a": "b" }, { "x-a": 1 }],
+  "rejects": ["text"],
+  "warnings": ["/schema/patternProperties"]
+}

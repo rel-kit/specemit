@@ -1,0 +1,20 @@
+{
+  "document": {
+    "components": {
+      "schemas": {
+        "Condition": {
+          "type": "object",
+          "properties": { "workflow_path": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "schema": {
+    "allOf": [{ "$ref": "#/components/schemas/Condition" }],
+    "required": ["workflow_path"],
+    "maxProperties": 1
+  },
+  "accepts": [{ "workflow_path": "ci.yml" }],
+  "rejects": [{}, { "workflow_path": "ci.yml", "extra": true }],
+  "warnings": []
+}

@@ -1,3 +1,7 @@
+import {
+  locateParseFailure,
+  pointerSegment,
+} from '../../common/parser/parseLocation'
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { ParserOptions } from '@specemit/sdk-generator-shared/types/config'
 import { unique } from '../../../utils/core/unique'
@@ -68,12 +72,15 @@ export const getServices = ({
     if (!path) {
       continue
     }
-    const pathParameters = getOperationParameters({
-      openApi,
-      options,
-      parameters: path.parameters ?? [],
-      types,
-    })
+    const location = `/paths/${pointerSegment(url)}`
+    const pathParameters = locateParseFailure(`${location}/parameters`, () =>
+      getOperationParameters({
+        openApi,
+        options,
+        parameters: path.parameters ?? [],
+        types,
+      }),
+    )
 
     for (const key in path) {
       const method = key as Lowercase<Operation['method']>
@@ -81,16 +88,18 @@ export const getServices = ({
         const op = path[method]!
         const tags = op.tags?.length ? op.tags.filter(unique) : ['Default']
         tags.forEach((tag) => {
-          const operation = getOperation({
-            method,
-            op,
-            openApi,
-            options,
-            pathParams: pathParameters,
-            tag,
-            types,
-            url,
-          })
+          const operation = locateParseFailure(`${location}/${method}`, () =>
+            getOperation({
+              method,
+              op,
+              openApi,
+              options,
+              pathParams: pathParameters,
+              tag,
+              types,
+              url,
+            }),
+          )
           const service =
             services.get(operation.service) || getNewService(operation)
           service.$refs = [...service.$refs, ...operation.$refs]

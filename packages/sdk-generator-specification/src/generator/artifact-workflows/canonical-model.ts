@@ -36,6 +36,7 @@ import {
 } from './conformance'
 import { downgradeOpenApi32 } from './openapi32-downgrade'
 import { repairSourceDocument } from './source-repairs'
+import { moveBodyParameterReferences } from './swagger-body-parameters'
 import { detectSourceVersion, isOpenApi32 } from './source-version'
 import {
   assertSafeDocument,
@@ -83,7 +84,10 @@ const upgradeSource = (
 ): JsonObject => {
   const document = record(upgrade(working, '3.1'))
   if (isOpenApi32(version)) downgradeOpenApi32(document, diagnostics)
-  if (version === '2.0') dropSwaggerOperationFields(document, diagnostics)
+  if (version === '2.0') {
+    dropSwaggerOperationFields(document, diagnostics)
+    moveBodyParameterReferences(document, diagnostics)
+  }
   return document
 }
 

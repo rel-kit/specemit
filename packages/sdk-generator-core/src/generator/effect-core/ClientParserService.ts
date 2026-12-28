@@ -6,6 +6,7 @@ import * as Effect from 'effect/Effect'
 import * as Layer from 'effect/Layer'
 
 import { parse } from '../../openapi/index'
+import { describeParseFailure } from '../../openapi/common/parser/parseLocation'
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { Config } from '@specemit/sdk-generator-shared/types/config'
 import { postProcessClient } from '../../openapi/common/utils/postprocess'
@@ -54,17 +55,22 @@ export class ClientParserService extends Context.Service<
               return client
             },
             /**
-             * Translate the external failure into the owning domain’s typed error while retaining its cause.
+             * Translate the parser exception into a ParseError whose message names the reason and, when known, the contract location.
              * @param cause - Original failure value retained for typed recovery and diagnostics.
              * @returns The `ParseError` result.
              */
-            catch: (cause) =>
-              new ParseError({
+            catch: (cause) => {
+              const failure = describeParseFailure(
+                cause instanceof Error ? cause : new Error(String(cause)),
+              )
+              return new ParseError({
                 cause,
-                message: 'Unable to parse OpenAPI input.',
+                message: failure.message,
+                pointer: failure.pointer,
                 reason: 'parse-failed',
                 stage: 'parse',
-              }),
+              })
+            },
           }),
         )
       },

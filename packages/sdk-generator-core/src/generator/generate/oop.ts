@@ -51,6 +51,7 @@ import {
   generateType,
 } from './types'
 import { createMcpSchemaEmitter } from './schemaEmitter'
+import { recordSchemaDiagnostics } from './schemaEmitter.issues'
 
 /**
  * Http verb methods used by SDK generation.
@@ -2114,12 +2115,16 @@ const createResourceSchemaArtifact = ({
     )
     return `  ${objectKey(operation.name)}: {\n    input: ${input},\n    output: ${output},\n  },`
   })
+  recordSchemaDiagnostics(client, [
+    ...inputEmitter.diagnostics,
+    ...outputEmitter.diagnostics,
+  ])
   const definitions = [inputEmitter.definitions(), outputEmitter.definitions()]
     .filter(Boolean)
     .join('\n\n')
 
   const imports =
-    `${externalReferences.size ? `import { ${[...new Set(externalReferences.values())].sort().join(', ')} } from '../../shared.schemas';\n` : ''}${inputEmitter.preamble()}`.trim()
+    `${externalReferences.size ? `import { ${[...new Set(externalReferences.values())].sort().join(', ')} } from '../../shared.schemas';\n` : ''}${inputEmitter.preamble(inputEmitter.usesStableValue() || outputEmitter.usesStableValue())}`.trim()
 
   return {
     content: [
@@ -2158,6 +2163,7 @@ const createSharedSchemaArtifact = (
     const reference = key.slice(separator + 1)
     emitter.emit({ $ref: reference }, direction, reference.slice(1))
   }
+  recordSchemaDiagnostics(client, emitter.diagnostics)
   return {
     content: [emitter.preamble().trim(), emitter.definitions()]
       .filter(Boolean)

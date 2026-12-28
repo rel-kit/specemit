@@ -19,6 +19,10 @@ import type { OpenApiRequestBody } from '@specemit/sdk-generator-shared/openapi/
 import type { OpenApiResponse } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApiResponse'
 import type { OpenApiSchema } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApiSchema'
 import {
+  omittedFeatureWarning,
+  widenedSchemaFeatureIssues,
+} from './getModel.schemaFeatures'
+import {
   hasSchema,
   hasSupportedMediaTypeWithSchema,
   isSupportedMediaType,
@@ -36,21 +40,6 @@ import {
   inferType,
   isDefinitionNullable,
 } from './inferType'
-
-/**
- * Unsupported schema features used by openapi parsing.
- */
-const UNSUPPORTED_SCHEMA_FEATURES = [
-  'contains',
-  'dependentRequired',
-  'dependentSchemas',
-  'if',
-  'not',
-  'patternProperties',
-  'then',
-  'unevaluatedItems',
-  'unevaluatedProperties',
-] as const
 
 /**
  * Unsupported issue for openapi parsing.
@@ -102,87 +91,6 @@ const unsupportedIssue = ({
 })
 
 /**
- * Collect unsupported schema issues for openapi parsing.
- * @param options - Options controlling this operation under the owning domain contract.
- * @returns Completion after the synchronous state change or validation.
- */
-const collectUnsupportedSchemaIssues = ({
-  issues,
-  pointer,
-  schema,
-  schemaName,
-}: {
-  /**
-   * Generation issues retained with their existing public diagnostic shape.
-   */
-  issues: GenerationIssue[]
-
-  /**
-   * Pointer retained by the openapi parsing contract.
-   */
-  pointer: string
-
-  /**
-   * Executable validation contract for schema at the openapi parsing boundary.
-   */
-  schema: OpenApiSchema | null
-
-  /**
-   * Schema name retained by the openapi parsing contract.
-   */
-  schemaName?: string | undefined
-}): void => {
-  if (!schema) {
-    return
-  }
-
-  UNSUPPORTED_SCHEMA_FEATURES.forEach((feature) => {
-    if (schema[feature as keyof OpenApiSchema] !== undefined) {
-      issues.push(
-        unsupportedIssue({
-          code: 'unsupported-schema-feature',
-          message: `Schema feature "${feature}" is not supported for SDK generation. Remove it or model the schema with supported OpenAPI schema keywords.`,
-          pointer: `${pointer}/${feature}`,
-          schemaName,
-        }),
-      )
-    }
-  })
-
-  Object.entries(schema.properties ?? {}).forEach(([propertyName, property]) =>
-    collectUnsupportedSchemaIssues({
-      issues,
-      pointer: `${pointer}/properties/${propertyName}`,
-      schema: property,
-      schemaName,
-    }),
-  )
-
-  if (schema.items && !Array.isArray(schema.items)) {
-    collectUnsupportedSchemaIssues({
-      issues,
-      pointer: `${pointer}/items`,
-      schema: schema.items,
-      schemaName,
-    })
-  }
-
-  ;['allOf', 'anyOf', 'oneOf'].forEach((compositionKey) => {
-    const composition = schema[compositionKey as keyof OpenApiSchema]
-    if (Array.isArray(composition)) {
-      composition.forEach((entry, index) =>
-        collectUnsupportedSchemaIssues({
-          issues,
-          pointer: `${pointer}/${compositionKey}/${index}`,
-          schema: entry,
-          schemaName,
-        }),
-      )
-    }
-  })
-}
-
-/**
  * Collect unsupported media issues for openapi parsing.
  * @param options - Options controlling this operation under the owning domain contract.
  * @returns Completion after the synchronous state change or validation.
@@ -231,11 +139,11 @@ const collectUnsupportedMediaIssues = ({
     }
 
     if (value.schema && (!hasSupportedAlternative || supportedMediaType)) {
-      collectUnsupportedSchemaIssues({
-        issues,
-        pointer: `${pointer}/content/${mediaType}/schema`,
-        schema: value.schema,
-      })
+      issues.push(
+        ...widenedSchemaFeatureIssues(value.schema, {
+          pointer: `${pointer}/content/${mediaType}/schema`,
+        }),
+      )
     }
   })
 }
@@ -339,12 +247,14 @@ const collectUnsupportedResponseIssues = ({
 
   if (resolvedResponse.links) {
     issues.push(
-      unsupportedIssue({
-        code: 'unsupported-operation-feature',
-        message: `OpenAPI response links are not supported for SDK generation in operation "${operation.operationId ?? pointer}". Remove links or model them outside the generated SDK contract.`,
-        operation,
-        pointer: `${pointer}/links`,
-      }),
+      omittedFeatureWarning(
+        unsupportedIssue({
+          code: 'unsupported-operation-feature',
+          message: `OpenAPI response links in operation "${operation.operationId ?? pointer}" are not part of the generated SDK; the operation is generated without them.`,
+          operation,
+          pointer: `${pointer}/links`,
+        }),
+      ),
     )
   }
 }
@@ -361,12 +271,12 @@ export const getUnsupportedOpenApiIssues = (
 
   Object.entries(openApi.components?.schemas ?? {}).forEach(
     ([schemaName, schema]) =>
-      collectUnsupportedSchemaIssues({
-        issues,
-        pointer: `/components/schemas/${schemaName}`,
-        schema,
-        schemaName,
-      }),
+      issues.push(
+        ...widenedSchemaFeatureIssues(schema, {
+          pointer: `/components/schemas/${schemaName}`,
+          schemaName,
+        }),
+      ),
   )
 
   Object.entries(openApi.paths ?? {}).forEach(([pathName, pathItem]) => {
@@ -392,12 +302,14 @@ export const getUnsupportedOpenApiIssues = (
 
       if (op.callbacks && Object.keys(op.callbacks).length > 0) {
         issues.push(
-          unsupportedIssue({
-            code: 'unsupported-operation-feature',
-            message: `OpenAPI callbacks are not supported for SDK generation in operation "${op.operationId ?? `${method.toUpperCase()} ${pathName}`}". Remove callbacks or generate them separately before exporting this SDK.`,
-            operation: op,
-            pointer: `${operationPointer}/callbacks`,
-          }),
+          omittedFeatureWarning(
+            unsupportedIssue({
+              code: 'unsupported-operation-feature',
+              message: `OpenAPI callbacks in operation "${op.operationId ?? `${method.toUpperCase()} ${pathName}`}" are not part of the generated SDK; the operation is generated without them.`,
+              operation: op,
+              pointer: `${operationPointer}/callbacks`,
+            }),
+          ),
         )
       }
 
