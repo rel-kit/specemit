@@ -42,6 +42,7 @@ import {
   normalizeMarkdownText,
   slugifyDocsSegment,
 } from '@specemit/sdk-generator-shared/generator/generate/docs/markdown'
+import { escapeMdx } from '@specemit/sdk-generator-shared/generator/generate/docs/mdx'
 import {
   createOperationExampleComment,
   getSdkExampleClassName,
@@ -1599,10 +1600,12 @@ const createReferenceOperationDoc = ({
   )
 
   return {
-    content: `${lines
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()}\n`,
+    content: escapeMdx(
+      `${lines
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()}\n`,
+    ),
     kind: 'documentation',
     path: artifactPath,
     publishable: false,
@@ -1928,10 +1931,12 @@ const createReferenceOverviewDoc = ({
   lines.push(...renderReferenceNextReads(operationDocs))
 
   return {
-    content: `${lines
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()}\n`,
+    content: escapeMdx(
+      `${lines
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()}\n`,
+    ),
     kind: 'documentation',
     path: 'docs/reference/index.mdx',
     publishable: false,
@@ -1989,10 +1994,12 @@ const createReferenceSdkConfigurationDoc = (
   ]
 
   return {
-    content: `${lines
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()}\n`,
+    content: escapeMdx(
+      `${lines
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()}\n`,
+    ),
     kind: 'documentation',
     path: 'docs/reference/sdk-configuration.mdx',
     publishable: false,

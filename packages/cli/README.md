@@ -180,7 +180,9 @@ install command (`npm install --save-dev prettier` or
 diagram, resources and file tree, an SDK page (`sdk-configuration.mdx`), and
 one page per operation under `(api)/<tag>/` with the SDK call, authentication,
 parameters, request body and responses with examples. A `meta.json` per folder
-sets the sidebar order, following Fumadocs' conventions. The JSON and YAML
+sets the sidebar order, following Fumadocs' conventions. Every page also
+compiles as MDX: text of your specification that looks like code, such as
+`{id}` or `<token>`, is escaped. The JSON and YAML
 forms of one specification give identical files.
 
 ```bash

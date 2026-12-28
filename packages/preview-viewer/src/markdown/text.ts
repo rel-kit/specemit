@@ -7,25 +7,34 @@ import type { PageSource } from './text.types'
 export type * from './text.types'
 
 /**
- * Remove inline markup, keeping link and code text.
+ * Remove inline markup and escapes, keeping link and code text.
  * @param value - Inline Markdown.
  * @returns Plain text.
  */
 export const stripMarkdown = (value: string): string =>
   value
-    .replace(/`([^`]+)`/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/(?<!\\)\*([^*]+)\*/g, '$1')
+    .split(/(`[^`]+`)/)
+    .map((part) =>
+      /^`[^`]+`$/.test(part) ? part.slice(1, -1) : unescapeMarkdown(part),
+    )
+    .join('')
     .trim()
 
 /**
- * Resolve backslash escapes, such as the `\|` the generator writes for `|`.
+ * Resolve the escapes the generator writes: a backslash before punctuation,
+ * such as `\{`, and the codes of `{`, `}`, `<` and a backtick, such as `&#123;`.
  * @param value - Text outside code spans.
- * @returns The text with each escaped punctuation character on its own.
+ * @returns The text as it should show.
  */
 export const unescapeMarkdown = (value: string): string =>
-  value.replace(/\\([!-/:-@[-`{-~])/g, '$1')
+  value.replace(
+    /\\([!-/:-@[-`{-~])|&#(123|125|60|96);/g,
+    (_match, escaped?: string, code?: string) =>
+      escaped ?? String.fromCharCode(Number(code)),
+  )
 
 /**
  * Plain text with collapsed spaces, for comparing two Markdown strings.

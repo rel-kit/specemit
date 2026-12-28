@@ -1,7 +1,10 @@
 /** Spec for how the viewer reads generated Markdown: blocks, nested lists, links, frontmatter and heading ids. */
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
 import { parseMarkdown } from '../src/markdown/blocks'
 import { isFileList } from '../src/markdown/file-list'
+import { Inline } from '../src/markdown/inline'
 import { resolveLink } from '../src/markdown/links'
 import {
   headingId,
@@ -154,4 +157,25 @@ it('resolves backslash escapes of punctuation only', () => {
     'ok | more *not bold*',
   )
   expect(unescapeMarkdown('C:\\temp')).toBe('C:\\temp')
+})
+
+it('shows text the generator escaped for MDX as written', () => {
+  const { blocks, headings } = parseMarkdown(
+    ['## Get \\{id\\} of `\\{x}`', '', ' export \\<T>'].join('\n'),
+  )
+  expect(headings).toMatchObject([{ text: 'Get {id} of \\{x}' }])
+  expect(blocks[1]).toEqual({ kind: 'paragraph', content: 'export \\<T>' })
+  const inline = renderToStaticMarkup(
+    createElement(Inline, {
+      children:
+        '\\`a\\` **\\{b\\}** `\\{c}` [\\{d\\}](https://a.dev/&#123;id&#125;)',
+      links: {
+        resolve: (href) => resolveLink(href, []),
+        onSelectPage: () => {},
+      },
+    }),
+  )
+  expect(inline).toContain('`a` <strong>{b}</strong> <code>\\{c}</code>')
+  expect(inline).toContain('href="https://a.dev/{id}"')
+  expect(inline).toContain('>{d}</a>')
 })

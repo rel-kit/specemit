@@ -9,8 +9,8 @@ import type { InlineLinks } from './inline.types'
 import { unescapeMarkdown } from './text'
 export type * from './inline.types'
 
-/** Bold text, a code span or a link; the group keeps them when splitting. */
-const token = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g
+/** An escaped character, bold text, a code span or a link; the group keeps them when splitting. */
+const token = /(\\[!-/:-@[-`{-~]|\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g
 
 /**
  * Whether a click should be left to the browser, such as open in a new tab.
@@ -66,13 +66,13 @@ export const Inline = ({
     if (part.length > 2 && part.startsWith('`') && part.endsWith('`'))
       return <code key={key}>{part.slice(1, -1)}</code>
     if (part.length > 4 && part.startsWith('**') && part.endsWith('**'))
-      return <strong key={key}>{part.slice(2, -2)}</strong>
+      return <strong key={key}>{unescapeMarkdown(part.slice(2, -2))}</strong>
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
     return link ? (
       <InlineLink
-        href={link[2] ?? ''}
+        href={unescapeMarkdown(link[2] ?? '')}
         key={key}
-        label={link[1] ?? ''}
+        label={unescapeMarkdown(link[1] ?? '')}
         links={links}
       />
     ) : (

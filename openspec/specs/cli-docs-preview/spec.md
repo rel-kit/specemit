@@ -15,6 +15,11 @@ Gives developers generated API documentation as Markdown/MDX they own, and one l
 - **WHEN** `specemit docs` is run for a fixture specification
 - **THEN** the overview, the SDK page and every operation are written, and the `meta.json` files list them all
 
+#### Scenario: Pages compile as MDX
+
+- **WHEN** a specification holds text such as `{id}`, `<token>` or a line starting with `export`
+- **THEN** every `.mdx` page compiles as MDX and shows that text as written, and none of it runs as code
+
 #### Scenario: Options of the former output
 
 - **WHEN** the `docs` block of the configuration holds `basePath` or `blumeConfig`
