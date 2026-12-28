@@ -211,7 +211,7 @@ error: The mcp target failed during selection: 606 operations are selected, but 
 error: The sdk target failed during verify: Verification did not complete: the type-check was stopped after its 30s time limit (2116 files, 74.0 MB; limit scaled to the output size). This is not a type error; the generated files were not checked. Set SPECEMIT_VERIFY_TIMEOUT to a longer duration, for example "10 minutes", or run without --verify.
 ```
 
-The generated files were not checked; this is a time limit, not a type error. The limit is 30 seconds plus 4 seconds per megabyte of output, at most 15 minutes. Set `SPECEMIT_VERIFY_TIMEOUT="10 minutes"` to allow more, and `SPECEMIT_VERIFY_MEMORY=8192` if the compiler runs out of memory (`SDK_TYPECHECK_OUT_OF_MEMORY`).
+The generated files were not checked; this is a time limit, not a type error. The limit is 30 seconds plus 4 seconds per megabyte of output, at most 15 minutes; outputs of 12 MB or more are checked a batch of files at a time and get four times that. Set `SPECEMIT_VERIFY_TIMEOUT="10 minutes"` to allow more, and `SPECEMIT_VERIFY_MEMORY=8192` if the compiler runs out of memory (`SDK_TYPECHECK_OUT_OF_MEMORY`).
 
 **The Postman collection cannot be built:**
 

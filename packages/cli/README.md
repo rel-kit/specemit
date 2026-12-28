@@ -473,6 +473,9 @@ The compiler gets 30 seconds plus 4 seconds per megabyte of generated files,
 at most 15 minutes. Set `SPECEMIT_VERIFY_TIMEOUT` to a duration such as
 `"10 minutes"` to use an exact limit instead, and `SPECEMIT_VERIFY_MEMORY` to
 the compiler's heap in megabytes (for example `8192`) for very large SDKs.
+Outputs of 12 MB or more are checked a batch of files at a time, which keeps
+memory bounded (the 2,116-file Cloudflare SDK checks within a 2 GB heap) and
+gets four times the scaled time limit.
 When a limit is reached the run exits 1 and nothing is written, but the
 failure says that verification did not complete; it is not a type error:
 

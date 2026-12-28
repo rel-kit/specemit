@@ -35,6 +35,12 @@ import {
   verificationOutOfMemory,
   verificationTimedOut,
 } from './verification-limit'
+import {
+  batchedCheckLimit,
+  batchedCheckRunner,
+  batchedCheckRunnerFile,
+  needsBatchedCheck,
+} from './verification-batched'
 import type { GeneratorPlatform } from '../effect-core/GeneratorPlatform.types'
 
 /**
@@ -140,17 +146,26 @@ export const makeVerificationLive = (
                     }),
                   { discard: true },
                 )
+                const sized = verificationLimit(files, settings)
+                // Very large projects are checked a batch at a time so memory stays bounded.
+                const batched = needsBatchedCheck(sized)
+                const limit = batched ? batchedCheckLimit(sized) : sized
+                const runner = path.join(directory, batchedCheckRunnerFile)
+                if (batched)
+                  yield* fs.writeFileString(runner, batchedCheckRunner)
                 // Fixed arguments and environment. The spawner owns process groups and escalation on scope closure.
                 const child = yield* spawner.spawn(
                   ChildProcess.make(
                     'node',
-                    [
-                      ...compilerMemoryArguments(settings),
-                      require.resolve('typescript/bin/tsc'),
-                      '--noEmit',
-                      '--project',
-                      path.join(directory, 'tsconfig.json'),
-                    ],
+                    batched
+                      ? [...compilerMemoryArguments(settings), runner]
+                      : [
+                          ...compilerMemoryArguments(settings),
+                          require.resolve('typescript/bin/tsc'),
+                          '--noEmit',
+                          '--project',
+                          path.join(directory, 'tsconfig.json'),
+                        ],
                     {
                       cwd: directory,
                       env: {
@@ -192,7 +207,6 @@ export const makeVerificationLive = (
                         })
                   },
                 )
-                const limit = verificationLimit(files, settings)
                 // A compiler killed by a signal (V8 aborts when its heap is full) has no exit code; its output still says why.
                 const exitCode = child.exitCode.pipe(
                   Effect.map(Number),
