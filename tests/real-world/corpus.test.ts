@@ -66,8 +66,9 @@ describe('corpus manifest', () => {
     const named = (name: string) => corpus.find((entry) => entry.name === name)
     expect(named('spotify')?.fetch).toBe('url')
     expect(named('github')?.mcp).toEqual(['--tag', 'issues', '--tag', 'pulls'])
-    expect(named('cloudflare')?.skipVerify).toBe(true)
-    expect(named('cloudflare')?.reason).toBeDefined()
+    // Cloudflare's SDK is type-checked since the batched check (issue #31).
+    expect(named('cloudflare')?.skipVerify).toBeUndefined()
+    expect(named('cloudflare')?.mcp).toEqual(['--tag', 'R2 Bucket'])
     expect(named('pokeapi')?.smoke?.input).toEqual({ limit: 2 })
     expect(corpus.filter((entry) => entry.heavy === true)).toHaveLength(15)
   })

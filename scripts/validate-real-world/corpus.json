@@ -207,9 +207,7 @@
       "group": "world",
       "url": "https://raw.githubusercontent.com/cloudflare/api-schemas/main/openapi.json",
       "heavy": true,
-      "mcp": ["--tag", "R2 Bucket"],
-      "skipVerify": true,
-      "reason": "The SDK type-check needs more than 4 GB of heap."
+      "mcp": ["--tag", "R2 Bucket"]
     },
     {
       "name": "pm-moyasar",
