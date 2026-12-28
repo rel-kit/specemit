@@ -496,6 +496,14 @@ export const toGenerationIssuesError = (
         ),
       ])
     case 'ArtifactGenerationError':
+      // Artifact validation fails with the complete issue list as its cause.
+      // Keep the issues separate instead of one issue whose message joins them.
+      if (
+        error.cause instanceof GenerationIssuesError &&
+        error.cause.issues.length > 0
+      ) {
+        return error.cause
+      }
       return new GenerationIssuesError([
         issue(
           'sdk-artifact-generation-failed',

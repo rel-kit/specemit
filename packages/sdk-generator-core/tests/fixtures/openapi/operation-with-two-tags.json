@@ -1,0 +1,28 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Operation with two tags", "version": "1.0.0" },
+  "paths": {
+    "/admin.apps.approve": {
+      "post": {
+        "operationId": "admin_apps_approve",
+        "tags": ["admin.apps", "admin"],
+        "parameters": [
+          { "name": "app_id", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Approved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "ok": { "type": "boolean" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

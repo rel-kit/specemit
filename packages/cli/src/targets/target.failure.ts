@@ -3,13 +3,15 @@
  * maps its generator's error through these helpers, so each failure names the
  * target, the generator phase and the message, and the "TypeScript is not
  * resolvable" case of `--verify` carries the install command instead of the
- * generator's generic text.
+ * generator's generic text. `failure-diagnostics.ts` caps long issue lists and
+ * names the verifier's codes after the target.
  */
 import type { ConfigError } from 'effect/Config'
 import { ArtifactWorkflowError } from '@specemit/sdk-generator-shared/generator/artifact-workflows/core'
 import { OutputProcessorError } from '@specemit/sdk-generator-shared/generator/effect-core/GeneratorErrors'
 import { GenerationIssuesError } from '@specemit/sdk-generator-shared/types/issues'
 import { TargetFailed } from '../errors'
+import { issueFailure, targetCode } from './failure-diagnostics'
 import { toSpecDiagnostic } from '../services/spec-source.canonical'
 
 /** Generator code reported when the verifier's compiler packages cannot be resolved. */
@@ -72,7 +74,13 @@ const workflowError = (
       error.code === verifierUnavailable
         ? '--verify needs TypeScript and its type packages, but they are not resolvable. Install them next to specemit (npm install typescript bun-types @types/node; for mcp also @modelcontextprotocol/server @modelcontextprotocol/hono @hono/node-server hono zod) or run without --verify.'
         : error.message,
-    diagnostics: error.diagnostics.map(toSpecDiagnostic),
+    diagnostics: error.diagnostics.map((diagnostic) => {
+      const specDiagnostic = toSpecDiagnostic(diagnostic)
+      return {
+        ...specDiagnostic,
+        code: targetCode(target, specDiagnostic.code),
+      }
+    }),
   })
 
 /**
@@ -99,12 +107,6 @@ export const issuesFailed =
       ? new TargetFailed({
           target,
           phase: 'generate',
-          detail: error.message,
-          diagnostics: error.issues.map((issue) => ({
-            code: issue.code,
-            severity: issue.severity === 'error' ? 'error' : 'warning',
-            message: issue.message,
-            pointer: issue.sourceLocation?.pointer,
-          })),
+          ...issueFailure(error.issues, error.message),
         })
       : stepFailed(target, 'configure')(error)

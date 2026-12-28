@@ -19,6 +19,7 @@ import type {
   SdkRenderOptions,
 } from '@specemit/sdk-generator-shared/types/config'
 import type { GeneratedSdkArtifactInput } from '../artifacts'
+import { createDocsTagResolver } from './tagGroups'
 import {
   createStartHereItems,
   renderEndpointSummary,
@@ -2113,6 +2114,9 @@ export const createDocumentationArtifacts = (
   const tagDescriptions = new Map(
     (openApi.tags ?? []).map((tag) => [tag.name, tag.description]),
   )
+  const resolveTag = createDocsTagResolver(
+    (openApi.tags ?? []).map((tag) => tag.name),
+  )
 
   /**
    * Operation docs for sdk documentation.
@@ -2130,7 +2134,7 @@ export const createDocumentationArtifacts = (
         rawEntry,
       }),
       operation,
-      tagName: rawEntry?.operation.tags?.[0] ?? operation.service,
+      tagName: resolveTag(rawEntry?.operation.tags?.[0] ?? operation.service),
     }
   })
 
@@ -2141,7 +2145,9 @@ export const createDocumentationArtifacts = (
     const rawEntry = operationLookup.get(
       operationKey(operation.method, operation.path),
     )
-    const tagName = rawEntry?.operation.tags?.[0] ?? operation.service
+    const tagName = resolveTag(
+      rawEntry?.operation.tags?.[0] ?? operation.service,
+    )
 
     return {
       artifact: createReferenceOperationDoc({
@@ -2249,6 +2255,9 @@ export const createDocumentationSourceOperationIndex = (
    */
   const operations = client.services.flatMap((service) => service.operations)
   const index = new Map<string, string[]>()
+  const resolveTag = createDocsTagResolver(
+    (openApi.tags ?? []).map((tag) => tag.name),
+  )
 
   /**
    * Operation docs for sdk documentation.
@@ -2257,7 +2266,9 @@ export const createDocumentationSourceOperationIndex = (
     const rawEntry = operationLookup.get(
       operationKey(operation.method, operation.path),
     )
-    const tagName = rawEntry?.operation.tags?.[0] ?? operation.service
+    const tagName = resolveTag(
+      rawEntry?.operation.tags?.[0] ?? operation.service,
+    )
     const operationId = operationIdForDocs(operation, rawEntry)
     const standardPath = operationDocsPath(operation, rawEntry?.operation)
     const referencePath = operationReferencePath(operation, rawEntry?.operation)

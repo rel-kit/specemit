@@ -1,0 +1,60 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Colliding operation type names", "version": "1.0.0" },
+  "paths": {
+    "/reports/get": {
+      "post": {
+        "operationId": "reportGet",
+        "tags": ["reports"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ReportGetRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Report",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ReportGetResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/archive/get": {
+      "post": {
+        "operationId": "report_get",
+        "tags": ["archive"],
+        "parameters": [
+          { "name": "id", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archived report",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ReportGetResponse" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ReportGetRequest": {
+        "type": "object",
+        "properties": { "id": { "type": "string" } }
+      },
+      "ReportGetResponse": {
+        "type": "object",
+        "properties": { "id": { "type": "string" } }
+      }
+    }
+  }
+}

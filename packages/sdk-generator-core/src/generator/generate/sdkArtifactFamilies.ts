@@ -32,7 +32,7 @@ import {
   getOperationResourceName,
   toSdkFileSegment,
 } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
-import { operationResponseTypeName } from './services'
+import { operationTypeNames } from './operationTypeNames'
 
 /**
  * Included operations for SDK generation.
@@ -75,15 +75,10 @@ const treeTypeImports = (
   const operations = includedOperations(client, config)
 
   for (const operation of operations) {
+    const typeNames = operationTypeNames(client, operation)
     const names = [
-      ...(operation.parameters.length
-        ? [
-            `${operation.name.charAt(0).toUpperCase()}${operation.name.slice(1)}Input`,
-          ]
-        : []),
-      ...(operation.responses.length
-        ? [operationResponseTypeName(operation.name)]
-        : []),
+      ...(operation.parameters.length ? [typeNames.input] : []),
+      ...(operation.responses.length ? [typeNames.response] : []),
     ]
     const namespacePath = toSdkFileSegment(
       getOperationNamespaceName(operation),

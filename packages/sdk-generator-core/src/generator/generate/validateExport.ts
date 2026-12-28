@@ -6,15 +6,13 @@ import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { SdkRenderOptions } from '@specemit/sdk-generator-shared/types/config'
 import type { GenerationIssue } from '@specemit/sdk-generator-shared/types/issues'
 import { hasBlockingIssues } from '@specemit/sdk-generator-shared/types/issues'
-import { setUniqueTypeName } from '../../utils/core/type'
 import type { GeneratedSdkArtifactInput } from './artifacts'
 import {
   getOperationNamespaceName,
   getOperationResourceName,
-  toPascalIdentifier,
   toSdkFileSegment,
 } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
-import { operationResponseTypeName, operationTypeMeta } from './services'
+import { operationTypeNames } from './operationTypeNames'
 
 /**
  * Missing artifact issue for SDK generation.
@@ -379,24 +377,8 @@ export const validateExport = ({
       }
     }
 
-    const operationTypeExports = [
-      setUniqueTypeName({
-        client,
-        meta: operationTypeMeta(operation),
-        /**
-         * Name transformer for SDK generation.
-         * @param name - Name used by this operation; casing and escaping follow the owning domain rules.
-         * @returns The `string` result.
-         */
-        nameTransformer: (name) =>
-          `${toPascalIdentifier(name, 'Operation')}Input`,
-      }).name || `${toPascalIdentifier(operation.name, 'Operation')}Input`,
-      setUniqueTypeName({
-        client,
-        meta: operationTypeMeta(operation),
-        nameTransformer: operationResponseTypeName,
-      }).name || operationResponseTypeName(operation.name),
-    ].filter(Boolean)
+    const typeNames = operationTypeNames(client, operation)
+    const operationTypeExports = [typeNames.input, typeNames.response]
     const content = artifactContent.get(artifactPath)
 
     operationTypeExports.forEach((exportName) => {

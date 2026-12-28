@@ -28,6 +28,7 @@ import {
   type SetUniqueTypeNameResult,
   toType,
 } from '../../utils/core/type'
+import { operationTypeNames } from './operationTypeNames'
 import {
   operationDataTypeName,
   operationErrorTypeName,
@@ -39,14 +40,6 @@ import {
  * Tree name used by SDK generation.
  */
 const treeName = '$OpenApiTs'
-
-/**
- * Operation input type name for SDK generation.
- * @param name - Name used by this operation; casing and escaping follow the owning domain rules.
- * @returns The `string` result.
- */
-const operationInputTypeName = (name: string): string =>
-  `${name.charAt(0).toUpperCase()}${name.slice(1)}Input`
 
 /**
  * Empty model used by SDK generation.
@@ -673,7 +666,7 @@ const processServiceTypes = ({
         let methodParameters: Model[] = []
 
         if (methodMap.req && methodMap.operation) {
-          const base = operationInputTypeName(methodMap.operation.name)
+          const base = operationTypeNames(client, methodMap.operation).input
           const reqKey: Model = {
             ...emptyModel,
             base,
@@ -688,7 +681,7 @@ const processServiceTypes = ({
 
         if (methodMap.res) {
           const responseType = methodMap.operation
-            ? operationResponseTypeName(methodMap.operation.name)
+            ? operationTypeNames(client, methodMap.operation).response
             : 'unknown'
 
           /**

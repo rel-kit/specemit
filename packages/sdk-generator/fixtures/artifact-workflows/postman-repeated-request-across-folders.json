@@ -1,0 +1,46 @@
+{
+  "info": {
+    "name": "Repeated requests across folders",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Checkout",
+      "item": [
+        {
+          "name": "Generate token",
+          "request": {
+            "method": "POST",
+            "url": "https://api.example.test/v1/oauth2/token",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"grant_type\":\"client_credentials\"}",
+              "options": { "raw": { "language": "json" } }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payouts",
+      "item": [
+        {
+          "name": "Generate token for payouts",
+          "request": {
+            "method": "POST",
+            "url": "https://api.example.test/v1/oauth2/token",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"grant_type\":\"refresh_token\"}",
+              "options": { "raw": { "language": "json" } }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

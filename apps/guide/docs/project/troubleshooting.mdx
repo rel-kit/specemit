@@ -208,7 +208,7 @@ Install the formatter as the message says, or drop `--format`. For Biome the mes
 
 ```txt
 error: The sdk target failed during verify: Generated project did not pass strict TypeScript verification. client.ts:6 TS2307; OpenAPI.ts:1 TS2307; request.ts:1 TS2307; request.ts:2 TS2307
-  - [error] MCP_TYPECHECK_FAILED: Generated project did not pass strict TypeScript verification. client.ts:6 TS2307; OpenAPI.ts:1 TS2307; request.ts:1 TS2307; request.ts:2 TS2307
+  - [error] SDK_TYPECHECK_FAILED: Generated project did not pass strict TypeScript verification. client.ts:6 TS2307; OpenAPI.ts:1 TS2307; request.ts:1 TS2307; request.ts:2 TS2307
 ```
 
 `TS2307` means a module could not be found. This one came from `--client axios` without `axios` installed. Install the package the SDK imports, or use `--client fetch`. If TypeScript itself cannot be found, the run exits 1 and prints the install command.

@@ -7,6 +7,7 @@ import type {
 import type { GetModelFn } from '@specemit/sdk-generator-shared/openapi/v2/interfaces/Model'
 import type { OpenApi } from '@specemit/sdk-generator-shared/openapi/v2/interfaces/OpenApi'
 import type { OpenApiSchema } from '@specemit/sdk-generator-shared/openapi/v2/interfaces/OpenApiSchema'
+import { mergeCompositionProperties } from '../../common/parser/compositionProperties'
 import { getModelProperties } from './getModelProperties'
 import { getRequiredPropertiesFromComposition } from './getRequiredPropertiesFromComposition'
 
@@ -67,7 +68,8 @@ export const getModelComposition = ({
     properties: [],
   }
 
-  const properties: Model[] = []
+  const membersRequired: Model[] = []
+  const declared: Model[] = []
 
   definitions
     .map((definition) => getModel({ definition, openApi, options, types }))
@@ -97,7 +99,7 @@ export const getModelComposition = ({
       composition.imports.push(...requiredProperty.imports)
       composition.enums.push(...requiredProperty.enums)
     })
-    properties.push(...requiredProperties)
+    membersRequired.push(...requiredProperties)
   }
 
   if (definition.properties) {
@@ -115,8 +117,14 @@ export const getModelComposition = ({
         composition.enums.push(modelProperty)
       }
     })
-    properties.push(...modelProperties)
+    declared.push(...modelProperties)
   }
+
+  const properties = mergeCompositionProperties({
+    declared,
+    export: 'all-of',
+    required: membersRequired,
+  })
 
   if (properties.length) {
     composition.properties.push({

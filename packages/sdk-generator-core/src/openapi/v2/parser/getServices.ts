@@ -1,6 +1,6 @@
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { ParserOptions } from '@specemit/sdk-generator-shared/types/config'
-import { unique } from '../../../utils/core/unique'
+import { operationOwnerTags } from '../../common/parser/operationOwnerTag'
 import type { Service } from '@specemit/sdk-generator-shared/openapi/common/interfaces/client'
 import type { OpenApi } from '@specemit/sdk-generator-shared/openapi/v2/interfaces/OpenApi'
 import { getOperation } from './getOperation'
@@ -54,7 +54,7 @@ export const getServices = ({
         case 'patch': {
           // Each method contains an OpenAPI operation, we parse the operation
           const op = path[method]!
-          const tags = op.tags?.length ? op.tags.filter(unique) : ['Default']
+          const tags = operationOwnerTags(op.tags)
           tags.forEach((tag) => {
             const operation = getOperation({
               method,

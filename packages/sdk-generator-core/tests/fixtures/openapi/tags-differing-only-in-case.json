@@ -1,0 +1,20 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Tags differing only in case", "version": "1.0.0" },
+  "paths": {
+    "/accounts/webhooks": {
+      "get": {
+        "operationId": "listAccountWebhooks",
+        "tags": ["webhooks"],
+        "responses": { "200": { "description": "Webhooks" } }
+      }
+    },
+    "/zones/webhooks": {
+      "get": {
+        "operationId": "listZoneWebhooks",
+        "tags": ["Webhooks"],
+        "responses": { "200": { "description": "Webhooks" } }
+      }
+    }
+  }
+}
