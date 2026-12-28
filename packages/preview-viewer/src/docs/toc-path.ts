@@ -92,12 +92,14 @@ const segmentsOf = (
  * Build the line for the rendered list.
  * @param list - The list element.
  * @param headings - Headings it shows.
- * @returns The line, or `null` when there is nothing to draw.
+ * @returns The line, or `null` when the list is hidden or empty.
  */
 export const buildTocPath = (
   list: HTMLElement,
   headings: ReadonlyArray<PageHeading>,
 ): TocPath | null => {
+  // Below `lg` the list is hidden; its boxes are empty and give negative heights.
+  if (list.clientHeight === 0) return null
   const items = headings.flatMap((heading) => measure(list, heading))
   if (items.length === 0) return null
   const d = pathThrough(items)
