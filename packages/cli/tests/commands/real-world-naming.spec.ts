@@ -57,8 +57,8 @@ it.effect(
         ])
         .map((match) => match[1])
       expect(declarations).toEqual([
-        'PostV1Oauth2TokenInput',
-        'PostV1Oauth2TokenResponse',
+        'GenerateTokenInput',
+        'GenerateTokenResponse',
       ])
     }),
 )
