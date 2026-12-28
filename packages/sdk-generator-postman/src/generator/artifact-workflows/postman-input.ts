@@ -8,6 +8,7 @@ import {
   normalizePath,
 } from '@scalar/postman-to-openapi'
 import { parse as parseJsonWithComments, type ParseError } from 'jsonc-parser'
+import { assignPostmanOperationIds } from './postman-operation-names'
 import schema20 from './schemas/postman-v2.0.0.json'
 import schema21 from './schemas/postman-v2.1.0.json'
 import {
@@ -658,6 +659,8 @@ export const importPostmanDocument = (
             media.schema = inferExamples(values)
         }
     }
+  // Requests have no operationId; name each operation from its request name where that is unique.
+  assignPostmanOperationIds(document)
   // Keep upstream folder/example extensions, but never embed scripts or source credentials.
   return { document, diagnostics, origins }
 }
