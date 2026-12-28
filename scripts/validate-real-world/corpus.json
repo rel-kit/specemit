@@ -1,0 +1,259 @@
+{
+  "entries": [
+    {
+      "name": "tabby",
+      "group": "ksa",
+      "url": "https://docs.tabby.ai/openapi.yaml"
+    },
+    {
+      "name": "tamara-checkout",
+      "group": "ksa",
+      "url": "https://artifacts.apis.io/tamara/openapi/tamara-checkout-sessions-api-openapi.yml"
+    },
+    {
+      "name": "moyasar-payments",
+      "group": "ksa",
+      "url": "https://artifacts.apis.io/moyasar/openapi/moyasar-payments-api-openapi.yml"
+    },
+    {
+      "name": "hyperpay-payments",
+      "group": "ksa",
+      "url": "https://artifacts.apis.io/hyperpay/openapi/hyperpay-payments-api-openapi.yml"
+    },
+    {
+      "name": "paytabs-payments",
+      "group": "ksa",
+      "url": "https://artifacts.apis.io/paytabs/openapi/paytabs-payments-api-openapi.yml"
+    },
+    {
+      "name": "tap-charges",
+      "group": "ksa",
+      "url": "https://artifacts.apis.io/tap-payments/openapi/tap-payments-charges-api-openapi.yml"
+    },
+    {
+      "name": "salla-orders",
+      "group": "ksa",
+      "url": "https://artifacts.apis.io/salla/openapi/salla-orders-api-openapi.yml"
+    },
+    {
+      "name": "salla-products",
+      "group": "ksa",
+      "url": "https://artifacts.apis.io/salla/openapi/salla-products-api-openapi.yml"
+    },
+    {
+      "name": "unifonic-rest",
+      "group": "ksa",
+      "url": "https://artifacts.apis.io/unifonic/openapi/unifonic-rest-api-openapi.yml"
+    },
+    {
+      "name": "lean-accounts",
+      "group": "ksa",
+      "url": "https://artifacts.apis.io/lean-technologies/openapi/lean-technologies-accounts-raw-data-api-openapi.yml"
+    },
+    {
+      "name": "openbanking-accounts",
+      "group": "ksa",
+      "url": "https://raw.githubusercontent.com/OpenBankingUK/read-write-api-specs/master/dist/openapi/account-info-openapi.yaml"
+    },
+    {
+      "name": "petstore3",
+      "group": "world",
+      "url": "https://petstore3.swagger.io/api/v3/openapi.json",
+      "smoke": {
+        "resource": "store",
+        "method": "getInventory",
+        "baseUrl": "https://petstore3.swagger.io/api/v3"
+      }
+    },
+    {
+      "name": "petstore2",
+      "group": "world",
+      "url": "https://petstore.swagger.io/v2/swagger.json",
+      "smoke": {
+        "resource": "store",
+        "method": "getInventory"
+      }
+    },
+    {
+      "name": "httpbin",
+      "group": "world",
+      "url": "https://httpbin.org/spec.json"
+    },
+    {
+      "name": "pokeapi",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/openapi.yml",
+      "smoke": {
+        "resource": "api.berries",
+        "method": "berryList",
+        "input": {
+          "limit": 2
+        }
+      }
+    },
+    {
+      "name": "nasa-apod",
+      "group": "world",
+      "url": "https://api.apis.guru/v2/specs/nasa.gov/apod/1.0.0/openapi.json"
+    },
+    {
+      "name": "sendgrid-mail",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/twilio/sendgrid-oai/main/spec/json/tsg_mail_v3.json"
+    },
+    {
+      "name": "spotify",
+      "group": "world",
+      "url": "https://developer.spotify.com/reference/web-api/open-api-schema.yaml",
+      "fetch": "url"
+    },
+    {
+      "name": "adyen-checkout",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/CheckoutService-v71.json"
+    },
+    {
+      "name": "discord",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/discord/discord-api-spec/main/specs/openapi.json",
+      "heavy": true
+    },
+    {
+      "name": "slack",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/slackapi/slack-api-specs/master/web-api/slack_web_openapi_v2.json",
+      "heavy": true
+    },
+    {
+      "name": "openai",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/openai/openai-openapi/manual_spec/openapi.yaml",
+      "heavy": true
+    },
+    {
+      "name": "box",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/box/box-openapi/main/openapi.json",
+      "heavy": true
+    },
+    {
+      "name": "twilio",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/twilio/twilio-oai/main/spec/json/twilio_api_v2010.json",
+      "heavy": true
+    },
+    {
+      "name": "jira",
+      "group": "world",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json",
+      "heavy": true,
+      "mcp": ["--read-only"]
+    },
+    {
+      "name": "plaid",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/plaid/plaid-openapi/master/2020-09-14.yml",
+      "heavy": true
+    },
+    {
+      "name": "asana",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/Asana/openapi/master/defs/asana_oas.yaml",
+      "heavy": true
+    },
+    {
+      "name": "k8s",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/master/api/openapi-spec/swagger.json",
+      "heavy": true,
+      "mcp": ["--tag", "core_v1", "--read-only"]
+    },
+    {
+      "name": "digitalocean",
+      "group": "world",
+      "url": "https://api-engineering.nyc3.cdn.digitaloceanspaces.com/spec-ci/DigitalOcean-public.v2.yaml",
+      "heavy": true,
+      "mcp": ["--tag", "Droplets"]
+    },
+    {
+      "name": "zoom",
+      "group": "world",
+      "url": "https://api.apis.guru/v2/specs/zoom.us/2.0.0/openapi.json",
+      "heavy": true
+    },
+    {
+      "name": "stripe",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/stripe/openapi/master/openapi/spec3.json",
+      "heavy": true,
+      "mcp": ["--read-only"]
+    },
+    {
+      "name": "vercel",
+      "group": "world",
+      "url": "https://openapi.vercel.sh/",
+      "heavy": true,
+      "mcp": ["--read-only"]
+    },
+    {
+      "name": "github",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json",
+      "heavy": true,
+      "mcp": ["--tag", "issues", "--tag", "pulls"]
+    },
+    {
+      "name": "cloudflare",
+      "group": "world",
+      "url": "https://raw.githubusercontent.com/cloudflare/api-schemas/main/openapi.json",
+      "heavy": true,
+      "mcp": ["--tag", "R2 Bucket"],
+      "skipVerify": true,
+      "reason": "The SDK type-check needs more than 4 GB of heap."
+    },
+    {
+      "name": "pm-moyasar",
+      "group": "postman",
+      "url": "https://docs.moyasar.com/assets/postman/moyasar_api_collection.postman_collection.json"
+    },
+    {
+      "name": "pm-hyperpay",
+      "group": "postman",
+      "url": "https://artifacts.apis.io/hyperpay/collections/hyperpay.postman_collection.json"
+    },
+    {
+      "name": "pm-paytabs",
+      "group": "postman",
+      "url": "https://artifacts.apis.io/paytabs/collections/paytabs.postman_collection.json"
+    },
+    {
+      "name": "pm-paypal-checkout",
+      "group": "postman",
+      "url": "https://raw.githubusercontent.com/paypal/postman-collections/main/Collections/PayPal_Checkout_Flows.json"
+    },
+    {
+      "name": "pm-paypal-public",
+      "group": "postman",
+      "url": "https://raw.githubusercontent.com/paypal/postman-collections/main/Collections/PayPal_Public_APIs.json"
+    },
+    {
+      "name": "pm-adyen-binlookup",
+      "group": "postman",
+      "url": "https://raw.githubusercontent.com/Adyen/adyen-postman/main/postman/BinLookupService-v50.json"
+    },
+    {
+      "name": "pm-adyen-balance",
+      "group": "postman",
+      "url": "https://raw.githubusercontent.com/Adyen/adyen-postman/main/postman/BalancePlatformService-v2.json"
+    },
+    {
+      "name": "pm-newman-sample",
+      "group": "postman",
+      "url": "https://raw.githubusercontent.com/postmanlabs/newman/develop/examples/sample-collection.json",
+      "smoke": {
+        "resource": "get",
+        "method": "getGet"
+      }
+    }
+  ]
+}
