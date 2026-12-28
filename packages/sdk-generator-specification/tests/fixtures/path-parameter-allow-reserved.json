@@ -1,0 +1,21 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Path parameter allowReserved", "version": "1.0.0" },
+  "paths": {
+    "/objects/{object_key}": {
+      "get": {
+        "operationId": "getObject",
+        "parameters": [
+          {
+            "name": "object_key",
+            "in": "path",
+            "required": true,
+            "allowReserved": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "The object." } }
+      }
+    }
+  }
+}

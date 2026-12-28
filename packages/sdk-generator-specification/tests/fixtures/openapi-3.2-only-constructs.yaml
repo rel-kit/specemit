@@ -1,0 +1,41 @@
+openapi: 3.2.0
+$self: https://api.example.test/openapi.yaml
+info:
+  title: OpenAPI 3.2 constructs
+  version: 1.0.0
+tags:
+  - name: payments
+    summary: Payments
+    kind: nav
+  - name: refunds
+    parent: payments
+paths:
+  /payments:
+    get:
+      operationId: listPayments
+      tags: [payments]
+      responses:
+        '200':
+          description: Payments, streamed one JSON object per line.
+          content:
+            application/jsonl:
+              itemSchema:
+                $ref: '#/components/schemas/Payment'
+    query:
+      operationId: searchPayments
+      responses:
+        '200':
+          description: Matching payments.
+    additionalOperations:
+      PURGE:
+        operationId: purgePayments
+        responses:
+          '204':
+            description: Purged.
+components:
+  schemas:
+    Payment:
+      type: object
+      properties:
+        id:
+          type: string

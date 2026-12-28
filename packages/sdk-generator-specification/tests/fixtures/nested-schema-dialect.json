@@ -1,0 +1,27 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Nested schema dialect", "version": "1.0.0" },
+  "paths": {
+    "/daemons": {
+      "get": {
+        "operationId": "listDaemons",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": { "const": "running" }
+          }
+        ],
+        "responses": { "200": { "description": "Daemons." } }
+      }
+    }
+  }
+}

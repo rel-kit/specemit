@@ -1,0 +1,36 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Tuple items", "version": "1.0.0" },
+  "paths": {
+    "/channels": {
+      "get": {
+        "operationId": "getChannel",
+        "responses": {
+          "200": {
+            "description": "A channel.",
+            "schema": { "$ref": "#/definitions/Channel" }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Message": {
+      "type": "object",
+      "properties": { "text": { "type": "string" } }
+    },
+    "Channel": {
+      "type": "object",
+      "properties": {
+        "latest": {
+          "items": [{ "$ref": "#/definitions/Message" }, { "type": "null" }]
+        },
+        "range": {
+          "type": "array",
+          "items": [{ "type": "number" }, { "type": "number" }],
+          "additionalItems": false
+        }
+      }
+    }
+  }
+}
