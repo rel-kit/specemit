@@ -90,6 +90,8 @@ const expectedEdges = {
   '@specemit/sdk-generator-mcp': [
     '@specemit/sdk-generator-core',
     '@specemit/sdk-generator-shared',
+    // Test-only: fixtures are canonicalized before tool mapping is asserted.
+    '@specemit/sdk-generator-specification',
   ],
   '@specemit/sdk-generator-postman': [
     '@specemit/sdk-generator-shared',
