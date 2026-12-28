@@ -252,7 +252,7 @@
       "url": "https://raw.githubusercontent.com/postmanlabs/newman/develop/examples/sample-collection.json",
       "smoke": {
         "resource": "get",
-        "method": "getGet"
+        "method": "aSimpleGetRequest"
       }
     }
   ]
