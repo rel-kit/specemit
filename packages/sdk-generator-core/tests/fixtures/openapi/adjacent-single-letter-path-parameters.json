@@ -1,0 +1,21 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Adjacent single-letter path parameters", "version": "1.0.0" },
+  "paths": {
+    "/links/{n}/{offset}": {
+      "get": {
+        "tags": ["Dynamic data"],
+        "parameters": [
+          { "name": "n", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "offset", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Links",
+            "content": { "text/html": { "schema": { "type": "string" } } }
+          }
+        }
+      }
+    }
+  }
+}

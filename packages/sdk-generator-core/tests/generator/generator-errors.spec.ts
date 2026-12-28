@@ -1,3 +1,9 @@
+/**
+ * Spec for `toGenerationIssuesError`, the boundary that turns the generator's
+ * typed errors into the public `GenerationIssuesError`: each error tag maps
+ * to a stable issue code, an existing issue list passes through unchanged, and
+ * a rejected artifact set keeps one issue per finding.
+ */
 import { describe, expect, it } from '@effect/vitest'
 
 import { GenerationIssuesError } from '@specemit/sdk-generator-shared/types/issues'
@@ -127,6 +133,25 @@ describe('GeneratorErrors', () => {
       'sdk-output-processor-failed',
       'sdk-generation-failed',
     ])
+  })
+
+  it('keeps the issues of rejected artifacts separate', () => {
+    const issues = [1, 2].map((index) => ({
+      blocking: true,
+      code: 'invalid-generated-artifact',
+      message: `Duplicate identifier 'Name${index}'.`,
+      severity: 'error' as const,
+    }))
+    const mapped = toGenerationIssuesError(
+      new ArtifactGenerationError({
+        cause: new GenerationIssuesError(issues),
+        message: 'SDK generation failed with blocking issues.',
+        reason: 'artifact-planning-failed',
+        stage: 'artifact-planning',
+      }),
+    )
+
+    expect(mapped.issues).toEqual(issues)
   })
 
   it('creates useful messages for unknown causes', () => {

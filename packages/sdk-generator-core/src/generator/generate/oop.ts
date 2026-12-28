@@ -33,6 +33,7 @@ import {
   operationResponseTypeName,
   operationTypeMeta,
 } from './services'
+import { operationTypeNames } from './operationTypeNames'
 import { collectSecurityRequirements, formatSecurityUsage } from './security'
 import { toTypeScriptLiteral } from './sdkUsageSnippet'
 import {
@@ -111,7 +112,7 @@ const generatedOperationTypeName = (
  */
 const responseTypeName = (client: Client, operation: Operation): string =>
   hasSuccessResponse(operation)
-    ? generatedOperationTypeName(client, operation, operationResponseTypeName)
+    ? operationTypeNames(client, operation).response
     : 'void'
 
 /**
@@ -130,11 +131,7 @@ const dataTypeName = (client: Client, operation: Operation): string =>
  * @returns The `string` result.
  */
 const inputTypeName = (client: Client, operation: Operation): string =>
-  generatedOperationTypeName(
-    client,
-    operation,
-    (name) => `${toPascalIdentifier(name, 'Operation')}Input`,
-  )
+  operationTypeNames(client, operation).input
 
 /**
  * Schema response type name for SDK generation.
@@ -143,7 +140,7 @@ const inputTypeName = (client: Client, operation: Operation): string =>
  * @returns The `string` result.
  */
 const schemaResponseTypeName = (client: Client, operation: Operation): string =>
-  generatedOperationTypeName(client, operation, operationResponseTypeName)
+  operationTypeNames(client, operation).response
 
 /**
  * Schema registry name for SDK generation.
