@@ -29,6 +29,7 @@
     "test:generated": "turbo run test:generated && bun run test:postman",
     "test:postman": "bun scripts/verify-postman-project.ts",
     "verify:cli-package": "bun scripts/verify-cli-package.ts",
+    "test:real-world": "bun scripts/validate-real-world.ts",
     "capture:cli-previews": "bun scripts/capture-cli-previews.ts",
     "check:artifact-dependencies": "bun scripts/verify-artifact-dependencies.ts",
     "check:format-changed": "bun scripts/check-changed-format.ts",

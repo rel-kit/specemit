@@ -7,7 +7,11 @@
   },
   "workspaces": {
     ".": {
-      "entry": ["scripts/*.ts", "tests/**/*.test.ts"],
+      "entry": [
+        "scripts/*.ts",
+        "scripts/validate-real-world/smoke-driver.ts",
+        "tests/**/*.test.ts"
+      ],
       "project": ["scripts/**/*.ts", "tests/**/*.ts"]
     },
     "apps/docs": {
