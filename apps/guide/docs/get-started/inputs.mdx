@@ -146,7 +146,7 @@ Manifest: generated/specemit.manifest.json
 Done.
 ```
 
-`-o` (long form `--out`) sets the output folder; the default is `./specemit`.
+`-o` (long form `--out`) sets the output folder; the default is `./specemit`. The 50 MiB limit applies to the input only: files written to the output folder are not size-limited, so a 32 MiB specification converts to JSON and YAML files of that size.
 
 | Option                      | Default | What it does                                                                          |
 | --------------------------- | ------- | ------------------------------------------------------------------------------------- |

@@ -111,6 +111,10 @@ npx specemit convert ./api.postman_collection.json --format both
 npx specemit convert ./openapi.yaml --format json --provenance --dry-run
 ```
 
+Output written to a folder has no size limit of its own: only the input is
+limited to 50 MiB. A 32 MiB specification converts to JSON and YAML files of
+that size.
+
 | Option                      | Default                                    | Effect                                                               |
 | --------------------------- | ------------------------------------------ | -------------------------------------------------------------------- |
 | `--format json\|yaml\|both` | `both` (or `openapi.format` in the config) | Which files to write                                                 |
@@ -173,6 +177,30 @@ When the command is not found, the run exits 1, names the formatter and its
 install command (`npm install --save-dev prettier` or
 `npm install --save-dev @biomejs/biome`), and writes nothing.
 
+### Response validation in the generated SDK
+
+Generated methods check each success response against the schema from the
+specification. The client option `validateResponses` chooses what a mismatch
+does: `'throw'` (the default) rejects with `ResponseValidationError`, `'warn'`
+returns the body as received and reports the issues through the client's
+`logger.warn`, and `'off'` returns the body without checking it. Set it on the
+client or for one call:
+
+```ts
+import { ResponseValidationError, SdkClient } from './generated/sdk'
+
+const sdk = new SdkClient({ baseUrl, validateResponses: 'warn' })
+await sdk.pet.findPetsByStatus(
+  { status: 'available' },
+  { validateResponses: 'off' },
+)
+```
+
+`ResponseValidationError` is an `Error` with `operation`, `issues` (the Zod
+issues), `response` (the body as received) and `cause` (the original
+`ZodError`). The generated `README.md` in the SDK folder documents the option
+with calls from your own API.
+
 ## Generate documentation: `specemit docs`
 
 `docs` writes the API documentation as Markdown (`.mdx`) to
@@ -218,7 +246,10 @@ in the config). The other files, including `package.json`, are unchanged.
 
 ## Generate a Postman collection: `specemit postman`
 
-`postman` writes a Postman v2.1 collection to `<out>/postman/`.
+`postman` writes a Postman v2.1 collection to `<out>/postman/`. If the
+converter cannot build the collection, the error gives its reason and, when
+one path alone causes the failure, the JSON Pointer of that path
+(`POSTMAN_CONVERSION_FAILED`).
 
 ```bash
 npx specemit postman ./openapi.json --folders paths -o ./generated

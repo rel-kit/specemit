@@ -1,3 +1,8 @@
+import {
+  archiveLimitExceeded,
+  assertArchiveSize,
+  validateArtifactPaths,
+} from './archive-limits'
 import { artifactLimits, type ArtifactFile } from './types'
 
 /**
@@ -91,35 +96,19 @@ const concatBytes = (chunks: readonly Uint8Array[]): Uint8Array => {
 }
 
 /**
- * Validate archive entries for portable generator contracts.
+ * Validate the entries of a zip archive: file count, safe unique paths and total size.
  * @param files - Generated files in manifest order, with their logical paths and exact contents.
  * @returns Completion after the synchronous state change or validation.
+ * @throws Error - Too many files, or an unsafe, overlong or duplicate path.
+ * @throws ArchiveLimitExceeded - The contents exceed `artifactLimits.outputBytes`.
  */
 export const validateArchiveEntries = (
   files: readonly ArtifactFile[],
 ): void => {
   if (files.length > artifactLimits.files)
     throw new Error('Archive contains too many files.')
-  let total = 0
-  const paths = new Set<string>()
-  for (const file of files) {
-    if (
-      !file.path ||
-      file.path.includes('\\') ||
-      /[\x00-\x1f\x7f:]/.test(file.path) ||
-      file.path
-        .split('/')
-        .some((part) => !part || part === '.' || part === '..')
-    )
-      throw new Error('Unsafe archive path.')
-    if (textEncoder.encode(file.path).byteLength > 65535)
-      throw new Error('Archive path is too long.')
-    if (paths.has(file.path)) throw new Error('Duplicate archive path.')
-    paths.add(file.path)
-    total += textEncoder.encode(file.content).byteLength
-    if (total > artifactLimits.outputBytes)
-      throw new Error('Archive exceeds 50 MiB.')
-  }
+  validateArtifactPaths(files)
+  assertArchiveSize(files)
 }
 
 /**
@@ -308,6 +297,6 @@ export const createStoredZipArchive = (
     }),
   ])
   if (archive.byteLength > artifactLimits.outputBytes)
-    throw new Error('Archive exceeds 50 MiB.')
+    throw archiveLimitExceeded(artifacts, archive.byteLength)
   return archive
 }

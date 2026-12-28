@@ -44,6 +44,34 @@ const project = await sdk.projects.getProject({ projectId: 'prj_123' })
 
 Inputs are validated with Zod before the request is sent. For authentication, set headers once on the client; the generated `README.md` in the SDK folder shows the exact calls for your API's security schemes.
 
+### When a response does not match the specification: `validateResponses`
+
+Each success response is checked against its schema. Real APIs drift from their specifications, so the client option `validateResponses` chooses what a mismatch does:
+
+| Value     | Result                                                                              |
+| --------- | ----------------------------------------------------------------------------------- |
+| `'throw'` | The call rejects with `ResponseValidationError`. This is the default.               |
+| `'warn'`  | The call returns the body as received and reports the issues through `logger.warn`. |
+| `'off'`   | The call returns the body as received and does not check it.                        |
+
+Set it on the client, or for one call in the second argument:
+
+```ts
+import { ResponseValidationError, SdkClient } from './specemit/sdk'
+
+const sdk = new SdkClient({ baseUrl: 'https://api.example.test/v1', validateResponses: 'warn' })
+
+try {
+  await sdk.projects.listProjects({ limit: 10 }, { validateResponses: 'throw' })
+} catch (error) {
+  if (error instanceof ResponseValidationError) {
+    console.error(error.operation, error.issues, error.response)
+  }
+}
+```
+
+`ResponseValidationError` is an `Error`. It carries the method name (`operation`), the Zod issues (`issues`), the body as received (`response`) and the original `ZodError` (`cause`). With `'warn'` and `'off'` the returned value may not match its TypeScript type.
+
 ## Options
 
 | Option                                      | Default                                                             | What it does                           |

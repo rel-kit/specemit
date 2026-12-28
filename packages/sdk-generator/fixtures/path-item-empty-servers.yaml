@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: Path item with empty servers
+  version: '1'
+servers:
+  - url: https://api.example.test
+paths:
+  /accounts:
+    servers: []
+    get:
+      operationId: listAccounts
+      responses:
+        '200':
+          description: Accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string

@@ -59,7 +59,7 @@ import {
 } from '@specemit/sdk-generator-core/generator/artifact-workflows/sdk'
 import { toIdentifier } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
 import { createArtifactManifest } from '@specemit/sdk-generator-shared/generator/artifact-workflows/manifest'
-import { createStoredZipArchive } from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive'
+import { buildArchive } from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive-policy'
 import { makeVerificationLive } from '@specemit/sdk-generator-core/generator/artifact-workflows/verification'
 import { makeGeneratorLive } from '@specemit/sdk-generator-core/generator/effect-core/GeneratorRuntime'
 import { GeneratorService } from '@specemit/sdk-generator-core/generator/effect-core/GeneratorService'
@@ -1137,7 +1137,6 @@ To expose another generated SDK operation, add its method name to the domain's s
           skipped: mapping.skipped,
           runtimeDefinition,
           filename: `${options.name}.zip`,
-          archive: createStoredZipArchive(files),
         }
       },
       /**
@@ -1151,7 +1150,9 @@ To expose another generated SDK operation, add its method name to the domain's s
     onPhase('verify')
     yield* verification.verify(generated.files)
     onPhase('archive')
-    return generated
+    // Empty under `omittedArchive`, which folder-writing callers provide.
+    const archive = yield* buildArchive(generated.files, 'mcp')
+    return { ...generated, archive }
   },
   (program) =>
     observeOperation('mcp.generate', program, 'Info', (result) => ({

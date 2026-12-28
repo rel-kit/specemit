@@ -1178,14 +1178,14 @@ describe('upload docs rendered preview generation', () => {
       'sdk.client.setAuthHeaders({ Authorization: `Bearer ${token}` });',
     )
     expect(readme?.content).toContain(
-      "sdk.api.pet.setAuthHeaders({ 'X-API-Key': apiKey });",
+      "sdk.bearer.setAuthHeaders({ 'X-API-Key': apiKey });",
     )
     expect(readme?.content).toContain('Better Auth')
     expect(readme?.content).toContain('NextAuth')
     expect(readme?.content).toContain('sdk.client.interceptors.before.use')
     expect(readme?.content).toContain('sdk.client.logger.debug')
     expect(readme?.content).toContain('## Resource Client Controls')
-    expect(readme?.content).toContain('sdk.api.pet.enableLogs();')
+    expect(readme?.content).toContain('sdk.bearer.enableLogs();')
     expect(readme?.content).toContain('## Response And Error Format')
     expect(readme?.content).toContain('ApiResult<T>')
     expect(readme?.content).toContain('ApiError')
@@ -1197,16 +1197,19 @@ describe('upload docs rendered preview generation', () => {
     expect(readme?.content).toContain('globalHeaders')
     expect(readme?.content).toContain("sdk.client.get('/resource'")
     expect(readme?.content).toContain(
-      'await sdk.api.pet.getPetById({ petId });',
+      "await sdk.bearer.getBearerResource({}, { headers: { 'X-Request-ID': 'req_456' } });",
     )
     expect(readme?.content).toContain(
-      'const pet = await sdk.api.pet.getPetById({ petId: 1 });',
+      'const result = await sdk.bearer.getBearerResource();',
     )
     expect(readme?.content).toContain(
-      'const response = await sdk.api.pet.getPetById({ petId: 1 });',
+      'const response = await sdk.bearer.getBearerResource();',
     )
+    expect(readme?.content).toContain('  await sdk.bearer.getBearerResource();')
+    expect(readme?.content).not.toContain('sdk.api.pet')
+    expect(readme?.content).toContain('## Response Validation')
     expect(readme?.content).toContain(
-      'await sdk.api.pet.getPetById({ petId: 1 });',
+      "await sdk.bearer.getBearerResource({}, { validateResponses: 'off' });",
     )
     expect(readme?.content).not.toContain('setToken')
     expect(readme?.content).not.toContain('getToken')
@@ -1245,16 +1248,16 @@ describe('upload docs rendered preview generation', () => {
     expect(overviewDoc?.content).toContain('HttpOnly session cookies')
     expect(overviewDoc?.content).toContain('sdk.client.interceptors.before.use')
     expect(overviewDoc?.content).toContain(
-      'await sdk.api.pet.getPetById({ petId });',
+      'await sdk.bearer.getBearerResource();',
     )
     expect(overviewDoc?.content).toContain(
-      'const pet = await sdk.api.pet.getPetById({ petId: 1 });',
+      'const result = await sdk.bearer.getBearerResource();',
     )
     expect(overviewDoc?.content).toContain(
-      'const response = await sdk.api.pet.getPetById({ petId: 1 });',
+      'const response = await sdk.bearer.getBearerResource();',
     )
     expect(overviewDoc?.content).toContain(
-      'await sdk.api.pet.getPetById({ petId: 1 });',
+      '  await sdk.bearer.getBearerResource();',
     )
     expect(overviewDoc?.content).not.toContain('setToken')
     expect(overviewDoc?.content).not.toContain('getToken')
@@ -1272,7 +1275,7 @@ describe('upload docs rendered preview generation', () => {
     expect(sdkSetupDoc?.content).not.toContain('{ auth }')
     expect(sdkSetupDoc?.content).toContain('Better Auth')
     expect(sdkSetupDoc?.content).toContain('NextAuth')
-    expect(sdkSetupDoc?.content).toContain('sdk.api.pet.enableLogs();')
+    expect(sdkSetupDoc?.content).toContain('sdk.bearer.enableLogs();')
     expect(sdkSetupDoc?.content).not.toContain('setToken')
     expect(sdkSetupDoc?.content).not.toContain('getToken')
     expect(sdkSetupDoc?.content).not.toContain('clearToken')
@@ -1311,18 +1314,18 @@ describe('upload docs rendered preview generation', () => {
           expect.stringContaining('sdk.client.enableLogs();'),
         ]),
         resourceControls: expect.arrayContaining([
-          expect.stringContaining('sdk.api.pet.enableLogs();'),
-          expect.stringContaining('sdk.api.pet.getPetById({ petId })'),
+          expect.stringContaining('sdk.bearer.enableLogs();'),
+          expect.stringContaining('await sdk.bearer.getBearerResource();'),
         ]),
         responseFormat: expect.arrayContaining([
           expect.stringContaining(
-            'const pet = await sdk.api.pet.getPetById({ petId: 1 })',
+            'const result = await sdk.bearer.getBearerResource();',
           ),
           expect.stringContaining('response.url'),
         ]),
         errorFormat: expect.arrayContaining([
           expect.stringContaining('ApiError'),
-          expect.stringContaining('sdk.api.pet.getPetById({ petId: 1 })'),
+          expect.stringContaining('  await sdk.bearer.getBearerResource();'),
           expect.stringContaining('error.status'),
         ]),
         sessionCookies: expect.arrayContaining([

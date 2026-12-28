@@ -49,6 +49,9 @@ import {
   getSdkExampleClassName,
 } from '../examples'
 import { getSdkMethodPath } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
+import { responseValidationReadmeLines } from '../responseValidation'
+import { sdkExampleLines } from '../sdkExampleCall'
+import { chooseOperationExampleCall } from '../sdkExampleCall.operations'
 import { createSdkInitialization } from './sdkSetup'
 import {
   collectOperationSecurityMap,
@@ -399,13 +402,22 @@ const isAxiosGeneratedClient = (config: DocsOptions): boolean =>
  * Build sdk request configuration while retaining the sdk documentation conventions.
  * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
  * @param config - Resolved generator options, including callbacks and naming behavior.
+ * @param client - Parsed client whose operations supply the example call.
  * @returns The `string[]` result.
  */
 const renderSdkRequestConfiguration = (
   openApi: OpenApi,
   config: Pick<SdkRenderOptions, 'client' | 'name' | 'output'>,
+  client: Client,
 ): string[] => {
   const sdkClassName = getSdkExampleClassName(openApi, config)
+  // Examples use a call this client really exposes, not a fixed sample path.
+  const example = chooseOperationExampleCall(
+    openApi,
+    client.services.flatMap((service) => service.operations),
+    config,
+  )
+  const resource = example.resourcePath
   const lines = [
     '## SDK Request Configuration',
     '',
@@ -440,12 +452,11 @@ const renderSdkRequestConfiguration = (
     'Every generated resource extends the shared `Resource` base. Resource headers override client headers for calls made through that resource.',
     '',
     '```ts title="Control the client from a resource"',
-    "sdk.api.pet.setAuthHeaders({ 'X-API-Key': apiKey });",
-    "sdk.api.pet.setHeaders({ 'X-Request-ID': 'req_123' });",
-    'sdk.api.pet.enableLogs();',
-    'sdk.api.pet.interceptors.before.use((request) => request);',
-    'const petId = 1;',
-    'await sdk.api.pet.getPetById({ petId });',
+    `${resource}.setAuthHeaders({ 'X-API-Key': apiKey });`,
+    `${resource}.setHeaders({ 'X-Request-ID': 'req_123' });`,
+    `${resource}.enableLogs();`,
+    `${resource}.interceptors.before.use((request) => request);`,
+    ...sdkExampleLines(example, ''),
     '```',
     '',
     'Resource auth headers apply to calls made through that resource. Per-call headers win over resource and client auth headers.',
@@ -521,13 +532,13 @@ const renderSdkRequestConfiguration = (
     'By default, generated methods resolve with the response body typed from the OpenAPI success response.',
     '',
     '```ts title="Default response body"',
-    'const pet = await sdk.api.pet.getPetById({ petId: 1 });',
+    ...sdkExampleLines(example, 'result'),
     '```',
     '',
     "When the generator is configured with `services.response: 'response'`, generated methods resolve an `ApiResult<T>` object with `url`, `ok`, `status`, `statusText`, and `body`.",
     '',
     '```ts title="Full response object"',
-    'const response = await sdk.api.pet.getPetById({ petId: 1 });',
+    ...sdkExampleLines(example, 'response'),
     'if (response.ok) {',
     '  console.log(response.status, response.body);',
     '}',
@@ -539,7 +550,7 @@ const renderSdkRequestConfiguration = (
     "import { ApiError } from './index';",
     '',
     'try {',
-    '  await sdk.api.pet.getPetById({ petId: 1 });',
+    ...sdkExampleLines(example, '', 2),
     '} catch (error) {',
     '  if (error instanceof ApiError) {',
     '    console.error(error.status, error.body);',
@@ -547,6 +558,11 @@ const renderSdkRequestConfiguration = (
     '}',
     '```',
     '',
+    ...responseValidationReadmeLines(
+      '### Response validation',
+      sdkClassName,
+      example,
+    ),
   )
 
   return lines
@@ -1767,7 +1783,7 @@ const createOverviewDoc = ({
   lines.push(...renderReadinessSummary(readiness))
   lines.push(...renderSecurity(undefined, openApi))
   lines.push(...renderAuthSetup(openApi, config))
-  lines.push(...renderSdkRequestConfiguration(openApi, config))
+  lines.push(...renderSdkRequestConfiguration(openApi, config, client))
 
   lines.push('## Operation Groups', '')
   client.services.forEach((service) => {
@@ -1916,7 +1932,7 @@ const createReferenceOverviewDoc = ({
   )
 
   lines.push(...renderAuthSetup(openApi, config))
-  lines.push(...renderSdkRequestConfiguration(openApi, config))
+  lines.push(...renderSdkRequestConfiguration(openApi, config, client))
 
   lines.push(
     '## Reference File Tree',
@@ -1948,17 +1964,19 @@ const createReferenceOverviewDoc = ({
  * Build sdk configuration doc while retaining the sdk documentation conventions.
  * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
  * @param config - Resolved generator options, including callbacks and naming behavior.
+ * @param client - Parsed client whose operations supply the example call.
  * @returns The `GeneratedSdkArtifactInput` result.
  */
 const createSdkConfigurationDoc = (
   openApi: OpenApi,
   config: Pick<SdkRenderOptions, 'client' | 'name' | 'output'>,
+  client: Client,
 ): GeneratedSdkArtifactInput => {
   const lines = [
     '# SDK Overview',
     '',
     ...renderAuthSetup(openApi, config),
-    ...renderSdkRequestConfiguration(openApi, config),
+    ...renderSdkRequestConfiguration(openApi, config, client),
   ]
 
   return {
@@ -1976,11 +1994,13 @@ const createSdkConfigurationDoc = (
  * Build reference sdk configuration doc while retaining the sdk documentation conventions.
  * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
  * @param config - Resolved generator options, including callbacks and naming behavior.
+ * @param client - Parsed client whose operations supply the example call.
  * @returns The `GeneratedSdkArtifactInput` result.
  */
 const createReferenceSdkConfigurationDoc = (
   openApi: OpenApi,
   config: Pick<SdkRenderOptions, 'client' | 'name' | 'output'>,
+  client: Client,
 ): GeneratedSdkArtifactInput => {
   const lines = [
     ...renderFrontmatter({
@@ -1991,7 +2011,7 @@ const createReferenceSdkConfigurationDoc = (
     '# SDK Overview',
     '',
     ...renderAuthSetup(openApi, config),
-    ...renderSdkRequestConfiguration(openApi, config),
+    ...renderSdkRequestConfiguration(openApi, config, client),
   ]
 
   return {
@@ -2181,8 +2201,8 @@ export const createDocumentationArtifacts = (
   )
 
   return [
-    createSdkConfigurationDoc(openApi, config),
-    createReferenceSdkConfigurationDoc(openApi, config),
+    createSdkConfigurationDoc(openApi, config, client),
+    createReferenceSdkConfigurationDoc(openApi, config, client),
     createOverviewDoc({
       client,
       config,

@@ -27,7 +27,7 @@ import {
   type AssetLocatorShape,
 } from '@specemit/sdk-generator-shared/asset-locator.service'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
-import { createStoredZipArchive } from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive'
+import { buildArchive } from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive-policy'
 import {
   stableJson,
   workflowError,
@@ -235,6 +235,8 @@ export const generateScalarReference = Effect.fn('scalar.generate')(
       files,
     })
     files.push({ path: 'manifest.json', content: stableJson(manifest) })
+    // Empty under `omittedArchive`, which folder-writing callers provide.
+    const archive = yield* buildArchive(files, 'scalar')
     return {
       filename: `${safeArtifactName(
         String(
@@ -251,9 +253,7 @@ export const generateScalarReference = Effect.fn('scalar.generate')(
       files,
       manifest,
       diagnostics: canonical.diagnostics,
-      archiveBase64: Buffer.from(createStoredZipArchive(files)).toString(
-        'base64',
-      ),
+      archiveBase64: Buffer.from(archive).toString('base64'),
     }
   },
   (program) =>
