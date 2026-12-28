@@ -1,6 +1,6 @@
 /**
  * The screenshots the landing page uses. `previewShots` are the five
- * `specemit preview` views of the Swagger Petstore example at stable paths
+ * `specemit preview` views and one operation page of the Swagger Petstore example at stable paths
  * under `public/cli-preview/` (`<id>.png`, 1440×1000). `bun run
  * capture:cli-previews` regenerates every file from the fixture.
  */
@@ -10,7 +10,7 @@ export type * from './preview-media.types'
 /** Size every screenshot is captured at. */
 const shotSize = { width: 1440, height: 1000 } as const
 
-/** One screenshot per preview view, in the preview site's navigation order. */
+/** One screenshot per preview view, in navigation order, and an operation page. */
 export const previewShots: ReadonlyArray<PreviewShot> = [
   {
     id: 'docs',
@@ -19,6 +19,14 @@ export const previewShots: ReadonlyArray<PreviewShot> = [
     src: '/cli-preview/docs.png',
     ...shotSize,
     alt: 'Docs view of the generated Swagger Petstore documentation: a sidebar of pages and resources, and the API overview with its operations, resource groups and servers.',
+  },
+  {
+    id: 'operation',
+    label: 'Operation page',
+    route: '/?page=pet/get-pet-by-id',
+    src: '/cli-preview/operation.png',
+    ...shotSize,
+    alt: 'Docs page of one operation, Find pet by ID: its endpoint and SDK call, beside a sidebar listing every pet operation and an outline of the page.',
   },
   {
     id: 'api-reference',

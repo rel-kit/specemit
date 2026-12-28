@@ -1,6 +1,6 @@
 /**
  * The capture workflow: prepare the temporary project, serve it with
- * `specemit preview`, launch Chrome, capture the five views
+ * `specemit preview`, launch Chrome, capture every view
  * one after another (the page and the server are the shared resource, and a
  * stable capture matters more than speed), and publish the PNGs. Everything
  * acquired here (project folder, preview server, Chrome and its profile) lives

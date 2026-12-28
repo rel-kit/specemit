@@ -181,7 +181,7 @@ export const Bento = () => {
           text="Docs, API reference, Scalar, MCP and Postman, side by side."
           command={cliCommands.preview}
         >
-          <Shot id="api-reference" />
+          <Shot id="docs" />
         </Tile>
       </div>
     </section>

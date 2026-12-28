@@ -1,8 +1,8 @@
 'use client'
 
 /**
- * The generated docs in one screenshot, on a page whose menu lists every
- * operation. Hub block `ovr-gallery-2` (7Ovr, MIT-0, see LICENSE.txt): its
+ * The generated docs in one screenshot: an operation page, next to the menu
+ * that lists every operation. Hub block `ovr-gallery-2` (7Ovr, MIT-0, see LICENSE.txt): its
  * browser frame and enlarge dialog.
  */
 import {
@@ -17,7 +17,7 @@ import Image from 'next/image'
 import { previewShots } from '../preview-media'
 import { gutter } from '../gutter'
 
-const shot = previewShots.find(({ id }) => id === 'api-reference')
+const shot = previewShots.find(({ id }) => id === 'operation')
 
 export const DocsShowcase = () => {
   if (!shot) return null
@@ -75,7 +75,7 @@ export const DocsShowcase = () => {
                 Generated docs
               </DialogTitle>
               <DialogDescription className="sr-only">
-                The API reference of the Petstore spec.
+                The docs page of one Petstore operation.
               </DialogDescription>
             </div>
             {/* Keeps the shot readable on a phone, where it scrolls sideways. */}

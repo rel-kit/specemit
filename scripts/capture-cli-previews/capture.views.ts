@@ -1,13 +1,19 @@
 /**
- * The five `specemit preview` views the program captures, in the preview
- * site's navigation order, and the settings every capture shares. The routes
+ * The `specemit preview` pages the program captures: the five views in the
+ * site's navigation order, one operation page of Docs after its overview, and the settings every capture shares. The routes
  * match the landing page's `previewShots`. Constants only.
  */
 import type { CaptureSettings, PreviewView } from './capture.types'
 
-/** Every view, with the four the guide pages also show flagged. */
+/** Every capture, with the four the guide pages also show flagged. */
 export const previewViews: ReadonlyArray<PreviewView> = [
   { id: 'docs', route: '/', inGuide: true, embedsScalar: false },
+  {
+    id: 'operation',
+    route: '/?page=pet/get-pet-by-id',
+    inGuide: false,
+    embedsScalar: false,
+  },
   {
     id: 'api-reference',
     route: '/?view=reference',

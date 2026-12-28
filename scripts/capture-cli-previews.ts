@@ -2,7 +2,7 @@
  * Regenerates the `specemit preview` screenshots used by the landing page and
  * the guide: `bun run capture:cli-previews`. It builds the CLI, generates every
  * target from the Petstore fixture into a temporary project, serves it with
- * `specemit preview` and photographs the five views at 1440×1000 with headless
+ * `specemit preview` and photographs its views at 1440×1000 with headless
  * Chrome, writing `<view>.png` into `apps/docs/public/cli-preview/` (every
  * view) and `apps/guide/public/cli-preview/` (docs, scalar, mcp, postman).
  *

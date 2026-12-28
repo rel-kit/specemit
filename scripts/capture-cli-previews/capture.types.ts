@@ -5,8 +5,14 @@
  * the services in this folder import them and nothing here runs.
  */
 
-/** Stable id of one `specemit preview` view, also the file name stem. */
-export type ViewId = 'docs' | 'api-reference' | 'scalar' | 'mcp' | 'postman'
+/** Stable id of one captured `specemit preview` page, also the file name stem. */
+export type ViewId =
+  | 'docs'
+  | 'operation'
+  | 'api-reference'
+  | 'scalar'
+  | 'mcp'
+  | 'postman'
 
 /** One preview view and where its captures are published. */
 export interface PreviewView {

@@ -1,8 +1,8 @@
 /**
- * The preview screenshots: every one has alternative text and a light and a
- * dark capture whose files exist, are named `<id>-<theme>.png` and match the
- * declared size (so regenerating them cannot shift the layout). The landing
- * page's docs showcase renders the reference page and offers both themes.
+ * The preview screenshots: every one has alternative text and a
+ * file that exists, is named `<id>.png` and matches the declared size (so
+ * regenerating it cannot shift the layout). The landing page's docs showcase
+ * renders an operation page.
  */
 import { readFile } from 'node:fs/promises'
 import { describe, expect, test } from 'bun:test'
@@ -34,11 +34,11 @@ describe('landing preview media', () => {
     }
   })
 
-  test('the docs showcase shows the reference page', () => {
+  test('the docs showcase shows an operation page', () => {
     const html = renderToStaticMarkup(createElement(HomePage))
     const showcase =
       html.match(/<section id="docs"[\s\S]*?<\/section>/)?.[0] ?? ''
-    const shot = previewShots.find(({ id }) => id === 'api-reference')
+    const shot = previewShots.find(({ id }) => id === 'operation')
     expect(showcase).toContain(`alt="${shot?.alt}"`)
     expect(showcase).toContain(`width="${shot?.width}"`)
     expect(showcase).toContain(`height="${shot?.height}"`)
