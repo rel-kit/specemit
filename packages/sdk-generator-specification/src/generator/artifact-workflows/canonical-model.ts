@@ -38,7 +38,11 @@ import { admitNullInNullableEnums, usesNullableKeyword } from './nullable-enum'
 import { downgradeOpenApi32 } from './openapi32-downgrade'
 import { repairSourceDocument } from './source-repairs'
 import { moveBodyParameterReferences } from './swagger-body-parameters'
-import { dropEmptyConsumes, readSwaggerConsumes } from './swagger-consumes'
+import {
+  dropEmptyConsumes,
+  nameTypesOfStructuredBodies,
+  readSwaggerConsumes,
+} from './swagger-consumes'
 import { detectSourceVersion, isOpenApi32 } from './source-version'
 import {
   assertSafeDocument,
@@ -89,6 +93,8 @@ const upgradeSource = (
     admitNullInNullableEnums(working, diagnostics)
   // An empty `consumes` would make the upgrader drop the body schema.
   if (version === '2.0') dropEmptyConsumes(working)
+  // A wildcard-only `consumes` names no type for an object body to be sent as.
+  if (version === '2.0') nameTypesOfStructuredBodies(working)
   // The upgrader drops `consumes`, so it is read from the source first.
   const consumes = readSwaggerConsumes(working)
   const document = record(upgrade(working, '3.1'))

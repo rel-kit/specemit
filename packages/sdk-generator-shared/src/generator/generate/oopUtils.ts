@@ -2,6 +2,10 @@ import camelcase from 'camelcase'
 
 import type { Operation } from '../../openapi/common/interfaces/client'
 import { reservedWordsRegExp } from '../../utils/core/reservedWords'
+import {
+  sdkMethodCallPath,
+  unallocatedSdkResourcePath,
+} from './sdkResourcePaths'
 
 /**
  * Static path segments for portable generator contracts.
@@ -209,22 +213,15 @@ export const getOperationResourceName = (operation: Operation): string => {
  * @param operation - Operation identity or model selected by the owning workflow.
  * @returns The `string` result.
  */
-export const getSdkMethodPath = (operation: Operation): string => {
-  const namespaceProperty = toIdentifier(
-    getOperationNamespaceName(operation),
-    'api',
+export const getSdkMethodPath = (operation: Operation): string =>
+  sdkMethodCallPath(
+    operation.sdkResourcePath ??
+      unallocatedSdkResourcePath(
+        getOperationNamespaceName(operation),
+        getOperationResourceName(operation),
+      ),
+    operation.name,
   )
-  const resourceProperty = toIdentifier(
-    getOperationResourceName(operation),
-    'default',
-  )
-
-  if (namespaceProperty === resourceProperty) {
-    return `sdk.${namespaceProperty}.${operation.name}`
-  }
-
-  return `sdk.${namespaceProperty}.${resourceProperty}.${operation.name}`
-}
 
 /**
  * Resolve sdk class name from the supplied portable generator contracts inputs.

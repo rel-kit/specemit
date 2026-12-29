@@ -1,0 +1,40 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Nested resources named like base members",
+    "version": "1.0.0"
+  },
+  "servers": [{ "url": "https://api.example.test" }],
+  "paths": {
+    "/items": {
+      "get": {
+        "operationId": "listItems",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/items/headers": {
+      "get": {
+        "operationId": "listItemHeaders",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/items/query": {
+      "post": {
+        "operationId": "getQuery",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/items/parts": {
+      "get": {
+        "operationId": "listItemParts",
+        "responses": { "200": { "description": "ok" } }
+      }
+    },
+    "/headers": {
+      "get": {
+        "operationId": "listHeaders",
+        "responses": { "200": { "description": "ok" } }
+      }
+    }
+  }
+}

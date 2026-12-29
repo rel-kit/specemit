@@ -99,8 +99,10 @@ export const requestMediaTypeComment = (
   operation: Operation,
 ): string[] => {
   const sent = operation.parametersBody?.mediaType
+  // The any-type wildcard is not a type to list.
   const others = requestMediaTypes(document, operation).filter(
-    (mediaType) => mediaType !== sent,
+    (mediaType) =>
+      mediaType !== sent && mediaType.split(';')[0]?.trim() !== '*/*',
   )
   if (!sent || others.length === 0) return []
   const same = isJson(sent) ? others.filter(isJson) : []

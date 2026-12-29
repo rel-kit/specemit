@@ -98,7 +98,7 @@ import {
 import { getSdkMethodPath } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
 import { createSdkInitialization } from './sdkSetup'
 import { collectSecurityRequirements, formatSecurityUsage } from '../security'
-import { authSample } from '../authSample'
+import { contractAuthSample } from '../authSampleSource'
 
 import type { DocsParameterGroups, DocsResponseGroups } from './content'
 import type {
@@ -669,13 +669,12 @@ const sdkConfigurationLines = (
   openApi: OpenApi | Record<string, unknown>,
   config: Pick<SdkRenderOptions, 'client' | 'name' | 'output'>,
 ): string[] => {
-  const requirements = collectSecurityRequirements(openApi)
+  const { credentials, sample } = contractAuthSample(openApi)
   const clientConfig = {
     baseUrl: 'https://api.example.com',
     globalHeaders: { 'X-Tenant-ID': 'tenant_123' },
-    ...authSample(requirements).config,
-    WITH_CREDENTIALS: true,
-    CREDENTIALS: 'include',
+    ...sample.config,
+    ...credentials,
   }
 
   return [

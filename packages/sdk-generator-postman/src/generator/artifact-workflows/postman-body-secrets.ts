@@ -42,6 +42,14 @@ const secretMembers = new Set([
   'token',
 ])
 
+/**
+ * Tell whether a member or element name is one whose value is a credential.
+ * @param name - Name as the body writes it, in any case and with any of the separators `-`, `_`, `.` or a space.
+ * @returns True when the name without separators is on the list above.
+ */
+export const isSecretMember = (name: string): boolean =>
+  secretMembers.has(name.toLowerCase().replace(/[-_.\s]/g, ''))
+
 /** A JSON member with a string or number value: name, separator, value. */
 const member = /"((?:[^"\\]|\\.)*)"(\s*:\s*)("(?:[^"\\]|\\.)*"|-?\d[\d.eE+-]*)/g
 
@@ -64,11 +72,9 @@ export const redactBodySecrets = (
   const text = raw.replace(
     member,
     (whole: string, name: string, separator: string, value: string) => {
-      const known = secretMembers.has(
-        name.toLowerCase().replace(/[-_.\s]/g, ''),
-      )
       const empty = value === '""'
-      if (!known || empty || variableLiteral.test(value)) return whole
+      if (!isSecretMember(name) || empty || variableLiteral.test(value))
+        return whole
       removed.push({ name, value: value.replace(/^"|"$/g, '') })
       return `"${name}"${separator}"${placeholder(name)}"`
     },

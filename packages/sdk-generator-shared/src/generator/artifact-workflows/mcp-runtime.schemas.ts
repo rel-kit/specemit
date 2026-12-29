@@ -40,6 +40,13 @@ export const mcpRuntimeOperationSchema = z.strictObject({
   bodyMediaType: z.string().optional(),
   responseMediaTypes: z.array(z.string()).optional(),
   binaryFields: z.array(z.string()).optional(),
+  // Declared `style` and `explode` of form-urlencoded body fields, by field name.
+  bodyEncoding: z
+    .record(
+      z.string(),
+      z.strictObject({ style: z.string(), explode: z.boolean() }),
+    )
+    .optional(),
 })
 
 /**

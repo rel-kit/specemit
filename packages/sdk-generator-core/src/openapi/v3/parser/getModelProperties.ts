@@ -11,6 +11,7 @@ import type { OpenApi } from '@specemit/sdk-generator-shared/openapi/v3/interfac
 import type { OpenApiSchema } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApiSchema'
 import { findOneOfParentDiscriminator, mapPropertyValue } from './discriminator'
 import { isDefinitionNullable } from './inferType'
+import { referencedIndexSignature } from './referencedIndexSignature'
 
 /**
  * Normalize property schema according to the openapi parsing contract.
@@ -75,6 +76,10 @@ export const getAdditionalPropertiesModel = ({
     parentDefinition: definition,
     types,
   })
+
+  // Declared properties stay: only the undeclared keys follow the reference.
+  if (ap.$ref && Object.keys(definition.properties ?? {}).length > 0)
+    return referencedIndexSignature(model, apModel, ap.$ref)
 
   if (ap.$ref) {
     const apType = getType({ options, type: ap.$ref })

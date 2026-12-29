@@ -1,3 +1,4 @@
+import type { SdkResourcePath } from '../../../generator/generate/sdkResourcePaths.types'
 import type { OpenApiParameter } from '../../v3/interfaces/OpenApiParameter'
 
 /**
@@ -185,6 +186,13 @@ export interface Operation extends OperationParameters {
    * exported class.
    */
   service: string
+
+  /**
+   * Property names that lead from the SDK entry object to this operation's
+   * resource. The parser sets it for every operation after names are final
+   * (`assignSdkResourcePaths`); it is absent on an operation built by hand.
+   */
+  sdkResourcePath?: SdkResourcePath | undefined
 
   /**
    * Summary retained by the portable generator contract.

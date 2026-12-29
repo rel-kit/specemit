@@ -1,0 +1,106 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Properties beside referenced additionalProperties",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.test"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Quantity": {
+        "type": "object",
+        "required": ["amount"],
+        "properties": {
+          "amount": {
+            "type": "string"
+          }
+        }
+      },
+      "ResourceList": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Quantity"
+        }
+      }
+    }
+  },
+  "paths": {
+    "/limits": {
+      "get": {
+        "operationId": "getLimits",
+        "tags": ["limits"],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "replaceLimits",
+        "tags": ["limits"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResourceList"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Replaced"
+          }
+        }
+      }
+    },
+    "/limits/defaults": {
+      "get": {
+        "operationId": "getDefaultLimits",
+        "tags": ["limits"],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["kind"],
+                  "properties": {
+                    "kind": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/Quantity"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -43,8 +43,13 @@ import {
   operationTypeMeta,
 } from './services'
 import { operationTypeNames } from './operationTypeNames'
-import { collectSecurityRequirements, formatSecurityUsage } from './security'
+import { formatSecurityUsage } from './security'
 import { authSample, resourceAuthLines } from './authSample'
+import {
+  credentialsOptions,
+  sampledSecurityRequirements,
+  securityOperationKey,
+} from './authSampleSource'
 import { readmeTitle } from './artifactLabels'
 import { toTypeScriptLiteral } from './sdkUsageSnippet'
 import {
@@ -62,12 +67,9 @@ import {
 } from './sdkExampleCall'
 import { chooseOperationExampleCall } from './sdkExampleCall.operations'
 import {
-  getOperationNamespaceName,
-  getOperationResourceName,
   getSdkClassName,
   toIdentifier,
   toPascalIdentifier,
-  toSdkFileSegment,
 } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
 import {
   collectSharedTypeImports,
@@ -99,6 +101,7 @@ import {
   transportValueExports,
 } from './transportSource'
 import { modelJsonSchema } from './modelJsonSchema'
+import { addOperationToGroups } from './resourceGroups'
 import { recordSchemaDiagnostics } from './schemaEmitter.issues'
 
 /**
@@ -1156,29 +1159,7 @@ const buildGroups = (
         return
       }
 
-      const namespaceName = getOperationNamespaceName(operation)
-      const resourceName = getOperationResourceName(operation)
-      const namespaceKey = toSdkFileSegment(namespaceName, 'api')
-      const resourceKey = toSdkFileSegment(resourceName, 'default')
-      const namespace = namespaces.get(namespaceKey) ?? {
-        className: toPascalIdentifier(namespaceName, 'Api'),
-        fileSegment: namespaceKey,
-        namespaceName,
-        propertyName: toIdentifier(namespaceName, 'api'),
-        resources: new Map<string, ResourceGroup>(),
-      }
-
-      const resource = namespace.resources.get(resourceKey) ?? {
-        className: `${toPascalIdentifier(resourceName, 'Default')}Resource`,
-        fileSegment: resourceKey,
-        operations: [],
-        propertyName: toIdentifier(resourceName, 'default'),
-        resourceName,
-      }
-
-      resource.operations.push({ operation, service })
-      namespace.resources.set(resourceKey, resource)
-      namespaces.set(namespaceKey, namespace)
+      addOperationToGroups(namespaces, service, operation)
     })
   })
 
@@ -1608,15 +1589,12 @@ const createReadmeArtifact = (
           '',
         ]
       : []
-  const globalRequirements = collectSecurityRequirements(openApi)
-  const operationRequirements =
+  const covered = new Set(
     client.services
       .flatMap((service) => service.operations)
-      .map((operation) => collectSecurityRequirements(openApi, operation))
-      .find((requirements) => requirements.length > 0) ?? []
-  const requirements = globalRequirements.length
-    ? globalRequirements
-    : operationRequirements
+      .map(securityOperationKey),
+  )
+  const requirements = sampledSecurityRequirements(openApi, covered)
   // The sample credentials follow the contract's first security requirement.
   const auth = authSample(requirements)
   const configExample = {
@@ -1625,8 +1603,7 @@ const createReadmeArtifact = (
     globalHeaders: {
       'X-Request-ID': 'req_123',
     },
-    WITH_CREDENTIALS: true,
-    CREDENTIALS: 'include',
+    ...credentialsOptions(openApi),
   }
   const securityLines = requirements.length
     ? requirements.map(

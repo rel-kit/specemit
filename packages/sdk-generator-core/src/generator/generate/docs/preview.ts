@@ -51,18 +51,17 @@ import {
 } from '@specemit/sdk-generator-shared/generator/generate/docs/markdown'
 import { getSdkExampleClassName } from '../examples'
 import {
-  isRedundantResourceName,
-  toIdentifier,
-} from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
+  entrySdkMethodPath,
+  withSdkResourcePaths,
+} from './previewResourcePaths'
 import { chooseSdkExampleCall, sdkExampleLines } from '../sdkExampleCall'
 import { renderSdkUsageCall } from '../sdkUsageSnippet'
 import { createSdkInitialization } from './sdkSetup'
+import { collectSecurityRequirements, formatSecurityUsage } from '../security'
 import {
-  collectOperationSecurityMap,
-  collectSecurityRequirements,
-  formatSecurityUsage,
-} from '../security'
-import { authSample } from '../authSample'
+  contractAuthSample,
+  exampleResourceAuthLines,
+} from '../authSampleSource'
 
 /**
  * Multipart form body note used by sdk documentation.
@@ -500,22 +499,8 @@ const staticPathSegments = (operationPath: string): string[] =>
  * @param operationEntry - Selected operation together with its source identity.
  * @returns The `string` result.
  */
-const sdkMethodPath = (operationEntry: RawOperationEntry): string => {
-  const namespaceName = staticPathSegments(operationEntry.path)[0] ?? 'api'
-  const namespaceProperty = toIdentifier(namespaceName, 'api')
-  const resourceProperty = toIdentifier(
-    isRedundantResourceName(namespaceName, operationEntry.tag)
-      ? namespaceName
-      : operationEntry.tag,
-    'default',
-  )
-
-  if (namespaceProperty === resourceProperty) {
-    return `sdk.${namespaceProperty}.${operationEntry.operationId}`
-  }
-
-  return `sdk.${namespaceProperty}.${resourceProperty}.${operationEntry.operationId}`
-}
+const sdkMethodPath = (operationEntry: RawOperationEntry): string =>
+  entrySdkMethodPath(operationEntry)
 
 /**
  * Sdk namespace path for sdk documentation.
@@ -865,14 +850,7 @@ const authSetupLines = (
   openApi: OpenApi | Record<string, unknown>,
   options: DocsPreviewOptions,
 ): string[] => {
-  const globalRequirements = collectSecurityRequirements(openApi)
-  const operationRequirements =
-    [...collectOperationSecurityMap(openApi).values()].find(
-      (requirements) => requirements.length > 0,
-    ) ?? []
-  const requirements = globalRequirements.length
-    ? globalRequirements
-    : operationRequirements
+  const { requirements, sample } = contractAuthSample(openApi)
   if (!requirements.length) {
     return []
   }
@@ -882,7 +860,7 @@ const authSetupLines = (
     className: getSdkExampleClassName(openApi, options),
     configuration: {
       baseUrl: 'https://api.example.com',
-      ...authSample(requirements).config,
+      ...sample.config,
     },
   }).split('\n')
 }
@@ -944,14 +922,7 @@ const sdkConfiguration = (
    */
   sessionCookies: string[]
 } => {
-  const globalRequirements = collectSecurityRequirements(openApi)
-  const operationRequirements =
-    [...collectOperationSecurityMap(openApi).values()].find(
-      (requirements) => requirements.length > 0,
-    ) ?? []
-  const requirements = globalRequirements.length
-    ? globalRequirements
-    : operationRequirements
+  const { credentials, sample } = contractAuthSample(openApi)
   const clientDefaults = createSdkInitialization({
     clientName: options.client.name,
     className: getSdkExampleClassName(openApi, options),
@@ -960,9 +931,8 @@ const sdkConfiguration = (
       globalHeaders: {
         'X-Tenant-ID': 'tenant_123',
       },
-      ...authSample(requirements).config,
-      WITH_CREDENTIALS: true,
-      CREDENTIALS: 'include',
+      ...sample.config,
+      ...credentials,
     },
   }).split('\n')
   const isAxiosClient = options.client.name === 'axios'
@@ -1023,7 +993,7 @@ const sdkConfiguration = (
       '});',
     ],
     resourceControls: [
-      `${resource}.setAuthHeaders({ 'X-API-Key': apiKey });`,
+      ...exampleResourceAuthLines(openApi, example),
       `${resource}.setHeaders({ 'X-Request-ID': 'req_123' });`,
       `${resource}.enableLogs();`,
       `${resource}.interceptors.before.use((request) => request);`,
@@ -1037,7 +1007,7 @@ const sdkConfiguration = (
     runtime: [
       "sdk.client.setHeaders({ 'X-Tenant-ID': 'tenant_456' });",
       "sdk.client.setHeaders({ 'X-Debug-Mode': null });",
-      'sdk.client.setAuthHeaders({ Authorization: `Bearer ${token}` });',
+      ...sample.setupLines,
       'sdk.client.enableLogs();',
     ],
     sessionCookies: isAxiosClient
@@ -1639,7 +1609,7 @@ export const createRenderedDocsPreview = ({
   })
   const operations = resolveOperationEntriesFromArtifacts(
     artifacts,
-    collectOperations(openApi),
+    withSdkResourcePaths(collectOperations(openApi)),
   )
   const overview = createOverviewPage({
     artifacts,

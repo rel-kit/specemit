@@ -1,0 +1,47 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Request body only under a wildcard", "version": "1.0.0" },
+  "servers": [{ "url": "https://api.example.test" }],
+  "paths": {
+    "/pods/{name}": {
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "string" }
+        }
+      ],
+      "put": {
+        "operationId": "replacePod",
+        "tags": ["pods"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "*/*": { "schema": { "$ref": "#/components/schemas/Pod" } }
+          }
+        },
+        "responses": { "204": { "description": "Replaced" } }
+      },
+      "post": {
+        "operationId": "uploadPodLog",
+        "tags": ["pods"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "*/*": { "schema": { "type": "string", "format": "binary" } }
+          }
+        },
+        "responses": { "204": { "description": "Uploaded" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Pod": {
+        "type": "object",
+        "properties": { "image": { "type": "string" } }
+      }
+    }
+  }
+}
