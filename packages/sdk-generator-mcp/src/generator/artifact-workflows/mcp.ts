@@ -780,10 +780,15 @@ export const generateMcpProgram = Effect.fn('mcp.generate')(
       runtimeTools,
       serverEnvironment,
     } = prepared
-    const { domains, files: sdkFiles } = yield* generateMcpSdk(
+    const {
+      domains,
+      files: sdkFiles,
+      diagnostics: sdkDiagnostics,
+    } = yield* generateMcpSdk(
       canonical,
       projectedOperations,
       operationNames,
+      options.grouping,
     ).pipe(Effect.mapError((error) => workflowError(error, 'client')))
     const generated = yield* Effect.tryPromise({
       /**
@@ -959,11 +964,13 @@ ${serverVariableLines.join('\n')}
 /**
  * Creates an isolated MCP server backed by one shared generated SDK client.
  * Redirects are not followed unless the config says so, so credentials never
- * reach a host the upstream API points to.
+ * reach a host the upstream API points to. Response validation is set to
+ * 'throw' here because the SDK's own default only warns: a response that does
+ * not match its schema must reach the tool as API_RESPONSE_INVALID.
  */
 export function createServer(config: Config = configFromEnvironment(), env = process.env) {
   const server = new McpServer({ name: ${JSON.stringify(options.name)}, version: '1.0.0' });
-  const sdk = new SdkClient({ redirect: 'manual', ...config });
+  const sdk = new SdkClient({ redirect: 'manual', validateResponses: 'throw', ...config });
   // Each operation gets an isolated resource instance so credentials cannot cross tool boundaries.
 ${domainRegistrations.join('\n\n')}
   return server;
@@ -1121,6 +1128,7 @@ To expose another generated SDK operation, add its method name to the domain's s
           ...selection.diagnostics,
           ...deprecatedSkipDiagnostics(deprecatedSkipped),
           ...operationDiagnostics,
+          ...sdkDiagnostics,
         ]
         for (let index = 0; index < files.length; index++) {
           const file = files[index]!

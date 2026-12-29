@@ -9,9 +9,16 @@
  * that collides with a member of its namespace class gets the same suffix the
  * SDK emitter gives it, and `entrySdkMethodPath` prints the path of one
  * entry. A raw operation is placed by its first static path segment and its
- * tag, the same rule the parser applies. Pure functions.
+ * tag, the same rule the parser applies. With `grouping: 'tag'` an operation
+ * that has a first tag is placed under the group `tagGroupName` gives that
+ * tag's service name, as the parser does. Pure functions.
  */
 import { isRedundantResourceName } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
+import {
+  defaultSdkGrouping,
+  tagGroupName,
+  type SdkGrouping,
+} from '@specemit/sdk-generator-shared/generator/generate/sdkGrouping'
 import {
   allocateSdkResourcePaths,
   sdkMethodCallPath,
@@ -20,13 +27,32 @@ import {
 import type { RawOperationEntry } from './preview.types'
 
 /**
+ * Name the tag group of a raw operation.
+ * @param entry - Raw operation; its own first tag decides, not the display tag derived from the path.
+ * @param grouping - The generator's `grouping` option.
+ * @returns The group in `tag` mode for an operation whose first tag gives a name; `undefined` in `path` mode and for an operation without a usable tag.
+ */
+const groupNameOf = (
+  entry: RawOperationEntry,
+  grouping: SdkGrouping,
+): string | undefined => {
+  if (grouping !== 'tag') return undefined
+  return tagGroupName(entry.operation.tags?.[0])
+}
+
+/**
  * Name the namespace and the resource of a raw operation.
- * @param entry - Raw operation with its path and tag.
- * @returns The namespace name and the resource name: the tag, or the namespace itself when the tag only repeats it.
+ * @param entry - Raw operation with its path and tag, and its tag group when it has one.
+ * @returns The tag group for both names when the entry carries one. Otherwise the namespace name and the resource name: the tag, or the namespace itself when the tag only repeats it.
  */
 const placementOf = (
   entry: RawOperationEntry,
 ): { namespaceName: string; resourceName: string } => {
+  if (entry.sdkGroupName !== undefined)
+    return {
+      namespaceName: entry.sdkGroupName,
+      resourceName: entry.sdkGroupName,
+    }
   const namespaceName =
     entry.path
       .split('/')
@@ -40,18 +66,24 @@ const placementOf = (
 /**
  * Choose the resource path of every raw operation.
  * @param entries - All operations of the document, in document order.
- * @returns The entries, each with its `sdkResourcePath`.
+ * @param grouping - The generator's `grouping` option; `path` when omitted.
+ * @returns The entries, each with its `sdkResourcePath` and, in `tag` mode, the `sdkGroupName` of a tagged operation.
  */
 export const withSdkResourcePaths = (
   entries: readonly RawOperationEntry[],
+  grouping: SdkGrouping = defaultSdkGrouping,
 ): RawOperationEntry[] => {
-  const placements = entries.map((entry) => ({
+  const grouped = entries.map((entry) => {
+    const sdkGroupName = groupNameOf(entry, grouping)
+    return sdkGroupName === undefined ? entry : { ...entry, sdkGroupName }
+  })
+  const placements = grouped.map((entry) => ({
     ...placementOf(entry),
     operationName: entry.operationId,
   }))
   const lookup = allocateSdkResourcePaths(placements)
-  return entries.map((entry, index) => {
-    // Invariant: `placements` was mapped from `entries`, index for index.
+  return grouped.map((entry, index) => {
+    // Invariant: `placements` was mapped from `grouped`, index for index.
     const { namespaceName, resourceName } = placements[index]!
     return { ...entry, sdkResourcePath: lookup(namespaceName, resourceName) }
   })

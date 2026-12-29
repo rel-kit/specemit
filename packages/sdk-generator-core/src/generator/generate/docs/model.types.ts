@@ -1,7 +1,10 @@
 import type { OpenApi } from '../../../openapi/index'
 
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
-import type { SdkRenderOptions } from '@specemit/sdk-generator-shared/types/config'
+import type {
+  Config,
+  SdkRenderOptions,
+} from '@specemit/sdk-generator-shared/types/config'
 import type { GeneratedSdkArtifactInput } from '../artifacts'
 
 import type {
@@ -590,7 +593,8 @@ export interface CreateDocumentationModelOptions {
   /**
    * Config retained by the sdk documentation contract.
    */
-  readonly config?: Pick<SdkRenderOptions, 'client' | 'name' | 'output'>
+  readonly config?: Pick<SdkRenderOptions, 'client' | 'name' | 'output'> &
+    Pick<Config, 'grouping'>
 
   /**
    * Open api retained by the sdk documentation contract.

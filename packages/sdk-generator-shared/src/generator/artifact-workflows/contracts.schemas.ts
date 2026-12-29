@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { mcpRuntimeDefinitionSchema } from './mcp-runtime.schemas'
+import { sdkGroupingModes } from '../generate/sdkGrouping'
 
 /**
  * Ids used by portable generator contracts.
@@ -39,6 +40,8 @@ export const mcpOptionsSchema = z.strictObject({
   acknowledgeLargeSelection: z.boolean().default(false),
   // Fail instead of skipping an operation that cannot become a tool; unset keeps the manifest unchanged.
   strict: z.boolean().optional(),
+  // How the embedded SDK arranges its operations; unset means `path` and keeps the manifest unchanged.
+  grouping: z.enum(sdkGroupingModes).optional(),
   includeSource: z.boolean().default(false),
   includeDockerfile: z.boolean().default(false),
   baseUrl: z

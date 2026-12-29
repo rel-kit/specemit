@@ -41,12 +41,14 @@ export interface GeneratedSdkConfig {
   readonly baseUrl: string
   /** Stubbed transport returning the drifted body. */
   readonly fetch: () => Promise<Response>
-  /** Client-wide validation mode; omitted to test the default. */
+  /** Client-wide validation mode; omitted to test the default, `warn`. */
   readonly validateResponses?: ValidationMode
-  /** Receives the `warn` mode report. */
-  readonly logger?: Record<
-    'debug' | 'error' | 'info' | 'warn',
-    (message: string, detail?: ReportedDetail) => void
+  /** Receives the `warn` mode report; omitted to test the default logger, the console. A level may be missing: the client then uses the console for it. */
+  readonly logger?: Partial<
+    Record<
+      'debug' | 'error' | 'info' | 'warn',
+      (message: string, detail?: ReportedDetail) => void
+    >
   >
 }
 

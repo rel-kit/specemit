@@ -12,6 +12,12 @@ import {
 } from '../../../utils/core/unique'
 import { operationPointer } from '../parser/parseLocation'
 import { assignSdkResourcePaths } from '../../../generator/generate/nestedResourceNames'
+import { applySdkGrouping } from '../../../generator/generate/tagGrouping'
+import {
+  defaultSdkGrouping,
+  methodRenameCode,
+  type SdkGrouping,
+} from '@specemit/sdk-generator-shared/generator/generate/sdkGrouping'
 import { inheritedResourceOperationNames } from './inheritedOperationNames'
 import {
   disambiguateOperationParameters,
@@ -49,9 +55,13 @@ const createExportValidationState = (
 /**
  * Post process client
  * @param client Client object with all the models, services, etc.
+ * @param grouping How operations are arranged into resources; `tag` stamps each tagged operation with its group before the resource paths are chosen.
  * @returns The `Client` result.
  */
-export function postProcessClient(client: Client): Client {
+export function postProcessClient(
+  client: Client,
+  grouping: SdkGrouping = defaultSdkGrouping,
+): Client {
   const issues = [...(client.issues ?? [])]
   collectPublicTypeNameCollisionIssues(client, issues)
 
@@ -61,6 +71,7 @@ export function postProcessClient(client: Client): Client {
   const services = client.services.map((service) =>
     postProcessService(service, issues),
   )
+  issues.push(...applySdkGrouping(services, grouping))
   issues.push(...assignSdkResourcePaths(services))
 
   return {
@@ -179,7 +190,7 @@ const postProcessServiceOperations = (
     if (resolvedName.hasCollision) {
       issues.push({
         blocking: false,
-        code: 'public-name-collision-resolved',
+        code: methodRenameCode,
         message: `Resolved duplicate operation export name "${resolvedName.originalName}" as "${resolvedName.publicName}".`,
         severity: 'warning',
         sourceLocation: {

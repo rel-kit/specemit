@@ -6,12 +6,15 @@ import type * as Effect from 'effect/Effect'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import type { TargetFailed } from '../errors'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
+import type { SdkGroupBy } from './sdk.schemas'
 import type { TargetPlan } from './target.types'
 
 /** Effective options after flag → config → default resolution. */
 export type DocsTargetOptions = {
   /** Title of the overview; `undefined` uses the API title. */
   readonly title: string | undefined
+  /** How the SDK the pages describe groups its methods; it decides the call paths in the examples. */
+  readonly groupBy: typeof SdkGroupBy.Type
 }
 
 /** Plans the `docs/` folder. */

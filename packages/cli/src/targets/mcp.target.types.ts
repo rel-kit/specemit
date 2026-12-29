@@ -7,6 +7,7 @@ import type { McpRuntimeDefinition } from '@specemit/sdk-generator-mcp'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import type { TargetFailed } from '../errors'
 import type { McpMethod, McpTransport } from './mcp.schemas'
+import type { SdkGroupBy } from './sdk.schemas'
 import type { TargetPlan, TargetRun } from './target.types'
 
 /** Effective MCP options recorded in the manifest. */
@@ -37,6 +38,8 @@ export type McpTargetOptions = {
   readonly allowLarge: boolean
   /** Fail when an operation cannot become a tool instead of skipping it. */
   readonly strict: boolean
+  /** How the SDK embedded in the project groups its methods; it decides the files under `src/sdk/resources/`. */
+  readonly groupBy: typeof SdkGroupBy.Type
 }
 
 /** The runtime definition `mcp serve` serves, with what to tell the user about it. */

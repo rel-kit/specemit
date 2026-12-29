@@ -59,7 +59,10 @@ export type {
 import type { OpenApi, Operation } from '../../../openapi/index'
 import { getPathParameterNames } from '../../../openapi/common/parser/pathParameters'
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
-import type { SdkRenderOptions } from '@specemit/sdk-generator-shared/types/config'
+import type {
+  Config,
+  SdkRenderOptions,
+} from '@specemit/sdk-generator-shared/types/config'
 import {
   buildArtifactManifest,
   createUploadPreviewArtifacts,
@@ -757,9 +760,10 @@ const createGeneratedOutput = ({
   client: Client
 
   /**
-   * Config retained by the sdk documentation contract.
+   * Config retained by the sdk documentation contract; `grouping` is the SDK's method grouping.
    */
-  config: Pick<SdkRenderOptions, 'client' | 'name' | 'output'>
+  config: Pick<SdkRenderOptions, 'client' | 'name' | 'output'> &
+    Pick<Config, 'grouping'>
 
   /**
    * Open api retained by the sdk documentation contract.
@@ -791,6 +795,8 @@ const createGeneratedOutput = ({
       artifacts: previewArtifacts,
       clientName: config.client.name,
       configuredName: config.name,
+      // Without it an operation the artifacts do not describe would print its path-mode call.
+      grouping: config.grouping,
       openApi,
       outputPath: config.output.path,
       sourceFileName,

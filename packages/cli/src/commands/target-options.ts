@@ -36,6 +36,17 @@ const firstList = <A>(
 ): ReadonlyArray<A> => lists.find((list) => list && list.length > 0) ?? []
 
 /**
+ * Resolve how SDK methods are grouped, for every target that shows them.
+ * @param flag - Value of `--group-by`, if passed.
+ * @param config - The loaded configuration.
+ * @returns The flag, else `sdk.groupBy` in the config, else `path`. The `docs` and `mcp` targets read the `sdk` block too, so one setting keeps their call paths and files in step with the SDK.
+ */
+const resolveGroupBy = (
+  flag: SdkTargetOptions['groupBy'] | undefined,
+  config: Config,
+): SdkTargetOptions['groupBy'] => flag ?? config.sdk?.groupBy ?? 'path'
+
+/**
  * Resolve the `sdk` options.
  * @param flags - Values from flags.
  * @param config - The loaded configuration.
@@ -50,6 +61,7 @@ export const resolveSdkOptions = (
   packageName: flags.packageName ?? config.sdk?.packageName,
   tests: flags.tests ?? config.sdk?.tests ?? false,
   format: flags.format ?? config.sdk?.format ?? 'none',
+  groupBy: resolveGroupBy(flags.groupBy, config),
 })
 
 /**
@@ -124,11 +136,12 @@ export const resolveMcpOptions = (
   dockerfile: flags.dockerfile ?? config.mcp?.dockerfile ?? false,
   allowLarge: flags.allowLarge ?? config.mcp?.allowLarge ?? false,
   strict: flags.strict ?? config.mcp?.strict ?? false,
+  groupBy: resolveGroupBy(flags.groupBy, config),
 })
 
 /**
  * Resolve the `docs` options.
- * @param flags - Values from `--title`.
+ * @param flags - Values from `--title` and `--group-by`.
  * @param config - The loaded configuration.
  * @returns Effective options; `title` stays unset when neither flag nor config gives one (the target uses the API title).
  */
@@ -137,4 +150,5 @@ export const resolveDocsOptions = (
   config: Config,
 ): DocsTargetOptions => ({
   title: flags.title ?? config.docs?.title,
+  groupBy: resolveGroupBy(flags.groupBy, config),
 })

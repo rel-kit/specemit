@@ -195,6 +195,30 @@ export interface Operation extends OperationParameters {
   sdkResourcePath?: SdkResourcePath | undefined
 
   /**
+   * Group the operation belongs to when the SDK is generated with
+   * `grouping: 'tag'`: its first tag as a camel-case identifier. The parser
+   * sets it (`applyTagGrouping`); it is absent in `path` mode and on an
+   * operation without a usable tag, which are placed by their path.
+   */
+  sdkGroupName?: string | undefined
+
+  /**
+   * The operation's first tag exactly as the document spells it. The parser
+   * sets it (`recordOperationSource`); it is absent on an untagged operation
+   * and on an operation built by hand. `service` is this tag turned into a
+   * class name, which loses accents and non-Latin text.
+   */
+  ownerTag?: string | undefined
+
+  /**
+   * Zero-based position of the operation in the document: paths in order,
+   * then methods in order. The parser sets it (`recordOperationSource`) so
+   * that a pass over operations of several services can follow document
+   * order; it is absent on an operation built by hand.
+   */
+  documentIndex?: number | undefined
+
+  /**
    * Summary retained by the portable generator contract.
    */
   summary: string | null

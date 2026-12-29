@@ -44,7 +44,10 @@ export class ClientParserService extends Context.Service<
              * @returns The `Client` result.
              */
             try: () => {
-              const client = postProcessClient(parse(openApi, config))
+              const client = postProcessClient(
+                parse(openApi, config),
+                config.grouping,
+              )
               const generationOptions = config.generationOptions
               client.generationOptions = generationOptions
               client.issues = [

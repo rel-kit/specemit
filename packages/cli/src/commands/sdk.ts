@@ -1,7 +1,8 @@
 /**
  * `specemit sdk [spec]`: generates the SDK into `<out>/sdk/`. Options resolve
  * flag → `sdk` block in the config → default (`fetch`, `typescript`, no tests,
- * no formatter, package name derived from the API title).
+ * no formatter, methods grouped by path, package name derived from the API
+ * title).
  */
 import * as Effect from 'effect/Effect'
 import * as Option from 'effect/Option'
@@ -9,6 +10,7 @@ import { Command, Flag } from 'effect/cli'
 import { SdkTarget } from '../targets'
 import { SdkClient, SdkFormat, SdkLanguage } from '../targets/sdk.schemas'
 import { commandContext } from './context'
+import { groupByFlag } from './group-by.flag'
 import { specArgument } from './inspect'
 import { runTargets } from './run-targets'
 import { resolveSdkOptions } from './target-options'
@@ -47,6 +49,7 @@ const sdkFlags = {
     ),
     Flag.optional,
   ),
+  groupBy: groupByFlag,
 }
 
 /** `specemit sdk`. */
@@ -63,6 +66,7 @@ export const sdkCommand = Command.make(
         packageName: Option.getOrUndefined(flags.packageName),
         tests: Option.getOrUndefined(flags.tests),
         format: Option.getOrUndefined(flags.format),
+        groupBy: Option.getOrUndefined(flags.groupBy),
       },
       context.config,
     )
@@ -81,6 +85,10 @@ export const sdkCommand = Command.make(
     {
       command: 'specemit sdk ./openapi.json --client axios --tests',
       description: 'Generate an axios SDK with tests',
+    },
+    {
+      command: 'specemit sdk ./openapi.json --group-by tag',
+      description: 'Group methods by tag: sdk.<tag>.<method>',
     },
   ]),
 )

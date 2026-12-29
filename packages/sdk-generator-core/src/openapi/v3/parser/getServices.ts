@@ -4,7 +4,10 @@ import {
 } from '../../common/parser/parseLocation'
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { ParserOptions } from '@specemit/sdk-generator-shared/types/config'
-import { operationOwnerTags } from '../../common/parser/operationOwnerTag'
+import {
+  operationOwnerTags,
+  withOperationSource,
+} from '../../common/parser/operationOwnerTag'
 import type {
   Operation,
   Service,
@@ -66,6 +69,7 @@ export const getServices = ({
   types: Client['types']
 }): Service[] => {
   const services = new Map<string, Service>()
+  let documentIndex = 0
 
   for (const url in openApi.paths) {
     const path = openApi.paths[url]
@@ -88,18 +92,23 @@ export const getServices = ({
         const op = path[method]!
         const tags = operationOwnerTags(op.tags)
         tags.forEach((tag) => {
-          const operation = locateParseFailure(`${location}/${method}`, () =>
-            getOperation({
-              method,
-              op,
-              openApi,
-              options,
-              pathParams: pathParameters,
-              tag,
-              types,
-              url,
-            }),
+          const operation = withOperationSource(
+            locateParseFailure(`${location}/${method}`, () =>
+              getOperation({
+                method,
+                op,
+                openApi,
+                options,
+                pathParams: pathParameters,
+                tag,
+                types,
+                url,
+              }),
+            ),
+            op.tags,
+            documentIndex,
           )
+          documentIndex += 1
           const service =
             services.get(operation.service) || getNewService(operation)
           service.$refs = [...service.$refs, ...operation.$refs]

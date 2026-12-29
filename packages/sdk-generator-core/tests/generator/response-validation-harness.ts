@@ -4,16 +4,24 @@
  * under `tests/__generated__` (ignored by git and by the type-check; inside
  * the package so the generated `zod/v4` import resolves), and imports the
  * generated `index.ts`. The folder is removed when the scope closes. It also
- * builds the stubbed `fetch` whose body violates the contract.
+ * builds the stubbed `fetch` whose body violates the contract, a logger that
+ * records `warn` reports, and `listPets`/`withSdk`, which the two response
+ * validation specs use to make one call and capture how it settles.
  */
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as Effect from 'effect/Effect'
 import * as FileSystem from 'effect/FileSystem'
+import * as Layer from 'effect/Layer'
 import * as Path from 'effect/Path'
-import { generateFixture } from './generated-names-harness'
+import { NodeGeneratorPlatform } from '../../src/generator/effect-core/GeneratorPlatform.node'
+import { generateFixture, rendering } from './generated-names-harness'
 import type {
   DriftedPet,
+  GeneratedSdkConfig,
   GeneratedSdkModule,
+  GeneratedValidationError,
+  ReportedDetail,
+  ValidationMode,
 } from './response-validation-harness.types'
 export type * from './response-validation-harness.types'
 
@@ -63,3 +71,66 @@ export const importGeneratedSdk = Effect.fn('test.importGeneratedSdk')(
     return module
   },
 )
+
+/** Options shared by every client the spec builds. */
+export const transport = {
+  baseUrl: 'https://example.test',
+  fetch: driftedFetch,
+}
+
+/** What a call resolves to when the drifted body is handed back unchanged. */
+export const raw = { body: driftedBody, error: undefined }
+
+/**
+ * Build a logger that records `warn` calls.
+ * @returns The logger and the recorded messages and details.
+ */
+export const recordingLogger = () => {
+  const warnings: Array<{
+    message: string
+    detail: ReportedDetail | undefined
+  }> = []
+  const ignore = () => undefined
+  const logger: GeneratedSdkConfig['logger'] = {
+    debug: ignore,
+    error: ignore,
+    info: ignore,
+    warn: (message, detail) => void warnings.push({ message, detail }),
+  }
+  return { logger, warnings }
+}
+
+/**
+ * Call `listPets` on a new client and capture how the call settles.
+ * @param sdk - Imported generated module.
+ * @param config - Client options for this call.
+ * @param mode - Per-call validation mode, when the test passes one.
+ * @returns A lazy Effect yielding the resolved body or the rejection, never failing.
+ */
+export const listPets = (
+  sdk: GeneratedSdkModule,
+  config: GeneratedSdkConfig,
+  mode?: ValidationMode,
+) =>
+  Effect.promise(() =>
+    new sdk.default(config).pets
+      .listPets({}, mode === undefined ? {} : { validateResponses: mode })
+      .then(
+        (body) => ({ body, error: undefined }),
+        (error: GeneratedValidationError) => ({ body: undefined, error }),
+      ),
+  )
+
+/**
+ * Run a test body against the imported fixture SDK and remove its files afterwards.
+ * @param use - Test body receiving the generated module.
+ * @returns A lazy Effect with the generator, platform and scope provided.
+ */
+export const withSdk = (
+  use: (sdk: GeneratedSdkModule) => Effect.Effect<void>,
+) =>
+  importGeneratedSdk().pipe(
+    Effect.flatMap(use),
+    Effect.scoped,
+    Effect.provide(Layer.merge(NodeGeneratorPlatform, rendering)),
+  )

@@ -298,6 +298,7 @@ const resolveConfigs = async (
       debug = false,
       dryRun = false,
       exportCore = true,
+      grouping,
       input,
       name,
       request,
@@ -344,6 +345,8 @@ const resolveConfigs = async (
       dryRun,
       exportCore: isStandaloneClient(client) ? false : exportCore,
       generationOptions,
+      // Left out when unset, so a frozen config of the default mode is unchanged.
+      ...(grouping === undefined ? {} : { grouping }),
       input,
       name,
       output,

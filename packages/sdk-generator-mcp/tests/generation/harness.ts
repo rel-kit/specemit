@@ -74,10 +74,11 @@ export const generateFixture = (fixture: string, options: McpOptions = {}) =>
 /**
  * Generate a fixture's MCP project and type-check it with the real compiler.
  * @param fixture - File name under `tests/fixtures`.
+ * @param options - MCP options; defaults to none.
  * @returns A lazy run yielding the generator result; fails with `ArtifactWorkflowError` when the project does not compile.
  */
-export const verifyFixture = (fixture: string) =>
-  run(fixture, {}).pipe(
+export const verifyFixture = (fixture: string, options: McpOptions = {}) =>
+  run(fixture, options).pipe(
     Effect.provide(makeMcpLive(NodeGeneratorPlatform).pipe(Layer.orDie)),
     Effect.provide(NodeGeneratorPlatform),
   )

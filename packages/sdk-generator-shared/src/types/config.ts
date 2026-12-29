@@ -1,4 +1,5 @@
 import type { Operation } from '../openapi/common/interfaces/client'
+import type { SdkGrouping } from '../generator/generate/sdkGrouping.types'
 import type { GenerationIssue } from './issues'
 import type { Plugins } from './plugins'
 import type { ExtractArrayOfObjects } from './utils'
@@ -169,6 +170,15 @@ export interface ClientConfig {
    * @default false
    */
   includeTests?: boolean | undefined
+
+  /**
+   * How operations are arranged on the SDK entry object. `path` uses the
+   * first static path segment and the tag; `tag` puts an operation under its
+   * first tag alone (`sdk.chat.chatPostMessage`) and keeps the path-based
+   * place for an untagged operation.
+   * @default 'path'
+   */
+  grouping?: SdkGrouping | undefined
 
   /**
    * The relative location of the OpenAPI spec
@@ -426,6 +436,7 @@ export type MutableConfig = Omit<
   Required<ClientConfig>,
   | 'base'
   | 'client'
+  | 'grouping'
   | 'includeTests'
   | 'name'
   | 'output'
@@ -439,7 +450,7 @@ export type MutableConfig = Omit<
 > &
   Pick<
     ClientConfig,
-    'base' | 'includeTests' | 'name' | 'outputLanguage' | 'request'
+    'base' | 'grouping' | 'includeTests' | 'name' | 'outputLanguage' | 'request'
   > & {
     /**
      * Client retained by the configuration normalization contract.

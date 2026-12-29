@@ -58,10 +58,14 @@ it.live(
   () =>
     withRuntimeSdk<ChatSdk>(fixture, ({ module }) =>
       Effect.gen(function* () {
-        const { sdk } = recordingSdk(module, ({ method }) =>
-          method === 'POST'
-            ? respond('{"id":"a"}', 'application/json')
-            : respond('{"id":1}', 'application/json'),
+        // `throw` turns the mismatch into a rejection; the default only warns.
+        const { sdk } = recordingSdk(
+          module,
+          ({ method }) =>
+            method === 'POST'
+              ? respond('{"id":"a"}', 'application/json')
+              : respond('{"id":1}', 'application/json'),
+          { validateResponses: 'throw' },
         )
         const created = yield* settle(() => sdk.chat.createChat({ body: {} }))
         expect(created.value).toEqual({ id: 'a' })

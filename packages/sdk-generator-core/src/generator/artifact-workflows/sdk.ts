@@ -28,6 +28,9 @@ import {
 import type { Operation } from '../../openapi/index'
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { Config } from '@specemit/sdk-generator-shared/types/config'
+import type { SdkGrouping } from '@specemit/sdk-generator-shared/generator/generate/sdkGrouping.types'
+import { tagGroupingSummaryCode } from '@specemit/sdk-generator-shared/generator/generate/sdkGrouping.constants'
+import type { GenerationIssue } from '@specemit/sdk-generator-shared/types/issues'
 import { freezeConfig } from '@specemit/sdk-generator-shared/utils/core/config'
 import { prepareSdkProjection } from '@specemit/sdk-generator-shared/generator/artifact-workflows/sdk-projection'
 import {
@@ -36,6 +39,7 @@ import {
   workflowFailure,
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/core'
 import type {
+  ArtifactDiagnostic,
   ArtifactFile,
   CanonicalOpenApi,
   ContractOperation,
@@ -121,15 +125,20 @@ const sdkDocument = (
 /**
  * Sdk config for SDK generation.
  * @param input - Input accepted by this domain boundary; normalization and validation follow the declared contract.
+ * @param grouping - How the embedded SDK arranges its operations; left out of the config when `undefined`, which means `path`.
  * @returns The computed result under the existing SDK generation contract.
  */
-const sdkConfig = (input: JsonObject): Config =>
+const sdkConfig = (
+  input: JsonObject,
+  grouping: SdkGrouping | undefined,
+): Config =>
   freezeConfig({
     client: { inline: false, name: 'fetch' },
     configFile: '',
     debug: false,
     dryRun: true,
     exportCore: true,
+    ...(grouping === undefined ? {} : { grouping }),
     generationOptions: {
       includeTests: { value: false },
       outputLanguage: { issues: [], value: 'typescript' },
@@ -177,16 +186,35 @@ const rewriteSdkModule = (content: string): string =>
   )
 
 /**
+ * Pick the grouping note of the embedded SDK for the MCP project's report.
+ * @param issues - Issues of the embedded SDK's parser.
+ * @returns The `SDK_GROUPED_BY_TAG` note as an artifact diagnostic of the `client` phase; empty in `path` mode.
+ */
+const groupingDiagnostics = (
+  issues: readonly GenerationIssue[] | undefined,
+): ArtifactDiagnostic[] =>
+  (issues ?? [])
+    .filter((issue) => issue.code === tagGroupingSummaryCode)
+    .map((issue) => ({
+      code: issue.code,
+      severity: 'info',
+      phase: 'client',
+      message: issue.message,
+    }))
+
+/**
  * Build mcp sdk while retaining the SDK generation conventions.
  * @param canonical - Validated canonical contract retaining source identity, operations and diagnostics.
  * @param operations - Selected operations in their existing declaration order.
  * @param operationNames - Allocated public names for the selected operations.
- * @returns A lazy `Effect.Effect<{ files: ArtifactFile[]; domains: McpSdkDomain[]; }, unknown, never>`; execution and interruption belong to the caller's runtime.
+ * @param grouping - The `grouping` option of the embedded SDK; `undefined` keeps the path-based layout. It decides the resource files, and so the domains returned here.
+ * @returns A lazy `Effect.Effect<{ files: ArtifactFile[]; domains: McpSdkDomain[]; diagnostics: ArtifactDiagnostic[]; }, unknown, never>`; execution and interruption belong to the caller's runtime.
  */
 export const generateMcpSdk = (
   canonical: CanonicalOpenApi,
   operations: readonly ContractOperation[],
   operationNames: ReadonlyMap<string, string>,
+  grouping?: SdkGrouping,
 ): Effect.Effect<
   {
     /**
@@ -198,12 +226,17 @@ export const generateMcpSdk = (
      * Domains retained by the SDK generation contract.
      */
     domains: McpSdkDomain[]
+
+    /**
+     * The embedded SDK's `SDK_GROUPED_BY_TAG` note, when it grouped by tag; empty otherwise.
+     */
+    diagnostics: ArtifactDiagnostic[]
   },
   unknown
 > =>
   withCallerOrDefaultGenerator(
     createClientProgram([
-      sdkConfig(sdkDocument(canonical, operations, operationNames)),
+      sdkConfig(sdkDocument(canonical, operations, operationNames), grouping),
     ]),
   ).pipe(
     Effect.flatMap((clients) =>
@@ -355,6 +388,7 @@ export const generateMcpSdk = (
               content: rewriteSdkModule(content),
             })),
             domains: [...domains.values()],
+            diagnostics: groupingDiagnostics(client.issues),
           }
         },
         /**

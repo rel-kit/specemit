@@ -53,6 +53,7 @@ import {
 import { readmeTitle } from './artifactLabels'
 import { toTypeScriptLiteral } from './sdkUsageSnippet'
 import {
+  defaultResponseValidationMode,
   responseValidationClientSource,
   responseValidationReadmeLines,
   responseValidationResourceMethod,
@@ -1339,7 +1340,7 @@ export type Config = OpenAPIConfigInput & {
   logger?: Logger;
 ${redirectConfigProperty}  serverVariables?: Record<string, string>;
   timeoutMs?: number;
-  /** What to do when a response does not match its schema; defaults to 'throw'. */
+  /** What to do when a response does not match its schema; defaults to '${defaultResponseValidationMode}'. */
   validateResponses?: ResponseValidationMode;
 ${axiosConfigProperty}${angularConfigProperty}};
 
@@ -1377,10 +1378,31 @@ const defaultLogger: Logger =
         warn: (...messages) => console.warn(...messages),
       };
 
-const createLogger = (logger: Logger = defaultLogger, debug = false): Logger => ({
-  ...logger,
-  debug: debug ? logger.debug : noopLogger.debug,
-});
+/**
+ * Wraps the caller's logger. Each method is called on the logger itself, so a
+ * class instance (pino, winston) keeps its \`this\`; a level the logger does
+ * not have goes to the console; and a logger that throws never fails the
+ * request that logged.
+ */
+const createLogger = (logger: Partial<Logger> = defaultLogger, debug = false): Logger => {
+  const level =
+    (name: keyof Logger): Logger[keyof Logger] =>
+    (...messages) => {
+      try {
+        const method = logger[name];
+        if (typeof method === 'function') method.apply(logger, messages);
+        else defaultLogger[name](...messages);
+      } catch {
+        // Logging is best effort: the response is still returned to the caller.
+      }
+    };
+  return {
+    debug: debug ? level('debug') : noopLogger.debug,
+    error: level('error'),
+    info: level('info'),
+    warn: level('warn'),
+  };
+};
 
 /** Merges headers case-insensitively; nullish values remove existing headers. */
 const mergeHeaders = (...sources: Array<ClientHeaders | undefined>): ClientHeaders => {
@@ -1412,7 +1434,7 @@ export class Client {
   public baseUrl?: string;
   public serverVariables: Record<string, string> = {};
   public logger: Logger;
-  public validateResponses: ResponseValidationMode = 'throw';
+  public validateResponses: ResponseValidationMode = '${defaultResponseValidationMode}';
   public readonly interceptors: ClientInterceptors;
 
   private debug: boolean;
