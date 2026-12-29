@@ -1,0 +1,116 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Shared body, different consumes",
+    "version": "1.0.0"
+  },
+  "host": "cluster.example.test",
+  "parameters": {
+    "body": {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+        "$ref": "#/definitions/Patch"
+      }
+    },
+    "label": {
+      "in": "body",
+      "name": "body",
+      "schema": {
+        "type": "string"
+      }
+    }
+  },
+  "definitions": {
+    "Patch": {
+      "type": "object"
+    }
+  },
+  "paths": {
+    "/configmaps/{name}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "patch": {
+        "operationId": "patchConfigMap",
+        "consumes": [
+          "application/merge-patch+json",
+          "application/json-patch+json"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/body"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Patched."
+          }
+        }
+      },
+      "put": {
+        "operationId": "replaceConfigMap",
+        "parameters": [
+          {
+            "$ref": "#/parameters/body"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Replaced."
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteConfigMap",
+        "consumes": ["*/*"],
+        "parameters": [
+          {
+            "$ref": "#/parameters/body"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted."
+          }
+        }
+      }
+    },
+    "/labels": {
+      "post": {
+        "operationId": "addLabel",
+        "consumes": ["text/plain"],
+        "parameters": [
+          {
+            "$ref": "#/parameters/label"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Added."
+          }
+        }
+      },
+      "put": {
+        "operationId": "replaceLabel",
+        "consumes": ["text/plain"],
+        "parameters": [
+          {
+            "$ref": "#/parameters/label"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Replaced."
+          }
+        }
+      }
+    }
+  }
+}

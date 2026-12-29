@@ -24,7 +24,7 @@
     "test:generated": "bun scripts/verify-mcp-projects.ts && bun scripts/verify-scalar-project.ts",
     "test:artifacts": "bun test --timeout 30000 src/generator/artifact-workflows/__tests__",
     "typecheck:effect-tests": "tsc --noEmit --project tsconfig.effect-tests.json",
-    "test:effect": "bun run typecheck:effect-tests && vitest run --root ../.. packages/sdk-generator/tests packages/sdk-generator-core/tests packages/sdk-generator-config/tests packages/sdk-generator-shared/tests packages/sdk-generator-mcp/tests packages/sdk-generator-scalar/tests --exclude '**/.claude/**' --maxWorkers 1 --testTimeout 60000"
+    "test:effect": "bun run typecheck:effect-tests && vitest run --root ../.. packages/sdk-generator/tests packages/sdk-generator-core/tests packages/sdk-generator-config/tests packages/sdk-generator-shared/tests packages/sdk-generator-mcp/tests packages/sdk-generator-scalar/tests packages/sdk-generator-specification/tests --exclude '**/.claude/**' --maxWorkers 1 --testTimeout 60000"
   },
   "dependencies": {
     "@specemit/sdk-generator-shared": "workspace:*",

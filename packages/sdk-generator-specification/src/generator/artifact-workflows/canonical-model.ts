@@ -38,6 +38,7 @@ import { admitNullInNullableEnums, usesNullableKeyword } from './nullable-enum'
 import { downgradeOpenApi32 } from './openapi32-downgrade'
 import { repairSourceDocument } from './source-repairs'
 import { moveBodyParameterReferences } from './swagger-body-parameters'
+import { dropEmptyConsumes, readSwaggerConsumes } from './swagger-consumes'
 import { detectSourceVersion, isOpenApi32 } from './source-version'
 import {
   assertSafeDocument,
@@ -86,11 +87,15 @@ const upgradeSource = (
 ): JsonObject => {
   if (usesNullableKeyword(version))
     admitNullInNullableEnums(working, diagnostics)
+  // An empty `consumes` would make the upgrader drop the body schema.
+  if (version === '2.0') dropEmptyConsumes(working)
+  // The upgrader drops `consumes`, so it is read from the source first.
+  const consumes = readSwaggerConsumes(working)
   const document = record(upgrade(working, '3.1'))
   if (isOpenApi32(version)) downgradeOpenApi32(document, diagnostics)
   if (version === '2.0') {
     dropSwaggerOperationFields(document, diagnostics)
-    moveBodyParameterReferences(document, diagnostics)
+    moveBodyParameterReferences(document, diagnostics, consumes)
   }
   return document
 }

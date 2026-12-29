@@ -1,0 +1,62 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Shared body, empty document consumes",
+    "version": "1"
+  },
+  "consumes": [],
+  "parameters": {
+    "body": {
+      "name": "body",
+      "in": "body",
+      "required": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/configmaps/{name}": {
+      "parameters": [
+        {
+          "name": "name",
+          "in": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "put": {
+        "operationId": "replaceConfigMap",
+        "parameters": [
+          {
+            "$ref": "#/parameters/body"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Replaced."
+          }
+        }
+      },
+      "patch": {
+        "operationId": "patchConfigMap",
+        "consumes": ["application/merge-patch+json"],
+        "parameters": [
+          {
+            "$ref": "#/parameters/body"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Patched."
+          }
+        }
+      }
+    }
+  }
+}

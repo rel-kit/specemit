@@ -56,9 +56,12 @@ it.effect(
           ...content.matchAll(/^export type (\w+(?:Input|Response)) =/gm),
         ])
         .map((match) => match[1])
+      // The two requests have different names ("Generate token" and
+      // "Generate token for payouts"), so the one operation they merge into
+      // is named from its method and path.
       expect(declarations).toEqual([
-        'GenerateTokenInput',
-        'GenerateTokenResponse',
+        'PostV1Oauth2TokenInput',
+        'PostV1Oauth2TokenResponse',
       ])
     }),
 )

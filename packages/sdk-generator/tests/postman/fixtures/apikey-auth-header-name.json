@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "API key auth with a header name",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "value", "value": "{{X-API-Key}}" },
+      { "key": "key", "value": "X-API-Key" }
+    ]
+  },
+  "variable": [{ "key": "X-API-Key", "value": "live-key-9f2c41" }],
+  "item": [
+    {
+      "name": "Get card details",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "https://api.example.test/cards/lookup" },
+        "body": { "mode": "raw", "raw": "{\"bin\": \"411111\"}" }
+      }
+    }
+  ]
+}

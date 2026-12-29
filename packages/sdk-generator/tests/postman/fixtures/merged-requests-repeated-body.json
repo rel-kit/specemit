@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Merged requests with repeated bodies",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create order",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/orders"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Ada\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"a\",\n      \"qty\": 1\n    },\n    {\n      \"sku\": \"b\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Create order again",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/orders"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Ada\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"a\",\n      \"qty\": 1\n    },\n    {\n      \"sku\": \"b\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Create cart",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/carts"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"lines\": [\n    {\n      \"sku\": \"a\",\n      \"qty\": 1\n    },\n    {\n      \"sku\": \"b\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Create cart with note",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/carts"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 2,\n  \"lines\": [\n    {\n      \"sku\": \"c\"\n    }\n  ],\n  \"note\": \"gift\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

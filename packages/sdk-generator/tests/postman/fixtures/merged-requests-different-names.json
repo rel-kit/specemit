@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Requests that share a method and path",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create a sale",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/payment/request"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"profile_id\": \"{{profile_id}}\", \"tran_type\": \"sale\", \"cart_amount\": 100.5, \"customer\": {\"name\": \"Sara\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Void a transaction",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/payment/request"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"profile_id\": \"{{profile_id}}\", \"tran_type\": \"void\", \"cart_amount\": 250, \"tran_ref\": \"TST21\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Void a transaction",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/payment/request"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"profile_id\": \"{{profile_id}}\", \"tran_type\": \"void\", \"cart_amount\": 250, \"tran_ref\": \"TST21\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Query a transaction",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/payment/query"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"tran_ref\": \"TST21\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Query a transaction",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/payment/query"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"cart_id\": \"cart_1\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Prepare a checkout",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "https://api.example.test/checkouts"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 10}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
