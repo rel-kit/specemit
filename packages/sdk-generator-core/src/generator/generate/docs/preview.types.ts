@@ -4,6 +4,7 @@ import type {
   Config,
   SdkRenderOptions,
 } from '@specemit/sdk-generator-shared/types/config'
+import type { SdkResourcePath } from '@specemit/sdk-generator-shared/generator/generate/sdkResourcePaths.types'
 import type { UploadPreviewArtifact } from '../artifacts'
 
 /**
@@ -245,6 +246,12 @@ export interface RawOperationEntry {
    * Sdk method retained by the sdk documentation contract.
    */
   sdkMethod?: string | undefined
+
+  /**
+   * Property names that lead to the operation's resource, chosen over all
+   * operations of the document by `withSdkResourcePaths`.
+   */
+  sdkResourcePath?: SdkResourcePath | undefined
 
   /**
    * Sdk usage retained by the sdk documentation contract.

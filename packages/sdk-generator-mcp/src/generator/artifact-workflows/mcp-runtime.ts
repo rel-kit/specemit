@@ -32,6 +32,8 @@ import {
 } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { toIdentifier } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
+import { formFieldPairs, multipartItems } from './mcp-form-fields'
+import type { FormBodyEncoding, FormFields } from './mcp-form-fields.types'
 
 /**
  * Json object used by MCP generation and execution.
@@ -380,6 +382,7 @@ const inlineFile = (value: unknown): Blob | undefined => {
  * @param value - Tool body argument; undefined suppresses the request body.
  * @param headers - Mutable request headers; multipart removes Content-Type so fetch supplies its boundary.
  * @param binaryFields - Multipart property names decoded as inline file objects.
+ * @param encoding - Declared `style` and `explode` of form-urlencoded fields, by field name.
  * @returns A serialized fetch body, or undefined when absent.
  * @throws An Error for invalid binary bodies; JSON serialization can throw for unsupported values.
  */
@@ -388,12 +391,16 @@ const requestBody = (
   value: unknown,
   headers: Headers,
   binaryFields: readonly string[] = [],
+  encoding: FormBodyEncoding = {},
 ): BodyInit | undefined => {
   if (value === undefined) return undefined
+  // Invariant: the tool's input schema validated the body as JSON before the
+  // call reached the runtime, so the members of a form body are JSON values.
+  const fields = object(value) as FormFields
   if (media === 'multipart/form-data') {
     const form = new FormData()
-    for (const [key, raw] of Object.entries(object(value)))
-      for (const item of Array.isArray(raw) ? raw : [raw]) {
+    for (const [key, raw] of Object.entries(fields))
+      for (const item of multipartItems(raw)) {
         const file = binaryFields.includes(key) ? inlineFile(item) : undefined
         if (file)
           form.append(
@@ -416,8 +423,12 @@ const requestBody = (
   if (media) headers.set('Content-Type', media)
   if (media === 'application/x-www-form-urlencoded')
     return new URLSearchParams(
-      Object.entries(object(value)).flatMap(([key, item]) =>
-        queryPairs(key, item),
+      Object.entries(fields).flatMap(([key, item]) =>
+        formFieldPairs(
+          key,
+          item,
+          Object.hasOwn(encoding, key) ? encoding[key] : undefined,
+        ),
       ),
     )
   if (media === 'application/octet-stream') {
@@ -542,6 +553,7 @@ const prepareOperationRequest = (
     args.body,
     headers,
     operation.binaryFields,
+    operation.bodyEncoding,
   )
   let bodyBytes = 0
   if (body instanceof FormData)

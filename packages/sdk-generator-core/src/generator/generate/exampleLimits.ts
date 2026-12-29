@@ -2,8 +2,9 @@
  * Bounds of the example walk. A contract is untrusted input, so
  * `exampleConformance.ts`, `exampleItems.ts`, `exampleScalars.ts` and
  * `examplePattern.ts` read their limits here: how deep and how many schema
- * nodes one example may visit, how far `minItems` and `minLength` are filled,
- * and which `pattern` sources are safe to compile and run. A pattern that is
+ * nodes one example may visit, how many members of a union are looked at, how
+ * far `minItems` and `minLength` are filled, and which `pattern` sources are
+ * safe to compile and run. A pattern that is
  * too long, or that repeats a group which itself holds a quantifier or an
  * alternation (`(a+)+`, `(a|a){24}`), can take exponential time on a
  * non-matching string, so it is never run; the caller prints a placeholder
@@ -17,6 +18,12 @@ export const maxExampleDepth = 12
 
 /** Most schema nodes one example walk visits before it returns values as they are. */
 export const maxExampleNodes = 5000
+
+/** Most members of one `oneOf`, `anyOf` or `allOf` the walk looks at when it chooses a union member. */
+export const maxUnionMembers = 32
+
+/** Levels of `allOf` parts and nested unions followed when a value is tested against a union member. */
+export const maxFitNesting = 2
 
 /** Most items a `minItems` fill produces. */
 export const maxFilledItems = 8

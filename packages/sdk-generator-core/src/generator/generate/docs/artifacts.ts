@@ -54,12 +54,12 @@ import { responseValidationReadmeLines } from '../responseValidation'
 import { sdkExampleLines } from '../sdkExampleCall'
 import { chooseOperationExampleCall } from '../sdkExampleCall.operations'
 import { createSdkInitialization } from './sdkSetup'
+import { collectSecurityRequirements, formatSecurityUsage } from '../security'
 import {
-  collectOperationSecurityMap,
-  collectSecurityRequirements,
-  formatSecurityUsage,
-} from '../security'
-import { authSample } from '../authSample'
+  clientAuthSetupLines,
+  contractAuthSample,
+  exampleResourceAuthLines,
+} from '../authSampleSource'
 
 /**
  * Operation methods used by sdk documentation.
@@ -327,14 +327,7 @@ const renderAuthSetup = (
   openApi: OpenApi,
   config: Pick<SdkRenderOptions, 'client' | 'name' | 'output'>,
 ): string[] => {
-  const globalRequirements = collectSecurityRequirements(openApi)
-  const operationRequirements =
-    [...collectOperationSecurityMap(openApi).values()].find(
-      (requirements) => requirements.length > 0,
-    ) ?? []
-  const requirements = globalRequirements.length
-    ? globalRequirements
-    : operationRequirements
+  const { requirements, sample } = contractAuthSample(openApi)
   if (!requirements.length) {
     return []
   }
@@ -348,7 +341,7 @@ const renderAuthSetup = (
       className: getSdkExampleClassName(openApi, config),
       configuration: {
         baseUrl: 'https://api.example.com',
-        ...authSample(requirements).config,
+        ...sample.config,
       },
     }),
     '```',
@@ -364,23 +357,15 @@ const renderAuthSetup = (
 const createSdkConfigurationExample = (
   openApi: OpenApi,
 ): Record<string, unknown> => {
-  const globalRequirements = collectSecurityRequirements(openApi)
-  const operationRequirements =
-    [...collectOperationSecurityMap(openApi).values()].find(
-      (requirements) => requirements.length > 0,
-    ) ?? []
-  const requirements = globalRequirements.length
-    ? globalRequirements
-    : operationRequirements
+  const { credentials, sample } = contractAuthSample(openApi)
 
   return {
     baseUrl: 'https://api.example.com',
     globalHeaders: {
       'X-Tenant-ID': 'tenant_123',
     },
-    ...authSample(requirements).config,
-    WITH_CREDENTIALS: true,
-    CREDENTIALS: 'include',
+    ...sample.config,
+    ...credentials,
   }
 }
 
@@ -431,7 +416,7 @@ const renderSdkRequestConfiguration = (
     "sdk.client.setConfig({ baseUrl: 'https://api.example.com/v2' });",
     "sdk.client.setHeaders({ 'X-Tenant-ID': 'tenant_456' });",
     "sdk.client.setHeaders({ 'X-Debug-Mode': null });",
-    'sdk.client.setAuthHeaders({ Authorization: `Bearer ${token}` });',
+    ...clientAuthSetupLines(openApi),
     '',
     'sdk.client.enableLogs();',
     '```',
@@ -446,7 +431,7 @@ const renderSdkRequestConfiguration = (
     'Every generated resource extends the shared `Resource` base. Resource headers override client headers for calls made through that resource.',
     '',
     '```ts title="Control the client from a resource"',
-    `${resource}.setAuthHeaders({ 'X-API-Key': apiKey });`,
+    ...exampleResourceAuthLines(openApi, example),
     `${resource}.setHeaders({ 'X-Request-ID': 'req_123' });`,
     `${resource}.enableLogs();`,
     `${resource}.interceptors.before.use((request) => request);`,

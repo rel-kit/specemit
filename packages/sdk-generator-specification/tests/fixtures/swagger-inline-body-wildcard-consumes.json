@@ -1,0 +1,196 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Inline body consuming wildcards",
+    "version": "1.0.0"
+  },
+  "host": "cluster.example.test",
+  "definitions": {
+    "Pod": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "paths": {
+    "/pods/{name}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "put": {
+        "operationId": "replacePod",
+        "consumes": ["*/*"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Pod"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Replaced."
+          }
+        }
+      },
+      "post": {
+        "operationId": "createPods",
+        "consumes": ["*/*"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Pod"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Created."
+          }
+        }
+      }
+    },
+    "/pods/{name}/log": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "put": {
+        "operationId": "replaceLog",
+        "consumes": ["*/*"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "type": "string",
+              "format": "binary"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Replaced."
+          }
+        }
+      },
+      "post": {
+        "operationId": "appendLog",
+        "consumes": ["*/*"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Appended."
+          }
+        }
+      },
+      "patch": {
+        "operationId": "patchLog",
+        "consumes": ["application/xml"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/Pod"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Patched."
+          }
+        }
+      }
+    },
+    "/pods/{name}/parts": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "put": {
+        "operationId": "replaceParts",
+        "consumes": ["multipart/*"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/Pod"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done."
+          }
+        }
+      },
+      "post": {
+        "operationId": "createParts",
+        "consumes": ["application/*"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/Pod"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done."
+          }
+        }
+      },
+      "patch": {
+        "operationId": "patchParts",
+        "consumes": ["*/*", "application/xml"],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "schema": {
+              "$ref": "#/definitions/Pod"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done."
+          }
+        }
+      }
+    }
+  }
+}

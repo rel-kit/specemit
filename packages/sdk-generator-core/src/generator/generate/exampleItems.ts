@@ -1,7 +1,9 @@
 /**
  * Fits the items of an array example to `minItems`, `maxItems` and
  * `uniqueItems`. `exampleConformance.ts` conforms each item first and hands
- * the list here. A short list is filled by repeating its first item, up to
+ * the list here. A list left empty (the sampler stops at its depth limit)
+ * is first given one sampled item by `seedItems` when `minItems` asks for
+ * any. A short list is filled by repeating its first item, up to
  * `maxFilledItems` from `exampleLimits.ts`. When the items must be unique the
  * fill uses variants of the first item instead (`tag`, `tag-2`, `tag-3`, or
  * the next numbers), each conformed to the item schema; if that still leaves
@@ -53,6 +55,24 @@ const cut = (
   typeof schema.maxItems === 'number'
     ? items.slice(0, Math.max(schema.maxItems, 0))
     : [...items]
+
+/**
+ * Give an empty array example a first item when the schema asks for one.
+ * @param schema - Resolved array schema.
+ * @param items - Items already conformed to the item schema.
+ * @param sampleItem - Samples and conforms one item from the item schema; `undefined` when none can be produced.
+ * @returns The items as they are when there are any or `minItems` is absent or zero; otherwise the sampled item alone, or no items when sampling fails. `fitItems` repeats it up to `minItems`.
+ */
+export const seedItems = (
+  schema: ContractNode,
+  items: readonly ContractValue[],
+  sampleItem: () => ContractValue | undefined,
+): readonly ContractValue[] => {
+  if (items.length > 0 || fillTarget(schema.minItems, maxFilledItems) === 0)
+    return items
+  const sampled = sampleItem()
+  return sampled === undefined ? items : [sampled]
+}
 
 /**
  * Fit conformed items to the array's own bounds.

@@ -74,13 +74,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7427,
+          "bytes": 7432,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "7b33167f3247b60676d766adae7db3597f0759ec696176a1e30f2e8628dfa30c",
+          "sha256": "64a92d21fb365ee1462116e10c96867012526be1c750c52975ec328fa280effe",
           "sourceKinds": []
         },
         {
@@ -174,13 +174,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 11198,
+          "bytes": 11203,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "aede9679cbf865a30aa8edbd9fd1150554105d43d9f7db28a6b3f461c1c3c6c5",
+          "sha256": "297d9e6145ab6da906ad86ca0c6e4afaa4e5d4e3efce3987bf192d8a1776ac2b",
           "sourceKinds": []
         },
         {
@@ -194,13 +194,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6634,
+          "bytes": 6639,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "c5ce6de0911899b0288c52e9e8791d1435566edccbc27fac5188a49c70e648c5",
+          "sha256": "f676473e5e2b30661e21a553220f748cad951ffb3f88bc0b6b4ffa11eb76de27",
           "sourceKinds": []
         },
         {
@@ -224,13 +224,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 6524,
+          "bytes": 6529,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "0cadfc2b0fccbca95da74d7fa16efff388c8fcd316201e9979987093a4409210",
+          "sha256": "518248f74cd0490b5b890bcca6379801c5ff2c04f1e5b6947b0ea5ce7606e19d",
           "sourceKinds": []
         },
         {
@@ -254,13 +254,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8298,
+          "bytes": 8246,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0",
+          "sha256": "5df0c4d544c3bf4245fb9f9ac3523e0bd714b96872063880869bd983564d53af",
           "sourceKinds": []
         },
         {
@@ -454,18 +454,18 @@
             "title": "List projects"
           },
           {
-            "bytes": 5887,
+            "bytes": 5890,
             "id": "overview",
             "kind": "overview",
-            "sha256": "8b59415220509de900619e67e981c2fc55386a4d8acce84e3bae9b9cef6c0eea",
+            "sha256": "854f788883c0fce76089e6f8b0d3c03df20ee4974f9d56851c6022362164cb6a",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Atlas Upload Demo API"
           },
           {
-            "bytes": 3101,
+            "bytes": 3104,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "91f0bde46e3dcb6812c304c079daad89ffaeff1f38de8145853ddc2b0aab208a",
+            "sha256": "332ca5bb11f8dcbe80160dd8f2692221294f3ef1bb6bfd29d1dcefcba28eb542",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -522,11 +522,11 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 7427,
+          "bytes": 7432,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "7b33167f3247b60676d766adae7db3597f0759ec696176a1e30f2e8628dfa30c"
+          "sha256": "64a92d21fb365ee1462116e10c96867012526be1c750c52975ec328fa280effe"
         },
         {
           "bytes": 194,
@@ -592,11 +592,11 @@
           "sha256": "ae9097745e590e2069e989b954ae6b86bf2a79dde6bc0dea755ca1ab433e60e7"
         },
         {
-          "bytes": 11198,
+          "bytes": 11203,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "aede9679cbf865a30aa8edbd9fd1150554105d43d9f7db28a6b3f461c1c3c6c5"
+          "sha256": "297d9e6145ab6da906ad86ca0c6e4afaa4e5d4e3efce3987bf192d8a1776ac2b"
         },
         {
           "bytes": 101,
@@ -606,11 +606,11 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6634,
+          "bytes": 6639,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "c5ce6de0911899b0288c52e9e8791d1435566edccbc27fac5188a49c70e648c5"
+          "sha256": "f676473e5e2b30661e21a553220f748cad951ffb3f88bc0b6b4ffa11eb76de27"
         },
         {
           "bytes": 143,
@@ -627,11 +627,11 @@
           "sha256": "7220d95134584680e24425d443bd212932bfdac76176edf30a0ee3bebb7ff260"
         },
         {
-          "bytes": 6524,
+          "bytes": 6529,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "0cadfc2b0fccbca95da74d7fa16efff388c8fcd316201e9979987093a4409210"
+          "sha256": "518248f74cd0490b5b890bcca6379801c5ff2c04f1e5b6947b0ea5ce7606e19d"
         },
         {
           "bytes": 1140,
@@ -648,11 +648,11 @@
           "sha256": "ce51e0e173a59d7dab4ff817aae6800aba24b6b28f16c4207b4f03f3fc013628"
         },
         {
-          "bytes": 8298,
+          "bytes": 8246,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0"
+          "sha256": "5df0c4d544c3bf4245fb9f9ac3523e0bd714b96872063880869bd983564d53af"
         },
         {
           "bytes": 604,
@@ -762,9 +762,9 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 7427,
+          "bytes": 7432,
           "path": "docs/overview.md",
-          "sha256": "7b33167f3247b60676d766adae7db3597f0759ec696176a1e30f2e8628dfa30c"
+          "sha256": "64a92d21fb365ee1462116e10c96867012526be1c750c52975ec328fa280effe"
         },
         {
           "bytes": 194,
@@ -812,9 +812,9 @@
           "sha256": "ae9097745e590e2069e989b954ae6b86bf2a79dde6bc0dea755ca1ab433e60e7"
         },
         {
-          "bytes": 11198,
+          "bytes": 11203,
           "path": "docs/reference/index.mdx",
-          "sha256": "aede9679cbf865a30aa8edbd9fd1150554105d43d9f7db28a6b3f461c1c3c6c5"
+          "sha256": "297d9e6145ab6da906ad86ca0c6e4afaa4e5d4e3efce3987bf192d8a1776ac2b"
         },
         {
           "bytes": 101,
@@ -822,9 +822,9 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6634,
+          "bytes": 6639,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "c5ce6de0911899b0288c52e9e8791d1435566edccbc27fac5188a49c70e648c5"
+          "sha256": "f676473e5e2b30661e21a553220f748cad951ffb3f88bc0b6b4ffa11eb76de27"
         },
         {
           "bytes": 143,
@@ -837,9 +837,9 @@
           "sha256": "7220d95134584680e24425d443bd212932bfdac76176edf30a0ee3bebb7ff260"
         },
         {
-          "bytes": 6524,
+          "bytes": 6529,
           "path": "docs/sdk-configuration.md",
-          "sha256": "0cadfc2b0fccbca95da74d7fa16efff388c8fcd316201e9979987093a4409210"
+          "sha256": "518248f74cd0490b5b890bcca6379801c5ff2c04f1e5b6947b0ea5ce7606e19d"
         },
         {
           "bytes": 1140,
@@ -852,9 +852,9 @@
           "sha256": "ce51e0e173a59d7dab4ff817aae6800aba24b6b28f16c4207b4f03f3fc013628"
         },
         {
-          "bytes": 8298,
+          "bytes": 8246,
           "path": "README.md",
-          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0"
+          "sha256": "5df0c4d544c3bf4245fb9f9ac3523e0bd714b96872063880869bd983564d53af"
         },
         {
           "bytes": 604,
@@ -1025,13 +1025,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7427,
+          "bytes": 7432,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "7b33167f3247b60676d766adae7db3597f0759ec696176a1e30f2e8628dfa30c",
+          "sha256": "64a92d21fb365ee1462116e10c96867012526be1c750c52975ec328fa280effe",
           "sourceKinds": []
         },
         {
@@ -1125,13 +1125,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 11198,
+          "bytes": 11203,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "aede9679cbf865a30aa8edbd9fd1150554105d43d9f7db28a6b3f461c1c3c6c5",
+          "sha256": "297d9e6145ab6da906ad86ca0c6e4afaa4e5d4e3efce3987bf192d8a1776ac2b",
           "sourceKinds": []
         },
         {
@@ -1145,13 +1145,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6634,
+          "bytes": 6639,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "c5ce6de0911899b0288c52e9e8791d1435566edccbc27fac5188a49c70e648c5",
+          "sha256": "f676473e5e2b30661e21a553220f748cad951ffb3f88bc0b6b4ffa11eb76de27",
           "sourceKinds": []
         },
         {
@@ -1175,13 +1175,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 6524,
+          "bytes": 6529,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "0cadfc2b0fccbca95da74d7fa16efff388c8fcd316201e9979987093a4409210",
+          "sha256": "518248f74cd0490b5b890bcca6379801c5ff2c04f1e5b6947b0ea5ce7606e19d",
           "sourceKinds": []
         },
         {
@@ -1205,13 +1205,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8298,
+          "bytes": 8246,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0",
+          "sha256": "5df0c4d544c3bf4245fb9f9ac3523e0bd714b96872063880869bd983564d53af",
           "sourceKinds": []
         },
         {
@@ -1405,18 +1405,18 @@
             "title": "List projects"
           },
           {
-            "bytes": 5887,
+            "bytes": 5890,
             "id": "overview",
             "kind": "overview",
-            "sha256": "8b59415220509de900619e67e981c2fc55386a4d8acce84e3bae9b9cef6c0eea",
+            "sha256": "854f788883c0fce76089e6f8b0d3c03df20ee4974f9d56851c6022362164cb6a",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Atlas Upload Demo API"
           },
           {
-            "bytes": 3101,
+            "bytes": 3104,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "91f0bde46e3dcb6812c304c079daad89ffaeff1f38de8145853ddc2b0aab208a",
+            "sha256": "332ca5bb11f8dcbe80160dd8f2692221294f3ef1bb6bfd29d1dcefcba28eb542",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -1473,11 +1473,11 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 7427,
+          "bytes": 7432,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "7b33167f3247b60676d766adae7db3597f0759ec696176a1e30f2e8628dfa30c"
+          "sha256": "64a92d21fb365ee1462116e10c96867012526be1c750c52975ec328fa280effe"
         },
         {
           "bytes": 194,
@@ -1543,11 +1543,11 @@
           "sha256": "ae9097745e590e2069e989b954ae6b86bf2a79dde6bc0dea755ca1ab433e60e7"
         },
         {
-          "bytes": 11198,
+          "bytes": 11203,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "aede9679cbf865a30aa8edbd9fd1150554105d43d9f7db28a6b3f461c1c3c6c5"
+          "sha256": "297d9e6145ab6da906ad86ca0c6e4afaa4e5d4e3efce3987bf192d8a1776ac2b"
         },
         {
           "bytes": 101,
@@ -1557,11 +1557,11 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6634,
+          "bytes": 6639,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "c5ce6de0911899b0288c52e9e8791d1435566edccbc27fac5188a49c70e648c5"
+          "sha256": "f676473e5e2b30661e21a553220f748cad951ffb3f88bc0b6b4ffa11eb76de27"
         },
         {
           "bytes": 143,
@@ -1578,11 +1578,11 @@
           "sha256": "7220d95134584680e24425d443bd212932bfdac76176edf30a0ee3bebb7ff260"
         },
         {
-          "bytes": 6524,
+          "bytes": 6529,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "0cadfc2b0fccbca95da74d7fa16efff388c8fcd316201e9979987093a4409210"
+          "sha256": "518248f74cd0490b5b890bcca6379801c5ff2c04f1e5b6947b0ea5ce7606e19d"
         },
         {
           "bytes": 1140,
@@ -1599,11 +1599,11 @@
           "sha256": "ce51e0e173a59d7dab4ff817aae6800aba24b6b28f16c4207b4f03f3fc013628"
         },
         {
-          "bytes": 8298,
+          "bytes": 8246,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0"
+          "sha256": "5df0c4d544c3bf4245fb9f9ac3523e0bd714b96872063880869bd983564d53af"
         },
         {
           "bytes": 604,
@@ -1713,9 +1713,9 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 7427,
+          "bytes": 7432,
           "path": "docs/overview.md",
-          "sha256": "7b33167f3247b60676d766adae7db3597f0759ec696176a1e30f2e8628dfa30c"
+          "sha256": "64a92d21fb365ee1462116e10c96867012526be1c750c52975ec328fa280effe"
         },
         {
           "bytes": 194,
@@ -1763,9 +1763,9 @@
           "sha256": "ae9097745e590e2069e989b954ae6b86bf2a79dde6bc0dea755ca1ab433e60e7"
         },
         {
-          "bytes": 11198,
+          "bytes": 11203,
           "path": "docs/reference/index.mdx",
-          "sha256": "aede9679cbf865a30aa8edbd9fd1150554105d43d9f7db28a6b3f461c1c3c6c5"
+          "sha256": "297d9e6145ab6da906ad86ca0c6e4afaa4e5d4e3efce3987bf192d8a1776ac2b"
         },
         {
           "bytes": 101,
@@ -1773,9 +1773,9 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6634,
+          "bytes": 6639,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "c5ce6de0911899b0288c52e9e8791d1435566edccbc27fac5188a49c70e648c5"
+          "sha256": "f676473e5e2b30661e21a553220f748cad951ffb3f88bc0b6b4ffa11eb76de27"
         },
         {
           "bytes": 143,
@@ -1788,9 +1788,9 @@
           "sha256": "7220d95134584680e24425d443bd212932bfdac76176edf30a0ee3bebb7ff260"
         },
         {
-          "bytes": 6524,
+          "bytes": 6529,
           "path": "docs/sdk-configuration.md",
-          "sha256": "0cadfc2b0fccbca95da74d7fa16efff388c8fcd316201e9979987093a4409210"
+          "sha256": "518248f74cd0490b5b890bcca6379801c5ff2c04f1e5b6947b0ea5ce7606e19d"
         },
         {
           "bytes": 1140,
@@ -1803,9 +1803,9 @@
           "sha256": "ce51e0e173a59d7dab4ff817aae6800aba24b6b28f16c4207b4f03f3fc013628"
         },
         {
-          "bytes": 8298,
+          "bytes": 8246,
           "path": "README.md",
-          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0"
+          "sha256": "5df0c4d544c3bf4245fb9f9ac3523e0bd714b96872063880869bd983564d53af"
         },
         {
           "bytes": 604,
@@ -2026,13 +2026,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 6940,
+          "bytes": 6773,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "193a2f68566b9ab7b2ecfcccbbd6b351bbbaaea1b95b4f284c4f112abbd2cb7d",
+          "sha256": "4e44750f7de9eeaa39e1bbd4f3d178f36688c429183230eb39bb78ff683213a0",
           "sourceKinds": []
         },
         {
@@ -2096,13 +2096,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 10414,
+          "bytes": 10247,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "a71b20c63259df6aa6dc20bea08484a0f68054b54c28a9a84fea7610b9c8900e",
+          "sha256": "26b06afca8fec34cfb12341b0da645fa19dc98961ee55955b0dd0fcc393890c1",
           "sourceKinds": []
         },
         {
@@ -2116,23 +2116,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6231,
+          "bytes": 6064,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "3efe814e906b2a32136f44d6873c0fcd1aa2c77b372c6c10a1a781f3bd08ef9b",
+          "sha256": "1ecec5b8a4ba7b1ac3302fa22e52a68f77f2e454c481472c0dbbb7bfc3deb4c1",
           "sourceKinds": []
         },
         {
-          "bytes": 6121,
+          "bytes": 5954,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "92a441d08f7f9b849a8b0ecc4a08f15024125bb97815364afb2acc64562cb6fa",
+          "sha256": "57fa5087c748169a80545813928324808b8d78a7bc356b5e91d63668054bd72f",
           "sourceKinds": []
         },
         {
@@ -2156,13 +2156,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7951,
+          "bytes": 7899,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "fe4ad3a01548bafc78b39cb3c0a2c58e6232f7bae39b552952ada62791354fc2",
+          "sha256": "e28c814ae179ec369edf349a7bcf846da0b2f3ab1ff7c66d02212f1b0646e255",
           "sourceKinds": []
         },
         {
@@ -2334,18 +2334,18 @@
             "title": "GET /pets"
           },
           {
-            "bytes": 4893,
+            "bytes": 4718,
             "id": "overview",
             "kind": "overview",
-            "sha256": "a94258339bf9aa35f75ad4c8314433fdf3bb2dcebf14d4dc0c57563ac556e8f8",
+            "sha256": "eff8e6cc6790d33433910252b86b2ae82169fe857b2bba47079e5b5ec388e830",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore"
           },
           {
-            "bytes": 2816,
+            "bytes": 2641,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "60a43b6cb5e9f8378a794fe36d4d5c47cd9b9060511d24147ea14970ee95d1e3",
+            "sha256": "63ddec7517731eb138c81f20d83821ec1385b1b3adc12508d0d4ab4a5c14d007",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -2437,11 +2437,11 @@
           "sha256": "2b632628569b5e86baf08e06175c8781a457b11764844dee7f05ced89e6498f6"
         },
         {
-          "bytes": 6940,
+          "bytes": 6773,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "193a2f68566b9ab7b2ecfcccbbd6b351bbbaaea1b95b4f284c4f112abbd2cb7d"
+          "sha256": "4e44750f7de9eeaa39e1bbd4f3d178f36688c429183230eb39bb78ff683213a0"
         },
         {
           "bytes": 1163,
@@ -2486,11 +2486,11 @@
           "sha256": "7b31267621e664287eb204769f42c889b25eabc33fd2713cb28935fb4532efdb"
         },
         {
-          "bytes": 10414,
+          "bytes": 10247,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "a71b20c63259df6aa6dc20bea08484a0f68054b54c28a9a84fea7610b9c8900e"
+          "sha256": "26b06afca8fec34cfb12341b0da645fa19dc98961ee55955b0dd0fcc393890c1"
         },
         {
           "bytes": 101,
@@ -2500,18 +2500,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6231,
+          "bytes": 6064,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "3efe814e906b2a32136f44d6873c0fcd1aa2c77b372c6c10a1a781f3bd08ef9b"
+          "sha256": "1ecec5b8a4ba7b1ac3302fa22e52a68f77f2e454c481472c0dbbb7bfc3deb4c1"
         },
         {
-          "bytes": 6121,
+          "bytes": 5954,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "92a441d08f7f9b849a8b0ecc4a08f15024125bb97815364afb2acc64562cb6fa"
+          "sha256": "57fa5087c748169a80545813928324808b8d78a7bc356b5e91d63668054bd72f"
         },
         {
           "bytes": 1044,
@@ -2528,11 +2528,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7951,
+          "bytes": 7899,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "fe4ad3a01548bafc78b39cb3c0a2c58e6232f7bae39b552952ada62791354fc2"
+          "sha256": "e28c814ae179ec369edf349a7bcf846da0b2f3ab1ff7c66d02212f1b0646e255"
         },
         {
           "bytes": 112,
@@ -2646,9 +2646,9 @@
           "sha256": "2b632628569b5e86baf08e06175c8781a457b11764844dee7f05ced89e6498f6"
         },
         {
-          "bytes": 6940,
+          "bytes": 6773,
           "path": "docs/overview.md",
-          "sha256": "193a2f68566b9ab7b2ecfcccbbd6b351bbbaaea1b95b4f284c4f112abbd2cb7d"
+          "sha256": "4e44750f7de9eeaa39e1bbd4f3d178f36688c429183230eb39bb78ff683213a0"
         },
         {
           "bytes": 1163,
@@ -2681,9 +2681,9 @@
           "sha256": "7b31267621e664287eb204769f42c889b25eabc33fd2713cb28935fb4532efdb"
         },
         {
-          "bytes": 10414,
+          "bytes": 10247,
           "path": "docs/reference/index.mdx",
-          "sha256": "a71b20c63259df6aa6dc20bea08484a0f68054b54c28a9a84fea7610b9c8900e"
+          "sha256": "26b06afca8fec34cfb12341b0da645fa19dc98961ee55955b0dd0fcc393890c1"
         },
         {
           "bytes": 101,
@@ -2691,14 +2691,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6231,
+          "bytes": 6064,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "3efe814e906b2a32136f44d6873c0fcd1aa2c77b372c6c10a1a781f3bd08ef9b"
+          "sha256": "1ecec5b8a4ba7b1ac3302fa22e52a68f77f2e454c481472c0dbbb7bfc3deb4c1"
         },
         {
-          "bytes": 6121,
+          "bytes": 5954,
           "path": "docs/sdk-configuration.md",
-          "sha256": "92a441d08f7f9b849a8b0ecc4a08f15024125bb97815364afb2acc64562cb6fa"
+          "sha256": "57fa5087c748169a80545813928324808b8d78a7bc356b5e91d63668054bd72f"
         },
         {
           "bytes": 1044,
@@ -2711,9 +2711,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7951,
+          "bytes": 7899,
           "path": "README.md",
-          "sha256": "fe4ad3a01548bafc78b39cb3c0a2c58e6232f7bae39b552952ada62791354fc2"
+          "sha256": "e28c814ae179ec369edf349a7bcf846da0b2f3ab1ff7c66d02212f1b0646e255"
         },
         {
           "bytes": 112,
@@ -2926,13 +2926,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 6949,
+          "bytes": 6778,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "8a7e736af7c8be22065aa09919cbdcf6e3986bf13650095d41590d1c95e189ed",
+          "sha256": "f2c633a8adc196ec5e6d3e25f1dbb826f4daae7afafe065e8eaf49ee68157dc6",
           "sourceKinds": []
         },
         {
@@ -3006,13 +3006,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 10524,
+          "bytes": 10353,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "76819188ad734f508c89dc23d041e27d9bac7391ef3ecd26e3080b946ce472de",
+          "sha256": "b4ee4fa7492c1d4d16edbb2ab863929ed0e2e597be50ba96433d6a8dad23026d",
           "sourceKinds": []
         },
         {
@@ -3026,23 +3026,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6265,
+          "bytes": 6094,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "cc4c0f59f6318a92a058d8c8e375108ae651a238b4324d92fb8e7c7fc1bb167f",
+          "sha256": "60a54b18fd135ad66ebd3c19ecf0c4ae2b26b55d57601790981e73752f11bcfa",
           "sourceKinds": []
         },
         {
-          "bytes": 6155,
+          "bytes": 5984,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "4391d08d4701bad63891865da57c0151c961011b3e93b70989c6485d3f7eb6b1",
+          "sha256": "0219e1c55306a68c6def0ab99a4727af1b630ce431ead585d314a9b2ff0a5987",
           "sourceKinds": []
         },
         {
@@ -3066,13 +3066,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7983,
+          "bytes": 7931,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "b622e0d341060ca8acdb2078e1d72e148ff94788d8f1c9fbe48c03bf4e308320",
+          "sha256": "7775118ae604ab8f2b9808fa1decafcd919f59dabaf54e7932a1cf10c9280e4f",
           "sourceKinds": []
         },
         {
@@ -3258,18 +3258,18 @@
             "title": "Update"
           },
           {
-            "bytes": 4829,
+            "bytes": 4650,
             "id": "overview",
             "kind": "overview",
-            "sha256": "cc76d9ec3c75541a7f2303db1703cedf0b3ef1588b39476be1f0e47bb86d926e",
+            "sha256": "7a36d42f39e60f8281f1f7a50f65280b51e07ef89165d230634b0e8ea8df9e13",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "API Specification Example"
           },
           {
-            "bytes": 2844,
+            "bytes": 2665,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "19a03dc264a117062062b0ecf7415bebe596d4d8607cae76b9dcc1733747c1be",
+            "sha256": "f7d3dbb84df7941004182372cd90f89b6e6e9367dc43541a7fb78e365b196278",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -3368,11 +3368,11 @@
           "sha256": "da07c7fc73b93c7afebd8a55a1b94ec08828894b47d5d71e1eea14bd58e3a26b"
         },
         {
-          "bytes": 6949,
+          "bytes": 6778,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "8a7e736af7c8be22065aa09919cbdcf6e3986bf13650095d41590d1c95e189ed"
+          "sha256": "f2c633a8adc196ec5e6d3e25f1dbb826f4daae7afafe065e8eaf49ee68157dc6"
         },
         {
           "bytes": 1171,
@@ -3424,11 +3424,11 @@
           "sha256": "2a065a95c30a57af1383e062815a1e786b87598b5ecb998039132c3c3287fa88"
         },
         {
-          "bytes": 10524,
+          "bytes": 10353,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "76819188ad734f508c89dc23d041e27d9bac7391ef3ecd26e3080b946ce472de"
+          "sha256": "b4ee4fa7492c1d4d16edbb2ab863929ed0e2e597be50ba96433d6a8dad23026d"
         },
         {
           "bytes": 101,
@@ -3438,18 +3438,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6265,
+          "bytes": 6094,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "cc4c0f59f6318a92a058d8c8e375108ae651a238b4324d92fb8e7c7fc1bb167f"
+          "sha256": "60a54b18fd135ad66ebd3c19ecf0c4ae2b26b55d57601790981e73752f11bcfa"
         },
         {
-          "bytes": 6155,
+          "bytes": 5984,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "4391d08d4701bad63891865da57c0151c961011b3e93b70989c6485d3f7eb6b1"
+          "sha256": "0219e1c55306a68c6def0ab99a4727af1b630ce431ead585d314a9b2ff0a5987"
         },
         {
           "bytes": 1155,
@@ -3466,11 +3466,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7983,
+          "bytes": 7931,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "b622e0d341060ca8acdb2078e1d72e148ff94788d8f1c9fbe48c03bf4e308320"
+          "sha256": "7775118ae604ab8f2b9808fa1decafcd919f59dabaf54e7932a1cf10c9280e4f"
         },
         {
           "bytes": 1720,
@@ -3589,9 +3589,9 @@
           "sha256": "da07c7fc73b93c7afebd8a55a1b94ec08828894b47d5d71e1eea14bd58e3a26b"
         },
         {
-          "bytes": 6949,
+          "bytes": 6778,
           "path": "docs/overview.md",
-          "sha256": "8a7e736af7c8be22065aa09919cbdcf6e3986bf13650095d41590d1c95e189ed"
+          "sha256": "f2c633a8adc196ec5e6d3e25f1dbb826f4daae7afafe065e8eaf49ee68157dc6"
         },
         {
           "bytes": 1171,
@@ -3629,9 +3629,9 @@
           "sha256": "2a065a95c30a57af1383e062815a1e786b87598b5ecb998039132c3c3287fa88"
         },
         {
-          "bytes": 10524,
+          "bytes": 10353,
           "path": "docs/reference/index.mdx",
-          "sha256": "76819188ad734f508c89dc23d041e27d9bac7391ef3ecd26e3080b946ce472de"
+          "sha256": "b4ee4fa7492c1d4d16edbb2ab863929ed0e2e597be50ba96433d6a8dad23026d"
         },
         {
           "bytes": 101,
@@ -3639,14 +3639,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6265,
+          "bytes": 6094,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "cc4c0f59f6318a92a058d8c8e375108ae651a238b4324d92fb8e7c7fc1bb167f"
+          "sha256": "60a54b18fd135ad66ebd3c19ecf0c4ae2b26b55d57601790981e73752f11bcfa"
         },
         {
-          "bytes": 6155,
+          "bytes": 5984,
           "path": "docs/sdk-configuration.md",
-          "sha256": "4391d08d4701bad63891865da57c0151c961011b3e93b70989c6485d3f7eb6b1"
+          "sha256": "0219e1c55306a68c6def0ab99a4727af1b630ce431ead585d314a9b2ff0a5987"
         },
         {
           "bytes": 1155,
@@ -3659,9 +3659,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7983,
+          "bytes": 7931,
           "path": "README.md",
-          "sha256": "b622e0d341060ca8acdb2078e1d72e148ff94788d8f1c9fbe48c03bf4e308320"
+          "sha256": "7775118ae604ab8f2b9808fa1decafcd919f59dabaf54e7932a1cf10c9280e4f"
         },
         {
           "bytes": 1720,
@@ -3846,13 +3846,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 7685,
+          "bytes": 7510,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "9b663172db1d8ddeb362aa14f8e07a2a87a4a2329fd9e3ecccc0ec64570b5c53",
+          "sha256": "aaa75e0b16327e79dbff2dba9b665faf78a71f806f6fbcd7512eccee2bdf59c8",
           "sourceKinds": []
         },
         {
@@ -3916,13 +3916,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 12125,
+          "bytes": 11950,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "a47990636eac198d9b91f5ae8a5701b85658d9db1993bd4f713c6e6c61b26a53",
+          "sha256": "d14dd597253cf0d93a62195f7e7f0457bb7ba7b38b7e45977cec149060710d06",
           "sourceKinds": []
         },
         {
@@ -3936,23 +3936,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6265,
+          "bytes": 6090,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "e25e40cfc292226cb4a8c465e724be7e8f89519977217cec12befa5a290af012",
+          "sha256": "5c62119c99140ecf1d4772750b73fc008a0ac6a05e903db8912ee83d6ffa6b5e",
           "sourceKinds": []
         },
         {
-          "bytes": 6155,
+          "bytes": 5980,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "e92aecacb0ba6ff756cd8ce128a297cf582ca49a105ce0fd73876fa6adb8773f",
+          "sha256": "8ab7b42955e92d961716617f6bba4a39a7ad11f51dc83f2526992aa2dd4d4405",
           "sourceKinds": []
         },
         {
@@ -3996,13 +3996,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7985,
+          "bytes": 7933,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "136e42e5357b2edff17c999a9d3a3998f440b0c70df4e9de172340eb0fa7c158",
+          "sha256": "451b60cf032f82d0a2988433fb6500b2aa05e3d15921508f40af8ee4ab49e47a",
           "sourceKinds": []
         },
         {
@@ -4245,18 +4245,18 @@
             "title": "Provides search capability for the data set with the given search criteria."
           },
           {
-            "bytes": 6248,
+            "bytes": 6065,
             "id": "overview",
             "kind": "overview",
-            "sha256": "403c9ac61a458ed7bc018f42885cfdc4a44afb1f616530f4fb8490cb443feb42",
+            "sha256": "11390e1a2b93d6a5ba34680b02fd37cb240b72df017484fb95b0382dc69e4e31",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "USPTO Data Set API"
           },
           {
-            "bytes": 2880,
+            "bytes": 2697,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "7117a034eba1f1a93037f00455414af4d44a4fe43b6c508cf34a12a00c056698",
+            "sha256": "342c2b2713339047c2810928ed8244aadf608ab9af51f7d802b6d63295efc4ae",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -4334,11 +4334,11 @@
           "sha256": "f84a4e60dc2b6394defa64bb5b412f460a623564e3b14560f21d6e6a8f0242e9"
         },
         {
-          "bytes": 7685,
+          "bytes": 7510,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "9b663172db1d8ddeb362aa14f8e07a2a87a4a2329fd9e3ecccc0ec64570b5c53"
+          "sha256": "aaa75e0b16327e79dbff2dba9b665faf78a71f806f6fbcd7512eccee2bdf59c8"
         },
         {
           "bytes": 50,
@@ -4383,11 +4383,11 @@
           "sha256": "8732271350c462cb43397a711766ca84f6c70e6d48bedb85a7d776f183430b20"
         },
         {
-          "bytes": 12125,
+          "bytes": 11950,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "a47990636eac198d9b91f5ae8a5701b85658d9db1993bd4f713c6e6c61b26a53"
+          "sha256": "d14dd597253cf0d93a62195f7e7f0457bb7ba7b38b7e45977cec149060710d06"
         },
         {
           "bytes": 101,
@@ -4397,18 +4397,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6265,
+          "bytes": 6090,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "e25e40cfc292226cb4a8c465e724be7e8f89519977217cec12befa5a290af012"
+          "sha256": "5c62119c99140ecf1d4772750b73fc008a0ac6a05e903db8912ee83d6ffa6b5e"
         },
         {
-          "bytes": 6155,
+          "bytes": 5980,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "e92aecacb0ba6ff756cd8ce128a297cf582ca49a105ce0fd73876fa6adb8773f"
+          "sha256": "8ab7b42955e92d961716617f6bba4a39a7ad11f51dc83f2526992aa2dd4d4405"
         },
         {
           "bytes": 180,
@@ -4439,11 +4439,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7985,
+          "bytes": 7933,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "136e42e5357b2edff17c999a9d3a3998f440b0c70df4e9de172340eb0fa7c158"
+          "sha256": "451b60cf032f82d0a2988433fb6500b2aa05e3d15921508f40af8ee4ab49e47a"
         },
         {
           "bytes": 379,
@@ -4603,9 +4603,9 @@
           "sha256": "f84a4e60dc2b6394defa64bb5b412f460a623564e3b14560f21d6e6a8f0242e9"
         },
         {
-          "bytes": 7685,
+          "bytes": 7510,
           "path": "docs/overview.md",
-          "sha256": "9b663172db1d8ddeb362aa14f8e07a2a87a4a2329fd9e3ecccc0ec64570b5c53"
+          "sha256": "aaa75e0b16327e79dbff2dba9b665faf78a71f806f6fbcd7512eccee2bdf59c8"
         },
         {
           "bytes": 50,
@@ -4638,9 +4638,9 @@
           "sha256": "8732271350c462cb43397a711766ca84f6c70e6d48bedb85a7d776f183430b20"
         },
         {
-          "bytes": 12125,
+          "bytes": 11950,
           "path": "docs/reference/index.mdx",
-          "sha256": "a47990636eac198d9b91f5ae8a5701b85658d9db1993bd4f713c6e6c61b26a53"
+          "sha256": "d14dd597253cf0d93a62195f7e7f0457bb7ba7b38b7e45977cec149060710d06"
         },
         {
           "bytes": 101,
@@ -4648,14 +4648,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6265,
+          "bytes": 6090,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "e25e40cfc292226cb4a8c465e724be7e8f89519977217cec12befa5a290af012"
+          "sha256": "5c62119c99140ecf1d4772750b73fc008a0ac6a05e903db8912ee83d6ffa6b5e"
         },
         {
-          "bytes": 6155,
+          "bytes": 5980,
           "path": "docs/sdk-configuration.md",
-          "sha256": "e92aecacb0ba6ff756cd8ce128a297cf582ca49a105ce0fd73876fa6adb8773f"
+          "sha256": "8ab7b42955e92d961716617f6bba4a39a7ad11f51dc83f2526992aa2dd4d4405"
         },
         {
           "bytes": 180,
@@ -4678,9 +4678,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7985,
+          "bytes": 7933,
           "path": "README.md",
-          "sha256": "136e42e5357b2edff17c999a9d3a3998f440b0c70df4e9de172340eb0fa7c158"
+          "sha256": "451b60cf032f82d0a2988433fb6500b2aa05e3d15921508f40af8ee4ab49e47a"
         },
         {
           "bytes": 379,
@@ -4881,13 +4881,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8665,
+          "bytes": 8670,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "9908733ec2e80ae0bbdc9fc57ff38b61040abefed6cef0379dfa361dbaad4bd7",
+          "sha256": "c35da619d6e213ebb591bc2c5b962732a94c631a6efd0b78f57bceccbccca44e",
           "sourceKinds": []
         },
         {
@@ -5211,13 +5211,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 14523,
+          "bytes": 14528,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "b2d3f0dbbbab541788140248dd14406e03d787b5fa4574812f0ec68c316f0a54",
+          "sha256": "7f48a8cf5030bde26b772507a86b51284ab7b271cb90407402b11382a7b6260a",
           "sourceKinds": []
         },
         {
@@ -5231,23 +5231,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb",
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4",
           "sourceKinds": []
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3",
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833",
           "sourceKinds": []
         },
         {
@@ -5401,13 +5401,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8132,
+          "bytes": 8080,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "f8c708ea30feaccbf999f6248c0cae4ee123b4e8681de6b23985f82647245620",
+          "sha256": "b6c4ceac27b146a28e3027695f6e7e55c7f5527728fbff19fcfcb34984c832f0",
           "sourceKinds": []
         },
         {
@@ -5897,18 +5897,18 @@
             "title": "Uploads an image."
           },
           {
-            "bytes": 6763,
+            "bytes": 6766,
             "id": "overview",
             "kind": "overview",
-            "sha256": "f2c11aea3d120e0f70523df7267c8291168953638b2be7138ede5a46f724e966",
+            "sha256": "f3b14c78e4b000531a99d01af2f01ab5c7a3d460d689ec3057e9aa956c044080",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore - OpenAPI 3.0"
           },
           {
-            "bytes": 3049,
+            "bytes": 3052,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "704ba83825c05586229836fe62c9f70380402f9ee8ce598a015cbc0fa4ba493b",
+            "sha256": "ebf76edeb6dbe07ff093e82d5f376d511599f33c6f5597f8113859f0a6823950",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -5965,11 +5965,11 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 8665,
+          "bytes": 8670,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "9908733ec2e80ae0bbdc9fc57ff38b61040abefed6cef0379dfa361dbaad4bd7"
+          "sha256": "c35da619d6e213ebb591bc2c5b962732a94c631a6efd0b78f57bceccbccca44e"
         },
         {
           "bytes": 610,
@@ -6196,11 +6196,11 @@
           "sha256": "cfa8cf105ebd2e3fc11a7b61a74418c5e7e41fa0513ba37964ca9ef3407e009d"
         },
         {
-          "bytes": 14523,
+          "bytes": 14528,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "b2d3f0dbbbab541788140248dd14406e03d787b5fa4574812f0ec68c316f0a54"
+          "sha256": "7f48a8cf5030bde26b772507a86b51284ab7b271cb90407402b11382a7b6260a"
         },
         {
           "bytes": 101,
@@ -6210,18 +6210,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 368,
@@ -6329,11 +6329,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8132,
+          "bytes": 8080,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "f8c708ea30feaccbf999f6248c0cae4ee123b4e8681de6b23985f82647245620"
+          "sha256": "b6c4ceac27b146a28e3027695f6e7e55c7f5527728fbff19fcfcb34984c832f0"
         },
         {
           "bytes": 107,
@@ -6478,9 +6478,9 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 8665,
+          "bytes": 8670,
           "path": "docs/overview.md",
-          "sha256": "9908733ec2e80ae0bbdc9fc57ff38b61040abefed6cef0379dfa361dbaad4bd7"
+          "sha256": "c35da619d6e213ebb591bc2c5b962732a94c631a6efd0b78f57bceccbccca44e"
         },
         {
           "bytes": 610,
@@ -6643,9 +6643,9 @@
           "sha256": "cfa8cf105ebd2e3fc11a7b61a74418c5e7e41fa0513ba37964ca9ef3407e009d"
         },
         {
-          "bytes": 14523,
+          "bytes": 14528,
           "path": "docs/reference/index.mdx",
-          "sha256": "b2d3f0dbbbab541788140248dd14406e03d787b5fa4574812f0ec68c316f0a54"
+          "sha256": "7f48a8cf5030bde26b772507a86b51284ab7b271cb90407402b11382a7b6260a"
         },
         {
           "bytes": 101,
@@ -6653,14 +6653,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 368,
@@ -6738,9 +6738,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8132,
+          "bytes": 8080,
           "path": "README.md",
-          "sha256": "f8c708ea30feaccbf999f6248c0cae4ee123b4e8681de6b23985f82647245620"
+          "sha256": "b6c4ceac27b146a28e3027695f6e7e55c7f5527728fbff19fcfcb34984c832f0"
         },
         {
           "bytes": 107,
@@ -6982,13 +6982,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9038,
+          "bytes": 9043,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "2b1982e6c5d7d1555afa50e53e1a2ebbfd9c146d5a13d1960ba9e89270c57943",
+          "sha256": "f730fa3d9a015487bfc87a48b4bf07896c91e9eb90773e5e4164f8da8082f5c9",
           "sourceKinds": []
         },
         {
@@ -7312,13 +7312,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 14911,
+          "bytes": 14916,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "e365ce9818562ee66f95748e788298948ef686793426258e6fda630736f33111",
+          "sha256": "1b3a893ef1809be57328bdbfa21f7c4f7dc3e9c7776b1331084a09f68fc44065",
           "sourceKinds": []
         },
         {
@@ -7332,23 +7332,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6866,
+          "bytes": 6871,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "a1a26b9b173d8103636e62407f0a88fcc3d59ebf571c79e50e1b62106e47a595",
+          "sha256": "12c0a48711cd9a749a8f3a0d00e69bf9aeca5740788a68d7bf5512e4e855aa01",
           "sourceKinds": []
         },
         {
-          "bytes": 6756,
+          "bytes": 6761,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "5605f3c2381b3c392785e0d98b8be6a6e9196050c7ebe434f7c4953c375e85f8",
+          "sha256": "d9f8a19902f362a1254e73a9b377ef49a8b515b0a7ec8c57be752267625a4237",
           "sourceKinds": []
         },
         {
@@ -7502,13 +7502,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7449,
+          "bytes": 7397,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "d41c9452a6e93ab08f80e6cb7eeaaced2889b36464c92986c24067210ea58986",
+          "sha256": "6ee10922dd309e1c5bcdfc621673ca6b8d97e588dd5a6923c8ef43417a23f8f7",
           "sourceKinds": []
         },
         {
@@ -7998,18 +7998,18 @@
             "title": "uploads an image"
           },
           {
-            "bytes": 7183,
+            "bytes": 7186,
             "id": "overview",
             "kind": "overview",
-            "sha256": "1f85b5597f7cbdee570d5f0ba4dba70205a5418a13f065369c0e289cf87c8e39",
+            "sha256": "f48b27229b18895336f31d45c7b7b9f478f2456ce84659f7ee248263efa19b82",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore - OpenAPI 3.0"
           },
           {
-            "bytes": 3465,
+            "bytes": 3468,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "045006ee760add1bffdfb04a8f500ca3d50e871a4e0e78c6a24bbf55f632a9bd",
+            "sha256": "ce8b1ac202cd061e68252c3e57b131bbd012d9810967b9e9503ad9d487eabe4a",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -8066,11 +8066,11 @@
           "sha256": "5ce7ac7269228c10e1d9d40dc179ee0cdf0d852fffc92bfb8a86cc6346e58095"
         },
         {
-          "bytes": 9038,
+          "bytes": 9043,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "2b1982e6c5d7d1555afa50e53e1a2ebbfd9c146d5a13d1960ba9e89270c57943"
+          "sha256": "f730fa3d9a015487bfc87a48b4bf07896c91e9eb90773e5e4164f8da8082f5c9"
         },
         {
           "bytes": 602,
@@ -8297,11 +8297,11 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14911,
+          "bytes": 14916,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "e365ce9818562ee66f95748e788298948ef686793426258e6fda630736f33111"
+          "sha256": "1b3a893ef1809be57328bdbfa21f7c4f7dc3e9c7776b1331084a09f68fc44065"
         },
         {
           "bytes": 101,
@@ -8311,18 +8311,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6866,
+          "bytes": 6871,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "a1a26b9b173d8103636e62407f0a88fcc3d59ebf571c79e50e1b62106e47a595"
+          "sha256": "12c0a48711cd9a749a8f3a0d00e69bf9aeca5740788a68d7bf5512e4e855aa01"
         },
         {
-          "bytes": 6756,
+          "bytes": 6761,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "5605f3c2381b3c392785e0d98b8be6a6e9196050c7ebe434f7c4953c375e85f8"
+          "sha256": "d9f8a19902f362a1254e73a9b377ef49a8b515b0a7ec8c57be752267625a4237"
         },
         {
           "bytes": 356,
@@ -8430,11 +8430,11 @@
           "sha256": "1c1d709486375ac753590b15464bcd9126fd7045ef059ab18bfac79398e52bd4"
         },
         {
-          "bytes": 7449,
+          "bytes": 7397,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "d41c9452a6e93ab08f80e6cb7eeaaced2889b36464c92986c24067210ea58986"
+          "sha256": "6ee10922dd309e1c5bcdfc621673ca6b8d97e588dd5a6923c8ef43417a23f8f7"
         },
         {
           "bytes": 107,
@@ -8579,9 +8579,9 @@
           "sha256": "5ce7ac7269228c10e1d9d40dc179ee0cdf0d852fffc92bfb8a86cc6346e58095"
         },
         {
-          "bytes": 9038,
+          "bytes": 9043,
           "path": "docs/overview.md",
-          "sha256": "2b1982e6c5d7d1555afa50e53e1a2ebbfd9c146d5a13d1960ba9e89270c57943"
+          "sha256": "f730fa3d9a015487bfc87a48b4bf07896c91e9eb90773e5e4164f8da8082f5c9"
         },
         {
           "bytes": 602,
@@ -8744,9 +8744,9 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14911,
+          "bytes": 14916,
           "path": "docs/reference/index.mdx",
-          "sha256": "e365ce9818562ee66f95748e788298948ef686793426258e6fda630736f33111"
+          "sha256": "1b3a893ef1809be57328bdbfa21f7c4f7dc3e9c7776b1331084a09f68fc44065"
         },
         {
           "bytes": 101,
@@ -8754,14 +8754,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6866,
+          "bytes": 6871,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "a1a26b9b173d8103636e62407f0a88fcc3d59ebf571c79e50e1b62106e47a595"
+          "sha256": "12c0a48711cd9a749a8f3a0d00e69bf9aeca5740788a68d7bf5512e4e855aa01"
         },
         {
-          "bytes": 6756,
+          "bytes": 6761,
           "path": "docs/sdk-configuration.md",
-          "sha256": "5605f3c2381b3c392785e0d98b8be6a6e9196050c7ebe434f7c4953c375e85f8"
+          "sha256": "d9f8a19902f362a1254e73a9b377ef49a8b515b0a7ec8c57be752267625a4237"
         },
         {
           "bytes": 356,
@@ -8839,9 +8839,9 @@
           "sha256": "1c1d709486375ac753590b15464bcd9126fd7045ef059ab18bfac79398e52bd4"
         },
         {
-          "bytes": 7449,
+          "bytes": 7397,
           "path": "README.md",
-          "sha256": "d41c9452a6e93ab08f80e6cb7eeaaced2889b36464c92986c24067210ea58986"
+          "sha256": "6ee10922dd309e1c5bcdfc621673ca6b8d97e588dd5a6923c8ef43417a23f8f7"
         },
         {
           "bytes": 107,
@@ -9076,13 +9076,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9015,
+          "bytes": 9020,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "2b0113dd095f9b286c2eab4a505b2d5d127b580601c24bceded1f08dad9b4a37",
+          "sha256": "1ca28d6caae881ecd86e0e48d6b5c04713b02c56b3df7793202c108f075e0234",
           "sourceKinds": []
         },
         {
@@ -9406,13 +9406,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 14888,
+          "bytes": 14893,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "0782e56d300cbf29644df086ce2c83f3b896205ce6a1a584b5a79724d5feacb1",
+          "sha256": "b5418f012262973b0033bb4e841de5850cfbb2363f18e7361a3ab55ba8388731",
           "sourceKinds": []
         },
         {
@@ -9426,23 +9426,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6843,
+          "bytes": 6848,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "b80537370fcf769f26d8e74752a501dc1748bfe157ee792bcbe992489aa091b7",
+          "sha256": "9680cad37fb9079061b069688f3c66e5b71d7524287c43a3e82ca12bf20984cc",
           "sourceKinds": []
         },
         {
-          "bytes": 6733,
+          "bytes": 6738,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "e2fb0c296488be70682da2fa3d0fdf1fbddfbe9d638cfc6d4c337041482650ff",
+          "sha256": "c9d187223bedfb2669210ce43fa541592f43d25010ef9d6ad432822331777059",
           "sourceKinds": []
         },
         {
@@ -9596,13 +9596,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8383,
+          "bytes": 8331,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "1c764242ec53b45b5db59e8d767ed9b6cc7966e8b84726713c2d34edca578fec",
+          "sha256": "0bad20e56c66da38c88b8fd3afd86852a6135cfd709e9e0946bff1ed00de2d40",
           "sourceKinds": []
         },
         {
@@ -10092,18 +10092,18 @@
             "title": "uploads an image"
           },
           {
-            "bytes": 6851,
+            "bytes": 6854,
             "id": "overview",
             "kind": "overview",
-            "sha256": "19e8a69370edfa606d778a7276485c043af7f91d03e7574669728309225c0c07",
+            "sha256": "9659d72b1c97d41250821a6d6f2b41e07e88544e5cdf5a7eb5016afdb76c4aae",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore - OpenAPI 3.0"
           },
           {
-            "bytes": 3133,
+            "bytes": 3136,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "a85ea1b44af51d8cf2391e371115d0af1bf9dca5405914e236e07a5dd1bfe4f6",
+            "sha256": "70d2a5de4ab3a4b29f03aced875360fddb00d8c6bccb8139227f3a4e83ffc281",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -10160,11 +10160,11 @@
           "sha256": "26459eb6d070bb7a6b8420c17566cc63629ffb70d4658db0b85c2b2ef3b41276"
         },
         {
-          "bytes": 9015,
+          "bytes": 9020,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "2b0113dd095f9b286c2eab4a505b2d5d127b580601c24bceded1f08dad9b4a37"
+          "sha256": "1ca28d6caae881ecd86e0e48d6b5c04713b02c56b3df7793202c108f075e0234"
         },
         {
           "bytes": 602,
@@ -10391,11 +10391,11 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14888,
+          "bytes": 14893,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "0782e56d300cbf29644df086ce2c83f3b896205ce6a1a584b5a79724d5feacb1"
+          "sha256": "b5418f012262973b0033bb4e841de5850cfbb2363f18e7361a3ab55ba8388731"
         },
         {
           "bytes": 101,
@@ -10405,18 +10405,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6843,
+          "bytes": 6848,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "b80537370fcf769f26d8e74752a501dc1748bfe157ee792bcbe992489aa091b7"
+          "sha256": "9680cad37fb9079061b069688f3c66e5b71d7524287c43a3e82ca12bf20984cc"
         },
         {
-          "bytes": 6733,
+          "bytes": 6738,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "e2fb0c296488be70682da2fa3d0fdf1fbddfbe9d638cfc6d4c337041482650ff"
+          "sha256": "c9d187223bedfb2669210ce43fa541592f43d25010ef9d6ad432822331777059"
         },
         {
           "bytes": 356,
@@ -10524,11 +10524,11 @@
           "sha256": "d702b20127f6398e1b20094eba4f38fd1ad6b33897dcd5a6878bfac65d158484"
         },
         {
-          "bytes": 8383,
+          "bytes": 8331,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "1c764242ec53b45b5db59e8d767ed9b6cc7966e8b84726713c2d34edca578fec"
+          "sha256": "0bad20e56c66da38c88b8fd3afd86852a6135cfd709e9e0946bff1ed00de2d40"
         },
         {
           "bytes": 107,
@@ -10673,9 +10673,9 @@
           "sha256": "26459eb6d070bb7a6b8420c17566cc63629ffb70d4658db0b85c2b2ef3b41276"
         },
         {
-          "bytes": 9015,
+          "bytes": 9020,
           "path": "docs/overview.md",
-          "sha256": "2b0113dd095f9b286c2eab4a505b2d5d127b580601c24bceded1f08dad9b4a37"
+          "sha256": "1ca28d6caae881ecd86e0e48d6b5c04713b02c56b3df7793202c108f075e0234"
         },
         {
           "bytes": 602,
@@ -10838,9 +10838,9 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14888,
+          "bytes": 14893,
           "path": "docs/reference/index.mdx",
-          "sha256": "0782e56d300cbf29644df086ce2c83f3b896205ce6a1a584b5a79724d5feacb1"
+          "sha256": "b5418f012262973b0033bb4e841de5850cfbb2363f18e7361a3ab55ba8388731"
         },
         {
           "bytes": 101,
@@ -10848,14 +10848,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6843,
+          "bytes": 6848,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "b80537370fcf769f26d8e74752a501dc1748bfe157ee792bcbe992489aa091b7"
+          "sha256": "9680cad37fb9079061b069688f3c66e5b71d7524287c43a3e82ca12bf20984cc"
         },
         {
-          "bytes": 6733,
+          "bytes": 6738,
           "path": "docs/sdk-configuration.md",
-          "sha256": "e2fb0c296488be70682da2fa3d0fdf1fbddfbe9d638cfc6d4c337041482650ff"
+          "sha256": "c9d187223bedfb2669210ce43fa541592f43d25010ef9d6ad432822331777059"
         },
         {
           "bytes": 356,
@@ -10933,9 +10933,9 @@
           "sha256": "d702b20127f6398e1b20094eba4f38fd1ad6b33897dcd5a6878bfac65d158484"
         },
         {
-          "bytes": 8383,
+          "bytes": 8331,
           "path": "README.md",
-          "sha256": "1c764242ec53b45b5db59e8d767ed9b6cc7966e8b84726713c2d34edca578fec"
+          "sha256": "0bad20e56c66da38c88b8fd3afd86852a6135cfd709e9e0946bff1ed00de2d40"
         },
         {
           "bytes": 107,
@@ -11170,13 +11170,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94",
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5",
           "sourceKinds": []
         },
         {
@@ -11500,13 +11500,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a",
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07",
           "sourceKinds": []
         },
         {
@@ -11520,23 +11520,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb",
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4",
           "sourceKinds": []
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3",
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833",
           "sourceKinds": []
         },
         {
@@ -11690,13 +11690,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a",
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de",
           "sourceKinds": []
         },
         {
@@ -12186,18 +12186,18 @@
             "title": "uploads an image"
           },
           {
-            "bytes": 6767,
+            "bytes": 6770,
             "id": "overview",
             "kind": "overview",
-            "sha256": "4b52b7690dc962f536056f0c77cde657e8d34ae7512ce32b99bc5d8e2b1b08c3",
+            "sha256": "2afaf41d91cefcf6684ce9e53ff18d8e459b70b243ba6f30744579db7d72197f",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore - OpenAPI 3.0"
           },
           {
-            "bytes": 3049,
+            "bytes": 3052,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "704ba83825c05586229836fe62c9f70380402f9ee8ce598a015cbc0fa4ba493b",
+            "sha256": "ebf76edeb6dbe07ff093e82d5f376d511599f33c6f5597f8113859f0a6823950",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -12254,11 +12254,11 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -12485,11 +12485,11 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -12499,18 +12499,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -12618,11 +12618,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de"
         },
         {
           "bytes": 107,
@@ -12767,9 +12767,9 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -12932,9 +12932,9 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -12942,14 +12942,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -13027,9 +13027,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "path": "README.md",
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de"
         },
         {
           "bytes": 107,
@@ -13264,13 +13264,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94",
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5",
           "sourceKinds": []
         },
         {
@@ -13594,13 +13594,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a",
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07",
           "sourceKinds": []
         },
         {
@@ -13614,23 +13614,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb",
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4",
           "sourceKinds": []
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3",
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833",
           "sourceKinds": []
         },
         {
@@ -13784,13 +13784,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a",
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de",
           "sourceKinds": []
         },
         {
@@ -14311,18 +14311,18 @@
             "title": "uploads an image"
           },
           {
-            "bytes": 6767,
+            "bytes": 6770,
             "id": "overview",
             "kind": "overview",
-            "sha256": "fb821aa43510450e6bc53a337cee0fa8aa9a29e8e605fe728a7148a97ce3f97d",
+            "sha256": "374041ac36fc90e8ae7b5b87f1b59bead6089f64a860feb7215bb75ea72cd9a1",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore - OpenAPI 3.0"
           },
           {
-            "bytes": 3049,
+            "bytes": 3052,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "704ba83825c05586229836fe62c9f70380402f9ee8ce598a015cbc0fa4ba493b",
+            "sha256": "ebf76edeb6dbe07ff093e82d5f376d511599f33c6f5597f8113859f0a6823950",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -14379,11 +14379,11 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -14610,11 +14610,11 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -14624,18 +14624,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -14743,11 +14743,11 @@
           "sha256": "b69cf711f12b941a19aeee828bce882581f2dd3cf02e54a88a7457fe3a7c7e2b"
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de"
         },
         {
           "bytes": 107,
@@ -14913,9 +14913,9 @@
           "sha256": "211cd2e17504544fb2c893c0e5b16011ff0febbd5e410e0e70b8c7b6c2e622dc"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -15078,9 +15078,9 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -15088,14 +15088,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -15173,9 +15173,9 @@
           "sha256": "b69cf711f12b941a19aeee828bce882581f2dd3cf02e54a88a7457fe3a7c7e2b"
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "path": "README.md",
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de"
         },
         {
           "bytes": 107,
@@ -15498,13 +15498,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94",
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5",
           "sourceKinds": []
         },
         {
@@ -15828,13 +15828,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a",
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07",
           "sourceKinds": []
         },
         {
@@ -15848,23 +15848,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb",
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4",
           "sourceKinds": []
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3",
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833",
           "sourceKinds": []
         },
         {
@@ -16028,13 +16028,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a",
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de",
           "sourceKinds": []
         },
         {
@@ -16675,18 +16675,18 @@
             "title": "uploads an image"
           },
           {
-            "bytes": 6767,
+            "bytes": 6770,
             "id": "overview",
             "kind": "overview",
-            "sha256": "cec335a599726f6e6d5f255c051342e7f36d18c4be90745adc31c9ffb7a2fc41",
+            "sha256": "c4ef4207f40346b5a013dcc4aed37fc7ffb8900527a51b630b13aad91374c2ff",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore - OpenAPI 3.0"
           },
           {
-            "bytes": 3049,
+            "bytes": 3052,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "704ba83825c05586229836fe62c9f70380402f9ee8ce598a015cbc0fa4ba493b",
+            "sha256": "ebf76edeb6dbe07ff093e82d5f376d511599f33c6f5597f8113859f0a6823950",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -16792,11 +16792,11 @@
           "sha256": "c5c5ca96ecc487745a983b1df6a138cdbae36ad08c35dc480f08e39b996ce5c9"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -17023,11 +17023,11 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -17037,18 +17037,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -17163,11 +17163,11 @@
           "sha256": "e592f14a60b9582a9899ab899ec67db02fc98b7c4fd174e782512848db0fbe5f"
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de"
         },
         {
           "bytes": 116,
@@ -17452,9 +17452,9 @@
           "sha256": "c5c5ca96ecc487745a983b1df6a138cdbae36ad08c35dc480f08e39b996ce5c9"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -17617,9 +17617,9 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -17627,14 +17627,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -17717,9 +17717,9 @@
           "sha256": "e592f14a60b9582a9899ab899ec67db02fc98b7c4fd174e782512848db0fbe5f"
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "path": "README.md",
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de"
         },
         {
           "bytes": 116,
@@ -18052,13 +18052,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94",
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5",
           "sourceKinds": []
         },
         {
@@ -18382,13 +18382,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a",
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07",
           "sourceKinds": []
         },
         {
@@ -18402,23 +18402,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb",
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4",
           "sourceKinds": []
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3",
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833",
           "sourceKinds": []
         },
         {
@@ -18572,13 +18572,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a",
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de",
           "sourceKinds": []
         },
         {
@@ -19068,18 +19068,18 @@
             "title": "uploads an image"
           },
           {
-            "bytes": 6767,
+            "bytes": 6770,
             "id": "overview",
             "kind": "overview",
-            "sha256": "4b52b7690dc962f536056f0c77cde657e8d34ae7512ce32b99bc5d8e2b1b08c3",
+            "sha256": "2afaf41d91cefcf6684ce9e53ff18d8e459b70b243ba6f30744579db7d72197f",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore - OpenAPI 3.0"
           },
           {
-            "bytes": 3049,
+            "bytes": 3052,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "704ba83825c05586229836fe62c9f70380402f9ee8ce598a015cbc0fa4ba493b",
+            "sha256": "ebf76edeb6dbe07ff093e82d5f376d511599f33c6f5597f8113859f0a6823950",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -19136,11 +19136,11 @@
           "sha256": "a8b0e71844c6f9d47c4528ed97a8fbda429f0bfe3b4605ff6b4f71ca025c643d"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -19367,11 +19367,11 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -19381,18 +19381,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -19500,11 +19500,11 @@
           "sha256": "48b817affee3411665ba0801f5a20de1ca8304dd44b6b3406eae8e0edcb1cdfc"
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de"
         },
         {
           "bytes": 107,
@@ -19649,9 +19649,9 @@
           "sha256": "a8b0e71844c6f9d47c4528ed97a8fbda429f0bfe3b4605ff6b4f71ca025c643d"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -19814,9 +19814,9 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -19824,14 +19824,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -19909,9 +19909,9 @@
           "sha256": "48b817affee3411665ba0801f5a20de1ca8304dd44b6b3406eae8e0edcb1cdfc"
         },
         {
-          "bytes": 8160,
+          "bytes": 8108,
           "path": "README.md",
-          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
+          "sha256": "d736812374f269c95bab942fec6eea68efdfb6effc22134ab2096353f3e6b0de"
         },
         {
           "bytes": 107,
@@ -20146,13 +20146,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "kind": "documentation",
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
           "publishable": false,
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94",
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5",
           "sourceKinds": []
         },
         {
@@ -20476,13 +20476,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "kind": "documentation",
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
           "publishable": false,
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a",
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07",
           "sourceKinds": []
         },
         {
@@ -20496,23 +20496,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
           "publishable": false,
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb",
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4",
           "sourceKinds": []
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "kind": "documentation",
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
           "publishable": false,
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3",
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833",
           "sourceKinds": []
         },
         {
@@ -20666,13 +20666,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7214,
+          "bytes": 7162,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "d0ff043c9bf6e76f4a58ad9fd8dc5d1ec1e2356f5d43b857841ac0654cd34298",
+          "sha256": "f00dfb7fefb7f8c1f4185b7b7f3e6c903a25d701d14bae08ca55a3a40cb65d94",
           "sourceKinds": []
         },
         {
@@ -21162,18 +21162,18 @@
             "title": "uploads an image"
           },
           {
-            "bytes": 6767,
+            "bytes": 6770,
             "id": "overview",
             "kind": "overview",
-            "sha256": "4b52b7690dc962f536056f0c77cde657e8d34ae7512ce32b99bc5d8e2b1b08c3",
+            "sha256": "2afaf41d91cefcf6684ce9e53ff18d8e459b70b243ba6f30744579db7d72197f",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore - OpenAPI 3.0"
           },
           {
-            "bytes": 3049,
+            "bytes": 3052,
             "id": "sdk-configuration",
             "kind": "overview",
-            "sha256": "704ba83825c05586229836fe62c9f70380402f9ee8ce598a015cbc0fa4ba493b",
+            "sha256": "ebf76edeb6dbe07ff093e82d5f376d511599f33c6f5597f8113859f0a6823950",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
             "title": "SDK Overview"
           }
@@ -21230,11 +21230,11 @@
           "sha256": "18661c54b290c94768f9209c668952270044afb73281fe3f0eb011db172a5883"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "language": "markdown",
           "name": "overview.md",
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -21461,11 +21461,11 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "language": "markdown",
           "name": "index.mdx",
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -21475,18 +21475,18 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "language": "markdown",
           "name": "sdk-configuration.mdx",
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "language": "markdown",
           "name": "sdk-configuration.md",
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -21594,11 +21594,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7214,
+          "bytes": 7162,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "d0ff043c9bf6e76f4a58ad9fd8dc5d1ec1e2356f5d43b857841ac0654cd34298"
+          "sha256": "f00dfb7fefb7f8c1f4185b7b7f3e6c903a25d701d14bae08ca55a3a40cb65d94"
         },
         {
           "bytes": 107,
@@ -21743,9 +21743,9 @@
           "sha256": "18661c54b290c94768f9209c668952270044afb73281fe3f0eb011db172a5883"
         },
         {
-          "bytes": 8646,
+          "bytes": 8651,
           "path": "docs/overview.md",
-          "sha256": "594ec34270db439b4ccedbcbfaca6fa25ca8fcd288a0fdb24a34cc2256d8bb94"
+          "sha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5"
         },
         {
           "bytes": 602,
@@ -21908,9 +21908,9 @@
           "sha256": "99070b473568615a86132c8eb8b814bbedd338725207ace1428dde8de5282e84"
         },
         {
-          "bytes": 14519,
+          "bytes": 14524,
           "path": "docs/reference/index.mdx",
-          "sha256": "68c8777551bc85c9d5d829f552340e40c2478d474c20c4e34bcdf8cdb211188a"
+          "sha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07"
         },
         {
           "bytes": 101,
@@ -21918,14 +21918,14 @@
           "sha256": "6c2183d61df74eed256c2d6e24de261ccdb9d9d2d15d1e6c9682b60dbb2b794b"
         },
         {
-          "bytes": 6474,
+          "bytes": 6479,
           "path": "docs/reference/sdk-configuration.mdx",
-          "sha256": "868b396299c016d93c938bd0ed464a581141f4a395f9d6312ba5505096bcb1bb"
+          "sha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4"
         },
         {
-          "bytes": 6364,
+          "bytes": 6369,
           "path": "docs/sdk-configuration.md",
-          "sha256": "9f14a8ed46c593c6f6532e1567b5ba3073c30b1b53d662102db0c86bfd23bdb3"
+          "sha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833"
         },
         {
           "bytes": 356,
@@ -22003,9 +22003,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7214,
+          "bytes": 7162,
           "path": "README.md",
-          "sha256": "d0ff043c9bf6e76f4a58ad9fd8dc5d1ec1e2356f5d43b857841ac0654cd34298"
+          "sha256": "f00dfb7fefb7f8c1f4185b7b7f3e6c903a25d701d14bae08ca55a3a40cb65d94"
         },
         {
           "bytes": 107,

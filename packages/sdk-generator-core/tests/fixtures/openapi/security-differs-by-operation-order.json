@@ -1,0 +1,101 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Security differs by operation order",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.test"
+    }
+  ],
+  "paths": {
+    "/apples": {
+      "get": {
+        "operationId": "listApples",
+        "tags": ["apples"],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/zebras": {
+      "get": {
+        "operationId": "listZebras",
+        "tags": ["zebras"],
+        "security": [
+          {
+            "zebraToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/apples/crates": {
+      "get": {
+        "operationId": "listAppleCrates",
+        "tags": ["apples"],
+        "security": [
+          {
+            "appleKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "zebraToken": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "appleKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Apple-Key"
+      }
+    }
+  }
+}

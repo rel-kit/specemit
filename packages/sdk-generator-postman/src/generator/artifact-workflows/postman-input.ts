@@ -10,6 +10,11 @@ import {
 import { parse as parseJsonWithComments, type ParseError } from 'jsonc-parser'
 import { repairApiKeyScheme } from './postman-apikey-auth'
 import { bareCredential, redactBodySecrets } from './postman-body-secrets'
+import { redactSavedResponse } from './postman-saved-responses'
+import {
+  inferRequestBodySchema,
+  markJsonRawBody,
+} from './postman-single-bodies'
 import { applyRequestCredentials } from './postman-credential-schemes'
 import { mergedRequestDiagnostics } from './postman-merged-diagnostics'
 import {
@@ -428,6 +433,11 @@ export const preparePostmanImport = (
         )
       }
     }
+    // A saved response can return a secret that would be copied into examples.
+    for (const found of redactSavedResponse(value, pointer, placeholder)) {
+      if (found.scrub) secrets.set(...found.scrub)
+      note('POSTMAN_CREDENTIAL_REDACTED', found.message, found.pointer, false)
+    }
     if ('src' in value) {
       note(
         'POSTMAN_LOCAL_FILE_DROPPED',
@@ -495,6 +505,7 @@ export const preparePostmanImport = (
       normalizeRequests(item.item, location)
       const request = record(item.request)
       normalizeJsonRequestBody(request, `${location}/request`, note)
+      markJsonRawBody(request)
       const url = record(request.url)
       // openapi-to-postman omits `raw`; Scalar reads it instead of URL segments.
       if (!url.raw && url.host) {
@@ -637,6 +648,7 @@ export const importPostmanDocument = (
     for (const [method, operation] of Object.entries(record(pathItem))) {
       if (!isRecord(operation)) continue
       normalizeRequestExamples(operation)
+      inferRequestBodySchema(operation)
       // Scalar's mergeOperations creates {} when neither request has saved
       // responses. OpenAPI requires a response entry, without inventing a status/body.
       if (!Object.keys(record(operation.responses)).length) {

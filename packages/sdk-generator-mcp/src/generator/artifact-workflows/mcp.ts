@@ -58,6 +58,8 @@ import {
 } from './mcp-deprecated-skips'
 import { toolDescription, toolTitle } from './mcp-tool-text'
 import { parameterProblem, scalarParameter } from './mcp-parameter-support'
+import { declaredBodyEncoding } from './mcp-body-encoding'
+import type { FormBodyEncoding } from './mcp-form-fields.types'
 import { resolveObject } from '@specemit/sdk-generator-shared/specification.utils'
 import {
   generateMcpSdk,
@@ -156,6 +158,7 @@ const operationSchemas = (
   const properties: JsonObject = {}
   const required: string[] = []
   const binaryFields: string[] = []
+  let bodyEncoding: FormBodyEncoding | undefined
   for (const location of ['path', 'query', 'header', 'cookie'] as const) {
     /**
      * Parameters for MCP generation and execution.
@@ -243,7 +246,11 @@ const operationSchemas = (
     const mediaDefinition = record(
       record(operation.requestBody?.content)[bodyMediaKey!],
     )
-    if (Object.keys(record(mediaDefinition.encoding)).length)
+    bodyEncoding = declaredBodyEncoding(
+      bodyMediaType,
+      record(mediaDefinition.encoding),
+    )
+    if (!bodyEncoding)
       throw workflowFailure(
         'MCP_BODY_ENCODING_UNSUPPORTED',
         'mcp-schema',
@@ -347,6 +354,7 @@ const operationSchemas = (
     },
     ...(bodyMediaType ? { bodyMediaType } : {}),
     ...(binaryFields.length ? { binaryFields } : {}),
+    ...(Object.keys(bodyEncoding ?? {}).length ? { bodyEncoding } : {}),
   }
 }
 
@@ -695,6 +703,9 @@ export const generateMcpProgram = Effect.fn('mcp.generate')(
                   bodyMediaType: model.bodyMediaType,
                   ...(model.binaryFields
                     ? { binaryFields: model.binaryFields }
+                    : {}),
+                  ...(model.bodyEncoding
+                    ? { bodyEncoding: model.bodyEncoding }
                     : {}),
                 }
               : {}),

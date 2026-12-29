@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "Single request JSON body",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create payment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "https://api.example.test/payments",
+          "protocol": "https",
+          "host": ["api", "example", "test"],
+          "path": ["payments"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\": 1500, \"currency\": \"SAR\", \"capture\": true, \"source\": {\"type\": \"card\", \"name\": \"Ada\"}, \"items\": [{\"sku\": \"x1\", \"qty\": 2}]}",
+          "options": { "raw": { "language": "json" } }
+        }
+      },
+      "response": [
+        {
+          "name": "Created",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\"id\": \"pay_1\", \"client_secret\": \"cs_live_9f8e7d6c5b4a\", \"session\": {\"access_token\": \"at_live_1a2b3c4d5e6f\"}}"
+        }
+      ]
+    },
+    {
+      "name": "Create refund",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://api.example.test/refunds",
+          "protocol": "https",
+          "host": ["api", "example", "test"],
+          "path": ["refunds"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"payment_id\": \"pay_1\", \"amount\": 500}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Send note",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://api.example.test/notes",
+          "protocol": "https",
+          "host": ["api", "example", "test"],
+          "path": ["notes"]
+        },
+        "body": { "mode": "raw", "raw": "Call me back" }
+      },
+      "response": []
+    }
+  ]
+}

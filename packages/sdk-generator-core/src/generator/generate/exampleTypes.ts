@@ -3,7 +3,9 @@
  * them. `exampleConformance.ts` calls `coerceType` before it looks at any
  * other keyword: a value of the wrong type is converted when that is safe
  * (`"true"` to `true`, `"5"` to `5`, a number to a string) and resampled
- * through the walk's sampler otherwise. Pure and synchronous.
+ * through the walk's sampler otherwise. `hasDeclaredType` is the same type
+ * test without the repair, which `exampleBranches.ts` uses to tell union
+ * members apart. Pure and synchronous.
  */
 import type { ExampleContext } from './exampleConformance.types'
 import { isNullable } from './multipartFields'
@@ -45,6 +47,21 @@ const hasType = (types: readonly string[], value: ContractValue): boolean => {
   return (
     types.includes(actual) || (actual === 'number' && types.includes('integer'))
   )
+}
+
+/**
+ * Tell whether a schema's declared types admit a value.
+ * @param schema - Resolved schema.
+ * @param value - Example value.
+ * @returns True when the schema declares or implies no type, or the value's JSON type is one of them; `null` also counts for a nullable schema.
+ */
+export const hasDeclaredType = (
+  schema: ContractNode,
+  value: ContractValue,
+): boolean => {
+  const types = declaredTypes(schema)
+  if (!types.length || hasType(types, value)) return true
+  return value === null && isNullable(schema)
 }
 
 /**

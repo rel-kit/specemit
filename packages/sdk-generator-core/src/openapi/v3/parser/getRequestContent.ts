@@ -14,15 +14,25 @@
  * is usually the resource object: a Kubernetes PATCH lists it first and merge
  * patch second, and merge patch is what an object body means. A body without
  * any schema falls back to `getContent`, which also handles raw binary
- * content. `getOperationRequestBody.ts` is the only caller; a caller of the
- * generated method can still send another JSON type with a per-call
- * `Content-Type` header.
+ * content.
+ *
+ * The any-type wildcard names no type to send, so a concrete type listed
+ * beside it is chosen first, by the order above. When the wildcard is the
+ * only type the body lists and its schema is an object, an array or a union
+ * of those, the body is sent as `application/json`, which is how the
+ * method's typed input is serialized; a string or binary schema under the
+ * wildcard stays as declared. A partial range such as `multipart/*` or
+ * `application/*` is treated like any other listed type.
+ * `getOperationRequestBody.ts` is the only caller; a caller of the generated
+ * method can still send another JSON type with a per-call `Content-Type`
+ * header.
  */
 import type { Dictionary } from '@specemit/sdk-generator-shared/openapi/common/interfaces/Dictionary'
 import type { OpenApi } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApi'
 import type { OpenApiMediaType } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApiMediaType'
 import { getContent } from './getContent'
 import type { Content } from './getContent.types'
+import { isStructuredSchema } from './structuredSchema'
 
 /**
  * Strip the parameters from a media type.
@@ -55,6 +65,13 @@ const isForm = (mediaType: string): boolean =>
   ['application/x-www-form-urlencoded', 'multipart/form-data'].includes(
     baseType(mediaType),
   )
+
+/**
+ * Tell whether a media type is the any-type wildcard.
+ * @param mediaType - Declared media type.
+ * @returns True for the type whose type and subtype are both `*`, with or without parameters; false for a concrete type and for a partial range such as `multipart/*`.
+ */
+const isAnyType = (mediaType: string): boolean => baseType(mediaType) === '*/*'
 
 /**
  * Choose the JSON media type a request body is sent as.
@@ -90,8 +107,13 @@ export const getRequestContent = (
   const listed = Object.keys(content).filter((mediaType) =>
     Boolean(content[mediaType]?.schema),
   )
-  const chosen = preferredJson(listed) ?? listed.find(isForm) ?? listed[0]
+  const named = listed.filter((mediaType) => !isAnyType(mediaType))
+  const pool = named.length > 0 ? named : listed
+  const chosen = preferredJson(pool) ?? pool.find(isForm) ?? pool[0]
   const schema = chosen === undefined ? undefined : content[chosen]?.schema
   if (chosen === undefined || !schema) return getContent(openApi, content)
-  return { mediaType: chosen, schema }
+  // Chosen only when every listed type is the wildcard.
+  return isAnyType(chosen) && isStructuredSchema(openApi, schema)
+    ? { mediaType: 'application/json', schema }
+    : { mediaType: chosen, schema }
 }

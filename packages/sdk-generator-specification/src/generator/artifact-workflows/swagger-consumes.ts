@@ -10,7 +10,11 @@
  * `canonical-model.ts` calls `readSwaggerConsumes` on the source document and
  * hands the result to `swagger-body-parameters.ts`, which asks
  * `requestMediaTypes` for each operation it repairs and writes the answer with
- * `withMediaTypes`. Every function is pure and synchronous and never throws.
+ * `withMediaTypes`. An inline body parameter keeps its `consumes` through the
+ * upgrade, so `nameTypesOfStructuredBodies` applies the same rule to the
+ * source first: an object or array body that consumes only the any-type
+ * wildcard (241 Kubernetes PUT and POST operations) would otherwise be
+ * declared, and sent, as that wildcard. Every function is synchronous and never throws.
  */
 import type { JsonObject } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import {
@@ -19,6 +23,10 @@ import {
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/core'
 import { operationMethods } from './operation-projection'
 import type { ContractValue, SwaggerConsumes } from './specification.types'
+import {
+  inlineBodyParameter,
+  isStructuredSchema,
+} from './swagger-structured-body'
 
 /** Media type of a body when neither the operation nor the document names one. */
 const defaultMediaType = 'application/json'
@@ -103,6 +111,14 @@ const concrete = (mediaTypes: readonly string[]): readonly string[] =>
   mediaTypes.filter((mediaType) => !mediaType.includes('*'))
 
 /**
+ * Tell whether a media type is the any-type wildcard.
+ * @param mediaType - A member of a `consumes` list.
+ * @returns True for the type whose type and subtype are both `*`, with or without parameters; false for a concrete type and for a partial range such as `multipart/*`.
+ */
+const isAnyType = (mediaType: string): boolean =>
+  (mediaType.split(';')[0] ?? '').trim() === '*/*'
+
+/**
  * Choose the media types of one operation's request body.
  * @param consumes - Declarations read from the source document.
  * @param route - Path template of the operation.
@@ -126,6 +142,36 @@ export const requestMediaTypes = (
   return concrete(consumes.document).length > 0
     ? consumes.document
     : [defaultMediaType]
+}
+
+/**
+ * Replace a wildcard-only `consumes` on operations with a structured inline body.
+ * @param source - Swagger 2.0 working copy about to be upgraded; mutated.
+ * @returns Nothing.
+ * @remarks
+ * Applies `requestMediaTypes` to an operation whose own body parameter has an
+ * object or array schema and whose effective `consumes` (its own, else the
+ * document's) lists nothing but the any-type wildcard: the operation then
+ * consumes the document's concrete types or `application/json`. A list that
+ * names a concrete type or a partial range such as `multipart/*` is left as
+ * written, and so is a body without a schema or with a string or file
+ * schema, which is raw content under the wildcard.
+ */
+export const nameTypesOfStructuredBodies = (source: JsonObject): void => {
+  const consumes = readSwaggerConsumes(source)
+  for (const [route, pathItem] of Object.entries(record(source.paths))) {
+    if (!isRecord(pathItem)) continue
+    for (const method of operationMethods) {
+      const operation = pathItem[method]
+      if (!isRecord(operation)) continue
+      const own = consumes.byOperation.get(operationKey(route, method))
+      const effective = own ?? consumes.document
+      if (effective.length === 0 || !effective.every(isAnyType)) continue
+      const body = inlineBodyParameter(pathItem, operation)
+      if (body && isStructuredSchema(source, body.schema))
+        operation.consumes = [...requestMediaTypes(consumes, route, method)]
+    }
+  }
 }
 
 /**

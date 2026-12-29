@@ -11,6 +11,7 @@ import {
   unique,
 } from '../../../utils/core/unique'
 import { operationPointer } from '../parser/parseLocation'
+import { assignSdkResourcePaths } from '../../../generator/generate/nestedResourceNames'
 import { inheritedResourceOperationNames } from './inheritedOperationNames'
 import {
   disambiguateOperationParameters,
@@ -60,6 +61,7 @@ export function postProcessClient(client: Client): Client {
   const services = client.services.map((service) =>
     postProcessService(service, issues),
   )
+  issues.push(...assignSdkResourcePaths(services))
 
   return {
     ...client,

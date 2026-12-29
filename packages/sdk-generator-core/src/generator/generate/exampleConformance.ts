@@ -9,8 +9,11 @@
  * JSON type is converted or resampled by `exampleTypes.ts`; strings and
  * numbers go through `exampleScalars.ts`; arrays are fitted to their item
  * bounds by `exampleItems.ts`; objects get their missing required properties.
- * `oneOf` and `anyOf` are left as they are, because the example does not say
- * which member it follows.
+ * For `oneOf` and `anyOf` the value is repaired against the one member
+ * `exampleBranches.ts` chooses for it: the member a discriminator names, else
+ * the first member the value fits, else the first member of its JSON type.
+ * The sampler stops at a fixed depth and leaves `undefined` there; such
+ * properties and items count as missing, so required ones are sampled again.
  *
  * A contract is untrusted input, so the walk is bounded by `exampleLimits.ts`:
  * it does not enter a schema that is already being conformed further up (a
@@ -19,7 +22,8 @@
  * it is. Pure and synchronous apart from that node counter.
  */
 import type { ExampleContext, WalkState } from './exampleConformance.types'
-import { fitItems } from './exampleItems'
+import { chooseBranch, withoutOtherBranches } from './exampleBranches'
+import { fitItems, seedItems } from './exampleItems'
 import { maxExampleDepth, maxExampleNodes } from './exampleLimits'
 import { conformNumber, conformString } from './exampleScalars'
 import { coerceType, declaredTypes } from './exampleTypes'
@@ -70,7 +74,10 @@ const conformProperties = (
   const required = Array.isArray(schema.required) ? schema.required : []
   const missing = required.flatMap((name) => {
     const property = resolveNode(context.document, properties[String(name)])
-    if (typeof name !== 'string' || name in node || !property) return []
+    // The sampler leaves a key with an `undefined` value where it stopped at
+    // its depth limit; such a property is as missing as an absent key.
+    if (typeof name !== 'string' || node[name] !== undefined || !property)
+      return []
     const sampled = context.resample(property)
     return sampled === undefined ? [] : [[name, sampled] as const]
   })
@@ -83,6 +90,28 @@ const conformProperties = (
       return conformed === undefined ? [] : [[key, conformed]]
     }),
   )
+}
+
+/**
+ * Conform a value to the union member it follows.
+ * @param context - Contract and sampler of the walk.
+ * @param schema - Resolved schema that may hold `oneOf` or `anyOf`.
+ * @param value - Example value at this position.
+ * @param state - Position of the walk inside the schema; its budget is charged for every union member looked at.
+ * @returns The value as it is when the schema is not a union; otherwise the value conformed to the chosen member, without the properties that would make a second `oneOf` member match. `undefined` when the member admits no value.
+ */
+const conformBranch = (
+  context: ExampleContext,
+  schema: ContractNode,
+  value: ContractValue,
+  state: WalkState,
+): ContractValue | undefined => {
+  const branch = chooseBranch(context, schema, value, state.budget)
+  if (!branch) return value
+  const conformed = walk(context, branch.member, value, state)
+  return conformed === undefined
+    ? undefined
+    : withoutOtherBranches(context, branch, conformed, state.budget)
 }
 
 /**
@@ -108,20 +137,30 @@ function walk(
       current === undefined ? undefined : walk(context, member, current, inner),
     value,
   )
+  const branched =
+    composed === undefined
+      ? undefined
+      : conformBranch(context, schema, composed, inner)
   const typed =
-    composed === undefined ? undefined : coerceType(context, schema, composed)
+    branched === undefined ? undefined : coerceType(context, schema, branched)
   const isInteger = declaredTypes(schema).includes('integer')
   if (typeof typed === 'string') return conformString(schema, typed)
   if (typeof typed === 'number') return conformNumber(schema, typed, isInteger)
   const conformItem = (item: ContractValue): ContractValue | undefined =>
     walk(context, schema.items, item, inner)
   if (Array.isArray(typed)) {
-    // Wrapped, so an item that is itself an array is kept as one item.
+    // Wrapped, so an item that is itself an array is kept as one item. An
+    // `undefined` item is where the sampler stopped; it is dropped.
     const items = typed.flatMap((item) => {
-      const conformed = conformItem(item)
+      const conformed = item === undefined ? undefined : conformItem(item)
       return conformed === undefined ? [] : [conformed]
     })
-    return fitItems(schema, items, conformItem)
+    const sampleItem = (): ContractValue | undefined => {
+      const itemSchema = resolveNode(context.document, schema.items)
+      const sampled = itemSchema ? context.resample(itemSchema) : undefined
+      return sampled === undefined ? undefined : conformItem(sampled)
+    }
+    return fitItems(schema, seedItems(schema, items, sampleItem), conformItem)
   }
   const node = asNode(typed)
   return node ? conformProperties(context, schema, node, inner) : typed

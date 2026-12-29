@@ -69,3 +69,9 @@ export interface ChatSdk {
     readonly events: Record<'streamEvents', Method>
   }
 }
+
+/** Entry object generated from `request-body-only-wildcard.json`. */
+export interface PodsSdk {
+  /** Resource generated from the `pods` tag. */
+  readonly pods: Record<'replacePod' | 'uploadPodLog', Method>
+}
