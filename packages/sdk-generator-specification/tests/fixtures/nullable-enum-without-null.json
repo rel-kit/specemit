@@ -1,0 +1,42 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Nullable enum without null", "version": "1" },
+  "paths": {
+    "/issues": {
+      "get": {
+        "operationId": "getIssue",
+        "responses": {
+          "200": {
+            "description": "Issue",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Issue" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Issue": {
+        "type": "object",
+        "properties": {
+          "state_reason": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["completed", "not_planned"]
+          },
+          "lock_reason": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["spam", null]
+          },
+          "state": { "type": "string", "enum": ["open", "closed"] },
+          "enum": { "type": "string", "nullable": true }
+        }
+      }
+    }
+  }
+}

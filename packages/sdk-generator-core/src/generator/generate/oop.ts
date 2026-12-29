@@ -21,7 +21,7 @@ import type {
 } from '../../openapi/index'
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { SdkRenderOptions } from '@specemit/sdk-generator-shared/types/config'
-import { escapeComment, unescapeName } from '../../utils/core/escape'
+import { escapeComment } from '../../utils/core/escape'
 import { sortByName } from '../../utils/core/sort'
 import { setUniqueTypeName, toType } from '../../utils/core/type'
 import type { GeneratedSdkArtifactInput } from './artifacts'
@@ -66,6 +66,7 @@ import {
   generateType,
 } from './types'
 import { createMcpSchemaEmitter } from './schemaEmitter'
+import { modelJsonSchema } from './modelJsonSchema'
 import { recordSchemaDiagnostics } from './schemaEmitter.issues'
 
 /**
@@ -212,106 +213,14 @@ const operationInputKey = (parameter: OperationParameter): string =>
     : toIdentifier(parameter.name, parameter.prop || 'parameter')
 
 /**
- * Model json schema for SDK generation.
- * @param model - Generator model retaining schema metadata and reference identities.
- * @returns The `boolean | JsonObject` result.
- */
-const modelJsonSchema = (model: Model): JsonObject | boolean => {
-  const reference = model.$refs[0]
-  if (model.export === 'reference' && reference) {
-    return { $ref: reference }
-  }
-
-  let schema: JsonObject
-  if (model.enum.length) {
-    schema = { enum: model.enum.map(({ value }) => value) }
-  } else if (model.export === 'array') {
-    const item = Array.isArray(model.link) ? model.link[0] : model.link
-    schema = {
-      type: 'array',
-      items: item
-        ? modelJsonSchema(item)
-        : reference
-          ? { $ref: reference }
-          : model.base
-            ? { type: model.base }
-            : {},
-    }
-  } else if (model.export === 'dictionary') {
-    const value = Array.isArray(model.link) ? model.link[0] : model.link
-    schema = {
-      type: 'object',
-      additionalProperties: value ? modelJsonSchema(value) : true,
-    }
-  } else if (
-    model.export === 'all-of' ||
-    model.export === 'any-of' ||
-    model.export === 'one-of'
-  ) {
-    const branches = model.properties.length
-      ? model.properties
-      : Array.isArray(model.link)
-        ? model.link
-        : model.link
-          ? [model.link]
-          : []
-    schema = {
-      [model.export === 'all-of'
-        ? 'allOf'
-        : model.export === 'any-of'
-          ? 'anyOf'
-          : 'oneOf']: branches.map(modelJsonSchema),
-    }
-  } else if (model.properties.length || model.export === 'interface') {
-    schema = {
-      type: 'object',
-      properties: Object.fromEntries(
-        model.properties.map((property) => [
-          unescapeName(property.name),
-          modelJsonSchema(property),
-        ]),
-      ),
-      required: model.properties
-        .filter((property) => property.isRequired)
-        .map((property) => unescapeName(property.name)),
-      additionalProperties: false,
-    }
-  } else {
-    const type = model.type || model.base
-    schema =
-      type === 'void' || type === 'null'
-        ? { type: 'null' }
-        : type === 'number'
-          ? { type: 'number' }
-          : type === 'boolean'
-            ? { type: 'boolean' }
-            : type === 'string' || type === 'binary'
-              ? { type: 'string' }
-              : {}
-  }
-
-  if (model.format) schema.format = model.format
-  if (model.minimum !== undefined) schema.minimum = model.minimum
-  if (model.maximum !== undefined) schema.maximum = model.maximum
-  if (model.multipleOf !== undefined) schema.multipleOf = model.multipleOf
-  if (model.minLength !== undefined) schema.minLength = model.minLength
-  if (model.maxLength !== undefined) schema.maxLength = model.maxLength
-  if (model.pattern !== undefined) schema.pattern = model.pattern
-  if (model.minItems !== undefined) schema.minItems = model.minItems
-  if (model.maxItems !== undefined) schema.maxItems = model.maxItems
-  if (model.uniqueItems !== undefined) schema.uniqueItems = model.uniqueItems
-  if (model.minProperties !== undefined)
-    schema.minProperties = model.minProperties
-  if (model.maxProperties !== undefined)
-    schema.maxProperties = model.maxProperties
-
-  return model.isNullable ? { anyOf: [schema, { type: 'null' }] } : schema
-}
-
-/**
  * Project operation inputs into the validators consumed by emitted methods.
  * @param operation - Operation identity or model selected by the owning workflow.
  * @returns A strict input object whose binary request body matches the base64 encoder.
+ * @remarks
+ * This wrapper is the SDK's own shape, not a schema from the contract, so an
+ * unknown key is a caller mistake and stays rejected. The contract's schemas
+ * inside it follow JSON Schema and accept undeclared keys unless they say
+ * `additionalProperties: false`.
  */
 const operationInputSchema = (operation: Operation): JsonObject => ({
   type: 'object',
@@ -336,9 +245,9 @@ const operationInputSchema = (operation: Operation): JsonObject => ({
 /**
  * Operation output schema for SDK generation.
  * @param operation - Operation identity or model selected by the owning workflow.
- * @returns The `boolean | JsonObject` result.
+ * @returns The `JsonObject` result.
  */
-const operationOutputSchema = (operation: Operation): JsonObject | boolean => {
+const operationOutputSchema = (operation: Operation): JsonObject => {
   /**
    * Success for SDK generation.
    */

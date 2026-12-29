@@ -104,6 +104,7 @@ export const getOperationResponse = ({
       operationResponse.base = model.base
       operationResponse.template = model.template
       operationResponse.link = model.link
+      operationResponse.additionalProperties = model.additionalProperties
       operationResponse.isReadOnly = model.isReadOnly
       operationResponse.isRequired = model.isRequired
       operationResponse.isNullable = model.isNullable

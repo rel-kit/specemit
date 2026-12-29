@@ -7,8 +7,8 @@
  * the canonical model shared by every generator.
  *
  * Diagnostics are appended in pipeline order: source repairs, source
- * conformance, Postman import, version lowering, canonical repairs, canonical
- * conformance, then operation identities. Every rejection is thrown as an
+ * conformance, Postman import, nullable enums, version lowering, canonical
+ * repairs, canonical conformance, then operation identities. Every rejection is thrown as an
  * `ArtifactWorkflowError`; the caller owns the `Effect.try` boundary.
  */
 import { upgrade } from '@scalar/openapi-upgrader'
@@ -34,6 +34,7 @@ import {
   createConformanceLedger,
   reportOmittedFindings,
 } from './conformance'
+import { admitNullInNullableEnums, usesNullableKeyword } from './nullable-enum'
 import { downgradeOpenApi32 } from './openapi32-downgrade'
 import { repairSourceDocument } from './source-repairs'
 import { moveBodyParameterReferences } from './swagger-body-parameters'
@@ -74,7 +75,8 @@ const prepareSource = (
  * Upgrade a prepared document to the canonical OpenAPI 3.1 dialect.
  * @param working - Repaired copy from `prepareSource`; the upgrader may reuse it.
  * @param version - Declared source version, which selects the version repairs.
- * @param diagnostics - Receives version lowering and Swagger cleanup findings.
+ * @param diagnostics - Receives nullable enum, version lowering and Swagger
+ * cleanup findings.
  * @returns The OpenAPI 3.1 document.
  */
 const upgradeSource = (
@@ -82,6 +84,8 @@ const upgradeSource = (
   version: string,
   diagnostics: ArtifactDiagnostic[],
 ): JsonObject => {
+  if (usesNullableKeyword(version))
+    admitNullInNullableEnums(working, diagnostics)
   const document = record(upgrade(working, '3.1'))
   if (isOpenApi32(version)) downgradeOpenApi32(document, diagnostics)
   if (version === '2.0') {

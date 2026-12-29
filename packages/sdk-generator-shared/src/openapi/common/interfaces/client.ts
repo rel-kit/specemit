@@ -331,6 +331,14 @@ export interface Model extends Schema {
   $refs: string[]
 
   /**
+   * How the source object schema treats keys it does not declare. `false`
+   * forbids them, a model constrains their values, and `true` marks a declared
+   * object that accepts any value under them (the JSON Schema default). Absent
+   * when the schema was not parsed as an object, including synthetic models.
+   */
+  additionalProperties?: Model | boolean | undefined
+
+  /**
    * Base retained by the portable generator contract.
    */
   base: string

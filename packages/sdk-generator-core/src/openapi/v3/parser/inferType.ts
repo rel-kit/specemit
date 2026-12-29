@@ -26,13 +26,31 @@ export const isDefinitionTypeNullable = (
 ) => getDefinitionTypes(definition).includes('null')
 
 /**
- * Test definition nullable under the openapi parsing contract.
+ * Tell whether an `enum` leaves `null` out of the values it lists.
+ * @param definition - Source schema; only its `enum` keyword is read.
+ * @returns True for an `enum` array without a `null` entry.
+ */
+export const isEnumWithoutNull = (
+  definition: Pick<OpenApiSchema, 'enum'>,
+): boolean =>
+  Array.isArray(definition.enum) &&
+  !definition.enum.some((value) => value === null)
+
+/**
+ * Tell whether a schema admits `null`, the way its validator does.
  * @param definition - Source contract definition whose constraints and references inform this result.
- * @returns True when the documented predicate holds; false otherwise.
+ * @returns True for OpenAPI 3.0 `nullable: true`, or for a `type` array that
+ * lists `null` unless an `enum` then excludes it.
+ * @remarks
+ * JSON Schema applies `type` and `enum` together, so `type: ['string', 'null']`
+ * with an `enum` that has no `null` rejects `null`. The generated type follows
+ * the same rule so it never admits a value the validator refuses.
  */
 export const isDefinitionNullable = (
-  definition: Pick<OpenApiSchema, 'nullable' | 'type'>,
-) => definition.nullable === true || isDefinitionTypeNullable(definition)
+  definition: Pick<OpenApiSchema, 'enum' | 'nullable' | 'type'>,
+) =>
+  definition.nullable === true ||
+  (isDefinitionTypeNullable(definition) && !isEnumWithoutNull(definition))
 
 /**
  * Resolve definition types from the supplied openapi parsing inputs.

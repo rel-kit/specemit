@@ -4096,13 +4096,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 385,
+          "bytes": 360,
           "kind": "source",
           "language": "typescript",
           "name": "search.schemas.ts",
           "path": "resources/records/search.schemas.ts",
           "publishable": true,
-          "sha256": "29ddf35043b81e962ddb205b9c759044ba21c65d0051134c9861cbda5c858a76",
+          "sha256": "8857300a5375d9d6e55ff465f3fa963ea3db810a06263a5522d0f33ed690e936",
           "sourceKinds": []
         },
         {
@@ -4509,11 +4509,11 @@
           "sha256": "a9435e3a3be17e3ed629a10eaf7b1e7ff892d9870e80d6006f42f10a8929cbb7"
         },
         {
-          "bytes": 385,
+          "bytes": 360,
           "language": "typescript",
           "name": "search.schemas.ts",
           "path": "resources/records/search.schemas.ts",
-          "sha256": "29ddf35043b81e962ddb205b9c759044ba21c65d0051134c9861cbda5c858a76"
+          "sha256": "8857300a5375d9d6e55ff465f3fa963ea3db810a06263a5522d0f33ed690e936"
         },
         {
           "bytes": 1965,
@@ -4728,9 +4728,9 @@
           "sha256": "a9435e3a3be17e3ed629a10eaf7b1e7ff892d9870e80d6006f42f10a8929cbb7"
         },
         {
-          "bytes": 385,
+          "bytes": 360,
           "path": "resources/records/search.schemas.ts",
-          "sha256": "29ddf35043b81e962ddb205b9c759044ba21c65d0051134c9861cbda5c858a76"
+          "sha256": "8857300a5375d9d6e55ff465f3fa963ea3db810a06263a5522d0f33ed690e936"
         },
         {
           "bytes": 1965,

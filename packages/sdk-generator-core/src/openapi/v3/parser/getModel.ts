@@ -39,6 +39,7 @@ import {
   getDefinitionTypes,
   inferType,
   isDefinitionNullable,
+  isEnumWithoutNull,
 } from './inferType'
 
 /**
@@ -591,6 +592,8 @@ export const getModel = ({
         }
       })
 
+      // JSON Schema leaves undeclared keys open unless the schema forbids them.
+      model.additionalProperties = definition.additionalProperties !== false
       if (definition.additionalProperties) {
         const modelProperty = getAdditionalPropertiesModel({
           definition,
@@ -639,7 +642,10 @@ export const getModel = ({
     model.export = 'generic'
     model.$refs = [...model.$refs, ...definitionType.$refs]
     model.imports = [...model.imports, ...definitionType.imports]
-    model.isNullable = definitionType.isNullable || model.isNullable
+    // A `null` listed in `type` is still excluded by an `enum` without it.
+    model.isNullable =
+      (definitionType.isNullable && !isEnumWithoutNull(definition)) ||
+      model.isNullable
     model.template = definitionType.template
     model.type = definitionType.type
     model.default = getDefault(definition, model)
