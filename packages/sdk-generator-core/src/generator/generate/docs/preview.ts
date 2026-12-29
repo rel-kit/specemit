@@ -981,7 +981,7 @@ const sdkConfiguration = (
       '`interceptors.before` and `interceptors.after` provide dynamic request/response hooks.',
       'Default methods resolve response bodies; `services.response: response` resolves ApiResult objects.',
       '`ApiError` exposes `url`, `status`, `statusText`, `body`, and generated request options for failed responses.',
-      "`validateResponses` (`'throw'`, `'warn'` or `'off'`, on the client or per call) decides what a schema mismatch does; `'throw'` raises `ResponseValidationError`.",
+      "`validateResponses` (`'throw'`, `'warn'` or `'off'`, on the client or per call) decides what a schema mismatch does; the default `'warn'` logs it and returns the body, `'throw'` raises `ResponseValidationError`.",
       '`sdk.client.fetch` keeps client defaults available for fully custom methods.',
       '`sdk.client.get`, `sdk.client.post`, and the other HTTP verb helpers cover raw requests with fixed methods.',
     ],
@@ -1598,6 +1598,7 @@ export const createRenderedDocsPreview = ({
   artifacts,
   clientName,
   configuredName,
+  grouping,
   openApi,
   outputPath,
   sourceFileName,
@@ -1609,7 +1610,7 @@ export const createRenderedDocsPreview = ({
   })
   const operations = resolveOperationEntriesFromArtifacts(
     artifacts,
-    withSdkResourcePaths(collectOperations(openApi)),
+    withSdkResourcePaths(collectOperations(openApi), grouping),
   )
   const overview = createOverviewPage({
     artifacts,

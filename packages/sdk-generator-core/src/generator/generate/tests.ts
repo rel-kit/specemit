@@ -7,6 +7,7 @@ import type {
 import { slugifyDocsSegment } from '@specemit/sdk-generator-shared/generator/generate/docs/markdown'
 import type { GeneratedSdkArtifactInput } from './artifacts'
 import { getSdkMethodPath } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
+import { untaggedServiceName } from '@specemit/sdk-generator-shared/generator/generate/sdkGrouping.constants'
 
 /**
  * Operation methods used by regression verification.
@@ -60,7 +61,7 @@ const operationTags = (openApi: OpenApi): Map<string, string> => {
         tags?: string[]
       }
       const key = `${method.toUpperCase()} ${operationPath}`
-      tags.set(key, operation.tags?.[0] ?? 'Default')
+      tags.set(key, operation.tags?.[0] ?? untaggedServiceName)
     })
   })
 

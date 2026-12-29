@@ -27,6 +27,7 @@ import { GeneratorRuntime } from './generator-runtime'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
 import { projectName } from './mcp.name'
 import { explainSelection, mcpReport } from './mcp.report'
+import { recordedGroupBy } from './sdk.group-by'
 import type { McpTargetOptions, McpTargetShape } from './mcp.target.types'
 import { workflowFailed } from './target.failure'
 import type { TargetPlan, TargetRun } from './target.types'
@@ -65,6 +66,7 @@ const toGeneratorOptions = (
   acknowledgeLargeSelection: options.allowLarge,
   // Only set when on, so the generator's recorded options stay as they were.
   ...(options.strict ? { strict: true } : {}),
+  ...(options.groupBy === 'tag' ? { grouping: options.groupBy } : {}),
   includeDockerfile: dockerfile,
   ...(options.baseUrl === undefined ? {} : { baseUrl: options.baseUrl }),
 })
@@ -135,6 +137,7 @@ const plan = Effect.fn('McpTarget.plan')(
         dockerfile: options.dockerfile,
         allowLarge: options.allowLarge,
         strict: options.strict,
+        ...recordedGroupBy(options.groupBy),
       },
       files: result.files,
       summary: { tools, files: result.files.length, skipped: report.skipped },

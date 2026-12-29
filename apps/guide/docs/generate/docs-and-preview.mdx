@@ -40,9 +40,10 @@ Each operation page has its parameters, request body, responses with examples, a
 
 ### Options
 
-| Option           | Default       | What it does          |
-| ---------------- | ------------- | --------------------- |
-| `--title <text>` | the API title | Title of the overview |
+| Option                 | Default       | What it does                                                                                    |
+| ---------------------- | ------------- | ----------------------------------------------------------------------------------------------- |
+| `--title <text>`       | the API title | Title of the overview                                                                           |
+| `--group-by path\|tag` | `path`        | Call paths in the SDK examples; use the value the SDK was generated with ([SDK](/generate/sdk)) |
 
 ```bash
 npx specemit docs ./openapi.yaml --title "Atlas API" -o ./generated

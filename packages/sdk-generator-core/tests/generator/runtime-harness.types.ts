@@ -84,6 +84,9 @@ export interface RuntimeConfig {
 
   /** Client-wide redirect mode. */
   readonly redirect?: 'follow' | 'manual'
+
+  /** What a response that does not match its schema does; the SDK's default is `warn`. */
+  readonly validateResponses?: 'throw' | 'warn' | 'off'
 }
 
 /** The raw request helper every generated SDK exposes as `sdk.client`. */

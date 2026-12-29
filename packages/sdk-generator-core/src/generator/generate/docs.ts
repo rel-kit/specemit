@@ -53,6 +53,7 @@ export const createRenderedDocsPreview = ({
   client,
   clientName,
   configuredName,
+  grouping,
   openApi,
   outputPath,
   sourceFileName,
@@ -62,6 +63,7 @@ export const createRenderedDocsPreview = ({
       artifacts,
       clientName,
       configuredName,
+      grouping,
       openApi,
       outputPath,
       sourceFileName,
@@ -73,6 +75,7 @@ export const createRenderedDocsPreview = ({
       client,
       config: {
         client: { name: clientName ?? 'fetch' },
+        grouping,
         name: configuredName,
         output: { format: false, lint: false, path: outputPath ?? '' },
       },

@@ -22,6 +22,7 @@ import { GeneratorRuntime } from './generator-runtime'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
 import { issueDiagnostics } from './generation-issues'
 import { formatSdkFiles } from './sdk.format'
+import { recordedGroupBy } from './sdk.group-by'
 import { defaultPackageName } from './sdk.package-name'
 import { verificationFiles } from './sdk.verify'
 import type {
@@ -50,6 +51,7 @@ const generate = Effect.fn('SdkTarget.generate')(function* (
     client: options.client,
     includeTests: options.tests,
     dryRun: true,
+    grouping: options.groupBy,
     output: { format: false, lint: false, path: 'sdk' },
     outputLanguage: options.language,
     package: { name: options.packageName },
@@ -124,6 +126,7 @@ const plan = Effect.fn('SdkTarget.plan')(
         packageName,
         tests: options.tests,
         format: options.format,
+        ...recordedGroupBy(options.groupBy),
       },
       files,
       summary: { client: options.client, files: files.length },

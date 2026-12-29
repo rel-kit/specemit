@@ -4,7 +4,7 @@
  * target; each target command adds a plan and calls the same helper, and
  * `generate` passes several plans so one manifest records them all. A plan's
  * notices (such as MCP operations that were skipped) are printed as warnings
- * before the result.
+ * before the result; `plan-diagnostics.ts` renders the plans' diagnostics.
  */
 import * as Effect from 'effect/Effect'
 import type { JsonRecord } from '../json.types'
@@ -14,6 +14,7 @@ import { Reporter } from '../services/reporter.service'
 import type { LoadedSpec } from '../services/spec-source.types'
 import type { TargetPlan } from '../targets/target.types'
 import type { CommandContext } from './context.types'
+import { runDiagnostics } from './plan-diagnostics'
 
 /**
  * Render a commit as lines, one per created, changed and deleted file.
@@ -32,21 +33,6 @@ const commitLines = (result: CommitResult): ReadonlyArray<string> => [
     ? 'Dry run: nothing was written.'
     : `Manifest: ${result.manifest}`,
 ]
-
-/**
- * Render the warnings a target raised while planning.
- * @param plan - Plan whose generator may have widened schemas.
- * @returns JSON records naming the target, with the pointer when one is known.
- */
-const planDiagnostics = (plan: TargetPlan): ReadonlyArray<JsonRecord> =>
-  (plan.diagnostics ?? []).map((d) => ({
-    code: d.code,
-    severity: d.severity,
-    message: d.message,
-    target: plan.target,
-    ...(d.pointer === undefined ? {} : { pointer: d.pointer }),
-    ...(d.operationId === undefined ? {} : { operationId: d.operationId }),
-  }))
 
 /**
  * Commit plans and report the outcome.
@@ -92,7 +78,7 @@ export const writePlans = Effect.fn('cli.writePlans')(function* (
         ...(d.pointer === undefined ? {} : { pointer: d.pointer }),
         ...(d.operationId === undefined ? {} : { operationId: d.operationId }),
       })),
-      ...plans.flatMap((plan) => planDiagnostics(plan)),
+      ...runDiagnostics(plans),
     ],
   }
   yield* Effect.forEach(

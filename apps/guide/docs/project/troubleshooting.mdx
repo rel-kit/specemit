@@ -246,6 +246,16 @@ error: Cannot serve on 127.0.0.1:8788: the port is already in use. Stop what is 
 
 Stop what is using the port, or pass another `--port`. `--port 0` takes a free one.
 
+## The generated SDK at run time
+
+**A call succeeds but the console shows `Response validation failed for …`:**
+
+```txt
+Response validation failed for reposGet: 1 issue; first at homepage: Invalid URL
+```
+
+The API returned a body that does not match the schema in your specification. The SDK returns the body as received and warns once per call, so the value may not match its TypeScript type. Fix the specification if it is wrong. To make a mismatch an error, create the client with `validateResponses: 'throw'`; to stop checking, use `'off'`. Both also work for one call: see [SDK](/generate/sdk).
+
 ## Cancelled (exit code 130)
 
 You answered a prompt with Ctrl+C, or interrupted `preview` or `mcp serve`. A cancelled prompt writes nothing. An interrupted server stops and frees its port.

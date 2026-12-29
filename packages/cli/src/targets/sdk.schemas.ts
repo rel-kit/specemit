@@ -7,6 +7,7 @@
  * place that knows both vocabularies.
  */
 import * as Schema from 'effect/Schema'
+import { sdkGroupingModes } from '@specemit/sdk-generator-shared/generator/generate/sdkGrouping'
 
 /** HTTP client the generated SDK uses. */
 export const SdkClient = Schema.Literals([
@@ -23,6 +24,15 @@ export const SdkLanguage = Schema.Literals(['typescript', 'javascript'])
 /** Formatter run over the generated files; `none` keeps the generator's own output. */
 export const SdkFormat = Schema.Literals(['prettier', 'biome', 'none'])
 
+/**
+ * How SDK methods are grouped on the entry object. `path` uses the first path
+ * segment and the tag; `tag` puts a method under its first tag alone
+ * (`sdk.chat.chatPostMessage`). The `docs` and `mcp` targets read the same
+ * setting, because they print or embed the SDK's call paths. The values are
+ * the generator's own `grouping` modes.
+ */
+export const SdkGroupBy = Schema.Literals(sdkGroupingModes)
+
 /** The `sdk` block of the configuration file; every key is optional. */
 export const SdkOptionsBlock = Schema.Struct({
   /** HTTP client; defaults to `fetch`. */
@@ -35,4 +45,6 @@ export const SdkOptionsBlock = Schema.Struct({
   tests: Schema.optionalKey(Schema.Boolean),
   /** Formatter; defaults to `none`. */
   format: Schema.optionalKey(SdkFormat),
+  /** Method grouping, also used by `docs` and `mcp`; defaults to `path`. */
+  groupBy: Schema.optionalKey(SdkGroupBy),
 })

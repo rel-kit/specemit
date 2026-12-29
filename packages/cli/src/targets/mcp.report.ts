@@ -14,6 +14,7 @@ import {
   deprecatedSkippedCode,
 } from '@specemit/sdk-generator-mcp/generator/artifact-workflows/mcp-deprecated-skips'
 import type { ArtifactDiagnostic } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
+import { tagGroupingSummaryCode } from '@specemit/sdk-generator-shared/generator/generate/sdkGrouping.constants'
 import { TargetFailed } from '../errors'
 import type { SpecDiagnostic } from '../errors.types'
 import type { McpReport, McpReportInput } from './mcp.report.types'
@@ -36,6 +37,8 @@ const adaptationCodes = [
   'MCP_PARAMETER_OMITTED',
   'MCP_PATH_PARAMETER_SYNTHESIZED',
   'MCP_PARAMETER_NAME_DISAMBIGUATED',
+  // Not an adaptation, but reported the same way: how `--group-by tag` laid out the embedded SDK.
+  tagGroupingSummaryCode,
 ]
 
 /**

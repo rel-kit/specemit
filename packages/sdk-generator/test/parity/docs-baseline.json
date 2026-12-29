@@ -4,8 +4,8 @@
     {
       "artifacts": [
         {
-          "bytes": 8651,
-          "contentSha256": "1cc461f1c78c066c21d95a5e6d2c50d5ce111803ca473ba460f390a2fbb266c5",
+          "bytes": 8860,
+          "contentSha256": "0393c8cc709068a502f94bef4e6e5d5e1e5d02f6a0d6654ea92c97f904231270",
           "kind": "docs",
           "path": "docs/overview.md"
         },
@@ -202,8 +202,8 @@
           "path": "docs/reference/(api)/user/update-user.mdx"
         },
         {
-          "bytes": 14524,
-          "contentSha256": "203c1091417f12542d64735b79875585d943d2a391e56ac447c3dcd62ac2bf07",
+          "bytes": 14733,
+          "contentSha256": "1658677b20d5b1be08dfc7ee084f00eff0f0347e48b176d025b64f27d7061b3d",
           "kind": "docs",
           "path": "docs/reference/index.mdx"
         },
@@ -214,14 +214,14 @@
           "path": "docs/reference/meta.json"
         },
         {
-          "bytes": 6479,
-          "contentSha256": "3e5ee393e53cf5f29ca087ee430627a7949ef83d5b4653f58440e0a136a8f1f4",
+          "bytes": 6688,
+          "contentSha256": "9b50832b43bfdef88d7a5d9b1ae2af73831b35fa7d996e2bcd2191c94cc22678",
           "kind": "docs",
           "path": "docs/reference/sdk-configuration.mdx"
         },
         {
-          "bytes": 6369,
-          "contentSha256": "ab3c36e9000cae9ac4694a6aee934b38bfbfc499b98bad3e24cc34f7d3641833",
+          "bytes": 6578,
+          "contentSha256": "7f85355bfab9e51ab0ac34ca33a994bd7cde38b80002a263a911d03b936ae35e",
           "kind": "docs",
           "path": "docs/sdk-configuration.md"
         },
@@ -457,16 +457,16 @@
         ],
         "pages": [
           {
-            "bytes": 6770,
-            "contentSha256": "2afaf41d91cefcf6684ce9e53ff18d8e459b70b243ba6f30744579db7d72197f",
+            "bytes": 6821,
+            "contentSha256": "3ee62225bb080282e92dffc75987aa1b398890397f34c6f792e123602dcb36a7",
             "id": "overview",
             "kind": "overview",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Swagger Petstore - OpenAPI 3.0"
           },
           {
-            "bytes": 3052,
-            "contentSha256": "ebf76edeb6dbe07ff093e82d5f376d511599f33c6f5597f8113859f0a6823950",
+            "bytes": 3103,
+            "contentSha256": "d91fc2be59b123f93678f20b83b88f5292dc4500d838c4c088ef2b8de31f9c04",
             "id": "sdk-configuration",
             "kind": "overview",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",
@@ -701,8 +701,8 @@
     {
       "artifacts": [
         {
-          "bytes": 7432,
-          "contentSha256": "64a92d21fb365ee1462116e10c96867012526be1c750c52975ec328fa280effe",
+          "bytes": 7641,
+          "contentSha256": "29d54bd8c1b204d96e08325d537aa823aec15e2bca54f3657ed5aaeeaa8f5268",
           "kind": "docs",
           "path": "docs/overview.md"
         },
@@ -761,8 +761,8 @@
           "path": "docs/reference/(api)/reports/meta.json"
         },
         {
-          "bytes": 11203,
-          "contentSha256": "297d9e6145ab6da906ad86ca0c6e4afaa4e5d4e3efce3987bf192d8a1776ac2b",
+          "bytes": 11412,
+          "contentSha256": "23713e2057bbeff8214cac7667e470a112b442a568de46c9e68aa7c5a5a06421",
           "kind": "docs",
           "path": "docs/reference/index.mdx"
         },
@@ -773,8 +773,8 @@
           "path": "docs/reference/meta.json"
         },
         {
-          "bytes": 6639,
-          "contentSha256": "f676473e5e2b30661e21a553220f748cad951ffb3f88bc0b6b4ffa11eb76de27",
+          "bytes": 6848,
+          "contentSha256": "3614e8fcf5e4e2d2bf8cc673d36ec697523f593061c54d5697f2da97cef2e6b6",
           "kind": "docs",
           "path": "docs/reference/sdk-configuration.mdx"
         },
@@ -791,8 +791,8 @@
           "path": "docs/reports/create-project-report.md"
         },
         {
-          "bytes": 6529,
-          "contentSha256": "518248f74cd0490b5b890bcca6379801c5ff2c04f1e5b6947b0ea5ce7606e19d",
+          "bytes": 6738,
+          "contentSha256": "993b6a8c2245f2774f50d0afcef167cbf19e4b8a1aa3d5b17f5859e09172e6f5",
           "kind": "docs",
           "path": "docs/sdk-configuration.md"
         }
@@ -847,16 +847,16 @@
         ],
         "pages": [
           {
-            "bytes": 5890,
-            "contentSha256": "854f788883c0fce76089e6f8b0d3c03df20ee4974f9d56851c6022362164cb6a",
+            "bytes": 5941,
+            "contentSha256": "1ae826ac36aa6846aa8019ff14db52e94caae194da008581400367c7095a20f0",
             "id": "overview",
             "kind": "overview",
             "sourceArtifactPath": "docs/reference/index.mdx",
             "title": "Atlas Upload Demo API"
           },
           {
-            "bytes": 3104,
-            "contentSha256": "332ca5bb11f8dcbe80160dd8f2692221294f3ef1bb6bfd29d1dcefcba28eb542",
+            "bytes": 3155,
+            "contentSha256": "cfb8628781baf0a063c8d05ade9e5db67f0cea7dcad4c54cdb62f538c55dc9ef",
             "id": "sdk-configuration",
             "kind": "overview",
             "sourceArtifactPath": "docs/reference/sdk-configuration.mdx",

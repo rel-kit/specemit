@@ -2,6 +2,7 @@ import camelcase from 'camelcase'
 
 import type { Operation } from '../../openapi/common/interfaces/client'
 import { reservedWordsRegExp } from '../../utils/core/reservedWords'
+import { untaggedServiceName } from './sdkGrouping.constants'
 import {
   sdkMethodCallPath,
   unallocatedSdkResourcePath,
@@ -184,22 +185,23 @@ export const toSdkFileSegment = (value: string, fallback: string): string =>
     .toLowerCase() || fallback
 
 /**
- * Resolve operation namespace name from the supplied portable generator contracts inputs.
- * @param operation - Operation identity or model selected by the owning workflow.
- * @returns The `string` result.
+ * Name the namespace of an operation.
+ * @param operation - Operation to place; `sdkGroupName` is set only when the SDK groups by tag.
+ * @returns The stamped tag group when there is one, otherwise the first static path segment, or `api` for a path without one.
  */
 export const getOperationNamespaceName = (operation: Operation): string =>
-  staticPathSegments(operation.path)[0] ?? 'api'
+  operation.sdkGroupName ?? staticPathSegments(operation.path)[0] ?? 'api'
 
 /**
- * Resolve operation resource name from the supplied portable generator contracts inputs.
- * @param operation - Operation identity or model selected by the owning workflow.
- * @returns The `string` result.
+ * Name the resource of an operation inside its namespace.
+ * @param operation - Operation to place; `sdkGroupName` is set only when the SDK groups by tag.
+ * @returns The stamped tag group when there is one, which makes the resource the namespace's direct resource (`sdk.chat.method`). Otherwise the tag, or the namespace itself when the tag only repeats it, or for an untagged operation the second static path segment.
  */
 export const getOperationResourceName = (operation: Operation): string => {
+  if (operation.sdkGroupName !== undefined) return operation.sdkGroupName
   const namespaceName = getOperationNamespaceName(operation)
 
-  if (operation.service && operation.service !== 'Default') {
+  if (operation.service && operation.service !== untaggedServiceName) {
     return isRedundantResourceName(namespaceName, operation.service)
       ? namespaceName
       : operation.service

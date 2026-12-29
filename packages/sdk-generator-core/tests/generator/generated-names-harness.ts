@@ -15,6 +15,7 @@ import * as Layer from 'effect/Layer'
 import { ConfigurationService } from '@specemit/sdk-generator-config'
 import { createClientEffect, GeneratorLive } from '../../src/index'
 import type {
+  FixtureOptions,
   GeneratedFile,
   ModuleReference,
 } from './generated-names-harness.types'
@@ -25,9 +26,10 @@ export const rendering = Layer.merge(GeneratorLive, ConfigurationService.layer)
 /**
  * Generate the SDK for one fixture contract without writing files.
  * @param name - File name under `tests/fixtures/openapi`.
+ * @param options - Generator options the spec sets; none by default, which leaves every option at its default.
  * @returns A lazy Effect yielding the generated files and the generator's issues; it fails with the generator's typed error when generation is rejected.
  */
-export const generateFixture = (name: string) =>
+export const generateFixture = (name: string, options: FixtureOptions = {}) =>
   Effect.suspend(() =>
     createClientEffect({
       input: JSON.parse(
@@ -40,6 +42,7 @@ export const generateFixture = (name: string) =>
       ),
       output: 'generated-names',
       dryRun: true,
+      ...options,
     }),
   ).pipe(
     Effect.map(([client]) => ({

@@ -7,8 +7,11 @@
  * own style and are the same for every HTTP client variant (fetch, node,
  * axios, xhr, angular), because validation happens after the transport has
  * returned. The emitted code depends only on a schema's `safeParse`, so
- * `client.ts` does not import the validator. With the default mode `throw`
- * a valid response yields the parsed value exactly as `schema.parse` did.
+ * `client.ts` does not import the validator. The default mode is `warn`
+ * (issue 62): a body that does not match is returned as received and reported
+ * once through `logger.warn`, because real APIs stray from their documents
+ * and a correct call should not fail for it. `throw` rejects instead, and in
+ * every mode a valid response yields the parsed value as `schema.parse` did.
  * The transport reports an empty body as `undefined`; that is not validated,
  * and resolves to `null` for an operation without a response body (as it
  * always did) and to `undefined` for one that declares a body.
@@ -20,8 +23,15 @@ import {
   type SdkExampleCall,
 } from './sdkExampleCall'
 
-/** Values accepted by the generated `validateResponses` option, default first. */
+/** Values accepted by the generated `validateResponses` option, in the order the emitted type lists them. */
 export const responseValidationModes = ['throw', 'warn', 'off'] as const
+
+/** Mode a generated client uses until `validateResponses` is set. */
+export const defaultResponseValidationMode: (typeof responseValidationModes)[number] =
+  'warn'
+
+/** Most issues one `warn` report passes to the logger; the message itself states the total. */
+export const warnedIssueLimit = 5
 
 /** Exported value names `index.ts` re-exports from `client.ts`. */
 export const responseValidationValueExports = ['ResponseValidationError']
@@ -81,9 +91,9 @@ export class ResponseValidationError extends Error {
 /** The `validateResponse` method emitted into the `Resource` base class. */
 export const responseValidationResourceMethod = `  /**
    * Checks one response body against its schema using the call's mode, or the client's.
-   * \`throw\` raises ResponseValidationError, \`warn\` logs the issues and returns the
-   * body as received, and \`off\` returns the body without checking it. An empty body
-   * is never a mismatch: it resolves to null where the schema allows no body, else to undefined.
+   * \`warn\` (the default) logs the first issues once and returns the body as received,
+   * \`throw\` raises ResponseValidationError, and \`off\` returns the body without checking it.
+   * An empty body is never a mismatch: it resolves to null where the schema allows no body, else to undefined.
    */
   protected validateResponse<T>(
     operation: string,
@@ -100,7 +110,7 @@ export const responseValidationResourceMethod = `  /**
     if (result.success) return result.data;
     const error = new ResponseValidationError(operation, result.error.issues, response, result.error);
     if (mode !== 'warn') throw error;
-    this.client.logger.warn(error.message, { operation, issues: error.issues });
+    this.client.logger.warn(error.message, { operation, issues: error.issues.slice(0, ${warnedIssueLimit}) });
     return response as T;
   }
 `
@@ -135,21 +145,21 @@ export const responseValidationReadmeLines = (
     '',
     'Generated methods check every success response against the schema from the OpenAPI document. An empty body is not checked: it resolves to `undefined`, or to `null` when the operation declares no response body. `validateResponses` chooses what happens when a response does not match:',
     '',
-    '- `throw` (default): the call rejects with `ResponseValidationError`.',
-    '- `warn`: the call resolves with the body as received and reports the issues through `logger.warn`.',
+    '- `warn` (default): the call resolves with the body as received and reports the mismatch once through `logger.warn`, which is `console.warn` unless you pass a `logger`.',
+    '- `throw`: the call rejects with `ResponseValidationError`.',
     '- `off`: the call resolves with the body as received and does not check it.',
     '',
-    'With `warn` and `off` the returned value may not match its TypeScript type. Set the mode on the client, change it later with `setConfig`, or pass it for one call.',
+    'With `warn` and `off` the returned value may not match its TypeScript type. Real APIs stray from their documents, so the default does not fail a call the server answered. Set `throw` to make a mismatch an error. Set the mode on the client, change it later with `setConfig`, or pass it for one call.',
     '',
     '```ts',
-    `const lenient = new ${sdkClassName}({ validateResponses: 'warn' });`,
+    `const strict = new ${sdkClassName}({ validateResponses: 'throw' });`,
     "sdk.client.setConfig({ validateResponses: 'off' });",
     ...(usesResource
       ? [sdkExampleWithOptions(example, "{ validateResponses: 'off' }")]
       : []),
     '```',
     '',
-    '`ResponseValidationError` carries the operation name, the validation issues and the raw response body. Its `cause` is the original Zod error.',
+    'With `throw`, `ResponseValidationError` carries the operation name, the validation issues and the raw response body. Its `cause` is the original Zod error.',
     '',
     '```ts',
     "import { ResponseValidationError } from './index';",

@@ -47,7 +47,10 @@ it.live(
   () =>
     withRuntimeSdk<PetsByNameSdk>(fixture, ({ module }) =>
       Effect.gen(function* () {
-        const { sdk } = recordingSdk(module, () => json({ rex: { name: 7 } }))
+        // `throw` turns the mismatch into a rejection; the default only warns.
+        const { sdk } = recordingSdk(module, () => json({ rex: { name: 7 } }), {
+          validateResponses: 'throw',
+        })
         // The harness files a rejection that carries `issues` under `invalid`.
         const { invalid } = yield* settle(() => sdk.pets.listPetsByName())
         expect(invalid).toBeInstanceOf(module.ResponseValidationError)

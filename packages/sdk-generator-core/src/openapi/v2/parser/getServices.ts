@@ -1,6 +1,9 @@
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { ParserOptions } from '@specemit/sdk-generator-shared/types/config'
-import { operationOwnerTags } from '../../common/parser/operationOwnerTag'
+import {
+  operationOwnerTags,
+  withOperationSource,
+} from '../../common/parser/operationOwnerTag'
 import type { Service } from '@specemit/sdk-generator-shared/openapi/common/interfaces/client'
 import type { OpenApi } from '@specemit/sdk-generator-shared/openapi/v2/interfaces/OpenApi'
 import { getOperation } from './getOperation'
@@ -32,6 +35,7 @@ export const getServices = ({
   types: Client['types']
 }): Service[] => {
   const services = new Map<string, Service>()
+  let documentIndex = 0
 
   Object.entries(openApi.paths).forEach(([url, path]) => {
     // Grab path and parse any global path parameters
@@ -56,16 +60,21 @@ export const getServices = ({
           const op = path[method]!
           const tags = operationOwnerTags(op.tags)
           tags.forEach((tag) => {
-            const operation = getOperation({
-              method,
-              op,
-              openApi,
-              options,
-              pathParams,
-              tag,
-              types,
-              url,
-            })
+            const operation = withOperationSource(
+              getOperation({
+                method,
+                op,
+                openApi,
+                options,
+                pathParams,
+                tag,
+                types,
+                url,
+              }),
+              op.tags,
+              documentIndex,
+            )
+            documentIndex += 1
 
             // If we have already declared a service, then we should fetch that and
             // append the new method to it. Otherwise we should create a new service object.

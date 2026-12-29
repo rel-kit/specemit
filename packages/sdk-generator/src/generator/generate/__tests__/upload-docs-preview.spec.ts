@@ -1095,7 +1095,7 @@ describe('upload docs rendered preview generation', () => {
       'after: this.config.interceptors.response',
     )
     expect(clientArtifact?.content).toContain(
-      'debug: debug ? logger.debug : noopLogger.debug',
+      "debug: debug ? level('debug') : noopLogger.debug",
     )
     expect(clientArtifact?.content).not.toContain('this.config.AUTH = auth')
     expect(clientArtifact?.content).toContain('export type RequestArgs')

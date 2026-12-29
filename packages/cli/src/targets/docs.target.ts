@@ -23,6 +23,7 @@ import type {
 } from './docs.target.types'
 import { issueDiagnostics } from './generation-issues'
 import { GeneratorRuntime } from './generator-runtime'
+import { recordedGroupBy } from './sdk.group-by'
 import { defaultPackageName } from './sdk.package-name'
 import { issuesFailed, stepFailed } from './target.failure'
 import type { TargetPlan } from './target.types'
@@ -53,13 +54,13 @@ const withTitle = (
  * Build the documentation model from a dry-run SDK client.
  * @param deps - Generator runtime.
  * @param canonical - Canonical specification.
- * @param title - Title that replaces the API title on the pages, if any.
+ * @param options - Title that replaces the API title on the pages, if any, and the SDK's method grouping.
  * @returns The model and the SDK parser's warnings; `TargetFailed` when the SDK parse or the model fails.
  */
 const documentationModel = Effect.fn('DocsTarget.model')(function* (
   deps: DocsDependencies,
   canonical: CanonicalOpenApi,
-  title: string | undefined,
+  options: DocsTargetOptions,
 ) {
   yield* deps.runtime.alignLogging
   const output = { format: false, lint: false, path: 'sdk' } as const
@@ -67,6 +68,7 @@ const documentationModel = Effect.fn('DocsTarget.model')(function* (
     client: 'fetch',
     includeTests: false,
     dryRun: true,
+    grouping: options.groupBy,
     output,
     outputLanguage: 'typescript',
     package: { name: defaultPackageName(canonical) },
@@ -85,8 +87,13 @@ const documentationModel = Effect.fn('DocsTarget.model')(function* (
     try: () =>
       createDocumentationModel({
         client,
-        openApi: withTitle(canonical.document, title),
-        config: { client: { name: 'fetch' }, name: undefined, output },
+        openApi: withTitle(canonical.document, options.title),
+        config: {
+          client: { name: 'fetch' },
+          grouping: options.groupBy,
+          name: undefined,
+          output,
+        },
       }),
     catch: (cause) =>
       stepFailed(
@@ -101,7 +108,7 @@ const documentationModel = Effect.fn('DocsTarget.model')(function* (
  * Plan the documentation folder.
  * @param deps - Generator runtime.
  * @param canonical - Canonical specification.
- * @param options - Title.
+ * @param options - Title and the SDK's method grouping.
  * @returns The plan; `TargetFailed` when generation or rendering fails.
  */
 const plan = Effect.fn('DocsTarget.plan')(
@@ -113,7 +120,7 @@ const plan = Effect.fn('DocsTarget.plan')(
     const { model, diagnostics } = yield* documentationModel(
       deps,
       canonical,
-      options.title,
+      options,
     )
     const files = yield* Effect.try({
       try: () =>
@@ -129,7 +136,10 @@ const plan = Effect.fn('DocsTarget.plan')(
     })
     return {
       target: 'docs',
-      options: { title: options.title ?? null },
+      options: {
+        title: options.title ?? null,
+        ...recordedGroupBy(options.groupBy),
+      },
       files,
       summary: {
         pages: files.filter((file) => file.path.endsWith('.mdx')).length,

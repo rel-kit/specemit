@@ -160,6 +160,25 @@ npx specemit sdk ./openapi.json --client axios --tests -o ./generated
 | `--package-name <name>`                     | `<api-title>-sdk`         | `name` in the SDK `package.json`                          |
 | `--tests`                                   | off                       | Include generated tests                                   |
 | `--format prettier\|biome\|none`            | `none`                    | Run that formatter over the output (it must be installed) |
+| `--group-by path\|tag`                      | `path` (or `sdk.groupBy`) | How methods are grouped into resources                    |
+
+`--group-by` decides where a method lives on the client. `path`, the default,
+uses the first path segment and the tag. `tag` puts a method under its first
+tag alone, which suits APIs whose paths are one dotted segment each, such as
+Slack's `/chat.postMessage`:
+
+```ts
+// --group-by path (default)
+await sdk.chatPostMessage.chat.chatPostMessage({ channel, text })
+// --group-by tag
+await sdk.chat.chatPostMessage({ channel, text })
+```
+
+Method names do not change. An operation without a tag keeps its path-based
+place, and the run reports how many operations were grouped each way
+(`SDK_GROUPED_BY_TAG`). `docs` and `mcp` take the same option, and all three
+read `sdk.groupBy` from the configuration file, so set it there when you
+generate more than the SDK.
 
 `--format` runs the `prettier` or `biome` command, so it must be on `PATH`.
 Install it in your project and run Specemit through `npx` or a package script,
@@ -181,20 +200,26 @@ install command (`npm install --save-dev prettier` or
 
 Generated methods check each success response against the schema from the
 specification. The client option `validateResponses` chooses what a mismatch
-does: `'throw'` (the default) rejects with `ResponseValidationError`, `'warn'`
-returns the body as received and reports the issues through the client's
-`logger.warn`, and `'off'` returns the body without checking it. Set it on the
-client or for one call:
+does: `'warn'` (the default) returns the body as received and reports the
+mismatch once through the client's `logger.warn`, which is `console.warn`
+unless you pass a `logger`; `'throw'` rejects with `ResponseValidationError`;
+and `'off'` returns the body without checking it. Real APIs stray from their
+specifications, so the default does not fail a call the server answered. Set
+`'throw'` on the client, or for one call, to make a mismatch an error:
 
 ```ts
 import { ResponseValidationError, SdkClient } from './generated/sdk'
 
-const sdk = new SdkClient({ baseUrl, validateResponses: 'warn' })
+const sdk = new SdkClient({ baseUrl, validateResponses: 'throw' })
 await sdk.pet.findPetsByStatus(
   { status: 'available' },
   { validateResponses: 'off' },
 )
 ```
+
+With `'warn'` and `'off'` the returned value may not match its TypeScript type.
+A generated MCP server sets `'throw'` on its own SDK client, so a tool still
+reports a mismatching body as `API_RESPONSE_INVALID`.
 
 `ResponseValidationError` is an `Error` with `operation`, `issues` (the Zod
 issues), `response` (the body as received) and `cause` (the original
@@ -268,9 +293,10 @@ npx specemit docs ./openapi.yaml -o ./generated
 npx specemit docs ./openapi.yaml --title "Acme API" -o ./generated
 ```
 
-| Option           | Default                         | Effect                |
-| ---------------- | ------------------------------- | --------------------- |
-| `--title <text>` | the API title (or `docs.title`) | Title of the overview |
+| Option                 | Default                         | Effect                                                               |
+| ---------------------- | ------------------------------- | -------------------------------------------------------------------- |
+| `--title <text>`       | the API title (or `docs.title`) | Title of the overview                                                |
+| `--group-by path\|tag` | `path` (or `sdk.groupBy`)       | Call paths in the examples; use the value the SDK was generated with |
 
 Read the pages with `npx specemit preview`.
 
@@ -355,6 +381,7 @@ npx specemit mcp ./openapi.json --read-only --tag pet -o ./generated
 | `--dockerfile`                                  | off                        | Add a Dockerfile                                                    |
 | `--allow-large`                                 | off                        | Accept a selection of more than 100 tools (at most 500)             |
 | `--strict`                                      | off                        | Fail when an operation cannot become a tool, instead of skipping it |
+| `--group-by path\|tag`                          | `path` (or `sdk.groupBy`)  | Layout of the SDK embedded under `src/sdk/`; tool names stay        |
 
 A selection has two size limits. More than 100 operations need `--allow-large`,
 because a server with that many tools is hard for an assistant to use. More
@@ -560,7 +587,8 @@ export default defineConfig({
 ```
 
 Each target block takes the same names as its command's options (`sdk`:
-`client`, `language`, `packageName`, `tests`, `format`; `scalar`:
+`client`, `language`, `packageName`, `tests`, `format`, `groupBy` (also read
+by `docs` and `mcp`); `scalar`:
 `server`; `postman`: `folders`, `requestNames`, `examples`, `includeAuth`,
 `collection`, `syncExamples`, `deleteOrphans`; `mcp`: `transport`, `name`,
 `tags`, `excludeTags`, `operations`, `excludeOperations`, `methods`,

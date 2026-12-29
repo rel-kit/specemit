@@ -1,7 +1,9 @@
 /**
- * Generation issue severity contract used by portable generator contracts.
+ * How serious a generation issue is. `info` reports a decision the generator
+ * made that needs no action, `warning` one the caller may want to act on, and
+ * `error` one that blocks the output.
  */
-export type GenerationIssueSeverity = 'warning' | 'error'
+export type GenerationIssueSeverity = 'info' | 'warning' | 'error'
 
 /**
  * Generation issue source kind contract used by portable generator contracts.

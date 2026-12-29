@@ -8,7 +8,12 @@ import type * as Path from 'effect/Path'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import type { TargetFailed } from '../errors'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
-import type { SdkClient, SdkFormat, SdkLanguage } from './sdk.schemas'
+import type {
+  SdkClient,
+  SdkFormat,
+  SdkGroupBy,
+  SdkLanguage,
+} from './sdk.schemas'
 import type { TargetPlan, TargetRun } from './target.types'
 
 /** Effective SDK options recorded in the manifest. */
@@ -23,6 +28,8 @@ export type SdkTargetOptions = {
   readonly tests: boolean
   /** Formatter, or `none`. */
   readonly format: typeof SdkFormat.Type
+  /** How methods are grouped into resources: by `path` or by first `tag`. The manifest records it only when it is `tag`. */
+  readonly groupBy: typeof SdkGroupBy.Type
 }
 
 /** Plans the `sdk/` folder. */

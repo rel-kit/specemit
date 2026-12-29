@@ -254,6 +254,12 @@ export interface RawOperationEntry {
   sdkResourcePath?: SdkResourcePath | undefined
 
   /**
+   * Tag group of the operation when the preview is rendered with
+   * `grouping: 'tag'`; absent in `path` mode and on an untagged operation.
+   */
+  sdkGroupName?: string | undefined
+
+  /**
    * Sdk usage retained by the sdk documentation contract.
    */
   sdkUsage?: string[] | undefined
@@ -492,6 +498,13 @@ export interface CreateRenderedDocsPreviewOptions {
    * Configured name retained by the sdk documentation contract.
    */
   configuredName?: Config['name'] | undefined
+
+  /**
+   * How the SDK the preview documents arranges its operations; it decides
+   * the call path of an operation the artifacts do not describe.
+   * @default 'path'
+   */
+  grouping?: Config['grouping']
 
   /**
    * Open api retained by the sdk documentation contract.
