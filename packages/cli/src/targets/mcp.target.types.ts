@@ -13,8 +13,8 @@ import type { TargetPlan, TargetRun } from './target.types'
 export type McpTargetOptions = {
   /** Transport. */
   readonly transport: typeof McpTransport.Type
-  /** Project name. */
-  readonly name: string
+  /** Project name; when absent it is derived from the contract's title, see `mcp.name.ts`. */
+  readonly name: string | undefined
   /** Included tags; empty means all. */
   readonly tags: ReadonlyArray<string>
   /** Excluded tags. */

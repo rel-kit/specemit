@@ -25,7 +25,16 @@ import { escapeComment } from '../../utils/core/escape'
 import { sortByName } from '../../utils/core/sort'
 import { setUniqueTypeName, toType } from '../../utils/core/type'
 import type { GeneratedSdkArtifactInput } from './artifacts'
+import { recordSdkOutputIssues } from './sdkOutputIssues'
 import { createOperationExampleComment } from './examples'
+import { operationPointer } from '../../openapi/common/parser/parseLocation'
+import {
+  eventStreamComment,
+  eventStreamGuard,
+  eventStreamKind,
+  eventStreamOperations,
+  eventStreamReadmeLines,
+} from './eventStream'
 import {
   operationDataTypeName,
   operationErrorTypeName,
@@ -35,6 +44,8 @@ import {
 } from './services'
 import { operationTypeNames } from './operationTypeNames'
 import { collectSecurityRequirements, formatSecurityUsage } from './security'
+import { authSample, resourceAuthLines } from './authSample'
+import { readmeTitle } from './artifactLabels'
 import { toTypeScriptLiteral } from './sdkUsageSnippet'
 import {
   responseValidationClientSource,
@@ -67,7 +78,8 @@ import {
 } from './types'
 import { createMcpSchemaEmitter } from './schemaEmitter'
 import { multipartBodySchema, multipartFileFields } from './multipartBinary'
-import { redirectStatuses } from './operationContract'
+import { contract, redirectStatuses } from './operationContract'
+import { operationInputKey } from './operationInputKey'
 import { declaredParameter } from './parameterEncodings'
 import type { ContractNode } from './operationContract.types'
 import {
@@ -221,30 +233,6 @@ const sharedSchemaReferences = (
         )
   return references
 }
-
-/**
- * Operation input key for SDK generation.
- * @param parameter - OpenAPI parameter declaration or parsed parameter model selected for this operation.
- * @returns The `string` result.
- */
-const operationInputKey = (parameter: OperationParameter): string =>
-  parameter.in === 'body' || parameter.in === 'formData'
-    ? 'body'
-    : toIdentifier(parameter.name, parameter.prop || 'parameter')
-
-/**
- * View the parsed document as the plain JSON the contract readers take.
- * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
- * @returns The same object under the `ContractNode` type.
- * @remarks
- * The cast relies on one invariant: the document is parsed JSON (or YAML read
- * as JSON), so every value in it is a string, number, boolean, null, array or
- * plain object. `OpenApi` types only the keys the parser knows, which is why
- * the two types do not overlap; the contract readers narrow every value they
- * read and never trust a key's declared type.
- */
-const contract = (openApi: OpenApi): ContractNode =>
-  openApi as unknown as ContractNode
 
 /**
  * Project one operation input into the schema its validator is emitted from.
@@ -1066,6 +1054,9 @@ const operationComment = (
     ...requestMediaTypeComment(contract(openApi), operation).map(
       (line) => ` * ${escapeComment(line)}`,
     ),
+    ...eventStreamComment(eventStreamKind(contract(openApi), operation)).map(
+      (line) => ` * ${line}`,
+    ),
     ...parameterLines,
     ...createOperationExampleComment({ config, openApi, operation }).map(
       (line) => ` * ${line}`,
@@ -1127,6 +1118,10 @@ const operationMethod = (
     indent(optionLines.join('\n'), 4),
     '  });\n',
     redirect.guard,
+    eventStreamGuard(
+      eventStreamKind(contract(openApi), operation),
+      redirect.returnType,
+    ),
     responseValidationReturn(schemaRegistry, operation.name),
     '}',
   ]
@@ -1622,15 +1617,11 @@ const createReadmeArtifact = (
   const requirements = globalRequirements.length
     ? globalRequirements
     : operationRequirements
+  // The sample credentials follow the contract's first security requirement.
+  const auth = authSample(requirements)
   const configExample = {
     baseUrl: defaultBaseUrl(client, config) || 'https://api.example.com',
-    ...(requirements.length
-      ? {
-          authHeaders: {
-            Authorization: 'Bearer YOUR_BEARER_TOKEN',
-          },
-        }
-      : {}),
+    ...auth.config,
     globalHeaders: {
       'X-Request-ID': 'req_123',
     },
@@ -1673,22 +1664,23 @@ const createReadmeArtifact = (
 
   return {
     content: [
-      `# ${sdkClassName} SDK`,
+      `# ${readmeTitle(openApi.info.title, sdkClassName)}`,
       '',
       '## Authentication',
       '',
       'Configure auth headers once on the SDK. Generated methods send them as plain headers on every request.',
       '',
       ...securityLines,
+      ...(requirements.length > 1
+        ? ['', 'The sample below uses option 1.']
+        : []),
       '',
       '```ts',
       `import { ${sdkClassName} } from './index';`,
       '',
       ...angularSetup,
       `const sdk = new ${sdkClassName}(${config.client.name === 'angular' ? `{ httpClient, ...${toTypeScriptLiteral(configExample)} }` : toTypeScriptLiteral(configExample)});`,
-      "const token = 'YOUR_BEARER_TOKEN';",
-      "const apiKey = 'YOUR_API_KEY';",
-      'sdk.client.setAuthHeaders({ Authorization: `Bearer ${token}` });',
+      ...auth.setupLines,
       '```',
       '',
       '- `authHeaders` and `setAuthHeaders` are plain request headers. Public and secured endpoints both receive them.',
@@ -1721,9 +1713,8 @@ const createReadmeArtifact = (
       'Every generated resource extends the shared `Resource` base. Resource headers override client headers for calls made through that resource.',
       '',
       '```ts',
-      `${resource}.setAuthHeaders({ 'X-API-Key': apiKey });`,
+      ...resourceAuthLines(auth, resource, usesResource),
       `${resource}.setHeaders({ 'X-Request-ID': 'req_123' });`,
-      ...(usesResource ? [`${resource}.setQuery({ api_key: apiKey });`] : []),
       `${resource}.enableLogs();`,
       `${resource}.interceptors.before.use((request) => request);`,
       ...(usesResource
@@ -1789,6 +1780,10 @@ const createReadmeArtifact = (
         '## Response Validation',
         sdkClassName,
         example,
+      ),
+      ...eventStreamReadmeLines(
+        '## Event Streams',
+        eventStreamOperations(contract(openApi), client),
       ),
       ...transportReadmeLines(sdkClassName, config.client.name),
     ].join('\n'),
@@ -2098,12 +2093,12 @@ const createResourceSchemaArtifact = ({
     const input = inputEmitter.emit(
       operationInputSchema(operation, openApi),
       'input',
-      `/paths/${operation.path}/${operation.method.toLowerCase()}`,
+      operationPointer(operation.path, operation.method),
     )
     const output = outputEmitter.emit(
       operationOutputSchema(operation),
       'output',
-      `/paths/${operation.path}/${operation.method.toLowerCase()}`,
+      operationPointer(operation.path, operation.method),
     )
     return `  ${objectKey(operation.name)}: {\n    input: ${input},\n    output: ${output},\n  },`
   })
@@ -2575,7 +2570,7 @@ ${treeTypeExport}
  * @param config - Resolved generator options, including callbacks and naming behavior.
  * @returns The `GeneratedSdkArtifactInput[]` result.
  */
-export const createOopSdkArtifacts = (
+const buildOopSdkArtifacts = (
   openApi: OpenApi,
   client: Client,
   config: SdkRenderOptions,
@@ -2630,6 +2625,28 @@ export const createOopSdkArtifacts = (
         ]),
     ]),
   ]
+}
+
+/**
+ * Build the files of an OOP SDK and record the warnings about the client as a whole.
+ * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
+ * @param client - Parsed generator client; its `issues` gain the event-stream and relative base URL warnings of `sdkOutputIssues.ts`.
+ * @param config - Resolved generator options, including callbacks and naming behavior.
+ * @returns The generated SDK files, as `buildOopSdkArtifacts` builds them.
+ */
+export const createOopSdkArtifacts = (
+  openApi: OpenApi,
+  client: Client,
+  config: SdkRenderOptions,
+): GeneratedSdkArtifactInput[] => {
+  const artifacts = buildOopSdkArtifacts(openApi, client, config)
+  recordSdkOutputIssues(
+    openApi,
+    client,
+    defaultBaseUrl(client, config),
+    config.base !== undefined,
+  )
+  return artifacts
 }
 
 /**

@@ -1,7 +1,6 @@
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { ParserOptions } from '@specemit/sdk-generator-shared/types/config'
 import type { OperationResponse } from '@specemit/sdk-generator-shared/openapi/common/interfaces/client'
-import { getPattern } from '../../common/parser/getPattern'
 import { getRef } from '../../common/parser/getRef'
 import { getType } from '../../common/parser/type'
 import type { OpenApi } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApi'
@@ -121,7 +120,8 @@ export const getOperationResponse = ({
       operationResponse.uniqueItems = model.uniqueItems
       operationResponse.maxProperties = model.maxProperties
       operationResponse.minProperties = model.minProperties
-      operationResponse.pattern = getPattern(model.pattern)
+      // `getModel` already escaped the pattern once; a second pass would make `\\d` match a backslash.
+      operationResponse.pattern = model.pattern
       operationResponse.$refs = [...operationResponse.$refs, ...model.$refs]
       operationResponse.imports = [
         ...operationResponse.imports,

@@ -31,7 +31,7 @@ export const McpMethod = Schema.Literals([
 export const McpOptionsBlock = Schema.Struct({
   /** Transport; defaults to `stdio`. */
   transport: Schema.optionalKey(McpTransport),
-  /** Project and server name, lower-case with hyphens; defaults to `generated-api-mcp`. */
+  /** Project and server name, lower-case with hyphens; defaults to the API title as a slug followed by `-mcp`. */
   name: Schema.optionalKey(Schema.String),
   /** Only operations with one of these tags. */
   tags: Schema.optionalKey(Schema.Array(Schema.String)),

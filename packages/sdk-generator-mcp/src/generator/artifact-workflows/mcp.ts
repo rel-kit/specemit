@@ -51,6 +51,12 @@ import {
   mcpInputName,
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/mcp-input-names'
 import { mapMcpTools } from './mcp-tool-mapping'
+import {
+  deprecatedSkipDiagnostics,
+  deprecatedSkipLabels,
+  deprecatedSkips,
+} from './mcp-deprecated-skips'
+import { toolDescription, toolTitle } from './mcp-tool-text'
 import { parameterProblem, scalarParameter } from './mcp-parameter-support'
 import { resolveObject } from '@specemit/sdk-generator-shared/specification.utils'
 import {
@@ -585,6 +591,8 @@ export const generateMcpProgram = Effect.fn('mcp.generate')(
       )
     const options = optionsResult.data
     const selection = selectMcpOperations(canonical.operations, options)
+    // Deprecated operations are dropped by the selection; they are counted here.
+    const deprecatedSkipped = deprecatedSkips(canonical.operations, options)
 
     /**
      * Blocking for MCP generation and execution.
@@ -693,10 +701,7 @@ export const generateMcpProgram = Effect.fn('mcp.generate')(
           })
           runtimeTools.push({
             name,
-            description:
-              typeof operation.operation.summary === 'string'
-                ? operation.operation.summary
-                : `${operation.method} ${operation.path}`,
+            description: toolDescription(operation),
             inputSchema: model.input,
             outputSchema: model.output,
             annotations: mcpToolAnnotations(operation),
@@ -823,14 +828,8 @@ export const generateMcpProgram = Effect.fn('mcp.generate')(
           const toolsName = `${domain.identifier}Tools`
           const metadata = domain.operations
             .map(({ name, operation }) => {
-              const title =
-                typeof operation.operation.summary === 'string'
-                  ? operation.operation.summary
-                  : name
-              const description =
-                typeof operation.operation.description === 'string'
-                  ? operation.operation.description
-                  : title
+              const title = toolTitle(operation, name)
+              const description = toolDescription(operation)
               return `    ${JSON.stringify(name)}: {
       title: ${JSON.stringify(title)},
       description: ${JSON.stringify(description)},
@@ -1109,6 +1108,7 @@ To expose another generated SDK operation, add its method name to the domain's s
         const diagnostics = [
           ...canonical.diagnostics,
           ...selection.diagnostics,
+          ...deprecatedSkipDiagnostics(deprecatedSkipped),
           ...operationDiagnostics,
         ]
         for (let index = 0; index < files.length; index++) {
@@ -1139,6 +1139,8 @@ To expose another generated SDK operation, add its method name to the domain's s
           diagnostics,
           authentication: auth,
           skipped: mapping.skipped,
+          deprecatedSkipped: deprecatedSkipped.length,
+          deprecatedOperations: deprecatedSkipLabels(deprecatedSkipped),
           runtimeDefinition,
           filename: `${options.name}.zip`,
         }

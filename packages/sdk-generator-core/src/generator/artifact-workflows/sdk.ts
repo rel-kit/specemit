@@ -21,6 +21,10 @@ import {
   toSdkFileSegment,
 } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
 import { getOperationName } from '../../openapi/common/parser/operation'
+import {
+  derivedOperationNames,
+  explicitOperationName,
+} from './derived-operation-names'
 import type { Operation } from '../../openapi/index'
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { Config } from '@specemit/sdk-generator-shared/types/config'
@@ -47,13 +51,13 @@ export const resolveSdkOperationNames = (
   operations: readonly ContractOperation[],
 ): ReadonlyMap<string, string> => {
   const usedNames = new Set<string>()
+  // An operation without an `operationId` takes its method-and-path name when
+  // that is unique, instead of the hashed identifier canonicalization gave it.
+  const derived = derivedOperationNames(operations)
   return new Map(
     operations.map((operation) => {
-      const requested = getOperationName(
-        operation.path,
-        operation.method,
-        operation.operationId,
-      )
+      const requested =
+        derived.get(operation.key) ?? explicitOperationName(operation)
       // The SDK parser normalizes the projected operationId once more.
       const base = getOperationName(operation.path, operation.method, requested)
       let name = base

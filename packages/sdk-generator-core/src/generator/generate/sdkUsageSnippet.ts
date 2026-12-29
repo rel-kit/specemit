@@ -1,4 +1,14 @@
 import { formatTypeScriptSnippet } from './codeFormat'
+import { placeholderHint } from './examplePlaceholder'
+
+/**
+ * Render a value the generator could not sample as a comment line.
+ * @param hint - What the reader has to supply, from `examplePlaceholder.ts`.
+ * @param label - Property name the value belongs to, or an empty string for an array item.
+ * @returns A `// key: <hint>` line, so the example shows no literal the SDK would reject.
+ */
+const placeholderLine = (hint: string, label: string): string =>
+  `// ${label ? `${label}: ` : ''}<${hint}>`
 
 /**
  * Test object under the SDK generation contract.
@@ -74,9 +84,12 @@ export const toTypeScriptLiteral = (value: unknown, indent = 0): string => {
 
     return [
       '[',
-      ...value.map(
-        (item) => `${childSpacing}${toTypeScriptLiteral(item, indent + 2)},`,
-      ),
+      ...value.map((item) => {
+        const hint = placeholderHint(item)
+        return hint === undefined
+          ? `${childSpacing}${toTypeScriptLiteral(item, indent + 2)},`
+          : `${childSpacing}${placeholderLine(hint, '')}`
+      }),
       `${spacing}]`,
     ].join('\n')
   }
@@ -89,10 +102,12 @@ export const toTypeScriptLiteral = (value: unknown, indent = 0): string => {
 
     return [
       '{',
-      ...entries.map(
-        ([key, entryValue]) =>
-          `${childSpacing}${objectProperty(key)}: ${toTypeScriptLiteral(entryValue, indent + 2)},`,
-      ),
+      ...entries.map(([key, entryValue]) => {
+        const hint = placeholderHint(entryValue)
+        return hint === undefined
+          ? `${childSpacing}${objectProperty(key)}: ${toTypeScriptLiteral(entryValue, indent + 2)},`
+          : `${childSpacing}${placeholderLine(hint, objectProperty(key))}`
+      }),
       `${spacing}}`,
     ].join('\n')
   }
@@ -112,6 +127,14 @@ export const toTypeScriptLiteral = (value: unknown, indent = 0): string => {
 export const compactTypeScriptLiteral = (
   value: unknown,
 ): string | undefined => {
+  // A placeholder is printed as a comment line, which a one-line literal cannot hold.
+  const children = isObject(value) ? Object.values(value) : value
+  if (
+    Array.isArray(children) &&
+    children.some((child) => placeholderHint(child) !== undefined)
+  )
+    return undefined
+
   if (Array.isArray(value)) {
     if (value.every((item) => !isObject(item) && !Array.isArray(item))) {
       return `[${value.map((item) => toTypeScriptLiteral(item)).join(', ')}]`

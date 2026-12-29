@@ -5,7 +5,6 @@ import { refParametersPartial } from '../../../utils/core/const'
 import { enumMeta } from '../../../utils/core/enum'
 import type { OperationParameter } from '@specemit/sdk-generator-shared/openapi/common/interfaces/client'
 import { getDefault } from '../../common/parser/getDefault'
-import { getPattern } from '../../common/parser/getPattern'
 import { getRef } from '../../common/parser/getRef'
 import { getType, transformTypeKeyName } from '../../common/parser/type'
 import { declaredMcpInputName } from '@specemit/sdk-generator-shared/generator/artifact-workflows/mcp-input-names'
@@ -146,7 +145,8 @@ export const getOperationParameter = ({
       minProperties: model.minProperties,
       minimum: model.minimum,
       multipleOf: model.multipleOf,
-      pattern: getPattern(model.pattern),
+      // `getModel` already escaped the pattern once; a second pass would make `\\d` match a backslash.
+      pattern: model.pattern,
       properties: [...operationParameter.properties, ...model.properties],
       template: model.template,
       type: model.type,

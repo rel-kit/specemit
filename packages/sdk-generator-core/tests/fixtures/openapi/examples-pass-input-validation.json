@@ -1,0 +1,130 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Courier API", "version": "1" },
+  "servers": [{ "url": "https://api.courier.test" }],
+  "security": [{ "partnerKey": [] }],
+  "paths": {
+    "/messages/{account_sid}": {
+      "post": {
+        "operationId": "sendMessage",
+        "tags": ["messages"],
+        "parameters": [
+          {
+            "name": "account_sid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 34,
+              "maxLength": 34,
+              "pattern": "^AC[0-9a-fA-F]{32}$"
+            }
+          },
+          {
+            "name": "payment_id",
+            "in": "query",
+            "required": true,
+            "example": "payment id, uuid format",
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "sent_after",
+            "in": "query",
+            "example": "last tuesday",
+            "schema": { "type": "string", "format": "date-time" }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "example": 500,
+            "schema": { "type": "integer", "minimum": 10, "maximum": 50 }
+          },
+          {
+            "name": "beta",
+            "in": "query",
+            "example": "true",
+            "schema": { "type": "boolean" }
+          },
+          {
+            "name": "zip",
+            "in": "query",
+            "schema": { "type": "string", "pattern": "^\\d{5}$" }
+          },
+          {
+            "name": "priority",
+            "in": "query",
+            "example": "urgent",
+            "schema": { "type": "string", "enum": ["low", "high"] }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": ["to", "reply_to"],
+                "properties": {
+                  "to": {
+                    "type": "string",
+                    "pattern": "^\\+[1-9]\\d{7,14}$"
+                  },
+                  "reply_to": { "type": "string", "format": "email" },
+                  "callback": { "type": "string", "format": "uri" },
+                  "send_on": { "type": "string", "format": "date" },
+                  "origin": { "type": "string", "format": "ipv4" },
+                  "code": { "type": "string", "minLength": 12, "maxLength": 12 }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "204": { "description": "Queued" } }
+      }
+    },
+    "/messages/documents": {
+      "post": {
+        "operationId": "uploadDocument",
+        "tags": ["messages"],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": { "type": "string", "format": "binary" },
+                  "label": { "type": "string", "default": null }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "204": { "description": "Stored" } }
+      }
+    },
+    "/messages/vouchers/{code}": {
+      "get": {
+        "operationId": "getVoucher",
+        "tags": ["messages"],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^(?=.*[A-Z])[A-Z0-9]{8}$"
+            }
+          }
+        ],
+        "responses": { "204": { "description": "Found" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "partnerKey": { "type": "apiKey", "in": "query", "name": "partner_key" }
+    }
+  }
+}

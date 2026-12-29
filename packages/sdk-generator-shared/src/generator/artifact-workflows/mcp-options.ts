@@ -1,3 +1,4 @@
+import { credentialVariable } from './mcp-credential-env'
 import type { AuthMapping } from './mcp-options.types'
 export type { AuthMapping } from './mcp-options.types'
 import { z } from 'zod'
@@ -46,6 +47,8 @@ export const mcpAuthentication = (
     record(canonical.document.components).securitySchemes,
   )
   const usedEnvironmentNames = new Map<string, number>()
+  // Variable names given so far; see `mcp-credential-env.ts`.
+  const takenVariables = new Set<string>()
 
   /**
    * Mappings for MCP generation and execution.
@@ -75,7 +78,7 @@ export const mcpAuthentication = (
           type: 'apiKey' as const,
           location: definition.in,
           name: definition.name,
-          environment: [`${base}_KEY`],
+          environment: [credentialVariable(base, 'KEY', takenVariables)],
         }
       if (
         definition.type === 'http' &&
@@ -84,7 +87,10 @@ export const mcpAuthentication = (
         return {
           scheme,
           type: 'basic' as const,
-          environment: [`${base}_USERNAME`, `${base}_PASSWORD`],
+          environment: [
+            credentialVariable(base, 'USERNAME', takenVariables),
+            credentialVariable(base, 'PASSWORD', takenVariables),
+          ],
         }
       if (
         definition.type === 'oauth2' ||
@@ -94,7 +100,7 @@ export const mcpAuthentication = (
         return {
           scheme,
           type: 'bearer' as const,
-          environment: [`${base}_TOKEN`],
+          environment: [credentialVariable(base, 'TOKEN', takenVariables)],
         }
       throw workflowFailure(
         'MCP_AUTH_UNSUPPORTED',

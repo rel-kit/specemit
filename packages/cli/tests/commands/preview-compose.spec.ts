@@ -123,7 +123,7 @@ it.effect('all targets give every view, and no SDK view', () =>
     )
     expect(views).toEqual(['Docs', 'API Reference', 'Scalar', 'MCP', 'Postman'])
     expect(data.mcp).toMatchObject({
-      name: 'generated-api-mcp',
+      name: 'swagger-petstore-openapi-3-0-mcp',
       transport: 'stdio',
       projectPath: './out/mcp',
     })

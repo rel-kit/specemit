@@ -1168,18 +1168,22 @@ describe('upload docs rendered preview generation', () => {
     expect(resourceBase?.content).toContain(
       'return this.client.fetch<T>(input, this.withResourceHeaders(init));',
     )
-    expect(readme?.content).toContain('# SdkClient SDK')
+    expect(readme?.content).toContain('# Mixed Auth API SDK')
     expect(readme?.content).toContain('## Authentication')
     expect(readme?.content).toContain('## Headers And Cookies')
     expect(readme?.content).toContain(
       "sdk.client.setHeaders({ 'X-Tenant-ID': 'tenant_456' });",
     )
+    // The contract's first security requirement is an API key in the query.
     expect(readme?.content).toContain(
-      'sdk.client.setAuthHeaders({ Authorization: `Bearer ${token}` });',
+      'sdk.client.setConfig({ globalQuery: { access_token: apiKey } });',
     )
+    expect(readme?.content).not.toContain('YOUR_BEARER_TOKEN')
+    // The resource lines follow the same requirement, not a fixed header key.
     expect(readme?.content).toContain(
-      "sdk.bearer.setAuthHeaders({ 'X-API-Key': apiKey });",
+      "sdk.bearer.setQuery({ access_token: 'YOUR_API_KEY' });",
     )
+    expect(readme?.content).not.toContain('X-API-Key')
     expect(readme?.content).toContain('Better Auth')
     expect(readme?.content).toContain('NextAuth')
     expect(readme?.content).toContain('sdk.client.interceptors.before.use')

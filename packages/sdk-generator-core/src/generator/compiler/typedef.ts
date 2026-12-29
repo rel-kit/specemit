@@ -115,6 +115,43 @@ const createPropertyName = (name: string): ts.PropertyName => {
   return ts.factory.createIdentifier(escaped)
 }
 
+/** A property name that spells an index signature, such as `[key: string]`; group 1 is the key type. */
+const indexSignatureName = /^\[key: (.+)\]$/
+
+/**
+ * Construct the member of an object type for one property.
+ * @param property - Property name, type, required/readonly flags and JSDoc.
+ * @returns An index signature when the name spells one (`[key: string]`), which a quoted property name would turn into a single literal key; otherwise a property signature.
+ */
+const createMemberNode = (property: Property): ts.TypeElement => {
+  const modifiers = property.isReadOnly
+    ? [ts.factory.createModifier(ts.SyntaxKind.ReadonlyKeyword)]
+    : undefined
+  const keyType = indexSignatureName.exec(unescapeName(property.name))?.[1]
+  if (keyType !== undefined)
+    return ts.factory.createIndexSignature(
+      modifiers,
+      [
+        ts.factory.createParameterDeclaration(
+          undefined,
+          undefined,
+          'key',
+          undefined,
+          createTypeNode(keyType),
+        ),
+      ],
+      createTypeNode(property.type),
+    )
+  return ts.factory.createPropertySignature(
+    modifiers,
+    createPropertyName(property.name),
+    property.isRequired
+      ? undefined
+      : ts.factory.createToken(ts.SyntaxKind.QuestionToken),
+    createTypeNode(property.type),
+  )
+}
+
 /**
  * Construct an object type with ordered properties and modifiers.
  * @param properties - Ordered property names, types, required/readonly flags and JSDoc.
@@ -127,16 +164,7 @@ export const createTypeInterfaceNode = (
 ) => {
   const node = ts.factory.createTypeLiteralNode(
     properties.map((property) => {
-      const signature = ts.factory.createPropertySignature(
-        property.isReadOnly
-          ? [ts.factory.createModifier(ts.SyntaxKind.ReadonlyKeyword)]
-          : undefined,
-        createPropertyName(property.name),
-        property.isRequired
-          ? undefined
-          : ts.factory.createToken(ts.SyntaxKind.QuestionToken),
-        createTypeNode(property.type),
-      )
+      const signature = createMemberNode(property)
       if (property.comment) {
         addLeadingJSDocComment(signature, property.comment)
       }

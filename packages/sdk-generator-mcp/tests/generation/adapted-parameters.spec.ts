@@ -25,7 +25,7 @@ describe('colliding parameter names', () => {
   it.effect('are disambiguated with exact wire names', () =>
     Effect.gen(function* () {
       const result = yield* generateFixture('colliding-parameter-names.json')
-      expect(toolNames(result)).toEqual(['listCalls', 'getCall'])
+      expect(toolNames(result)).toEqual(['listCalls', 'getCall', 'getThread'])
       expect(result.skipped).toEqual([])
       const listCalls = inputOf(result, 'listCalls')
       expect(Object.keys(Object(listCalls?.inputSchema.properties))).toEqual([
@@ -42,6 +42,19 @@ describe('colliding parameter names', () => {
         { name: 'id', in: 'path' },
         { name: 'id', inputName: 'idQuery', in: 'query' },
       ])
+      // Declared query first: the path still keeps `id`, as in the SDK method.
+      const thread = inputOf(result, 'getThread')
+      expect(thread?.operation.parameters).toContainEqual({
+        name: 'id',
+        inputName: 'idQuery',
+        in: 'query',
+      })
+      expect(Object(thread?.inputSchema.properties).id).toEqual({
+        type: 'string',
+      })
+      expect(Object(thread?.inputSchema.properties).idQuery).toEqual({
+        type: 'integer',
+      })
       const notes = result.diagnostics.filter(
         (diagnostic) => diagnostic.code === 'MCP_PARAMETER_NAME_DISAMBIGUATED',
       )
@@ -49,6 +62,7 @@ describe('colliding parameter names', () => {
         ['info', 'listCalls'],
         ['info', 'listCalls'],
         ['info', 'getCall'],
+        ['info', 'getThread'],
       ])
       const sdk = result.files.find((file) =>
         file.path.endsWith('resources/calls/calls.ts'),

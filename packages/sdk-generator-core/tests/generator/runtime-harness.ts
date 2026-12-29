@@ -31,6 +31,7 @@ import type {
   Settled,
 } from './runtime-harness.types'
 export type * from './runtime-harness.types'
+export type * from './runtime-harness.sdk.types'
 
 /** Base URL every spec configures; requests never leave the process. */
 export const baseUrl = 'https://example.test'

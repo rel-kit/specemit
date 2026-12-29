@@ -40,6 +40,10 @@ import {
 import { collectionRequests, validatePostmanCollection } from './postman-input'
 import { withConversionRandom } from './conversion-random'
 import {
+  declareAuthVariables,
+  prepareConversionInput,
+} from './postman-export-input'
+import {
   convertCollection,
   dropEmptyServerOverrides,
 } from './postman-conversion'
@@ -335,6 +339,7 @@ export const exportPostman = Effect.fn('postman.export')(
     }
     // A path-level `servers: []` crashes the converter; it declares no override.
     dropEmptyServerOverrides(working)
+    prepareConversionInput(working, canonical.operations)
     const collection = yield* withConversionRandom(
       canonical.canonicalSha256,
       convertCollection(
@@ -358,6 +363,7 @@ export const exportPostman = Effect.fn('postman.export')(
           collection,
           canonical.canonicalSha256,
         )
+        declareAuthVariables(stable)
         validatePostmanCollection(stable)
         const filename = `${safeArtifactName(String(record(canonical.document.info).title ?? 'api'))}.postman_collection.json`
         const diagnostics = exportDiagnostics(canonical, options)
@@ -600,6 +606,7 @@ export const syncPostmanCollection = Effect.fn('postman.sync')(
     })
     // A path-level `servers: []` crashes the converter; it declares no override.
     dropEmptyServerOverrides(working)
+    prepareConversionInput(working, canonical.operations)
     const converted = yield* withConversionRandom(
       canonical.canonicalSha256,
       convertCollection(

@@ -60,10 +60,13 @@ it.effect(
             'unsupported-schema-feature',
             '/components/schemas/Firewall/properties/labels/patternProperties',
           ],
-          ['unsupported-operation-feature', '/paths//firewalls/post/callbacks'],
           [
             'unsupported-operation-feature',
-            '/paths//firewalls/post/responses/200/links',
+            '/paths/~1firewalls/post/callbacks',
+          ],
+          [
+            'unsupported-operation-feature',
+            '/paths/~1firewalls/post/responses/200/links',
           ],
           [
             'SCHEMA_INPUT_CONSTRAINT_NOT_ENFORCED',

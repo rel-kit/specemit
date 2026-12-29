@@ -25,6 +25,7 @@ import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
 import { GeneratorRuntime } from './generator-runtime'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
+import { projectName } from './mcp.name'
 import { explainSelection, mcpReport } from './mcp.report'
 import type { McpTargetOptions, McpTargetShape } from './mcp.target.types'
 import { workflowFailed } from './target.failure'
@@ -44,14 +45,16 @@ const listed = (key: string, values: ReadonlyArray<string>) =>
  * Map CLI option names to the generator's.
  * @param options - Effective MCP options.
  * @param dockerfile - Whether to add the Dockerfile.
+ * @param name - Project name from `projectName`.
  * @returns The generator's MCP options.
  */
 const toGeneratorOptions = (
   options: McpTargetOptions,
   dockerfile: boolean,
+  name: string,
 ): McpOptions => ({
   transport: options.transport,
-  name: options.name,
+  name,
   ...listed('tags', options.tags),
   ...listed('excludeTags', options.excludeTags),
   ...listed('operationIds', options.operations),
@@ -107,10 +110,11 @@ const plan = Effect.fn('McpTarget.plan')(
     options: McpTargetOptions,
     run: TargetRun,
   ) {
+    const name = projectName(canonical, options)
     const result = yield* generate(
       runtime,
       canonical,
-      toGeneratorOptions(options, options.dockerfile),
+      toGeneratorOptions(options, options.dockerfile, name),
       run.verify,
     )
     const tools = result.runtimeDefinition.tools.length
@@ -119,7 +123,7 @@ const plan = Effect.fn('McpTarget.plan')(
       target: 'mcp',
       options: {
         transport: options.transport,
-        name: options.name,
+        name,
         tags: [...options.tags],
         excludeTags: [...options.excludeTags],
         operations: [...options.operations],
@@ -159,7 +163,7 @@ const served = Effect.fn('McpTarget.served')(
     const result = yield* generate(
       runtime,
       canonical,
-      toGeneratorOptions(options, false),
+      toGeneratorOptions(options, false, projectName(canonical, options)),
       false,
     )
     const definition: McpRuntimeDefinition = result.runtimeDefinition

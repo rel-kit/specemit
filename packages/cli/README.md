@@ -345,7 +345,7 @@ npx specemit mcp ./openapi.json --read-only --tag pet -o ./generated
 | Option                                          | Default                    | Effect                                                              |
 | ----------------------------------------------- | -------------------------- | ------------------------------------------------------------------- |
 | `--transport stdio\|streamable-http\|both`      | `stdio`                    | Transport the project starts with                                   |
-| `--name <name>`                                 | `generated-api-mcp`        | Project name (lower-case letters, digits, hyphens)                  |
+| `--name <name>`                                 | API title slug + `-mcp`    | Project name (lower-case letters, digits, hyphens)                  |
 | `--tag <tag>` / `--exclude-tag <tag>`           | all; repeatable            | Only / never operations with the tag                                |
 | `--operation <id>` / `--exclude-operation <id>` | all; repeatable            | Only / never the operation id                                       |
 | `--method <METHOD>`                             | all; repeatable            | Only operations using the HTTP method                               |

@@ -9,25 +9,11 @@
  * the shared package). The wire name is never changed. All functions are pure.
  */
 import { toIdentifier } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
+import { spellOperators } from '@specemit/sdk-generator-shared/generator/generate/operatorNames'
+import { parameterLocations } from '@specemit/sdk-generator-shared/generator/generate/parameterLocations'
 import { mcpInputNameExtension } from '@specemit/sdk-generator-shared/generator/artifact-workflows/mcp-input-names'
 import type { JsonObject } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import type { ParameterRename } from './mcp-parameter-names.types'
-
-/** Parameter locations in the order the tool input lists them. */
-const locations = ['path', 'query', 'header', 'cookie']
-
-/** Comparison and filter suffixes spelled out, longest symbol first. */
-const operatorWords: ReadonlyArray<readonly [string, string]> = [
-  ['<=', ' lte '],
-  ['>=', ' gte '],
-  ['!=', ' ne '],
-  ['<', ' lt '],
-  ['>', ' gt '],
-  ['=', ' eq '],
-  ['!', ' not '],
-  ['~', ' like '],
-  ['*', ' all '],
-]
 
 /**
  * Identifier of a wire name, as every parameter gets when nothing collides.
@@ -43,13 +29,7 @@ const baseName = (parameter: JsonObject): string =>
  * @returns The identifier, such as `startTimeLt`.
  */
 const spelledName = (name: string): string =>
-  toIdentifier(
-    operatorWords.reduce(
-      (text, [symbol, word]) => text.replaceAll(symbol, word),
-      name,
-    ),
-    'parameter',
-  )
+  toIdentifier(spellOperators(name), 'parameter')
 
 /**
  * Candidate names for a colliding parameter, most readable first.
@@ -93,7 +73,8 @@ export const disambiguateParameterNames = (
   /** Renames in tool-input order; empty when no identifier was shared. */
   readonly renames: ReadonlyArray<ParameterRename>
 } => {
-  const ordered = locations.flatMap((location) =>
+  // The SDK parser resolves collisions in this same order; see `parameterLocations.ts`.
+  const ordered = parameterLocations.flatMap((location) =>
     parameters.filter((parameter) => parameter.in === location),
   )
   const counts = new Map<string, number>()

@@ -1,7 +1,6 @@
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { ParserOptions } from '@specemit/sdk-generator-shared/types/config'
 import type { OperationParameter } from '@specemit/sdk-generator-shared/openapi/common/interfaces/client'
-import { getPattern } from '../../common/parser/getPattern'
 import { getType } from '../../common/parser/type'
 import type { OpenApi } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApi'
 import type { OpenApiRequestBody } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApiRequestBody'
@@ -114,7 +113,8 @@ export const getOperationRequestBody = ({
         requestBody.uniqueItems = model.uniqueItems
         requestBody.maxProperties = model.maxProperties
         requestBody.minProperties = model.minProperties
-        requestBody.pattern = getPattern(model.pattern)
+        // `getModel` already escaped the pattern once; a second pass would make `\\d` match a backslash.
+        requestBody.pattern = model.pattern
         requestBody.$refs = [...requestBody.$refs, ...model.$refs]
         requestBody.imports = [...requestBody.imports, ...model.imports]
         requestBody.enum.push(...model.enum)

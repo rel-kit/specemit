@@ -72,17 +72,29 @@ const arraySchema = (model: Model): JsonObject => {
 }
 
 /**
+ * Project the value type of a dictionary.
+ * @param model - Model exported as `dictionary`.
+ * @returns The schema of the linked value model, a `$ref` to the component when the value is a bare reference, or an empty schema when the values are unconstrained.
+ */
+const dictionaryValueSchema = (model: Model): JsonObject => {
+  const value = linkedModel(model.link)
+  if (value) return modelJsonSchema(value)
+  const [reference] = model.$refs
+  return reference ? { $ref: reference } : {}
+}
+
+/**
  * Project an object that declares no properties of its own.
  * @param model - Model exported as `dictionary`.
  * @returns A closed empty object when the contract forbids further keys, a
  * free-form object when the values are unconstrained, and otherwise an object
- * whose every value follows the linked model.
+ * whose every value follows the linked model or, for a value that is a bare
+ * `$ref`, the referenced component.
  */
 const dictionarySchema = (model: Model): JsonObject => {
   if (model.additionalProperties === false)
     return { type: 'object', additionalProperties: false }
-  const value = linkedModel(model.link)
-  const valueSchema = value ? modelJsonSchema(value) : {}
+  const valueSchema = dictionaryValueSchema(model)
   return acceptsAnything(valueSchema)
     ? { type: 'object' }
     : { type: 'object', additionalProperties: valueSchema }
@@ -157,6 +169,14 @@ const structureSchema = (model: Model): JsonObject => {
 }
 
 /**
+ * Recover a `pattern` as the contract wrote it.
+ * @param pattern - Pattern of a parsed model, which the parser's `getPattern` escaped for a single-quoted string literal (`\\d` for `\d`, `\'` for `'`).
+ * @returns The regular expression source, so the validator emitter escapes it once and `\d` still means a digit.
+ */
+const sourcePattern = (pattern: string): string =>
+  pattern.replace(/\\(['\\])/g, '$1')
+
+/**
  * Project a parsed model into the JSON Schema its validator is emitted from.
  * @param model - Parameter, request body, response or nested inline model.
  * @returns A `$ref` for a reference model; otherwise the model's structure
@@ -173,5 +193,7 @@ export const modelJsonSchema = (model: Model): JsonObject => {
   const schema = structureSchema(model)
   for (const keyword of constraintKeywords)
     if (model[keyword] !== undefined) schema[keyword] = model[keyword]
+  if (typeof model.pattern === 'string')
+    schema.pattern = sourcePattern(model.pattern)
   return model.isNullable ? { anyOf: [schema, { type: 'null' }] } : schema
 }

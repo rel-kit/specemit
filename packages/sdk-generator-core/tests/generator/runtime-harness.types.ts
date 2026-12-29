@@ -1,8 +1,8 @@
 /**
  * Types for `runtime-harness.ts`: the parts of a generated SDK the runtime
- * specs call after importing it, the request a stubbed `fetch` records, and
- * the entry objects generated from each runtime fixture under
- * `tests/fixtures/openapi`.
+ * specs call after importing it and the request a stubbed `fetch` records.
+ * The entry objects generated from each runtime fixture are in
+ * `runtime-harness.sdk.types.ts`.
  */
 import type { JsonSample } from './generated-schemas-harness.types'
 
@@ -95,55 +95,6 @@ export interface RawClient {
   head(url: string, init?: object): Promise<Resolved>
 }
 
-/** Entry object generated from `form-body-follows-encoding.json`. */
-export interface CustomersSdk {
-  /** Raw request helper. */
-  readonly client: RawClient
-
-  /** Resource generated from the `customers` tag. */
-  readonly customers: Record<'listCustomers' | 'createCustomer', Method>
-}
-
-/** Entry object generated from `multipart-accepts-files.json`. */
-export interface UploadsSdk {
-  /** Resource generated from the `uploads` tag. */
-  readonly uploads: Record<
-    'uploadAttachment' | 'uploadDocument' | 'uploadScan' | 'uploadComposed',
-    Method
-  >
-}
-
-/** Entry object generated from `response-body-by-media-type.json`. */
-export interface ReportsSdk {
-  /** Raw request helper. */
-  readonly client: RawClient
-
-  /** Resource generated from the `reports` tag. */
-  readonly reports: Record<
-    'getReport' | 'createReport' | 'checkReport' | 'getFeed' | 'ping',
-    Method
-  >
-}
-
-/** Entry object generated from `request-body-several-media-types.json`. */
-export interface ConfigMapsSdk {
-  /** Resource generated from the `configmaps` tag. */
-  readonly configmaps: Record<
-    | 'patchConfigMap'
-    | 'replaceConfigMap'
-    | 'createConfigMap'
-    | 'patchConfigMapStatus'
-    | 'replaceConfigMapStatus',
-    Method
-  >
-}
-
-/** Entry object generated from `redirect-declared-by-operation.json`. */
-export interface FilesSdk {
-  /** Resource generated from the `files` tag. */
-  readonly files: Record<'downloadArchive' | 'getFile', Method>
-}
-
 /** A generated `index.ts` module. */
 export interface RuntimeSdkModule<Sdk> {
   /** Entry class, exported as the module default. */
@@ -156,6 +107,11 @@ export interface RuntimeSdkModule<Sdk> {
   readonly ResponseParseError: abstract new (
     ...args: never[]
   ) => GeneratedApiError
+
+  /** Error thrown when a success response does not match its schema; it carries `issues`. */
+  readonly ResponseValidationError: abstract new (
+    ...args: never[]
+  ) => GeneratedInputError
 
   /** Result class for a redirect that was not followed. */
   readonly RedirectResult: abstract new (
