@@ -8,7 +8,7 @@ import type { AxiosRequestConfig, AxiosResponse } from 'axios';
 import type fetch from 'node-fetch';
 import type { RequestInit, Response } from 'node-fetch';
 {{/equals}}
-import type { ApiRequestOptions } from './ApiRequestOptions';
+import type { ApiRequestOptions, RedirectMode } from './ApiRequestOptions';
 
 type Headers = Record<string, string | number | boolean | null | undefined>;
 type Middleware<T> = (value: T) => T | Promise<T>;
@@ -44,6 +44,7 @@ export type OpenAPIConfig = {
 	FETCH?: typeof {{#equals @root.$config.client.name 'node'}}fetch{{else}}globalThis.fetch{{/equals}} | undefined;
 	HEADERS?: Headers | Resolver<Headers> | undefined;
 	QUERY?: Record<string, string> | undefined;
+	REDIRECT: RedirectMode;
 	TIMEOUT: number;
 	VERSION: string;
 	WITH_CREDENTIALS: boolean;
@@ -92,6 +93,7 @@ export const OpenAPI: OpenAPIConfig = {
 	FETCH: undefined,
 	HEADERS: undefined,
 	QUERY: undefined,
+	REDIRECT: 'follow',
 	TIMEOUT: 30_000,
 	VERSION: '{{{version}}}',
 	WITH_CREDENTIALS: false,

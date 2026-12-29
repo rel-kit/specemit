@@ -6,6 +6,7 @@ import type {
 } from './schemaEmitter.types'
 export type { SchemaBackend } from './schemaEmitter.types'
 import camelCase from 'camelcase'
+import { binaryPartMarker } from './multipartBinary'
 import { emitTupleSchema } from './schemaEmitter.tuple'
 import { noteWidenedSchema } from './schemaEmitter.diagnostics'
 import {
@@ -273,12 +274,22 @@ export const createMcpSchemaEmitter = (
       return unknown()
     }
     const schema = { ...raw }
-    if (schema['x-specemit-binary'] === true) {
+    if (
+      schema['x-specemit-binary'] === true ||
+      schema[binaryPartMarker] === true
+    ) {
       const binarySchema = call(
         'strictObject',
         `{ base64: ${call('string')}, filename: ${call('string')}.optional(), contentType: ${call('string')}.optional() }`,
       )
-      return binarySchema
+      // A multipart file field also takes a Blob or File, and plain text as before.
+      return schema[binaryPartMarker] === true
+        ? union([
+            call(backend === 'zod' ? 'instanceof' : 'instance', 'Blob'),
+            binarySchema,
+            call('string'),
+          ])
+        : binarySchema
     }
     dropRestatedDefaults(schema)
     // `not`, `propertyNames` and `dependentRequired` become runtime checks

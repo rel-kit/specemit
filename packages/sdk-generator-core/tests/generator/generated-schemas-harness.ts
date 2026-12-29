@@ -19,6 +19,7 @@ import {
   generateFixture,
   rendering,
 } from './generated-names-harness'
+import type { GeneratedFile } from './generated-names-harness.types'
 import type {
   GeneratedResource,
   GeneratedSchemasModule,
@@ -41,6 +42,37 @@ export const accepts = (schema: z.ZodType, sample: JsonSample): boolean =>
   schema.safeParse(sample).success
 
 /**
+ * Write a generated SDK's TypeScript files to a scoped folder.
+ * @param files - Generated files with paths relative to the SDK root.
+ * @param prefix - Prefix of the folder name under `tests/__generated__`.
+ * @returns A lazy scoped Effect yielding the folder's absolute path; needs
+ * `FileSystem`, `Path` and a `Scope` that removes the folder.
+ */
+export const writeGeneratedSdk = Effect.fn('test.writeGeneratedSdk')(function* (
+  files: ReadonlyArray<GeneratedFile>,
+  prefix: string,
+) {
+  const fs = yield* FileSystem.FileSystem
+  const path = yield* Path.Path
+  yield* fs.makeDirectory(generatedRoot, { recursive: true })
+  const root = yield* fs.makeTempDirectoryScoped({
+    directory: generatedRoot,
+    prefix,
+  })
+  yield* Effect.forEach(
+    files.filter((file) => file.path.endsWith('.ts')),
+    (file) =>
+      Effect.gen(function* () {
+        const target = path.join(root, file.path)
+        yield* fs.makeDirectory(path.dirname(target), { recursive: true })
+        yield* fs.writeFileString(target, file.content)
+      }),
+    { discard: true },
+  )
+  return root
+})
+
+/**
  * Generate a fixture SDK, write it to disk and import one resource's validators.
  * @param fixture - File name under `tests/fixtures/openapi`.
  * @param resource - Generated resource path without extension, such as `resources/mail/mail`.
@@ -52,24 +84,9 @@ export const accepts = (schema: z.ZodType, sample: JsonSample): boolean =>
  */
 export const importGeneratedSchemas = Effect.fn('test.importGeneratedSchemas')(
   function* (fixture: string, resource: string, registry: string) {
-    const fs = yield* FileSystem.FileSystem
     const path = yield* Path.Path
     const { files } = yield* generateFixture(fixture)
-    yield* fs.makeDirectory(generatedRoot, { recursive: true })
-    const root = yield* fs.makeTempDirectoryScoped({
-      directory: generatedRoot,
-      prefix: 'schema-validity-',
-    })
-    yield* Effect.forEach(
-      files.filter((file) => file.path.endsWith('.ts')),
-      (file) =>
-        Effect.gen(function* () {
-          const target = path.join(root, file.path)
-          yield* fs.makeDirectory(path.dirname(target), { recursive: true })
-          yield* fs.writeFileString(target, file.content)
-        }),
-      { discard: true },
-    )
+    const root = yield* writeGeneratedSdk(files, 'schema-validity-')
     const entry = pathToFileURL(path.join(root, `${resource}.schemas.ts`)).href
     const module: GeneratedSchemasModule = yield* Effect.promise(
       () => import(/* @vite-ignore */ entry),

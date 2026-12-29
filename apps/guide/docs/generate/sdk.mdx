@@ -72,6 +72,49 @@ try {
 
 `ResponseValidationError` is an `Error`. It carries the method name (`operation`), the Zod issues (`issues`), the body as received (`response`) and the original `ZodError` (`cause`). With `'warn'` and `'off'` the returned value may not match its TypeScript type.
 
+### Headers, uploads and response bodies
+
+Each method sends an `Accept` header built from the media types its operation declares for success responses, JSON first, or `*/*` when it declares none. An `Accept` in the client headers replaces it, and one passed for a call wins over both. `Content-Type` comes from the declared request body, and only a `Content-Type` passed for that call replaces it; one in the client headers applies only to a request without a body.
+
+Form-urlencoded bodies follow the media type's `encoding` object, and query parameters their `style` and `explode`. `deepObject` gives `address[city]=Riyadh` and `expand[0]=sources`; `form` with `explode` repeats an array's key; `form` without it joins values with commas. A nested object with no declared encoding is sent in bracket notation.
+
+A `format: binary` field of a `multipart/form-data` body accepts a `Blob` or `File`, which is sent as a file part. It also accepts the base64 wrapper `{ base64, filename, contentType }` and a plain string. Arrays of files take the same values.
+
+```ts
+await sdk.disputes.uploadAttachment({
+  body: { attachment: new File([bytes], 'receipt.pdf', { type: 'application/pdf' }) },
+})
+```
+
+| Response                                     | Result                                      |
+| -------------------------------------------- | ------------------------------------------- |
+| JSON                                         | The parsed value                            |
+| `text/*`, XML, NDJSON, form-encoded          | The text                                    |
+| `multipart/form-data`                        | `FormData`                                  |
+| Any other media type                         | A `Blob`                                    |
+| No `Content-Type`                            | Parsed as JSON when possible, else the text |
+| Empty body, including `HEAD`                 | `undefined`                                 |
+| A success status whose JSON cannot be parsed | Throws `ResponseParseError`                 |
+
+`ResponseParseError` extends `ApiError` and carries the status, the URL and the raw text in `body`.
+
+### Redirects: `redirect`
+
+The client option and per-call option `redirect` is `'follow'` by default: a 3xx response is followed and the call resolves with the final response. `fetch` does not send `Authorization` or `Cookie` to another origin when it follows a redirect, but it does forward other headers, such as a custom API key header.
+
+With `'manual'`, a 3xx status the operation declares resolves with a `RedirectResult` and no request is made to the new location. A 3xx the operation does not declare throws `ApiError`.
+
+```ts
+import { RedirectResult } from './specemit/sdk'
+
+const result = await sdk.repos.downloadTarball({ owner, repo, ref: 'main' }, { redirect: 'manual' })
+if (result instanceof RedirectResult) {
+  console.log(result.status, result.location)
+}
+```
+
+`'manual'` works with the `fetch` and `node` clients and with `axios` on Node. The `xhr` and `angular` clients, and `axios` in a browser, always follow redirects.
+
 ## Options
 
 | Option                                      | Default                                                             | What it does                           |

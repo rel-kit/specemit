@@ -201,6 +201,53 @@ issues), `response` (the body as received) and `cause` (the original
 `ZodError`). The generated `README.md` in the SDK folder documents the option
 with calls from your own API.
 
+### Requests and responses in the generated SDK
+
+- **Headers.** Each method sends an `Accept` header built from the media types
+  its operation declares for success responses, JSON first, or `*/*` when it
+  declares none; an `Accept` in the client headers replaces it, and one passed
+  for a call wins over both. `Content-Type` comes from the declared request
+  body and only a `Content-Type` passed for that call replaces it; one in the
+  client headers applies only to a request without a body.
+- **Forms and query parameters.** Form-urlencoded bodies follow the media
+  type's `encoding` object and query parameters their `style` and `explode`:
+  `deepObject` gives `address[city]=Riyadh` and `expand[0]=sources`, `form`
+  with `explode` repeats an array's key, and `form` without it joins values
+  with commas. A nested object with no declared encoding is sent in bracket
+  notation.
+- **File uploads.** A `format: binary` field of a `multipart/form-data` body
+  accepts a `Blob` or `File` (sent as a file part), the base64 wrapper
+  `{ base64, filename, contentType }`, or a plain string. Arrays of files take
+  the same values.
+- **Response bodies.** JSON is parsed; `text/*`, XML, NDJSON and form-encoded
+  bodies are returned as text; other types as a `Blob`. A body without a
+  `Content-Type` is parsed as JSON when possible, else returned as text. An
+  empty body resolves to `undefined`. A success response whose JSON cannot be
+  parsed throws `ResponseParseError`, an `ApiError` with the status, the URL and
+  the raw text.
+- **Redirects.** The client option and per-call option `redirect` is `'follow'`
+  by default; `fetch` drops `Authorization` and `Cookie` when a redirect leaves
+  the origin, but forwards other headers such as a custom API key. With `'manual'`, a 3xx status the operation declares resolves
+  with a `RedirectResult` (`status`, `location`, `url`) and any other 3xx
+  throws `ApiError`. The `xhr` and `angular` clients always follow redirects,
+  and so does `axios` in a browser.
+
+```ts
+import { RedirectResult, SdkClient } from './generated/sdk'
+
+const sdk = new SdkClient({ baseUrl })
+await sdk.disputes.uploadAttachment({
+  body: {
+    attachment: new File([bytes], 'receipt.pdf', { type: 'application/pdf' }),
+  },
+})
+const result = await sdk.repos.downloadTarball(
+  { owner, repo, ref: 'main' },
+  { redirect: 'manual' },
+)
+if (result instanceof RedirectResult) console.log(result.location)
+```
+
 ## Generate documentation: `specemit docs`
 
 `docs` writes the API documentation as Markdown (`.mdx`) to

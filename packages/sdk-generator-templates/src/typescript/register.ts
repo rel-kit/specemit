@@ -288,6 +288,24 @@ export const registerHandlebarTemplates = (
       options.sources,
     )
 
+    /** Exact core/functions/getRedirectResult.hbs text supplied by the owning Layer or synchronous compatibility loader. */
+    const functionGetRedirectResultPath = handleTemplatePath(
+      'core/functions/getRedirectResult',
+      options.sources,
+    )
+
+    /** Exact core/functions/parseResponseText.hbs text supplied by the owning Layer or synchronous compatibility loader. */
+    const functionParseResponseTextPath = handleTemplatePath(
+      'core/functions/parseResponseText',
+      options.sources,
+    )
+
+    /** Exact core/functions/serializeParameter.hbs text supplied by the owning Layer or synchronous compatibility loader. */
+    const functionSerializeParameterPath = handleTemplatePath(
+      'core/functions/serializeParameter',
+      options.sources,
+    )
+
     /** Exact core/functions/getUrl.hbs text supplied by the owning Layer or synchronous compatibility loader. */
     const functionGetUrlPath = handleTemplatePath(
       'core/functions/getUrl',
@@ -432,6 +450,18 @@ export const registerHandlebarTemplates = (
     handlebars.registerPartial(
       'functions/getQueryString',
       handlebars.compile(functionGetQueryStringPath),
+    )
+    handlebars.registerPartial(
+      'functions/getRedirectResult',
+      handlebars.compile(functionGetRedirectResultPath),
+    )
+    handlebars.registerPartial(
+      'functions/parseResponseText',
+      handlebars.compile(functionParseResponseTextPath),
+    )
+    handlebars.registerPartial(
+      'functions/serializeParameter',
+      handlebars.compile(functionSerializeParameterPath),
     )
     handlebars.registerPartial(
       'functions/getUrl',
@@ -681,6 +711,18 @@ export const typescriptTemplateSourceUrls = Object.freeze({
   ).href,
   'core/functions/getQueryString': new URL(
     './templates/core/functions/getQueryString.hbs',
+    import.meta.url,
+  ).href,
+  'core/functions/getRedirectResult': new URL(
+    './templates/core/functions/getRedirectResult.hbs',
+    import.meta.url,
+  ).href,
+  'core/functions/parseResponseText': new URL(
+    './templates/core/functions/parseResponseText.hbs',
+    import.meta.url,
+  ).href,
+  'core/functions/serializeParameter': new URL(
+    './templates/core/functions/serializeParameter.hbs',
     import.meta.url,
   ).href,
   'core/functions/getUrl': new URL(

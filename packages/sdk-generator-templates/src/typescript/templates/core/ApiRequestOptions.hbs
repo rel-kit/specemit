@@ -5,6 +5,15 @@ export type RequestType =
 	| 'json'
 	| 'text';
 
+/** OpenAPI serialization of one query parameter or form field. */
+export type ParameterEncoding = {
+	readonly explode?: boolean;
+	readonly style?: string;
+};
+
+/** Whether the transport follows a redirect or hands the 3xx response back. */
+export type RedirectMode = 'follow' | 'manual';
+
 export type ApiRequestOptions<T = unknown> = {
 	readonly authHeaders?: Record<string, unknown>;
 	readonly body?: any;
@@ -21,12 +30,22 @@ export type ApiRequestOptions<T = unknown> = {
 		| 'PUT'
 		| 'TRACE';
 	readonly query?: Record<string, unknown>;
+	/** Overrides the client's redirect mode for this request. */
+	readonly redirect?: RedirectMode;
 	readonly requestType?: RequestType;
 	readonly responseHeader?: string;
 	readonly responseTransformer?: (data: unknown) => Promise<T>;
 	readonly resourceAuthHeaders?: Record<string, unknown>;
 	readonly resourceHeaders?: Record<string, unknown>;
 	readonly signal?: AbortSignal;
+	/** `Accept` value built from the operation's success media types. */
+	readonly _accept?: string;
+	/** Declared `encoding` of form body fields, by field name. */
+	readonly _bodyEncoding?: Record<string, ParameterEncoding>;
+	/** Declared `style` and `explode` of query parameters, by parameter name. */
+	readonly _queryEncoding?: Record<string, ParameterEncoding>;
+	/** 3xx statuses the operation declares; returned as a result under `redirect: 'manual'`. */
+	readonly _redirectStatuses?: readonly number[];
 	readonly _requestContentType?: string;
 	readonly url: string;
 };

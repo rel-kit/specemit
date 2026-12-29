@@ -1,6 +1,25 @@
-export const getResponseBody = (response: AxiosResponse<unknown>): unknown => {
-	if (response.status !== 204) {
-		return response.data;
+/**
+ * Read the body axios decoded.
+ * @returns `undefined` for an empty body, otherwise the data as axios parsed it.
+ * @throws ResponseParseError when a success response declares JSON and axios left
+ * text that starts like a JSON object or array, which means parsing failed.
+ */
+export const getResponseBody = (response: AxiosResponse<unknown>, options: ApiRequestOptions, url: string): unknown => {
+	const data = response.data;
+	if ([204, 205, 304].includes(response.status) || options.method === 'HEAD' || data === '' || data === null) {
+		return undefined;
 	}
-	return undefined;
+
+	// axios parses JSON itself and silently keeps the raw text when that fails.
+	const mediaType = getMediaType(String(response.headers['content-type'] ?? ''));
+	if (isString(data) && isJsonMediaType(mediaType) && isSuccess(response.status) && /^\s*[{[]/u.test(data)) {
+		throw new ResponseParseError(options, {
+			body: data,
+			ok: true,
+			status: response.status,
+			statusText: response.statusText,
+			url,
+		});
+	}
+	return data;
 };

@@ -1,0 +1,84 @@
+const getEncoding = (
+	encodings: Record<string, ParameterEncoding> | undefined,
+	key: string
+): ParameterEncoding | undefined => {
+	return encodings && Object.prototype.hasOwnProperty.call(encodings, key) ? encodings[key] : undefined;
+};
+
+const isNested = (value: unknown): value is Record<string, unknown> | unknown[] => {
+	return typeof value === 'object' && value !== null && !(value instanceof Date) && !isBlob(value);
+};
+
+const serializeValue = (value: unknown): string => {
+	return value instanceof Date ? value.toISOString() : String(value);
+};
+
+/**
+ * One value inside a delimited list. OpenAPI defines no form for an object or array nested
+ * in a non-exploded parameter, so it is sent as its JSON text rather than `[object Object]`.
+ */
+const serializeItem = (value: unknown): string => {
+	return isNested(value) ? JSON.stringify(value) : serializeValue(value);
+};
+
+/**
+ * Bracket notation for nested values: `key[name]=value`.
+ * @param indexed When true array items get their index (`key[0]=value`), otherwise the key is repeated.
+ */
+const bracketPairs = (key: string, value: unknown, indexed: boolean): Array<[string, string]> => {
+	if (value === undefined || value === null) {
+		return [];
+	}
+	if (Array.isArray(value)) {
+		return value.flatMap((item, index) => bracketPairs(indexed ? `${key}[${index}]` : key, item, indexed));
+	}
+	if (isNested(value)) {
+		return Object.entries(value).flatMap(([name, item]) => bracketPairs(`${key}[${name}]`, item, indexed));
+	}
+	return [[key, serializeValue(value)]];
+};
+
+/**
+ * Serializes one query parameter or form field into name/value pairs.
+ * A declared encoding follows the OpenAPI `style` and `explode` rules (deepObject, form,
+ * spaceDelimited, pipeDelimited). Without one, arrays repeat the key and nested objects
+ * use bracket notation. A non-exploded array or object is one pair whose items (for an
+ * object, its names and values in turn) are joined by the style's delimiter: a comma,
+ * `|` for pipeDelimited or a space for spaceDelimited. A nested item in it is JSON text.
+ */
+export const serializeParameter = (
+	key: string,
+	value: unknown,
+	encoding?: ParameterEncoding
+): Array<[string, string]> => {
+	if (value === undefined || value === null) {
+		return [];
+	}
+	if (!isNested(value)) {
+		return [[key, serializeValue(value)]];
+	}
+	if (!encoding) {
+		return bracketPairs(key, value, false);
+	}
+
+	const style = encoding.style ?? 'form';
+	const explode = encoding.explode ?? style === 'form';
+	if (style === 'deepObject') {
+		return bracketPairs(key, value, true);
+	}
+
+	const entries = Array.isArray(value)
+		? value.filter(item => item !== undefined && item !== null)
+		: Object.entries(value).filter(([, item]) => item !== undefined && item !== null);
+	const delimiter = style === 'pipeDelimited' ? '|' : style === 'spaceDelimited' ? ' ' : ',';
+	if (Array.isArray(value)) {
+		if (explode) {
+			return entries.flatMap(item => bracketPairs(key, item, false));
+		}
+		return [[key, entries.map(serializeItem).join(delimiter)]];
+	}
+	if (explode) {
+		return (entries as Array<[string, unknown]>).flatMap(([name, item]) => bracketPairs(name, item, false));
+	}
+	return [[key, (entries as Array<[string, unknown]>).flatMap(([name, item]) => [name, serializeItem(item)]).join(delimiter)]];
+};

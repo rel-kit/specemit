@@ -19,3 +19,16 @@ export class ApiError extends Error {
 		this.request = request;
 	}
 }
+
+/**
+ * A success response declared a JSON body that could not be parsed.
+ * `body` holds the raw response text and `cause` the parser's error.
+ */
+export class ResponseParseError extends ApiError {
+	constructor(request: ApiRequestOptions, response: ApiResult, cause?: unknown) {
+		super(request, response, `Invalid JSON in ${response.status} response from ${response.url}`);
+
+		this.name = 'ResponseParseError';
+		Object.defineProperty(this, 'cause', { configurable: true, value: cause, writable: true });
+	}
+}

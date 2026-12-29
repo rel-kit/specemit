@@ -1,5 +1,5 @@
-import { ApiError } from './ApiError';
-import type { ApiRequestOptions } from './ApiRequestOptions';
+import { ApiError, ResponseParseError } from './ApiError';
+import type { ApiRequestOptions, ParameterEncoding } from './ApiRequestOptions';
 import type { ApiResult } from './ApiResult';
 import { CancelablePromise } from './CancelablePromise';
 import type { OnCancel } from './CancelablePromise';
@@ -21,6 +21,9 @@ import type { OpenAPIConfig } from './OpenAPI';
 
 
 {{>functions/base64}}
+
+
+{{>functions/serializeParameter}}
 
 
 {{>functions/getQueryString}}
@@ -45,6 +48,9 @@ import type { OpenAPIConfig } from './OpenAPI';
 
 
 {{>xhr/getResponseHeader}}
+
+
+{{>functions/parseResponseText}}
 
 
 {{>xhr/getResponseBody}}
@@ -76,7 +82,7 @@ export const request = <T>(config: OpenAPIConfig, options: ApiRequestOptions<T>)
 					response = await fn(response);
 				}
 
-				const responseBody = getResponseBody(response);
+				const responseBody = getResponseBody(response, requestOptions, url);
 				const responseHeader = getResponseHeader(response, options.responseHeader);
 
 				let transformedBody = responseBody;

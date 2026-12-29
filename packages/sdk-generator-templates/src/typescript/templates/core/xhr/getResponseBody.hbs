@@ -1,17 +1,17 @@
-export const getResponseBody = (xhr: XMLHttpRequest): unknown => {
-	if (xhr.status !== 204) {
-		try {
-			const contentType = xhr.getResponseHeader('Content-Type');
-			if (contentType) {
-				if (contentType.includes('application/json') || contentType.includes('+json')) {
-					return JSON.parse(xhr.responseText);
-				} else {
-					return xhr.responseText;
-				}
-			}
-		} catch (error) {
-			console.error(error);
-		}
+/**
+ * Decode the response text by its media type.
+ * @returns `undefined` for an empty body, parsed JSON, or the text.
+ * @throws ResponseParseError when a success response declares JSON and cannot be parsed.
+ */
+export const getResponseBody = (xhr: XMLHttpRequest, options: ApiRequestOptions, url: string): unknown => {
+	if ([204, 205, 304].includes(xhr.status) || options.method === 'HEAD') {
+		return undefined;
 	}
-	return undefined;
+
+	return parseResponseText(xhr.responseText, getMediaType(xhr.getResponseHeader('Content-Type')), options, {
+		ok: isSuccess(xhr.status),
+		status: xhr.status,
+		statusText: xhr.statusText,
+		url,
+	});
 };

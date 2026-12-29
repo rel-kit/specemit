@@ -66,6 +66,22 @@ import {
   generateType,
 } from './types'
 import { createMcpSchemaEmitter } from './schemaEmitter'
+import { multipartBodySchema, multipartFileFields } from './multipartBinary'
+import { redirectStatuses } from './operationContract'
+import { declaredParameter } from './parameterEncodings'
+import type { ContractNode } from './operationContract.types'
+import { redirectMethodParts, transportOptionLines } from './requestTransport'
+import {
+  headerReadmeLines,
+  redirectConfigProperty,
+  redirectSetConfig,
+  responseBodyReadmeLines,
+  transportClientExports,
+  transportReadmeLines,
+  transportResourceMethods,
+  transportTypeExports,
+  transportValueExports,
+} from './transportSource'
 import { modelJsonSchema } from './modelJsonSchema'
 import { recordSchemaDiagnostics } from './schemaEmitter.issues'
 
@@ -213,8 +229,49 @@ const operationInputKey = (parameter: OperationParameter): string =>
     : toIdentifier(parameter.name, parameter.prop || 'parameter')
 
 /**
+ * View the parsed document as the plain JSON the contract readers take.
+ * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
+ * @returns The same object under the `ContractNode` type.
+ * @remarks
+ * The cast relies on one invariant: the document is parsed JSON (or YAML read
+ * as JSON), so every value in it is a string, number, boolean, null, array or
+ * plain object. `OpenApi` types only the keys the parser knows, which is why
+ * the two types do not overlap; the contract readers narrow every value they
+ * read and never trust a key's declared type.
+ */
+const contract = (openApi: OpenApi): ContractNode =>
+  openApi as unknown as ContractNode
+
+/**
+ * Project one operation input into the schema its validator is emitted from.
+ * @param parameter - OpenAPI parameter declaration or parsed parameter model selected for this operation.
+ * @param operation - Operation identity or model selected by the owning workflow.
+ * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
+ * @returns The base64 wrapper for a binary body, a multipart body whose file fields accept files, or the model's own schema.
+ */
+const operationInputValueSchema = (
+  parameter: OperationParameter,
+  operation: Operation,
+  openApi: OpenApi,
+): JsonObject => {
+  const mediaType =
+    parameter.in === 'body' || parameter.in === 'formData'
+      ? parameter.mediaType?.split(';')[0]?.trim().toLowerCase()
+      : undefined
+  // Binary HTTP bodies use the same portable value as MCP tools; their raw
+  // OpenAPI string schema describes wire bytes rather than this input object.
+  if (mediaType === 'application/octet-stream')
+    return { 'x-specemit-binary': true }
+  const schema = modelJsonSchema(parameter)
+  return mediaType === 'multipart/form-data'
+    ? multipartBodySchema(contract(openApi), operation, schema)
+    : schema
+}
+
+/**
  * Project operation inputs into the validators consumed by emitted methods.
  * @param operation - Operation identity or model selected by the owning workflow.
+ * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
  * @returns A strict input object whose binary request body matches the base64 encoder.
  * @remarks
  * This wrapper is the SDK's own shape, not a schema from the contract, so an
@@ -222,18 +279,15 @@ const operationInputKey = (parameter: OperationParameter): string =>
  * inside it follow JSON Schema and accept undeclared keys unless they say
  * `additionalProperties: false`.
  */
-const operationInputSchema = (operation: Operation): JsonObject => ({
+const operationInputSchema = (
+  operation: Operation,
+  openApi: OpenApi,
+): JsonObject => ({
   type: 'object',
   properties: Object.fromEntries(
     operation.parameters.map((parameter) => [
       operationInputKey(parameter),
-      // Binary HTTP bodies use the same portable value as MCP tools; their raw
-      // OpenAPI string schema describes wire bytes rather than this input object.
-      parameter.in === 'body' &&
-      parameter.mediaType?.split(';')[0]?.trim().toLowerCase() ===
-        'application/octet-stream'
-        ? { 'x-specemit-binary': true }
-        : modelJsonSchema(parameter),
+      operationInputValueSchema(parameter, operation, openApi),
     ]),
   ),
   required: operation.parameters
@@ -254,7 +308,9 @@ const operationOutputSchema = (operation: Operation): JsonObject => {
   const success = operation.responses.filter((response) =>
     response.responseTypes.includes('success'),
   )
-  if (!success.length) return { type: 'null' }
+  // A followed redirect ends in a response the contract does not describe.
+  if (!success.length)
+    return redirectStatuses(operation).length ? {} : { type: 'null' }
   return success.length === 1
     ? modelJsonSchema(success[0]!)
     : { anyOf: success.map(modelJsonSchema) }
@@ -702,31 +758,13 @@ const requestBody = (
   if (mediaType === 'application/octet-stream')
     return `body: ${value} ? this.decodeBinaryBytes(${value}.base64) : undefined,`
   if (mediaType === 'multipart/form-data') {
-    const document = openApi as unknown as JsonObject
-    const pathItem = (document.paths as JsonObject | undefined)?.[
-      operation.path
-    ] as JsonObject | undefined
-    const definition = pathItem?.[operation.method.toLowerCase()] as
-      | JsonObject
-      | undefined
-    const body = definition?.requestBody as JsonObject | undefined
-    const content = body?.content as JsonObject | undefined
-    const media = content?.['multipart/form-data'] as JsonObject | undefined
-    const schema = media?.schema as JsonObject | undefined
-
-    /**
-     * Fields for SDK generation.
-     */
-    const fields = Object.entries((schema?.properties ?? {}) as JsonObject)
-      .filter(([, field]) =>
-        Boolean((field as JsonObject)?.['x-specemit-binary']),
-      )
-      .map(([name]) => name)
+    // File fields become parts FormData sends with a filename and type.
+    const fields = multipartFileFields(contract(openApi), operation)
     if (fields.length)
       return `body: ${value} ? { ...${value}, ${fields
         .map(
           (name) =>
-            `${objectKey(name)}: ${value}[${quote(name)}] ? this.decodeBinaryFile(${value}[${quote(name)}]) : undefined`,
+            `${objectKey(name)}: this.toBinaryPart(${value}[${quote(name)}])`,
         )
         .join(', ')} } : undefined,`
   }
@@ -759,16 +797,13 @@ const rawParameter = (
   operation: Operation,
   parameter: OperationParameter,
 ): JsonObject | undefined => {
-  const document = openApi as unknown as JsonObject
-  const pathItem = (document.paths as JsonObject | undefined)?.[
-    operation.path
-  ] as JsonObject | undefined
-  const candidates = [
-    ...((pathItem?.parameters ?? []) as JsonObject[]),
-    ...((rawOperation(openApi, operation).parameters ?? []) as JsonObject[]),
-  ]
-  return candidates.find(
-    (value) => value.name === parameter.name && value.in === parameter.in,
+  // The contract names a parameter by its wire name, which the parsed model
+  // keeps in `prop`; `name` is the camel-cased input key.
+  return declaredParameter(
+    contract(openApi),
+    operation,
+    parameter.prop,
+    parameter.in,
   )
 }
 
@@ -841,13 +876,9 @@ const requestFormData = (operation: Operation): string | undefined => {
 /**
  * Request query for SDK generation.
  * @param operation - Operation identity or model selected by the owning workflow.
- * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
  * @returns The `string | undefined` result.
  */
-const requestQuery = (
-  operation: Operation,
-  openApi: OpenApi,
-): string | undefined => {
+const requestQuery = (operation: Operation): string | undefined => {
   if (!operation.parametersQuery.length) {
     return undefined
   }
@@ -855,12 +886,10 @@ const requestQuery = (
   /**
    * Lines for SDK generation.
    */
-  const lines = operation.parametersQuery.map((parameter) => {
-    const metadata = rawParameter(openApi, operation, parameter)
-    const style = String(metadata?.style ?? 'form')
-    const explode = metadata?.explode ?? style === 'form'
-    return `${objectKey(parameter.prop)}: this.serializeQueryParam(data.${operationInputKey(parameter)}, ${quote(style)}, ${String(explode)}),`
-  })
+  const lines = operation.parametersQuery.map(
+    (parameter) =>
+      `${objectKey(parameter.prop)}: data.${operationInputKey(parameter)},`,
+  )
   return ['query: {', ...lines.map((line) => `  ${line}`), '},'].join('\n')
 }
 
@@ -1016,7 +1045,7 @@ const operationComment = (
 ): string => {
   const parameterLines = [
     ' * @param input Validated operation input.',
-    ' * @param options Per-request headers, cancellation signal and response validation mode.',
+    ' * @param options Per-request headers, cancellation signal, redirect mode and response validation mode.',
   ]
 
   /**
@@ -1060,24 +1089,36 @@ const operationMethod = (
    */
   const optionLines = [
     requestCookies(operation),
-    requestQuery(operation, openApi),
+    requestQuery(operation),
     requestHeaders(operation),
     requestBody(operation, openApi),
     requestFormData(operation),
     requestType(operation),
+    ...transportOptionLines(contract(openApi), operation),
     'signal: options.signal,',
     operation.responseHeader
       ? `responseHeader: ${quote(operation.responseHeader)},`
       : undefined,
   ].filter((line): line is string => Boolean(line))
 
+  const redirect = redirectMethodParts(operation, {
+    name: operation.name,
+    input: inputTypeName(client, operation),
+    inputRequired: operation.parameters.some(
+      (parameter) => parameter.isRequired,
+    ),
+    response: schemaResponseTypeName(client, operation),
+  })
+
   return [
     operationComment(operation, openApi, config),
-    `async ${operation.name}(${methodParameters(client, operation).join(', ')}): Promise<${schemaResponseTypeName(client, operation)}> {`,
+    ...redirect.overloads,
+    `async ${operation.name}(${methodParameters(client, operation).join(', ')}): Promise<${redirect.returnType}> {`,
     `  ${operation.parameters.length ? 'const data = ' : ''}${schemaRegistry}.${operation.name}.input.parse(input);\n`,
     `  const response = await this.${operation.method.toLowerCase()}(${operationUrl(operation, openApi)}, {`,
     indent(optionLines.join('\n'), 4),
     '  });\n',
+    redirect.guard,
     responseValidationReturn(schemaRegistry, operation.name),
     '}',
   ]
@@ -1263,13 +1304,12 @@ const createClientArtifact = (
     .join('\n')
 
   return {
-    content: `import type { ApiRequestOptions } from './core/ApiRequestOptions';
+    content: `import type { ApiRequestOptions, RedirectMode } from './core/ApiRequestOptions';
 import ${isAngularClient ? '' : 'type '}{ CancelablePromise } from './core/CancelablePromise';
 import { Interceptors, OpenAPI, type OpenAPIConfigInput, type OpenAPIConfig } from './core/OpenAPI';
 import { request } from './core/request';
 ${axiosImport}${angularHttpImport}
-export { ApiError } from './core/ApiError';
-export type { ApiResult } from './core/ApiResult';
+${transportClientExports}
 
 export class FetchError extends Error {
   constructor(
@@ -1294,7 +1334,7 @@ ${responseValidationClientSource}${axiosTypeExport}
 
 export type RequestArgs<T = unknown> = Partial<Omit<ApiRequestOptions<T>, 'url' | 'method' | 'resourceAuthHeaders' | 'resourceHeaders'>>;
 
-export type RequestOptions = Pick<RequestArgs, 'headers' | 'signal'> & {
+export type RequestOptions = Pick<RequestArgs, 'headers' | 'redirect' | 'signal'> & {
   /** Overrides the client's response validation mode for this call. */
   validateResponses?: ResponseValidationMode;
 };
@@ -1313,7 +1353,7 @@ export type Config = OpenAPIConfigInput & {
   globalHeaders?: ClientHeaders;
   globalQuery?: Record<string, string>;
   logger?: Logger;
-  serverVariables?: Record<string, string>;
+${redirectConfigProperty}  serverVariables?: Record<string, string>;
   timeoutMs?: number;
   /** What to do when a response does not match its schema; defaults to 'throw'. */
   validateResponses?: ResponseValidationMode;
@@ -1411,7 +1451,7 @@ ${beforeInterceptorAssignment}      after: this.config.interceptors.response,
   }
 
   setConfig(config: ${isAngularClient ? 'Partial<Config>' : 'Config'} = {}): OpenAPIConfig {
-    const { authHeaders, baseUrl, debug, fetch, globalHeaders, globalQuery, interceptors, ${angularDestructure}${axiosDestructure}logger, serverVariables, timeoutMs, validateResponses, ...openApiConfig } = config;
+    const { authHeaders, baseUrl, debug, fetch, globalHeaders, globalQuery, interceptors, ${angularDestructure}${axiosDestructure}logger, redirect, serverVariables, timeoutMs, validateResponses, ...openApiConfig } = config;
 
 ${angularSetConfig}    if (logger !== undefined) {
       this.rawLogger = logger;
@@ -1446,7 +1486,7 @@ ${angularSetConfig}    if (logger !== undefined) {
     if (timeoutMs !== undefined) {
       this.config.TIMEOUT = timeoutMs;
     }
-    if (fetch !== undefined) {
+${redirectSetConfig}    if (fetch !== undefined) {
       this.config.FETCH = fetch;
     }
     if (globalHeaders !== undefined) {
@@ -1655,6 +1695,7 @@ const createReadmeArtifact = (
       '',
       '- `setHeaders` and `globalHeaders` send headers with every request. The legacy `HEADERS` resolver is still supported by the generated core client.',
       '- Generated resource methods accept a `headers` argument for per-call headers. Pass `null` or `undefined` for a header to remove it from the final request. Header updates are merged case-insensitively where the runtime supports it.',
+      ...headerReadmeLines,
       '- Explicit cookie parameters are passed through `options.cookies` or raw client/resource request helpers.',
       '- HttpOnly session cookies from Better Auth, NextAuth, and similar packages cannot be read by the SDK. Enable credentials so the browser attaches them to requests.',
       "- Fetch clients use `WITH_CREDENTIALS: true` and usually `CREDENTIALS: 'include'` or `CREDENTIALS: 'same-origin'`.",
@@ -1735,11 +1776,13 @@ const createReadmeArtifact = (
       '}',
       '```',
       '',
+      ...responseBodyReadmeLines,
       ...responseValidationReadmeLines(
         '## Response Validation',
         sdkClassName,
         example,
       ),
+      ...transportReadmeLines(sdkClassName, config.client.name),
     ].join('\n'),
     kind: 'source',
     path: 'README.md',
@@ -1781,7 +1824,7 @@ const createResourceBaseArtifact = (
 
   return {
     content: `import type { CancelablePromise } from '../core/CancelablePromise';
-import { ResponseValidationError } from '../client';
+import { RedirectResult, ResponseValidationError } from '../client';
 import type {
   ${axiosTypeImport}Client,
   ClientHeaders,
@@ -1905,18 +1948,6 @@ ${responseValidationResourceMethod}
     return style === 'label' ? '.' + content : content;
   }
 
-  protected serializeQueryParam(
-    value: unknown,
-    style: string,
-    explode: boolean,
-  ): unknown {
-    if (Array.isArray(value) && !explode)
-      return value.join(style === 'pipeDelimited' ? '|' : style === 'spaceDelimited' ? ' ' : ',');
-    if (value && typeof value === 'object' && !explode)
-      return Object.entries(value).flat().join(',');
-    return value;
-  }
-
   /** Resolves an operation-level server override and its declared variables. */
   protected resolveServerUrl(
     template: string,
@@ -1947,6 +1978,7 @@ ${responseValidationResourceMethod}
       : new Blob([bytes], { type: value.contentType });
   }
 
+${transportResourceMethods}
   enableLogs(): ReturnType<Client['enableLogs']> {
     return this.client.enableLogs();
   }
@@ -2056,7 +2088,7 @@ const createResourceSchemaArtifact = ({
    */
   const entries = group.operations.map(({ operation }) => {
     const input = inputEmitter.emit(
-      operationInputSchema(operation),
+      operationInputSchema(operation, openApi),
       'input',
       `/paths/${operation.path}/${operation.method.toLowerCase()}`,
     )
@@ -2275,6 +2307,9 @@ const createResourceArtifact = ({
     operationLocalAliasImports(client, operation),
   )
   const uniqueTypeImports = [...new Set(typeImports)].sort()
+  const declaresRedirect = group.operations.some(
+    ({ operation }) => redirectStatuses(operation).length > 0,
+  )
   const methods = group.operations
     .map(({ operation }) =>
       operationMethod(
@@ -2288,7 +2323,7 @@ const createResourceArtifact = ({
     .join('\n\n')
 
   return {
-    content: `import type { Client, RequestOptions } from '../../client';
+    content: `import type { Client, ${declaresRedirect ? 'RedirectResult, ' : ''}RequestOptions } from '../../client';
 import { Resource } from '../resource';
 import { ${schemaRegistryName(group.fileSegment)} } from './${group.fileSegment}.schemas';
 ${uniqueTypeImports.length ? `import type { ${uniqueTypeImports.join(', ')} } from './${group.fileSegment}.types';\n` : ''}
@@ -2507,9 +2542,9 @@ ${assignments}
 
 export default ${sdkClassName};
 
-export { ApiError, Client, FetchError, ${responseValidationValueExports.join(', ')} } from './client';
+export { ApiError, Client, FetchError, ${[...transportValueExports, ...responseValidationValueExports].join(', ')} } from './client';
 
-export type { ApiResult, ${axiosTypeExport}Config, ClientHeaders, ClientInterceptors, FetchArgs, FetchInput, Logger, RequestArgs, RequestOptions, ${responseValidationTypeExports.join(', ')} } from './client';
+export type { ApiResult, ${axiosTypeExport}Config, ClientHeaders, ClientInterceptors, FetchArgs, FetchInput, Logger, RequestArgs, RequestOptions, ${[...transportTypeExports, ...responseValidationTypeExports].join(', ')} } from './client';
 
 export { Resource } from './resources/resource';
 

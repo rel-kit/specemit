@@ -61,7 +61,7 @@ describe('generated response validation across client variants', () => {
           'protected validateResponse<T>(',
         )
         expect(content('resources/health/health.ts')).toContain(
-          "return this.validateResponse('health', healthSchemas.health.output, response ?? null, options.validateResponses);",
+          "return this.validateResponse('health', healthSchemas.health.output, response, options.validateResponses);",
         )
         expect(content('index.ts')).toContain('ResponseValidationError }')
         expect(content('README.md')).toContain('## Response Validation')
