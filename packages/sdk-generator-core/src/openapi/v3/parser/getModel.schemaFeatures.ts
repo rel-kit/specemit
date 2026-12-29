@@ -11,6 +11,7 @@
  */
 import type { OpenApiSchema } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApiSchema'
 import type { GenerationIssue } from '@specemit/sdk-generator-shared/types/issues'
+import { pointerSegment } from '../../common/parser/parseLocation'
 import type { SchemaFeatureScope } from './getModel.schemaFeatures.types'
 
 /** Stable code of a narrowing keyword left out of a generated type. */
@@ -75,7 +76,7 @@ export const widenedSchemaFeatureIssues = (
     ([name, property]) =>
       widenedSchemaFeatureIssues(property, {
         ...scope,
-        pointer: `${scope.pointer}/properties/${name}`,
+        pointer: `${scope.pointer}/properties/${pointerSegment(name)}`,
       }),
   )
   const items =

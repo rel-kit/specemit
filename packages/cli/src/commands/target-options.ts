@@ -108,7 +108,7 @@ export const resolveMcpOptions = (
   config: Config,
 ): McpTargetOptions => ({
   transport: flags.transport ?? config.mcp?.transport ?? 'stdio',
-  name: flags.name ?? config.mcp?.name ?? 'generated-api-mcp',
+  name: flags.name ?? config.mcp?.name,
   tags: firstList(flags.tags, config.mcp?.tags),
   excludeTags: firstList(flags.excludeTags, config.mcp?.excludeTags),
   operations: firstList(flags.operations, config.mcp?.operations),

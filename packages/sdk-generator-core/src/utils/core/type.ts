@@ -260,7 +260,12 @@ const typeInterface = (model: Model, options: TypeRenderOptions) => {
     let maybeRequired = property.isRequired ? '' : '?'
     let value = toType(property, options)
     // special case for additional properties type
-    if (property.name === '[key: string]' && maybeRequired) {
+    if (property.name === '[key: string]' && model.properties.length > 1) {
+      // Every declared property must be assignable to the index value, and an
+      // array or nullable one is not assignable to the declared value type.
+      maybeRequired = ''
+      value = compiler.typedef.basic('unknown')
+    } else if (property.name === '[key: string]' && maybeRequired) {
       maybeRequired = ''
       value = compiler.typedef.union([value, 'undefined'])
     }

@@ -75,7 +75,7 @@ it.effect('sdk --verify succeeds and reports widened schemas as warnings', () =>
         expect.objectContaining({
           code: 'unsupported-operation-feature',
           severity: 'warning',
-          pointer: '/paths//firewalls/post/responses/200/links',
+          pointer: '/paths/~1firewalls/post/responses/200/links',
         }),
       ]),
     )

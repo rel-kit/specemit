@@ -1,3 +1,4 @@
+import { operationPointer } from '../../../openapi/common/parser/parseLocation'
 import type {
   Dictionary,
   RawMediaType,
@@ -58,6 +59,7 @@ import {
   collectSecurityRequirements,
   formatSecurityUsage,
 } from '../security'
+import { authSample } from '../authSample'
 
 /**
  * Operation methods used by sdk documentation.
@@ -346,9 +348,7 @@ const renderAuthSetup = (
       className: getSdkExampleClassName(openApi, config),
       configuration: {
         baseUrl: 'https://api.example.com',
-        authHeaders: {
-          Authorization: 'Bearer YOUR_BEARER_TOKEN',
-        },
+        ...authSample(requirements).config,
       },
     }),
     '```',
@@ -378,13 +378,7 @@ const createSdkConfigurationExample = (
     globalHeaders: {
       'X-Tenant-ID': 'tenant_123',
     },
-    ...(requirements.length
-      ? {
-          authHeaders: {
-            Authorization: 'Bearer YOUR_BEARER_TOKEN',
-          },
-        }
-      : {}),
+    ...authSample(requirements).config,
     WITH_CREDENTIALS: true,
     CREDENTIALS: 'include',
   }
@@ -1521,7 +1515,7 @@ const createOperationDoc = ({
         kind: 'operation',
         operationId: operation.name,
         operationName: operation.name,
-        pointer: operation.path,
+        pointer: operationPointer(operation.path, operation.method),
       },
     ],
   }
@@ -1631,7 +1625,7 @@ const createReferenceOperationDoc = ({
         kind: 'operation',
         operationId: operation.name,
         operationName: operation.name,
-        pointer: operation.path,
+        pointer: operationPointer(operation.path, operation.method),
       },
     ],
   }
@@ -1703,7 +1697,7 @@ const createTagDoc = ({
         kind: 'operation' as const,
         operationId: operation.name,
         operationName: operation.name,
-        pointer: operation.path,
+        pointer: operationPointer(operation.path, operation.method),
       },
     ]),
   }

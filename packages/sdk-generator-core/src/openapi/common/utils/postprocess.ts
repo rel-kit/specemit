@@ -10,34 +10,12 @@ import {
   resolvePublicNameCollisions,
   unique,
 } from '../../../utils/core/unique'
-
-/**
- * Inherited resource operation names used by SDK generation.
- */
-const inheritedResourceOperationNames = [
-  'clearToken',
-  'delete',
-  'disableLogs',
-  'enableLogs',
-  'fetch',
-  'get',
-  'getAxiosOptions',
-  'getConfig',
-  'getHeaders',
-  'getToken',
-  'head',
-  'interceptors',
-  'logger',
-  'options',
-  'patch',
-  'post',
-  'put',
-  'setAxiosOptions',
-  'setConfig',
-  'setHeaders',
-  'setToken',
-  'trace',
-]
+import { operationPointer } from '../parser/parseLocation'
+import { inheritedResourceOperationNames } from './inheritedOperationNames'
+import {
+  disambiguateOperationParameters,
+  parameterRenameIssue,
+} from './parameterNames'
 
 /**
  * Build operation name state while retaining the SDK generation conventions.
@@ -179,7 +157,7 @@ const postProcessServiceOperations = (
   const usedNames = createOperationNameState()
 
   return service.operations.map((operation) => {
-    const clone = dedupeOperationParameterNames({ ...operation })
+    const clone = dedupeOperationParameterNames({ ...operation }, issues)
 
     // Parse the service parameters and successes, very similar to how we parse
     // properties of models. These methods will extend the type if needed.
@@ -206,7 +184,7 @@ const postProcessServiceOperations = (
           kind: 'operation',
           operationId: clone.id ?? undefined,
           operationName: resolvedName.originalName,
-          pointer: clone.path,
+          pointer: operationPointer(clone.path, clone.method),
         },
       })
       clone.name = resolvedName.publicName
@@ -217,29 +195,25 @@ const postProcessServiceOperations = (
 }
 
 /**
- * Dedupe operation parameter names for SDK generation.
+ * Give the parameters of an operation distinct input names and report the renames.
  * @param operation - Operation identity or model selected by the owning workflow.
- * @returns The `Operation` result.
+ * @param issues - Receives one warning when a parameter was renamed; see `parameterNames.ts`.
+ * @returns The operation with every parameter list carrying the chosen names.
  */
-const dedupeOperationParameterNames = (operation: Operation): Operation => {
-  const usedNames = new Map<string, number>()
-  const renamed = new WeakMap<OperationParameter, OperationParameter>()
-
-  /**
-   * Rename for SDK generation.
-   * @param parameter - OpenAPI parameter declaration or parsed parameter model selected for this operation.
-   * @returns The `OperationParameter` result.
-   */
-  const rename = (parameter: OperationParameter): OperationParameter => {
-    const count = usedNames.get(parameter.name) ?? 0
-    usedNames.set(parameter.name, count + 1)
-    const next =
-      count > 0
-        ? { ...parameter, name: `${parameter.name}${count}` }
-        : parameter
-    renamed.set(parameter, next)
-    return next
-  }
+const dedupeOperationParameterNames = (
+  operation: Operation,
+  issues: GenerationIssue[],
+): Operation => {
+  const { names, renames } = disambiguateOperationParameters(
+    operation.parameters,
+    operation.parametersBody,
+  )
+  if (!renames.length) return operation
+  issues.push(parameterRenameIssue(operation, renames))
+  // Each list holds the same parameter objects, so one lookup renames all.
+  const renamed = new Map(
+    [...names].map(([parameter, name]) => [parameter, { ...parameter, name }]),
+  )
 
   /**
    * Replace for SDK generation.
@@ -249,14 +223,9 @@ const dedupeOperationParameterNames = (operation: Operation): Operation => {
   const replace = (parameters: OperationParameter[]): OperationParameter[] =>
     parameters.map((parameter) => renamed.get(parameter) ?? parameter)
 
-  operation.parameters.map(rename)
-
   return {
     ...operation,
     parameters: replace(operation.parameters),
-    parametersBody: operation.parametersBody
-      ? renamed.get(operation.parametersBody) ?? operation.parametersBody
-      : null,
     parametersCookie: replace(operation.parametersCookie),
     parametersForm: replace(operation.parametersForm),
     parametersHeader: replace(operation.parametersHeader),

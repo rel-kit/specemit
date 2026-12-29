@@ -36,6 +36,15 @@ export const pointerSegment = (segment: string): string =>
   segment.replace(/~/g, '~0').replace(/\//g, '~1')
 
 /**
+ * Build the JSON Pointer of an operation.
+ * @param path - Path template, such as `/pets/{id}`.
+ * @param method - HTTP method in any case.
+ * @returns `/paths/<escaped path>/<method in lower case>`, such as `/paths/~1pets~1{id}/get`.
+ */
+export const operationPointer = (path: string, method: string): string =>
+  `/paths/${pointerSegment(path)}/${method.toLowerCase()}`
+
+/**
  * Run one parser step and locate its failure.
  * @param pointer - JSON Pointer of the node the step reads.
  * @param step - Synchronous parser step.

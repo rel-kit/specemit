@@ -1,6 +1,7 @@
 import type { Client } from '@specemit/sdk-generator-shared/types/client'
 import type { ParserOptions } from '@specemit/sdk-generator-shared/types/config'
 import type { GenerationIssue } from '@specemit/sdk-generator-shared/types/issues'
+import { pointerSegment } from '../../common/parser/parseLocation'
 import { enumMeta } from '../../../utils/core/enum'
 import type { Dictionary } from '@specemit/sdk-generator-shared/openapi/common/interfaces/Dictionary'
 import type {
@@ -134,7 +135,7 @@ const collectUnsupportedMediaIssues = ({
           code: 'unsupported-media-type',
           message: `Media type "${mediaType}" is not supported for operation "${operation.operationId ?? pointer}". Use a supported request or response media type before generating the SDK.`,
           operation,
-          pointer: `${pointer}/content/${mediaType}`,
+          pointer: `${pointer}/content/${pointerSegment(mediaType)}`,
         }),
       )
     }
@@ -142,7 +143,7 @@ const collectUnsupportedMediaIssues = ({
     if (value.schema && (!hasSupportedAlternative || supportedMediaType)) {
       issues.push(
         ...widenedSchemaFeatureIssues(value.schema, {
-          pointer: `${pointer}/content/${mediaType}/schema`,
+          pointer: `${pointer}/content/${pointerSegment(mediaType)}/schema`,
         }),
       )
     }
@@ -274,7 +275,7 @@ export const getUnsupportedOpenApiIssues = (
     ([schemaName, schema]) =>
       issues.push(
         ...widenedSchemaFeatureIssues(schema, {
-          pointer: `/components/schemas/${schemaName}`,
+          pointer: `/components/schemas/${pointerSegment(schemaName)}`,
           schemaName,
         }),
       ),
@@ -299,7 +300,7 @@ export const getUnsupportedOpenApiIssues = (
       }
 
       const op = operation as OpenApiOperation
-      const operationPointer = `/paths/${pathName}/${method}`
+      const operationPointer = `/paths/${pointerSegment(pathName)}/${method}`
 
       if (op.callbacks && Object.keys(op.callbacks).length > 0) {
         issues.push(

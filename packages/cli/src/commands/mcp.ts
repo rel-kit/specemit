@@ -29,7 +29,7 @@ const mcpFlags = {
   ),
   name: Flag.String('name').pipe(
     Flag.withDescription(
-      'Project and server name, lower-case with hyphens (default: generated-api-mcp)',
+      'Project and server name, lower-case with hyphens (default: the API title as a slug, followed by -mcp)',
     ),
     Flag.optional,
   ),

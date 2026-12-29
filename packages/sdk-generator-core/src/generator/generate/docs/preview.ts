@@ -62,6 +62,7 @@ import {
   collectSecurityRequirements,
   formatSecurityUsage,
 } from '../security'
+import { authSample } from '../authSample'
 
 /**
  * Multipart form body note used by sdk documentation.
@@ -881,9 +882,7 @@ const authSetupLines = (
     className: getSdkExampleClassName(openApi, options),
     configuration: {
       baseUrl: 'https://api.example.com',
-      authHeaders: {
-        Authorization: 'Bearer YOUR_BEARER_TOKEN',
-      },
+      ...authSample(requirements).config,
     },
   }).split('\n')
 }
@@ -961,13 +960,7 @@ const sdkConfiguration = (
       globalHeaders: {
         'X-Tenant-ID': 'tenant_123',
       },
-      ...(requirements.length
-        ? {
-            authHeaders: {
-              Authorization: 'Bearer YOUR_BEARER_TOKEN',
-            },
-          }
-        : {}),
+      ...authSample(requirements).config,
       WITH_CREDENTIALS: true,
       CREDENTIALS: 'include',
     },

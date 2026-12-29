@@ -254,13 +254,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8339,
+          "bytes": 8298,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "1869829eee41aea88fddf132872be5a8504d0315ebd785454fdea930b1ada22b",
+          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0",
           "sourceKinds": []
         },
         {
@@ -648,11 +648,11 @@
           "sha256": "ce51e0e173a59d7dab4ff817aae6800aba24b6b28f16c4207b4f03f3fc013628"
         },
         {
-          "bytes": 8339,
+          "bytes": 8298,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "1869829eee41aea88fddf132872be5a8504d0315ebd785454fdea930b1ada22b"
+          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0"
         },
         {
           "bytes": 604,
@@ -852,9 +852,9 @@
           "sha256": "ce51e0e173a59d7dab4ff817aae6800aba24b6b28f16c4207b4f03f3fc013628"
         },
         {
-          "bytes": 8339,
+          "bytes": 8298,
           "path": "README.md",
-          "sha256": "1869829eee41aea88fddf132872be5a8504d0315ebd785454fdea930b1ada22b"
+          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0"
         },
         {
           "bytes": 604,
@@ -1205,13 +1205,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8339,
+          "bytes": 8298,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "1869829eee41aea88fddf132872be5a8504d0315ebd785454fdea930b1ada22b",
+          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0",
           "sourceKinds": []
         },
         {
@@ -1599,11 +1599,11 @@
           "sha256": "ce51e0e173a59d7dab4ff817aae6800aba24b6b28f16c4207b4f03f3fc013628"
         },
         {
-          "bytes": 8339,
+          "bytes": 8298,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "1869829eee41aea88fddf132872be5a8504d0315ebd785454fdea930b1ada22b"
+          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0"
         },
         {
           "bytes": 604,
@@ -1803,9 +1803,9 @@
           "sha256": "ce51e0e173a59d7dab4ff817aae6800aba24b6b28f16c4207b4f03f3fc013628"
         },
         {
-          "bytes": 8339,
+          "bytes": 8298,
           "path": "README.md",
-          "sha256": "1869829eee41aea88fddf132872be5a8504d0315ebd785454fdea930b1ada22b"
+          "sha256": "9227170531c4f21d27c3e61f81715e408529473074376e19c09eab48a2b2e4c0"
         },
         {
           "bytes": 604,
@@ -2156,13 +2156,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8165,
+          "bytes": 7951,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "888991a39069291216dead410db9b3a7ddd6dc6fc43edbc998f52066ec8587f5",
+          "sha256": "fe4ad3a01548bafc78b39cb3c0a2c58e6232f7bae39b552952ada62791354fc2",
           "sourceKinds": []
         },
         {
@@ -2528,11 +2528,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8165,
+          "bytes": 7951,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "888991a39069291216dead410db9b3a7ddd6dc6fc43edbc998f52066ec8587f5"
+          "sha256": "fe4ad3a01548bafc78b39cb3c0a2c58e6232f7bae39b552952ada62791354fc2"
         },
         {
           "bytes": 112,
@@ -2711,9 +2711,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8165,
+          "bytes": 7951,
           "path": "README.md",
-          "sha256": "888991a39069291216dead410db9b3a7ddd6dc6fc43edbc998f52066ec8587f5"
+          "sha256": "fe4ad3a01548bafc78b39cb3c0a2c58e6232f7bae39b552952ada62791354fc2"
         },
         {
           "bytes": 112,
@@ -3066,13 +3066,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8196,
+          "bytes": 7983,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "1b743357148899ffc004ebc90ace30c35a9016e19b9ad63d98dbdbb648de579d",
+          "sha256": "b622e0d341060ca8acdb2078e1d72e148ff94788d8f1c9fbe48c03bf4e308320",
           "sourceKinds": []
         },
         {
@@ -3466,11 +3466,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8196,
+          "bytes": 7983,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "1b743357148899ffc004ebc90ace30c35a9016e19b9ad63d98dbdbb648de579d"
+          "sha256": "b622e0d341060ca8acdb2078e1d72e148ff94788d8f1c9fbe48c03bf4e308320"
         },
         {
           "bytes": 1720,
@@ -3659,9 +3659,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8196,
+          "bytes": 7983,
           "path": "README.md",
-          "sha256": "1b743357148899ffc004ebc90ace30c35a9016e19b9ad63d98dbdbb648de579d"
+          "sha256": "b622e0d341060ca8acdb2078e1d72e148ff94788d8f1c9fbe48c03bf4e308320"
         },
         {
           "bytes": 1720,
@@ -3906,13 +3906,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 2732,
+          "bytes": 2728,
           "kind": "documentation",
           "language": "markdown",
           "name": "perform-search.mdx",
           "path": "docs/reference/(api)/search/perform-search.mdx",
           "publishable": false,
-          "sha256": "5d6592ba4c66c0f45997239ff64aeca59082799e91de3cddf7e888785cecd066",
+          "sha256": "8732271350c462cb43397a711766ca84f6c70e6d48bedb85a7d776f183430b20",
           "sourceKinds": ["operation"]
         },
         {
@@ -3966,13 +3966,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1956,
+          "bytes": 1952,
           "kind": "documentation",
           "language": "markdown",
           "name": "perform-search.md",
           "path": "docs/search/perform-search.md",
           "publishable": false,
-          "sha256": "157dd0d8cd45bd28cf3fbcf96609d1411e95b5658f04d42bbe3654ea9b98c107",
+          "sha256": "52c8c8d5728c5cc2fceae73451f2581dc582bbf83c8895ebc782752260ce3af7",
           "sourceKinds": ["operation"]
         },
         {
@@ -3996,13 +3996,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8213,
+          "bytes": 7985,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "8c3bb818787d9fe5c85b9f20d3b8842ad368a3d955eb1819b92cbca66e402804",
+          "sha256": "136e42e5357b2edff17c999a9d3a3998f440b0c70df4e9de172340eb0fa7c158",
           "sourceKinds": []
         },
         {
@@ -4106,13 +4106,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 2041,
+          "bytes": 2037,
           "kind": "source",
           "language": "typescript",
           "name": "search.ts",
           "path": "resources/records/search.ts",
           "publishable": true,
-          "sha256": "6c674cb97c8319a968721ef669dcaea82349c01734c95c975e03ecf4b5d2c93b",
+          "sha256": "ba2bd5a47193e676de85526b8ba182f0e37d3f7cf54c8b81b3a719c29ba28efd",
           "sourceKinds": []
         },
         {
@@ -4376,11 +4376,11 @@
           "sha256": "9f04e3a45cff3f1d8cd4b78e3b7d9c0d6de8463976f8a72d20750d7891984c31"
         },
         {
-          "bytes": 2732,
+          "bytes": 2728,
           "language": "markdown",
           "name": "perform-search.mdx",
           "path": "docs/reference/(api)/search/perform-search.mdx",
-          "sha256": "5d6592ba4c66c0f45997239ff64aeca59082799e91de3cddf7e888785cecd066"
+          "sha256": "8732271350c462cb43397a711766ca84f6c70e6d48bedb85a7d776f183430b20"
         },
         {
           "bytes": 12125,
@@ -4418,11 +4418,11 @@
           "sha256": "db0af5f57bb2a094129fff2939cc8e54d5195ae6e1223a59073bd409e7a2456f"
         },
         {
-          "bytes": 1956,
+          "bytes": 1952,
           "language": "markdown",
           "name": "perform-search.md",
           "path": "docs/search/perform-search.md",
-          "sha256": "157dd0d8cd45bd28cf3fbcf96609d1411e95b5658f04d42bbe3654ea9b98c107"
+          "sha256": "52c8c8d5728c5cc2fceae73451f2581dc582bbf83c8895ebc782752260ce3af7"
         },
         {
           "bytes": 1509,
@@ -4439,11 +4439,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8213,
+          "bytes": 7985,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "8c3bb818787d9fe5c85b9f20d3b8842ad368a3d955eb1819b92cbca66e402804"
+          "sha256": "136e42e5357b2edff17c999a9d3a3998f440b0c70df4e9de172340eb0fa7c158"
         },
         {
           "bytes": 379,
@@ -4516,11 +4516,11 @@
           "sha256": "8857300a5375d9d6e55ff465f3fa963ea3db810a06263a5522d0f33ed690e936"
         },
         {
-          "bytes": 2041,
+          "bytes": 2037,
           "language": "typescript",
           "name": "search.ts",
           "path": "resources/records/search.ts",
-          "sha256": "6c674cb97c8319a968721ef669dcaea82349c01734c95c975e03ecf4b5d2c93b"
+          "sha256": "ba2bd5a47193e676de85526b8ba182f0e37d3f7cf54c8b81b3a719c29ba28efd"
         },
         {
           "bytes": 323,
@@ -4633,9 +4633,9 @@
           "sha256": "9f04e3a45cff3f1d8cd4b78e3b7d9c0d6de8463976f8a72d20750d7891984c31"
         },
         {
-          "bytes": 2732,
+          "bytes": 2728,
           "path": "docs/reference/(api)/search/perform-search.mdx",
-          "sha256": "5d6592ba4c66c0f45997239ff64aeca59082799e91de3cddf7e888785cecd066"
+          "sha256": "8732271350c462cb43397a711766ca84f6c70e6d48bedb85a7d776f183430b20"
         },
         {
           "bytes": 12125,
@@ -4663,9 +4663,9 @@
           "sha256": "db0af5f57bb2a094129fff2939cc8e54d5195ae6e1223a59073bd409e7a2456f"
         },
         {
-          "bytes": 1956,
+          "bytes": 1952,
           "path": "docs/search/perform-search.md",
-          "sha256": "157dd0d8cd45bd28cf3fbcf96609d1411e95b5658f04d42bbe3654ea9b98c107"
+          "sha256": "52c8c8d5728c5cc2fceae73451f2581dc582bbf83c8895ebc782752260ce3af7"
         },
         {
           "bytes": 1509,
@@ -4678,9 +4678,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8213,
+          "bytes": 7985,
           "path": "README.md",
-          "sha256": "8c3bb818787d9fe5c85b9f20d3b8842ad368a3d955eb1819b92cbca66e402804"
+          "sha256": "136e42e5357b2edff17c999a9d3a3998f440b0c70df4e9de172340eb0fa7c158"
         },
         {
           "bytes": 379,
@@ -4733,9 +4733,9 @@
           "sha256": "8857300a5375d9d6e55ff465f3fa963ea3db810a06263a5522d0f33ed690e936"
         },
         {
-          "bytes": 2041,
+          "bytes": 2037,
           "path": "resources/records/search.ts",
-          "sha256": "6c674cb97c8319a968721ef669dcaea82349c01734c95c975e03ecf4b5d2c93b"
+          "sha256": "ba2bd5a47193e676de85526b8ba182f0e37d3f7cf54c8b81b3a719c29ba28efd"
         },
         {
           "bytes": 323,
@@ -4971,13 +4971,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1359,
+          "bytes": 1380,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
           "publishable": false,
-          "sha256": "da525c812f8fd4159072e02e6cb2d114c8371bda180a343784243b212b51786a",
+          "sha256": "b77b947449d5b7accfe456fcf0546ce1b4cb6fa8bd1e608d65cc90e963b71578",
           "sourceKinds": ["operation"]
         },
         {
@@ -5071,13 +5071,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1572,
+          "bytes": 1593,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
           "publishable": false,
-          "sha256": "d9894df8e43e2fdd576aad5c6a422475bce35d07eca03ba9aedd05402990a2f7",
+          "sha256": "b87b1e602a5e50dba5f3f09fcd01b75ca70f6c62822beaccf27dba411c66794b",
           "sourceKinds": ["operation"]
         },
         {
@@ -5401,13 +5401,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8161,
+          "bytes": 8132,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "beef42d99acf175e5e0bba51b9412a3cb90089e5ce98407a8abd19aeb504d13c",
+          "sha256": "f8c708ea30feaccbf999f6248c0cae4ee123b4e8681de6b23985f82647245620",
           "sourceKinds": []
         },
         {
@@ -5431,13 +5431,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9139,
+          "bytes": 9170,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "b7101929bb2f51eb0d49959660e0a25428c028c730b4068960c34c68f0a2022d",
+          "sha256": "47316e0e5c08548ed241a132a6b11700205958ce3c584cf0c906b4a465f78ba3",
           "sourceKinds": []
         },
         {
@@ -5569,7 +5569,7 @@
       "counts": {
         "artifacts": 75,
         "fileTree": 75,
-        "issues": 0,
+        "issues": 1,
         "models": 6,
         "operations": 19,
         "services": 3
@@ -6028,11 +6028,11 @@
           "sha256": "45baa603526a044278438abf8d9e9d78fff225ec2237ff273d670b7ed9835372"
         },
         {
-          "bytes": 1359,
+          "bytes": 1380,
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
-          "sha256": "da525c812f8fd4159072e02e6cb2d114c8371bda180a343784243b212b51786a"
+          "sha256": "b77b947449d5b7accfe456fcf0546ce1b4cb6fa8bd1e608d65cc90e963b71578"
         },
         {
           "bytes": 56,
@@ -6098,11 +6098,11 @@
           "sha256": "3171290a650372fa18e5477f5d449f116c4773003517bfffd5949de286ac9984"
         },
         {
-          "bytes": 1572,
+          "bytes": 1593,
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d9894df8e43e2fdd576aad5c6a422475bce35d07eca03ba9aedd05402990a2f7"
+          "sha256": "b87b1e602a5e50dba5f3f09fcd01b75ca70f6c62822beaccf27dba411c66794b"
         },
         {
           "bytes": 1285,
@@ -6329,11 +6329,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8161,
+          "bytes": 8132,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "beef42d99acf175e5e0bba51b9412a3cb90089e5ce98407a8abd19aeb504d13c"
+          "sha256": "f8c708ea30feaccbf999f6248c0cae4ee123b4e8681de6b23985f82647245620"
         },
         {
           "bytes": 107,
@@ -6350,11 +6350,11 @@
           "sha256": "01651c245d4744aa332df82339c26c2588b9e284ca037b137078fda789fe55dc"
         },
         {
-          "bytes": 9139,
+          "bytes": 9170,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "b7101929bb2f51eb0d49959660e0a25428c028c730b4068960c34c68f0a2022d"
+          "sha256": "47316e0e5c08548ed241a132a6b11700205958ce3c584cf0c906b4a465f78ba3"
         },
         {
           "bytes": 2035,
@@ -6523,9 +6523,9 @@
           "sha256": "45baa603526a044278438abf8d9e9d78fff225ec2237ff273d670b7ed9835372"
         },
         {
-          "bytes": 1359,
+          "bytes": 1380,
           "path": "docs/pet/upload-file.md",
-          "sha256": "da525c812f8fd4159072e02e6cb2d114c8371bda180a343784243b212b51786a"
+          "sha256": "b77b947449d5b7accfe456fcf0546ce1b4cb6fa8bd1e608d65cc90e963b71578"
         },
         {
           "bytes": 56,
@@ -6573,9 +6573,9 @@
           "sha256": "3171290a650372fa18e5477f5d449f116c4773003517bfffd5949de286ac9984"
         },
         {
-          "bytes": 1572,
+          "bytes": 1593,
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d9894df8e43e2fdd576aad5c6a422475bce35d07eca03ba9aedd05402990a2f7"
+          "sha256": "b87b1e602a5e50dba5f3f09fcd01b75ca70f6c62822beaccf27dba411c66794b"
         },
         {
           "bytes": 1285,
@@ -6738,9 +6738,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8161,
+          "bytes": 8132,
           "path": "README.md",
-          "sha256": "beef42d99acf175e5e0bba51b9412a3cb90089e5ce98407a8abd19aeb504d13c"
+          "sha256": "f8c708ea30feaccbf999f6248c0cae4ee123b4e8681de6b23985f82647245620"
         },
         {
           "bytes": 107,
@@ -6753,9 +6753,9 @@
           "sha256": "01651c245d4744aa332df82339c26c2588b9e284ca037b137078fda789fe55dc"
         },
         {
-          "bytes": 9139,
+          "bytes": 9170,
           "path": "resources/pet/pet.ts",
-          "sha256": "b7101929bb2f51eb0d49959660e0a25428c028c730b4068960c34c68f0a2022d"
+          "sha256": "47316e0e5c08548ed241a132a6b11700205958ce3c584cf0c906b4a465f78ba3"
         },
         {
           "bytes": 2035,
@@ -6823,7 +6823,14 @@
         "sha256": "00441c05add60f28da55eb4563d3fb6bbda364ba8eb7b381e2e2c98613005c82"
       },
       "id": "v2-fetch",
-      "issues": [],
+      "issues": [
+        {
+          "blocking": false,
+          "code": "SDK_BASE_URL_RELATIVE",
+          "severity": "warning",
+          "sourceKind": "openapi"
+        }
+      ],
       "paths": [
         "client.ts",
         "core/ApiError.ts",
@@ -7065,13 +7072,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
           "publishable": false,
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8",
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219",
           "sourceKinds": ["operation"]
         },
         {
@@ -7165,13 +7172,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
           "publishable": false,
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267",
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827",
           "sourceKinds": ["operation"]
         },
         {
@@ -7495,13 +7502,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7478,
+          "bytes": 7449,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "4a4e384258f6e293515e07dfe1cd219a9cbf29d2c454e1e7ec07810fc886f00a",
+          "sha256": "d41c9452a6e93ab08f80e6cb7eeaaced2889b36464c92986c24067210ea58986",
           "sourceKinds": []
         },
         {
@@ -7525,13 +7532,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f",
           "sourceKinds": []
         },
         {
@@ -8122,11 +8129,11 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -8192,11 +8199,11 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -8423,11 +8430,11 @@
           "sha256": "1c1d709486375ac753590b15464bcd9126fd7045ef059ab18bfac79398e52bd4"
         },
         {
-          "bytes": 7478,
+          "bytes": 7449,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "4a4e384258f6e293515e07dfe1cd219a9cbf29d2c454e1e7ec07810fc886f00a"
+          "sha256": "d41c9452a6e93ab08f80e6cb7eeaaced2889b36464c92986c24067210ea58986"
         },
         {
           "bytes": 107,
@@ -8444,11 +8451,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -8617,9 +8624,9 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -8667,9 +8674,9 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -8832,9 +8839,9 @@
           "sha256": "1c1d709486375ac753590b15464bcd9126fd7045ef059ab18bfac79398e52bd4"
         },
         {
-          "bytes": 7478,
+          "bytes": 7449,
           "path": "README.md",
-          "sha256": "4a4e384258f6e293515e07dfe1cd219a9cbf29d2c454e1e7ec07810fc886f00a"
+          "sha256": "d41c9452a6e93ab08f80e6cb7eeaaced2889b36464c92986c24067210ea58986"
         },
         {
           "bytes": 107,
@@ -8847,9 +8854,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -9159,13 +9166,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
           "publishable": false,
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8",
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219",
           "sourceKinds": ["operation"]
         },
         {
@@ -9259,13 +9266,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
           "publishable": false,
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267",
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827",
           "sourceKinds": ["operation"]
         },
         {
@@ -9589,13 +9596,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8412,
+          "bytes": 8383,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "912662894098dbd5e39872022de970e3c25bdc90f04d247f57087dc4e473b0f3",
+          "sha256": "1c764242ec53b45b5db59e8d767ed9b6cc7966e8b84726713c2d34edca578fec",
           "sourceKinds": []
         },
         {
@@ -9619,13 +9626,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f",
           "sourceKinds": []
         },
         {
@@ -10216,11 +10223,11 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -10286,11 +10293,11 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -10517,11 +10524,11 @@
           "sha256": "d702b20127f6398e1b20094eba4f38fd1ad6b33897dcd5a6878bfac65d158484"
         },
         {
-          "bytes": 8412,
+          "bytes": 8383,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "912662894098dbd5e39872022de970e3c25bdc90f04d247f57087dc4e473b0f3"
+          "sha256": "1c764242ec53b45b5db59e8d767ed9b6cc7966e8b84726713c2d34edca578fec"
         },
         {
           "bytes": 107,
@@ -10538,11 +10545,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -10711,9 +10718,9 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -10761,9 +10768,9 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -10926,9 +10933,9 @@
           "sha256": "d702b20127f6398e1b20094eba4f38fd1ad6b33897dcd5a6878bfac65d158484"
         },
         {
-          "bytes": 8412,
+          "bytes": 8383,
           "path": "README.md",
-          "sha256": "912662894098dbd5e39872022de970e3c25bdc90f04d247f57087dc4e473b0f3"
+          "sha256": "1c764242ec53b45b5db59e8d767ed9b6cc7966e8b84726713c2d34edca578fec"
         },
         {
           "bytes": 107,
@@ -10941,9 +10948,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -11253,13 +11260,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
           "publishable": false,
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8",
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219",
           "sourceKinds": ["operation"]
         },
         {
@@ -11353,13 +11360,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
           "publishable": false,
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267",
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827",
           "sourceKinds": ["operation"]
         },
         {
@@ -11683,13 +11690,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192",
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a",
           "sourceKinds": []
         },
         {
@@ -11713,13 +11720,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f",
           "sourceKinds": []
         },
         {
@@ -12310,11 +12317,11 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -12380,11 +12387,11 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -12611,11 +12618,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192"
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
         },
         {
           "bytes": 107,
@@ -12632,11 +12639,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -12805,9 +12812,9 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -12855,9 +12862,9 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -13020,9 +13027,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "path": "README.md",
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192"
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
         },
         {
           "bytes": 107,
@@ -13035,9 +13042,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -13347,13 +13354,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
           "publishable": false,
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8",
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219",
           "sourceKinds": ["operation"]
         },
         {
@@ -13447,13 +13454,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
           "publishable": false,
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267",
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827",
           "sourceKinds": ["operation"]
         },
         {
@@ -13777,13 +13784,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192",
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a",
           "sourceKinds": []
         },
         {
@@ -13807,13 +13814,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f",
           "sourceKinds": []
         },
         {
@@ -14435,11 +14442,11 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -14505,11 +14512,11 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -14736,11 +14743,11 @@
           "sha256": "b69cf711f12b941a19aeee828bce882581f2dd3cf02e54a88a7457fe3a7c7e2b"
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192"
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
         },
         {
           "bytes": 107,
@@ -14757,11 +14764,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -14951,9 +14958,9 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -15001,9 +15008,9 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -15166,9 +15173,9 @@
           "sha256": "b69cf711f12b941a19aeee828bce882581f2dd3cf02e54a88a7457fe3a7c7e2b"
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "path": "README.md",
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192"
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
         },
         {
           "bytes": 107,
@@ -15181,9 +15188,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -15581,13 +15588,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
           "publishable": false,
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8",
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219",
           "sourceKinds": ["operation"]
         },
         {
@@ -15681,13 +15688,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
           "publishable": false,
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267",
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827",
           "sourceKinds": ["operation"]
         },
         {
@@ -16021,13 +16028,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192",
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a",
           "sourceKinds": []
         },
         {
@@ -16051,23 +16058,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 5255,
+          "bytes": 5290,
           "kind": "declaration",
           "language": "typescript",
           "name": "pet.d.ts",
           "path": "resources/pet/pet.d.ts",
           "publishable": true,
-          "sha256": "4b62d372965a9eac9f96b763ffbd7ecbf8e423e0055df572a62cf58e67f3d193",
+          "sha256": "c32210f98fe20fc0cda94e42a949599328fef5133c9a4602e0d9d884f47122a9",
           "sourceKinds": []
         },
         {
-          "bytes": 8808,
+          "bytes": 8843,
           "kind": "source",
           "language": "javascript",
           "name": "pet.js",
           "path": "resources/pet/pet.js",
           "publishable": true,
-          "sha256": "5a7b2340bddfe687057feaffe3d48953a3d0a56282bbcdcf6871193dfcd62a1b",
+          "sha256": "66efe3e1f2700e81c777fead3fcb0eda6072f2ed71ef28433fa1eecd907535f7",
           "sourceKinds": []
         },
         {
@@ -16848,11 +16855,11 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -16918,11 +16925,11 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -17156,11 +17163,11 @@
           "sha256": "e592f14a60b9582a9899ab899ec67db02fc98b7c4fd174e782512848db0fbe5f"
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192"
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
         },
         {
           "bytes": 116,
@@ -17177,18 +17184,18 @@
           "sha256": "e5b78c490f5b70cd3ed35ac4479ebf2749941b78c249b559b11691ced03ca454"
         },
         {
-          "bytes": 5255,
+          "bytes": 5290,
           "language": "typescript",
           "name": "pet.d.ts",
           "path": "resources/pet/pet.d.ts",
-          "sha256": "4b62d372965a9eac9f96b763ffbd7ecbf8e423e0055df572a62cf58e67f3d193"
+          "sha256": "c32210f98fe20fc0cda94e42a949599328fef5133c9a4602e0d9d884f47122a9"
         },
         {
-          "bytes": 8808,
+          "bytes": 8843,
           "language": "javascript",
           "name": "pet.js",
           "path": "resources/pet/pet.js",
-          "sha256": "5a7b2340bddfe687057feaffe3d48953a3d0a56282bbcdcf6871193dfcd62a1b"
+          "sha256": "66efe3e1f2700e81c777fead3fcb0eda6072f2ed71ef28433fa1eecd907535f7"
         },
         {
           "bytes": 1109,
@@ -17490,9 +17497,9 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -17540,9 +17547,9 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -17710,9 +17717,9 @@
           "sha256": "e592f14a60b9582a9899ab899ec67db02fc98b7c4fd174e782512848db0fbe5f"
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "path": "README.md",
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192"
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
         },
         {
           "bytes": 116,
@@ -17725,14 +17732,14 @@
           "sha256": "e5b78c490f5b70cd3ed35ac4479ebf2749941b78c249b559b11691ced03ca454"
         },
         {
-          "bytes": 5255,
+          "bytes": 5290,
           "path": "resources/pet/pet.d.ts",
-          "sha256": "4b62d372965a9eac9f96b763ffbd7ecbf8e423e0055df572a62cf58e67f3d193"
+          "sha256": "c32210f98fe20fc0cda94e42a949599328fef5133c9a4602e0d9d884f47122a9"
         },
         {
-          "bytes": 8808,
+          "bytes": 8843,
           "path": "resources/pet/pet.js",
-          "sha256": "5a7b2340bddfe687057feaffe3d48953a3d0a56282bbcdcf6871193dfcd62a1b"
+          "sha256": "66efe3e1f2700e81c777fead3fcb0eda6072f2ed71ef28433fa1eecd907535f7"
         },
         {
           "bytes": 1109,
@@ -18135,13 +18142,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
           "publishable": false,
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8",
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219",
           "sourceKinds": ["operation"]
         },
         {
@@ -18235,13 +18242,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
           "publishable": false,
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267",
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827",
           "sourceKinds": ["operation"]
         },
         {
@@ -18565,13 +18572,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192",
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a",
           "sourceKinds": []
         },
         {
@@ -18595,13 +18602,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f",
           "sourceKinds": []
         },
         {
@@ -19192,11 +19199,11 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -19262,11 +19269,11 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -19493,11 +19500,11 @@
           "sha256": "48b817affee3411665ba0801f5a20de1ca8304dd44b6b3406eae8e0edcb1cdfc"
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192"
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
         },
         {
           "bytes": 107,
@@ -19514,11 +19521,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -19687,9 +19694,9 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -19737,9 +19744,9 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -19902,9 +19909,9 @@
           "sha256": "48b817affee3411665ba0801f5a20de1ca8304dd44b6b3406eae8e0edcb1cdfc"
         },
         {
-          "bytes": 8189,
+          "bytes": 8160,
           "path": "README.md",
-          "sha256": "757906d865ecfc0671febe4833770af897ca1ccffec4aedc8268e6346a232192"
+          "sha256": "542e956e659943d7c818ba5fe2512f5b8cbfb496df58c6f7a95e73c71f0d985a"
         },
         {
           "bytes": 107,
@@ -19917,9 +19924,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -20229,13 +20236,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
           "publishable": false,
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8",
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219",
           "sourceKinds": ["operation"]
         },
         {
@@ -20329,13 +20336,13 @@
           "sourceKinds": ["operation"]
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "kind": "documentation",
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
           "publishable": false,
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267",
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827",
           "sourceKinds": ["operation"]
         },
         {
@@ -20659,13 +20666,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7243,
+          "bytes": 7214,
           "kind": "source",
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
           "publishable": true,
-          "sha256": "3a5e17279984e5cb0aae37f24194f6142cb2affaa4cade29d4d56c689df50040",
+          "sha256": "d0ff043c9bf6e76f4a58ad9fd8dc5d1ec1e2356f5d43b857841ac0654cd34298",
           "sourceKinds": []
         },
         {
@@ -20689,13 +20696,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f",
           "sourceKinds": []
         },
         {
@@ -21286,11 +21293,11 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "language": "markdown",
           "name": "upload-file.md",
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -21356,11 +21363,11 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "language": "markdown",
           "name": "upload-file.mdx",
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -21587,11 +21594,11 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7243,
+          "bytes": 7214,
           "language": "markdown",
           "name": "README.md",
           "path": "README.md",
-          "sha256": "3a5e17279984e5cb0aae37f24194f6142cb2affaa4cade29d4d56c689df50040"
+          "sha256": "d0ff043c9bf6e76f4a58ad9fd8dc5d1ec1e2356f5d43b857841ac0654cd34298"
         },
         {
           "bytes": 107,
@@ -21608,11 +21615,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,
@@ -21781,9 +21788,9 @@
           "sha256": "15a7d393237be1199a4b31ae5d5f23898dab3d49d820ddf14cfe056142cb15d3"
         },
         {
-          "bytes": 1136,
+          "bytes": 1157,
           "path": "docs/pet/upload-file.md",
-          "sha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8"
+          "sha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219"
         },
         {
           "bytes": 56,
@@ -21831,9 +21838,9 @@
           "sha256": "eccdada3a0c21dcb15d6f9060537114c2cc1afc127a923d1cc4b9f4897f8b8c7"
         },
         {
-          "bytes": 1310,
+          "bytes": 1331,
           "path": "docs/reference/(api)/pet/upload-file.mdx",
-          "sha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267"
+          "sha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827"
         },
         {
           "bytes": 1123,
@@ -21996,9 +22003,9 @@
           "sha256": "45cc22bd7344b60b49b987e752409a02fe7d94ee6b2b3f9c1c87b77652524090"
         },
         {
-          "bytes": 7243,
+          "bytes": 7214,
           "path": "README.md",
-          "sha256": "3a5e17279984e5cb0aae37f24194f6142cb2affaa4cade29d4d56c689df50040"
+          "sha256": "d0ff043c9bf6e76f4a58ad9fd8dc5d1ec1e2356f5d43b857841ac0654cd34298"
         },
         {
           "bytes": 107,
@@ -22011,9 +22018,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 9006,
+          "bytes": 9037,
           "path": "resources/pet/pet.ts",
-          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
+          "sha256": "ad1d1081c2fc628c387a093de02a86ad6c910b2c4ade4c2ac5ec5aeadad2a03f"
         },
         {
           "bytes": 2035,

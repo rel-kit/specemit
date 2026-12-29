@@ -1,0 +1,67 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Index signature beside properties", "version": "1.0.0" },
+  "servers": [{ "url": "https://api.example.test" }],
+  "components": {
+    "schemas": {
+      "Labelled": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "note": { "type": "string", "nullable": true }
+        },
+        "additionalProperties": { "type": "string" }
+      },
+      "Counted": {
+        "type": "object",
+        "properties": { "name": { "type": "string" } },
+        "additionalProperties": { "type": "integer" }
+      },
+      "Counts": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": { "type": "integer" }
+      }
+    }
+  },
+  "paths": {
+    "/labelled": {
+      "get": {
+        "operationId": "getLabelled",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Labelled" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/counted": {
+      "get": {
+        "operationId": "getCounted",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "labelled": { "$ref": "#/components/schemas/Labelled" },
+                    "counted": { "$ref": "#/components/schemas/Counted" },
+                    "counts": { "$ref": "#/components/schemas/Counts" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

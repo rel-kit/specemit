@@ -4,10 +4,15 @@
  * operations and parameter adaptations into the plan's diagnostics (for
  * `--json`) and into notices (warning lines for people): how many operations
  * could not become tools and the first few, with the flag that makes them
- * fail instead, and how many parameters were left out or synthesized. `explainSelection` appends the flags that narrow a selection
+ * fail instead, how many deprecated operations the selection left out, with
+ * `--include-deprecated`, and how many parameters were left out or synthesized. `explainSelection` appends the flags that narrow a selection
  * to the two selection-size failures, because the generator's own text cannot
  * name CLI flags.
  */
+import {
+  deprecatedSkipMessage,
+  deprecatedSkippedCode,
+} from '@specemit/sdk-generator-mcp/generator/artifact-workflows/mcp-deprecated-skips'
 import type { ArtifactDiagnostic } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { TargetFailed } from '../errors'
 import type { SpecDiagnostic } from '../errors.types'
@@ -70,6 +75,31 @@ const skipNotice = (input: McpReportInput): ReadonlyArray<string> => {
 }
 
 /**
+ * The diagnostic that counts the deprecated operations left out.
+ * @param input - Generator result.
+ * @returns One `info` diagnostic worded for the CLI, with `--include-deprecated` as the remedy and the pointer of the generator's own diagnostic; none when no deprecated operation was left out.
+ */
+const deprecatedDiagnostic = (
+  input: McpReportInput,
+): ReadonlyArray<SpecDiagnostic> => {
+  if (input.deprecatedOperations.length === 0) return []
+  const pointer = input.diagnostics.find(
+    (diagnostic) => diagnostic.code === deprecatedSkippedCode,
+  )?.pointer
+  return [
+    {
+      code: deprecatedSkippedCode,
+      severity: 'info',
+      message: deprecatedSkipMessage(
+        input.deprecatedOperations,
+        'Pass --include-deprecated to generate tools for them.',
+      ),
+      ...(pointer === undefined ? {} : { pointer }),
+    },
+  ]
+}
+
+/**
  * Build the diagnostics, notices and skip count of one MCP generation.
  * @param input - Tool count, skipped operations and generator diagnostics.
  * @returns The report for the plan.
@@ -79,9 +109,12 @@ export const mcpReport = (input: McpReportInput): McpReport => {
     input.diagnostics.filter((diagnostic) => diagnostic.code === code).length
   const omitted = count('MCP_PARAMETER_OMITTED')
   const synthesized = count('MCP_PATH_PARAMETER_SYNTHESIZED')
+  // Built once, so the count is reported once in the diagnostics and once on stderr.
+  const deprecated = deprecatedDiagnostic(input)
   return {
-    skipped: input.skipped.length,
+    skipped: input.skipped.length + input.deprecatedSkipped,
     diagnostics: [
+      ...deprecated,
       ...input.skipped.map(
         (skip): SpecDiagnostic => ({
           code: skip.code,
@@ -97,6 +130,7 @@ export const mcpReport = (input: McpReportInput): McpReport => {
     ],
     notices: [
       ...skipNotice(input),
+      ...deprecated.map(({ message }) => `mcp: ${message}`),
       ...(omitted > 0
         ? [
             `mcp: left ${omitted} optional parameters out of their tools because they have no supported serialization; --json lists them, --strict fails instead.`,

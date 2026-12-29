@@ -98,6 +98,7 @@ import {
 import { getSdkMethodPath } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
 import { createSdkInitialization } from './sdkSetup'
 import { collectSecurityRequirements, formatSecurityUsage } from '../security'
+import { authSample } from '../authSample'
 
 import type { DocsParameterGroups, DocsResponseGroups } from './content'
 import type {
@@ -672,9 +673,7 @@ const sdkConfigurationLines = (
   const clientConfig = {
     baseUrl: 'https://api.example.com',
     globalHeaders: { 'X-Tenant-ID': 'tenant_123' },
-    ...(requirements.length
-      ? { authHeaders: { Authorization: 'Bearer YOUR_BEARER_TOKEN' } }
-      : {}),
+    ...authSample(requirements).config,
     WITH_CREDENTIALS: true,
     CREDENTIALS: 'include',
   }

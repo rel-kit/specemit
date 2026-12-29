@@ -58,8 +58,8 @@
           "path": "docs/pet/update-pet.md"
         },
         {
-          "bytes": 1136,
-          "contentSha256": "e68a10346c7228c654395a0ae14f845eace8395e8d6e091f21b3a9a9705cb7a8",
+          "bytes": 1157,
+          "contentSha256": "5354fa89114ca509abca93ddbed5bab56b424fe51d9f4f70a0cd0ad679782219",
           "kind": "docs",
           "path": "docs/pet/upload-file.md"
         },
@@ -118,8 +118,8 @@
           "path": "docs/reference/(api)/pet/update-pet.mdx"
         },
         {
-          "bytes": 1310,
-          "contentSha256": "d84ea6324a6bc4a5d0054504ba83f9c4ce24b131fc6d325e0cb530bf0b106267",
+          "bytes": 1331,
+          "contentSha256": "7f91f3169261fa90abd6f3015efdf8a9f402d8ba7a1c2ca3c83c9ed8199a0827",
           "kind": "docs",
           "path": "docs/reference/(api)/pet/upload-file.mdx"
         },

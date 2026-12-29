@@ -82,6 +82,8 @@ export const getAdditionalPropertiesModel = ({
     model.default = getDefault(definition, model)
     model.export = 'dictionary'
     model.imports.push(...apType.imports)
+    // Recorded so the validator checks each value against the component.
+    model.$refs = [...model.$refs, decodeURIComponent(ap.$ref)]
     model.template = apType.template
     model.type = apType.type
     return model
@@ -96,7 +98,8 @@ export const getAdditionalPropertiesModel = ({
       typeof definition.additionalProperties === 'object' &&
       definition.additionalProperties.type &&
       !Array.isArray(definition.additionalProperties.type)
-        ? definition.additionalProperties.type
+        ? // `integer` is a schema type name, not a TypeScript one.
+          definition.additionalProperties.type.replace(/^integer$/, 'number')
         : apModel.base
     const additionalProperties = [
       additionalPropertiesType,

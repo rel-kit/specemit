@@ -20,9 +20,12 @@ import { collectDocsExamples } from '@specemit/sdk-generator-shared/generator/ge
 import {
   getSdkClassName,
   getSdkMethodPath,
-  toIdentifier,
 } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
 import { renderSdkUsageCall } from './sdkUsageSnippet'
+import { operationExampleInput } from './exampleInput'
+import type { ExampleContext, ExampleValues } from './exampleConformance.types'
+import { contract } from './operationContract'
+import type { ContractValue } from './operationContract.types'
 
 /**
  * Operation methods used by SDK generation.
@@ -323,36 +326,19 @@ const fallbackValue = (parameter: OperationParameter): unknown => {
 }
 
 /**
- * Build call example while retaining the SDK generation conventions.
- * @param operation - Operation identity or model selected by the owning workflow.
- * @param data - Data supplied to this operation under its declared contract.
- * @param methodPath - Combined HTTP method/path identity used to match operations.
- * @returns The `string[]` result.
+ * Build the example context for one document.
+ * @param openApi - OpenAPI document the schemas and sampled replacements come from; an absent document has no schemas, so values pass through unchanged.
+ * @returns The contract view and sampler `exampleInput.ts` repairs values with.
  */
-const renderCallExample = (
-  operation: Operation,
-  data: Record<string, unknown>,
-  methodPath = operation.name,
-): string[] => {
-  /**
-   * Input for SDK generation.
-   */
-  const input = Object.fromEntries(
-    operation.parameters
-      .filter((parameter) => parameter.name in data)
-      .map((parameter) => [
-        parameter.in === 'body'
-          ? 'body'
-          : toIdentifier(parameter.name, parameter.prop || 'parameter'),
-        data[parameter.name],
-      ]),
-  )
-
-  return renderSdkUsageCall(
-    methodPath,
-    Object.keys(input).length ? [input] : [],
-  )
-}
+const exampleContext = (openApi: OpenApi | undefined): ExampleContext => ({
+  document: openApi ? contract(openApi) : {},
+  // The sampler builds its value from the contract's own JSON schemas, so the
+  // result is plain JSON; `ContractValue` is that same set of values.
+  resample: (schema) =>
+    collectDocsExamples({ schema }, openApi, 'request')[0]?.value as
+      | ContractValue
+      | undefined,
+})
 
 /**
  * Build operation example comment while retaining the SDK generation conventions.
@@ -393,10 +379,16 @@ export const createOperationExampleComment = ({
     data[operation.parametersBody.name] = requestExample.value
   }
 
-  const exampleLines = renderCallExample(
+  // Documented examples and sampled values are plain JSON read from the
+  // contract, which is exactly what `ExampleValues` holds.
+  const input = operationExampleInput(
+    exampleContext(openApi),
     operation,
-    data,
+    data as ExampleValues,
+  )
+  const exampleLines = renderSdkUsageCall(
     getSdkMethodPath(operation),
+    Object.keys(input).length ? [input] : [],
   )
   const summary = requestExample?.summary
 

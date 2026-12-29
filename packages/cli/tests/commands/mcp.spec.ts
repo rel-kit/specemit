@@ -52,7 +52,7 @@ it.effect(
       const manifest = JSON.parse(files['specemit.manifest.json'] ?? '{}')
       expect(manifest.targets.mcp.options).toMatchObject({
         transport: 'stdio',
-        name: 'generated-api-mcp',
+        name: 'swagger-petstore-openapi-3-0-mcp',
         readOnly: false,
         baseUrl: null,
         dockerfile: false,

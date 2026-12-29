@@ -10,7 +10,7 @@
  * most `maxReferenceHops` deep so a reference cycle ends; external references
  * are left alone. Every function is pure and synchronous.
  */
-import type { Operation } from '../../openapi/index'
+import type { OpenApi, Operation } from '../../openapi/index'
 import type { ContractNode, ContractValue } from './operationContract.types'
 
 /** Longest chain of `$ref` pointers followed before giving up. */
@@ -30,6 +30,20 @@ export const asNode = (
   typeof value === 'object' && value !== null && !Array.isArray(value)
     ? value
     : undefined
+
+/**
+ * View the parsed document as the plain JSON the contract readers take.
+ * @param openApi - OpenAPI document used to resolve models, references and operation semantics.
+ * @returns The same object under the `ContractNode` type.
+ * @remarks
+ * The cast relies on one invariant: the document is parsed JSON (or YAML read
+ * as JSON), so every value in it is a string, number, boolean, null, array or
+ * plain object. `OpenApi` types only the keys the parser knows, which is why
+ * the two types do not overlap; the contract readers narrow every value they
+ * read and never trust a key's declared type.
+ */
+export const contract = (openApi: OpenApi): ContractNode =>
+  openApi as unknown as ContractNode
 
 /**
  * Decode one token of a JSON pointer.

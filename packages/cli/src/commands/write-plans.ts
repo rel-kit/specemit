@@ -89,6 +89,8 @@ export const writePlans = Effect.fn('cli.writePlans')(function* (
         code: d.code,
         severity: d.severity,
         message: d.message,
+        ...(d.pointer === undefined ? {} : { pointer: d.pointer }),
+        ...(d.operationId === undefined ? {} : { operationId: d.operationId }),
       })),
       ...plans.flatMap((plan) => planDiagnostics(plan)),
     ],
