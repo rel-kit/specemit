@@ -124,6 +124,7 @@ export const getOperationParameter = ({
     operationParameter = {
       ...operationParameter,
       $refs: [...operationParameter.$refs, ...model.$refs],
+      additionalProperties: model.additionalProperties,
       base: model.base,
       enum: [...operationParameter.enum, ...model.enum],
       enums: [...operationParameter.enums, ...model.enums],

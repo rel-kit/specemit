@@ -1,0 +1,70 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Nullable enum", "version": "1" },
+  "paths": {
+    "/issues": {
+      "get": {
+        "operationId": "getIssue",
+        "tags": ["issues"],
+        "responses": {
+          "200": {
+            "description": "Issue",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Issue" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "closeIssue",
+        "tags": ["issues"],
+        "responses": {
+          "200": {
+            "description": "Inline copies of the two enum shapes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state_reason": {
+                      "type": ["string", "null"],
+                      "enum": ["completed", "not_planned", null]
+                    },
+                    "lock_reason": {
+                      "type": ["string", "null"],
+                      "enum": ["spam", "resolved"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Issue": {
+        "type": "object",
+        "properties": {
+          "state_reason": {
+            "type": ["string", "null"],
+            "enum": ["completed", "not_planned", null]
+          },
+          "lock_reason": {
+            "type": ["string", "null"],
+            "enum": ["spam", "resolved"]
+          },
+          "legacy_reason": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["completed", "not_planned"]
+          }
+        }
+      }
+    }
+  }
+}

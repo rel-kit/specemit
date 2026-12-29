@@ -97,6 +97,7 @@ export const getOperationRequestBody = ({
         requestBody.base = model.base
         requestBody.template = model.template
         requestBody.link = model.link
+        requestBody.additionalProperties = model.additionalProperties
         requestBody.isReadOnly = model.isReadOnly
         requestBody.isRequired = requestBody.isRequired || model.isRequired
         requestBody.isNullable = requestBody.isNullable || model.isNullable

@@ -88,6 +88,10 @@ export const getAdditionalPropertiesModel = ({
   }
 
   if (definition.additionalProperties && definition.properties) {
+    // The index-signature model below is reshaped for the TypeScript type;
+    // validators read this untouched copy of the declared value schema.
+    if (typeof definition.additionalProperties === 'object')
+      model.additionalProperties = { ...apModel }
     const additionalPropertiesType =
       typeof definition.additionalProperties === 'object' &&
       definition.additionalProperties.type &&
@@ -106,6 +110,8 @@ export const getAdditionalPropertiesModel = ({
     return apModel
   }
 
+  if (definition.additionalProperties === false)
+    model.additionalProperties = false
   model.base = apModel.base
   model.default = getDefault(definition, model)
   model.export = 'dictionary'
