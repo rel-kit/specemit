@@ -42,7 +42,7 @@ A failing step never stops the run: it is recorded and the next step runs.
 | `--no-smoke`          | Make no live calls.                                                    |
 | `--offline`           | Use cached inputs only; an entry that is not cached fails its `input`. |
 | `--out <dir>`         | Results folder. Default `auto-generated/real-world/` (gitignored).     |
-| `--timeout <seconds>` | Time limit of one CLI step. Default 420.                               |
+| `--timeout <seconds>` | Time limit of one CLI step. Default 600.                               |
 | `--json`              | Print the full report as JSON on stdout instead of the summary.        |
 | `--help`              | Print the flags.                                                       |
 
