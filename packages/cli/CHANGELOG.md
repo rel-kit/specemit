@@ -1,5 +1,15 @@
 # specemit
 
+## 0.6.0
+
+### Minor Changes
+
+- 92d315f: Generated files are now formatted, MCP servers gain tools for nested form bodies, and look-alike sibling paths no longer break the SDK.
+
+  - **Formatting.** Every generated code, JSON, Markdown, MDX, YAML and HTML file is formatted with Prettier before it is written, for every target. Prettier ships with Specemit and uses a fixed style (100 columns, two spaces, single quotes, semicolons, trailing commas), so nothing has to be installed and your own Prettier config is not read. The first run after upgrading rewrites nearly every generated file once; the content is the same. Files longer than 2,000,000 characters are written as emitted and listed in one `FORMAT_SKIPPED_LARGE` note, and a file Prettier cannot parse is written as emitted with a `FORMAT_FAILED` warning. The normalized `openapi.json` and the vendored Scalar bundle are written byte for byte. To turn formatting off, pass `--no-format` or set `format: false` in the config file. `--no-format` wins over everything, including `--format biome`; an explicit `--format` flag wins over `format: false`; and `format: false` wins over `sdk.format`. The manifest records the formatter that ran. `sdk --format prettier` now uses the built-in Prettier with Specemit's style: it no longer needs a `prettier` command on your `PATH` and no longer reads your Prettier config. `--format biome` still runs your own `biome`.
+  - **MCP.** An operation whose form-urlencoded body has nested objects, arrays or arrays of objects is now a tool instead of being skipped with `MCP_BODY_SHAPE_UNSUPPORTED`. The tool's `body` input describes the nested fields, and the server sends them exactly as the SDK does. For Stripe's `POST` operations this takes the server from 103 tools to 304. A file inside a form-urlencoded or JSON body is still skipped, and the message now says why.
+  - **SDK names.** Sibling paths that reduce to one identifier, such as `/items/headers1` and `/items/headers-1`, used to produce two classes called `Headers1Resource` and an SDK that did not compile. One of them now gets a distinct class, schema registry and file name (`Headers11Resource`, `headers11Schemas`, `headers11.ts`) that match its property (`sdk.items.headers11`), in the SDK, the docs and the MCP project. The path whose segment already is the identifier keeps the plain name; otherwise the path that sorts first does. The order of the paths in the document does not matter. Specifications without such paths generate the same names as before.
+
 ## 0.5.0
 
 ### Minor Changes
