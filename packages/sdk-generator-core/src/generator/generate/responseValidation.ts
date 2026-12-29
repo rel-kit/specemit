@@ -9,6 +9,9 @@
  * returned. The emitted code depends only on a schema's `safeParse`, so
  * `client.ts` does not import the validator. With the default mode `throw`
  * a valid response yields the parsed value exactly as `schema.parse` did.
+ * The transport reports an empty body as `undefined`; that is not validated,
+ * and resolves to `null` for an operation without a response body (as it
+ * always did) and to `undefined` for one that declares a body.
  */
 import {
   fallbackSdkExampleCall,
@@ -79,7 +82,8 @@ export class ResponseValidationError extends Error {
 export const responseValidationResourceMethod = `  /**
    * Checks one response body against its schema using the call's mode, or the client's.
    * \`throw\` raises ResponseValidationError, \`warn\` logs the issues and returns the
-   * body as received, and \`off\` returns the body without checking it.
+   * body as received, and \`off\` returns the body without checking it. An empty body
+   * is never a mismatch: it resolves to null where the schema allows no body, else to undefined.
    */
   protected validateResponse<T>(
     operation: string,
@@ -87,6 +91,10 @@ export const responseValidationResourceMethod = `  /**
     response: unknown,
     mode: ResponseValidationMode = this.client.validateResponses,
   ): T {
+    if (response === undefined) {
+      const empty = schema.safeParse(null);
+      return empty.success ? empty.data : (undefined as T);
+    }
     if (mode === 'off') return response as T;
     const result = schema.safeParse(response);
     if (result.success) return result.data;
@@ -107,7 +115,7 @@ export const responseValidationReturn = (
   schemaRegistry: string,
   operationName: string,
 ): string =>
-  `  return this.validateResponse('${operationName}', ${schemaRegistry}.${operationName}.output, response ?? null, options.validateResponses);`
+  `  return this.validateResponse('${operationName}', ${schemaRegistry}.${operationName}.output, response, options.validateResponses);`
 
 /**
  * Build the README section that documents the option.
@@ -125,7 +133,7 @@ export const responseValidationReadmeLines = (
   return [
     heading,
     '',
-    'Generated methods check every success response against the schema from the OpenAPI document. `validateResponses` chooses what happens when a response does not match:',
+    'Generated methods check every success response against the schema from the OpenAPI document. An empty body is not checked: it resolves to `undefined`, or to `null` when the operation declares no response body. `validateResponses` chooses what happens when a response does not match:',
     '',
     '- `throw` (default): the call rejects with `ResponseValidationError`.',
     '- `warn`: the call resolves with the body as received and reports the issues through `logger.warn`.',

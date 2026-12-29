@@ -3,8 +3,9 @@ import fetch, { FormData, Headers } from 'node-fetch';
 import type { RequestInit, Response } from 'node-fetch';
 
 {{/equals}}
-import { ApiError } from './ApiError';
-import type { ApiRequestOptions } from './ApiRequestOptions';
+import { ApiError, ResponseParseError } from './ApiError';
+import type { ApiRequestOptions, ParameterEncoding } from './ApiRequestOptions';
+import { RedirectResult } from './ApiResult';
 import type { ApiResult } from './ApiResult';
 import { CancelablePromise } from './CancelablePromise';
 import type { OnCancel } from './CancelablePromise';
@@ -23,6 +24,9 @@ import type { OpenAPIConfig } from './OpenAPI';
 
 
 {{>functions/base64}}
+
+
+{{>functions/serializeParameter}}
 
 
 {{>functions/getQueryString}}
@@ -49,7 +53,13 @@ import type { OpenAPIConfig } from './OpenAPI';
 {{>fetch/getResponseHeader}}
 
 
+{{>functions/parseResponseText}}
+
+
 {{>fetch/getResponseBody}}
+
+
+{{>functions/getRedirectResult}}
 
 
 {{>functions/catchErrorCodes}}
@@ -78,7 +88,8 @@ export const request = <T>(config: OpenAPIConfig, options: ApiRequestOptions<T>)
 					response = await fn(response);
 				}
 
-				const responseBody = await getResponseBody(response);
+				const redirect = getRedirectResult(config, requestOptions, response.status, response.headers.get('Location'), url);
+				const responseBody = redirect ? undefined : await getResponseBody(response, requestOptions, url);
 				const responseHeader = getResponseHeader(response, options.responseHeader);
 
 				let transformedBody = responseBody;
@@ -88,10 +99,10 @@ export const request = <T>(config: OpenAPIConfig, options: ApiRequestOptions<T>)
 
 				const result: ApiResult = {
 					url,
-					ok: response.ok,
+					ok: response.ok || redirect !== undefined,
 					status: response.status,
 					statusText: response.statusText,
-					body: responseHeader ?? transformedBody,
+					body: redirect ?? responseHeader ?? transformedBody,
 				};
 
 				catchErrorCodes(requestOptions, result);

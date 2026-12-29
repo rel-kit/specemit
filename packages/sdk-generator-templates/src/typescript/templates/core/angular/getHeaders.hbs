@@ -1,3 +1,6 @@
+/** Sent when a request names no response media types: JSON first, then anything. */
+const DEFAULT_ACCEPT = 'application/json, */*;q=0.8';
+
 const setHeader = (
 	headers: Record<string, string>,
 	key: string,
@@ -16,6 +19,10 @@ const setHeader = (
 	}
 };
 
+const hasHeader = (headers: Record<string, string>, key: string): boolean => {
+	return Object.keys(headers).some((headerKey) => headerKey.toLowerCase() === key.toLowerCase());
+};
+
 const createHeaders = (...sources: Array<Record<string, unknown> | undefined>): Record<string, string> => {
 	const headers: Record<string, string> = {};
 
@@ -26,6 +33,23 @@ const createHeaders = (...sources: Array<Record<string, unknown> | undefined>): 
 	}
 
 	return headers;
+};
+
+/** The Content-Type a request body determines; none for multipart, whose boundary the transport adds. */
+const getBodyContentType = <T>(options: ApiRequestOptions<T>): string | undefined => {
+	if (options.requestType === 'form-data') {
+		return undefined;
+	}
+	if (options.requestType === 'form-url-encoded') {
+		return options._requestContentType ?? 'application/x-www-form-urlencoded';
+	}
+	if (options.requestType === 'text') {
+		return options._requestContentType ?? 'text/plain';
+	}
+	if (options.requestType === 'binary') {
+		return options._requestContentType ?? 'application/octet-stream';
+	}
+	return options._requestContentType ?? 'application/json';
 };
 
 export const getHeaders = <T>(config: OpenAPIConfig, options: ApiRequestOptions<T>): Observable<HttpHeaders> => {
@@ -43,7 +67,7 @@ export const getHeaders = <T>(config: OpenAPIConfig, options: ApiRequestOptions<
 	}).pipe(
 		map(({ additionalHeaders, authHeaders }) => {
 			const headers = createHeaders(
-				{ Accept: 'application/json' },
+				{ Accept: options._accept ?? DEFAULT_ACCEPT },
 				additionalHeaders as Record<string, unknown>,
 				options.resourceHeaders,
 				authHeaders as Record<string, unknown>,
@@ -53,16 +77,11 @@ export const getHeaders = <T>(config: OpenAPIConfig, options: ApiRequestOptions<
 				options.headers
 			);
 
-			if (options.body !== undefined) {
-				if (options.requestType === 'form-url-encoded') {
-					setHeader(headers, 'Content-Type', options._requestContentType ?? 'application/x-www-form-urlencoded');
-				} else if (options.requestType === 'text') {
-					setHeader(headers, 'Content-Type', options._requestContentType ?? 'text/plain');
-				} else if (options.requestType === 'binary') {
-					setHeader(headers, 'Content-Type', options._requestContentType ?? 'application/octet-stream');
-				} else if (options.requestType !== 'form-data') {
-					setHeader(headers, 'Content-Type', options._requestContentType ?? 'application/json');
-				}
+			// The body decides its Content-Type, over any client-level header; only a
+			// Content-Type passed for this call replaces it. Multipart bodies carry none,
+			// so the transport can add the boundary.
+			if (options.body !== undefined && !hasHeader(createHeaders(options.headers), 'Content-Type')) {
+				setHeader(headers, 'Content-Type', getBodyContentType(options));
 			}
 
 			return new HttpHeaders(headers);

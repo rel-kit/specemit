@@ -1,3 +1,57 @@
+/** Sent when a request names no response media types: JSON first, then anything. */
+const DEFAULT_ACCEPT = 'application/json, */*;q=0.8';
+
+const setHeader = (
+	headers: Record<string, string>,
+	key: string,
+	value: unknown
+): void => {
+	const existingKey = Object.keys(headers).find(
+		(headerKey) => headerKey.toLowerCase() === key.toLowerCase()
+	);
+
+	if (existingKey) {
+		delete headers[existingKey];
+	}
+
+	if (value !== undefined && value !== null) {
+		headers[key] = String(value);
+	}
+};
+
+const hasHeader = (headers: Record<string, string>, key: string): boolean => {
+	return Object.keys(headers).some((headerKey) => headerKey.toLowerCase() === key.toLowerCase());
+};
+
+const createHeaders = (...sources: Array<Record<string, unknown> | undefined>): Record<string, string> => {
+	const headers: Record<string, string> = {};
+
+	for (const source of sources) {
+		for (const [key, value] of Object.entries(source ?? {})) {
+			setHeader(headers, key, value);
+		}
+	}
+
+	return headers;
+};
+
+/** The Content-Type a request body determines; none for multipart, whose boundary the transport adds. */
+const getBodyContentType = <T>(options: ApiRequestOptions<T>): string | undefined => {
+	if (options.requestType === 'form-data') {
+		return undefined;
+	}
+	if (options.requestType === 'form-url-encoded') {
+		return options._requestContentType ?? 'application/x-www-form-urlencoded';
+	}
+	if (options.requestType === 'text') {
+		return options._requestContentType ?? 'text/plain';
+	}
+	if (options.requestType === 'binary') {
+		return options._requestContentType ?? 'application/octet-stream';
+	}
+	return options._requestContentType ?? 'application/json';
+};
+
 export const getHeaders = async <T>(config: OpenAPIConfig, options: ApiRequestOptions<T>): Promise<Headers> => {
 	const cookieHeader = options.cookies
 		? Object.entries(options.cookies)
@@ -12,32 +66,22 @@ export const getHeaders = async <T>(config: OpenAPIConfig, options: ApiRequestOp
 		resolve(options, config.AUTH_HEADERS),
 	]);
 
-	const headers = Object.entries({
-		Accept: 'application/json',
-		...(additionalHeaders as Record<string, unknown>),
-		...options.resourceHeaders,
-		...(authHeaders as Record<string, unknown>),
-		...options.resourceAuthHeaders,
-		Cookie: cookieHeader || undefined,
-		...options.authHeaders,
-		...options.headers,
-	})
-		.filter(([, value]) => value !== undefined && value !== null)
-		.reduce((headers, [key, value]) => ({
-			...headers,
-			[key]: String(value),
-		}), {} as Record<string, string>);
+	const headers = createHeaders(
+		{ Accept: options._accept ?? DEFAULT_ACCEPT },
+		additionalHeaders as Record<string, unknown>,
+		options.resourceHeaders,
+		authHeaders as Record<string, unknown>,
+		options.resourceAuthHeaders,
+		{ Cookie: cookieHeader || undefined },
+		options.authHeaders,
+		options.headers
+	);
 
-	if (options.body !== undefined) {
-		if (options.requestType === 'form-url-encoded') {
-			headers['Content-Type'] = options._requestContentType ?? 'application/x-www-form-urlencoded';
-		} else if (options.requestType === 'text') {
-			headers['Content-Type'] = options._requestContentType ?? 'text/plain';
-		} else if (options.requestType === 'binary') {
-			headers['Content-Type'] = options._requestContentType ?? 'application/octet-stream';
-		} else if (options.requestType !== 'form-data') {
-			headers['Content-Type'] = options._requestContentType ?? 'application/json';
-		}
+	// The body decides its Content-Type, over any client-level header; only a
+	// Content-Type passed for this call replaces it. Multipart bodies carry none,
+	// so the transport can add the boundary.
+	if (options.body !== undefined && !hasHeader(createHeaders(options.headers), 'Content-Type')) {
+		setHeader(headers, 'Content-Type', getBodyContentType(options));
 	}
 
 	return new Headers(headers);

@@ -1,0 +1,106 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Response body by media type",
+    "version": "1"
+  },
+  "paths": {
+    "/reports": {
+      "get": {
+        "operationId": "getReport",
+        "tags": ["reports"],
+        "responses": {
+          "200": {
+            "description": "Report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["id"],
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createReport",
+        "tags": ["reports"],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "operationId": "checkReport",
+        "tags": ["reports"],
+        "responses": {
+          "200": {
+            "description": "Exists"
+          }
+        }
+      }
+    },
+    "/reports/feed": {
+      "get": {
+        "operationId": "getFeed",
+        "tags": ["reports"],
+        "responses": {
+          "200": {
+            "description": "Feed",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/problem+json": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports/ping": {
+      "get": {
+        "operationId": "ping",
+        "tags": ["reports"],
+        "responses": {
+          "204": {
+            "description": "Alive"
+          }
+        }
+      }
+    }
+  }
+}

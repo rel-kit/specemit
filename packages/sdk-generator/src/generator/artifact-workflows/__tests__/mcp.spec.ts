@@ -151,6 +151,16 @@ describe('generated MCP projects', () => {
        */
       const mockFetch = async (url: RequestInfo | URL, init?: RequestInit) => {
         requests.push({ url: String(url), init })
+        if (String(url).includes('/pets/malformed'))
+          return new Response('<html>', {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          })
+        if (String(url).includes('/pets/moved'))
+          return new Response(null, {
+            status: 302,
+            headers: { Location: 'https://elsewhere.example.test/pets/1' },
+          })
         return String(url).endsWith('/health')
           ? new Response(null, { status: 204 })
           : Response.json({ id: 'pet-1', name: null })
@@ -249,6 +259,20 @@ describe('generated MCP projects', () => {
         ).isError,
       ).toBe(true)
       expect(requests).toHaveLength(count)
+      // The embedded SDK's parse error and an unfollowed redirect keep the
+      // error codes tools reported before the SDK had those types.
+      for (const [petId, code] of [
+        ['malformed', 'API_RESPONSE_INVALID'],
+        ['moved', 'UPSTREAM_HTTP_ERROR'],
+      ]) {
+        const failed = await client.callTool({
+          name: 'getPet',
+          arguments: { petId },
+        })
+        expect(failed.isError).toBe(true)
+        expect(JSON.stringify(failed.content)).toContain(code)
+      }
+      expect(requests.at(-1)?.init?.redirect).toBe('manual')
       await expect(
         client.callTool({ name: 'unknown', arguments: {} }),
       ).rejects.toThrow()
@@ -740,7 +764,7 @@ test('the Petstore contract generates readable pet, store, and user domains', as
   expect(petResource).toContain("this.post('/pet', {")
   expect(petResource).not.toContain('<unknown>')
   expect(petResource).toContain(
-    "return this.validateResponse(\n      'addPet',\n      petSchemas.addPet.output,\n      response ?? null,\n      options.validateResponses,\n    )",
+    "return this.validateResponse(\n      'addPet',\n      petSchemas.addPet.output,\n      response,\n      options.validateResponses,\n    )",
   )
   for (const transport of [resource, client]) {
     expect(transport).toContain('put<T = unknown>')

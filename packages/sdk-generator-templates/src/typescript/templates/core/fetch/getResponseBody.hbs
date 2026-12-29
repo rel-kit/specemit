@@ -1,32 +1,32 @@
 /**
- * Decode the response body while retaining HTTP failures with malformed JSON.
- * @param response - Completed transport response whose status determines error handling.
- * @returns The decoded body, or raw text for malformed JSON on an unsuccessful response.
- * @throws When a successful JSON response cannot be decoded.
+ * Decode the response body by its media type.
+ * @param response - Completed transport response.
+ * @param options - Request options; a HEAD request never has a body.
+ * @param url - Request URL reported by a parse failure.
+ * @returns `undefined` for an empty body, parsed JSON, text for text-like media types,
+ * `FormData` for multipart and a `Blob` for everything else.
+ * @throws ResponseParseError when a success response declares JSON and cannot be parsed.
  */
-export const getResponseBody = async (response: Response): Promise<unknown> => {
-	if (response.status !== 204) {
-		const contentType = response.headers.get('Content-Type');
-		if (contentType) {
-			const binaryTypes = ['application/octet-stream', 'application/pdf', 'application/zip', 'audio/', 'image/', 'video/'];
-			if (contentType.includes('application/json') || contentType.includes('+json')) {
-				const body = await response.text();
-				try {
-					return JSON.parse(body);
-				} catch (error) {
-					if (response.ok) {
-						throw error;
-					}
-					return body;
-				}
-			} else if (binaryTypes.some(type => contentType.includes(type))) {
-				return await response.blob();
-			} else if (contentType.includes('multipart/form-data')) {
-				return await response.formData();
-			} else if (contentType.includes('text/')) {
-				return await response.text();
-			}
-		}
+export const getResponseBody = async (response: Response, options: ApiRequestOptions, url: string): Promise<unknown> => {
+	if ([204, 205, 304].includes(response.status) || options.method === 'HEAD') {
+		return undefined;
 	}
-	return undefined;
+
+	const mediaType = getMediaType(response.headers.get('Content-Type'));
+	const binaryTypes = ['application/octet-stream', 'application/pdf', 'application/zip', 'audio/', 'image/', 'video/'];
+	const isBinary = binaryTypes.some(type => mediaType.startsWith(type));
+	if (mediaType === 'multipart/form-data') {
+		return await response.formData();
+	}
+	if (isBinary || (mediaType !== '' && !isJsonMediaType(mediaType) && !isTextMediaType(mediaType))) {
+		const blob = await response.blob();
+		return blob.size ? blob : undefined;
+	}
+
+	return parseResponseText(await response.text(), mediaType, options, {
+		ok: response.ok,
+		status: response.status,
+		statusText: response.statusText,
+		url,
+	});
 };

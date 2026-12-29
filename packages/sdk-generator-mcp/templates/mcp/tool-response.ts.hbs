@@ -1,4 +1,9 @@
-import { ApiError, ResponseValidationError } from '../sdk/index.js'
+import {
+  ApiError,
+  RedirectResult,
+  ResponseParseError,
+  ResponseValidationError,
+} from '../sdk/index.js'
 import * as z from 'zod/v4'
 
 export type ToolErrorCode =
@@ -36,13 +41,17 @@ export function toolSuccess<Schema extends z.ZodType>(
 
 /** Converts internal failures to stable, secret-safe MCP tool errors. */
 export function toolFailure(cause: unknown) {
+  // An unparseable success body is a contract mismatch, not an HTTP failure;
+  // a redirect the SDK handed back is reported like any other 3xx status.
   const error: ToolError =
-    cause instanceof ApiError
+    (cause instanceof ApiError && !(cause instanceof ResponseParseError)) ||
+    cause instanceof RedirectResult
       ? {
           code: 'UPSTREAM_HTTP_ERROR',
           message: `The upstream API returned HTTP ${cause.status}.`,
         }
-      : cause instanceof ResponseValidationError ||
+      : cause instanceof ResponseParseError ||
+          cause instanceof ResponseValidationError ||
           cause instanceof z.ZodError ||
           cause instanceof SyntaxError
         ? {

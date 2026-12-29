@@ -16,7 +16,7 @@ export const sendRequest = async (
 		headers,
 		body: requestBody,
 		method: options.method,
-		redirect: 'manual',
+		redirect: options.redirect ?? config.REDIRECT,
 		signal: AbortSignal.any(signals),
 	};
 

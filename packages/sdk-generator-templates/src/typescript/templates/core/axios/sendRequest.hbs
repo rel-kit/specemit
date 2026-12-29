@@ -22,6 +22,10 @@ export const sendRequest = async <T>(
 		url,
 		withCredentials: config.AXIOS_OPTIONS?.withCredentials ?? config.WITH_CREDENTIALS,
 	};
+	// Only the Node adapter can hand a redirect back; a browser always follows it.
+	if ((options.redirect ?? config.REDIRECT) === 'manual') {
+		requestConfig.maxRedirects = 0;
+	}
 
 	onCancel(() => controller.abort());
 

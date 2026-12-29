@@ -1,0 +1,18 @@
+/**
+ * Builds the result for a redirect the transport did not follow.
+ * Only `redirect: 'manual'` and a 3xx status the operation declares produce one;
+ * any other 3xx stays an error.
+ */
+export const getRedirectResult = (
+	config: OpenAPIConfig,
+	options: ApiRequestOptions,
+	status: number,
+	location: string | null | undefined,
+	url: string
+): RedirectResult | undefined => {
+	const mode = options.redirect ?? config.REDIRECT;
+	if (mode !== 'manual' || !options._redirectStatuses?.includes(status)) {
+		return undefined;
+	}
+	return new RedirectResult(status, location ?? undefined, url);
+};

@@ -1083,7 +1083,7 @@ describe('upload docs rendered preview generation', () => {
     expect(clientArtifact?.content).toContain('enableLogs(): void')
     expect(clientArtifact?.content).toContain('disableLogs(): void')
     expect(clientArtifact?.content).toContain(
-      "export { ApiError } from './core/ApiError';",
+      "export { ApiError, ResponseParseError } from './core/ApiError';",
     )
     expect(clientArtifact?.content).toContain(
       "export type { ApiResult } from './core/ApiResult';",

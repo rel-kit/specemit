@@ -1,0 +1,50 @@
+const getMediaType = (contentType: string | null | undefined): string => {
+	return (contentType ?? '').split(';')[0]!.trim().toLowerCase();
+};
+
+const isJsonMediaType = (mediaType: string): boolean => {
+	return mediaType === 'application/json' || mediaType === 'text/json' || mediaType.endsWith('+json');
+};
+
+const isTextMediaType = (mediaType: string): boolean => {
+	return (
+		mediaType.startsWith('text/') ||
+		mediaType.endsWith('/xml') ||
+		mediaType.endsWith('+xml') ||
+		mediaType.includes('ndjson') ||
+		mediaType === 'application/jsonl' ||
+		mediaType === 'application/x-www-form-urlencoded'
+	);
+};
+
+/**
+ * Decodes a response body that was read as text.
+ * An empty body gives `undefined`. JSON media types are parsed, and a body without a
+ * media type is tried as JSON before falling back to its text. Every other body stays text.
+ * @throws ResponseParseError when a success response declares JSON and cannot be parsed.
+ */
+export const parseResponseText = (
+	text: string,
+	mediaType: string,
+	options: ApiRequestOptions,
+	response: Omit<ApiResult, 'body'>
+): unknown => {
+	if (text === '') {
+		return undefined;
+	}
+	if (!isJsonMediaType(mediaType) && mediaType !== '') {
+		return text;
+	}
+	if (text.trim() === '') {
+		return undefined;
+	}
+	try {
+		return JSON.parse(text);
+	} catch (error) {
+		// An error status keeps its raw text so ApiError can carry it.
+		if (mediaType === '' || !response.ok) {
+			return text;
+		}
+		throw new ResponseParseError(options, { ...response, body: text }, error);
+	}
+};

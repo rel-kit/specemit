@@ -5,3 +5,18 @@ export type ApiResult<TData = any> = {
 	readonly statusText: string;
 	readonly url: string;
 };
+
+/**
+ * Returned instead of a response body when `redirect` is `'manual'` and the server
+ * answers with a 3xx status the operation declares.
+ */
+export class RedirectResult {
+	constructor(
+		/** HTTP status of the redirect, such as 302. */
+		public readonly status: number,
+		/** Value of the `Location` header as the server sent it; it can be relative. */
+		public readonly location: string | undefined,
+		/** URL of the request that was redirected. */
+		public readonly url: string,
+	) {}
+}

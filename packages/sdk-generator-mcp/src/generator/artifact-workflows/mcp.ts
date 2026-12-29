@@ -946,10 +946,14 @@ ${serverVariableLines.join('\n')}
   };
 }
 
-/** Creates an isolated MCP server backed by one shared generated SDK client. */
+/**
+ * Creates an isolated MCP server backed by one shared generated SDK client.
+ * Redirects are not followed unless the config says so, so credentials never
+ * reach a host the upstream API points to.
+ */
 export function createServer(config: Config = configFromEnvironment(), env = process.env) {
   const server = new McpServer({ name: ${JSON.stringify(options.name)}, version: '1.0.0' });
-  const sdk = new SdkClient(config);
+  const sdk = new SdkClient({ redirect: 'manual', ...config });
   // Each operation gets an isolated resource instance so credentials cannot cross tool boundaries.
 ${domainRegistrations.join('\n\n')}
   return server;

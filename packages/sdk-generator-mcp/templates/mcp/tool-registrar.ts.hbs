@@ -3,6 +3,7 @@ import {
   type ToolAnnotations,
 } from '@modelcontextprotocol/server'
 import * as z from 'zod/v4'
+import { RedirectResult } from '../sdk/index.js'
 import { toolFailure, toolSuccess } from './tool-response.js'
 
 // TypeScript requires `any[]` for a generic class-expression mixin constructor.
@@ -116,6 +117,7 @@ export function ToolRegistrar<
               const data = await operation.call(this, input, {
                 signal: context.mcpReq.signal,
               })
+              if (data instanceof RedirectResult) return toolFailure(data)
               return toolSuccess(schema.output, data)
             } catch (error) {
               return toolFailure(error)
