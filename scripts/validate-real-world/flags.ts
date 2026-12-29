@@ -24,7 +24,7 @@ export const defaultFlags: RunFlags = {
   smoke: true,
   offline: false,
   out: defaultOut,
-  timeoutSeconds: 420,
+  timeoutSeconds: 600,
   json: false,
   help: false,
 }

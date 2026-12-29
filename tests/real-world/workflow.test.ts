@@ -88,7 +88,7 @@ describe('real-world workflow: steps and smoke', () => {
       '--max-old-space-size=4096', cliBin, 'sdk', '/cache/tabby.json',
       '-o', `${report.outDir}/out/tabby`, '--yes', '--json', '--verify',
     ]) // prettier-ignore
-    expect(cliRuns[0]?.timeoutMs).toBe(420_000)
+    expect(cliRuns[0]?.timeoutMs).toBe(600_000)
     expect(report.entries.map((entry) => entry.name)).toEqual([
       'tabby',
       'petstore3',

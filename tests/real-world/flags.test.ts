@@ -28,9 +28,9 @@ const reject = (...argv: ReadonlyArray<string>) =>
   Effect.runPromise(parseFlags(argv).pipe(Effect.flip))
 
 describe('flag parsing', () => {
-  test('defaults: everything, with smoke calls, 420 s per step', async () => {
+  test('defaults: everything, with smoke calls, 600 s per step', async () => {
     expect(await parse()).toEqual(defaultFlags)
-    expect(defaultFlags.timeoutSeconds).toBe(420)
+    expect(defaultFlags.timeoutSeconds).toBe(600)
     expect(defaultFlags.out).toBe('auto-generated/real-world')
     expect(defaultFlags.smoke).toBe(true)
   })
