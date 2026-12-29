@@ -74,9 +74,10 @@ it.effect('number-like and list-like text stays text', () =>
     // The same page with its quotes removed, as a person would write it.
     const page = 'out/docs/reference/(api)/2024/list-a.mdx'
     const text = yield* readText(`${cwd}/${page}`)
-    expect(text).toContain('title: "404"')
+    // The formatter writes YAML strings with single quotes.
+    expect(text).toContain("title: '404'")
     yield* writeFiles(cwd, {
-      [page]: text.replace('"404"', '404').replace('"2024"', '2024'),
+      [page]: text.replace("'404'", '404').replace("'2024'", '2024'),
     })
     expect(yield* shown('edited')).toEqual(generated)
   }),

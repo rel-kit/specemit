@@ -11,29 +11,39 @@
  * class and the operations of that direct resource. A namespace without a
  * direct resource extends nothing, so `headers` stays `headers` there.
  *
- * Names are handed out in two passes, in first-seen order: every property
- * whose own name is free keeps it, then each remaining one gets the lowest
- * numeric suffix that is still free. `/items/headers` beside a resource
- * literally called `headers1` therefore becomes `headers2`.
+ * Names are handed out in two passes: every property whose own name is free
+ * keeps it, then each remaining one gets the lowest numeric suffix that is
+ * still free. `/items/headers` beside a resource literally called `headers1`
+ * therefore becomes `headers2`.
+ *
+ * The same allocation decides the name a class, schema registry and file are
+ * built from (issue 65): `/items/headers-1` beside `/items/headers1` would
+ * repeat `Headers1Resource`, so it is renamed to its property, `headers11`.
+ *
+ * Siblings claim in the order `sdkPlacementGroups.ts` gives them, which
+ * depends on their names and paths and never on where a path stands in the
+ * document, so every generator that reads one contract picks the same names.
  *
  * `allocateSdkResourcePaths` is the single place this is decided. The parser
  * stamps its answer on every operation (`Operation.sdkResourcePath`), which
  * the SDK emitter, the docs pages, the examples and `getSdkMethodPath` read;
  * the docs preview runs it over the raw operations. Pure functions.
  */
-import { toIdentifier, toSdkFileSegment } from './oopUtils'
+import { toIdentifier } from './oopUtils'
+import { claimIdentityNames, claimPropertyNames } from './sdkNameClaims'
+import { groupPlacements, inClaimOrder, pairKey } from './sdkPlacementGroups'
 import {
   resourceBaseMemberNames,
   sdkEntryMemberNames,
 } from './resourceBaseMembers'
 import type {
   PendingNamespace,
-  PendingResource,
   ResourcePlacement,
   SdkResourcePath,
   SdkResourcePathLookup,
 } from './sdkResourcePaths.types'
 
+export { claimPropertyNames } from './sdkNameClaims'
 export type {
   ResourcePlacement,
   SdkResourcePath,
@@ -41,78 +51,18 @@ export type {
 } from './sdkResourcePaths.types'
 
 /**
- * Build the key a namespace and resource pair is stored under.
- * @param namespaceName - Namespace name as the operation gives it.
- * @param resourceName - Resource name as the operation gives it.
- * @returns The two file segments joined by a character no segment contains.
- */
-const pairKey = (namespaceName: string, resourceName: string): string =>
-  `${toSdkFileSegment(namespaceName, 'api')}/${toSdkFileSegment(resourceName, 'default')}`
-
-/**
- * Hand out one unique property name per candidate.
- * @param originals - Wanted names, in first-seen order; repeats are allowed.
- * @param taken - Names the holding class already declares.
- * @returns One name per candidate, in the same order: its own name when free, otherwise that name with the lowest free numeric suffix.
- */
-export const claimPropertyNames = (
-  originals: readonly string[],
-  taken: ReadonlySet<string>,
-): string[] => {
-  const claimed = new Set<string>()
-  const isFree = (name: string) => !taken.has(name) && !claimed.has(name)
-  const chosen = originals.map((name) => {
-    if (!isFree(name)) return undefined
-    claimed.add(name)
-    return name
-  })
-  return chosen.map((name, index) => {
-    if (name !== undefined) return name
-    let suffix = 1
-    while (!isFree(`${originals[index]}${suffix}`)) suffix += 1
-    claimed.add(`${originals[index]}${suffix}`)
-    return `${originals[index]}${suffix}`
-  })
-}
-
-/**
- * Group placements into namespaces and their resources.
- * @param placements - One entry per operation, in document order.
- * @returns Namespaces by file segment, in first-seen order.
- */
-const groupPlacements = (
-  placements: readonly ResourcePlacement[],
-): Map<string, PendingNamespace> => {
-  const namespaces = new Map<string, PendingNamespace>()
-  for (const { namespaceName, resourceName, operationName } of placements) {
-    const namespaceKey = toSdkFileSegment(namespaceName, 'api')
-    const namespace = namespaces.get(namespaceKey) ?? {
-      original: toIdentifier(namespaceName, 'api'),
-      resources: new Map<string, PendingResource>(),
-    }
-    const resourceKey = pairKey(namespaceName, resourceName)
-    const resource = namespace.resources.get(resourceKey) ?? {
-      original: toIdentifier(resourceName, 'default'),
-      operationNames: new Set<string>(),
-    }
-    resource.operationNames.add(operationName)
-    namespace.resources.set(resourceKey, resource)
-    namespaces.set(namespaceKey, namespace)
-  }
-  return namespaces
-}
-
-/**
  * Choose the paths of one namespace's resources.
  * @param namespace - Namespace with its resources.
  * @param namespaceProperty - Property already chosen for the namespace.
- * @returns The path of each resource, keyed like `namespace.resources`.
+ * @param namespaceName - Name the namespace's class and folder are built from when it had to be renamed; `undefined` when it keeps its own.
+ * @returns The path of each resource, keyed like `namespace.resources`, the direct resource first.
  */
 const namespacePaths = (
   namespace: PendingNamespace,
   namespaceProperty: string,
+  namespaceName: string | undefined,
 ): [string, SdkResourcePath][] => {
-  const entries = [...namespace.resources.entries()]
+  const entries = inClaimOrder([...namespace.resources.entries()])
   const direct = entries.find(
     ([, resource]) => resource.original === namespace.original,
   )
@@ -127,37 +77,52 @@ const namespacePaths = (
     nested.map(([, resource]) => resource.original),
     taken,
   )
-  const paths = nested.map(([key], index): [string, SdkResourcePath] => [
+  // The direct resource claims first and follows a renamed namespace.
+  const ordered = direct ? [direct, ...nested] : nested
+  const properties = direct ? [namespaceProperty, ...names] : names
+  const renamed = claimIdentityNames(
+    ordered.map(([, resource]) => resource.name),
+    properties,
+    'resource',
+    direct ? namespaceName : undefined,
+  )
+  return ordered.map(([key], index): [string, SdkResourcePath] => [
     key,
-    // Invariant: `claimPropertyNames` returns one name per candidate.
-    { namespaceProperty, resourceProperty: names[index]!, isDirect: false },
+    {
+      namespaceProperty,
+      // Invariant: `properties` has one entry per entry of `ordered`.
+      resourceProperty: properties[index]!,
+      isDirect: index === 0 && direct !== undefined,
+      ...(namespaceName === undefined ? {} : { namespaceName }),
+      ...(renamed[index] === undefined ? {} : { resourceName: renamed[index] }),
+    },
   ])
-  if (direct === undefined) return paths
-  const path = {
-    namespaceProperty,
-    resourceProperty: namespaceProperty,
-    isDirect: true,
-  }
-  return [[direct[0], path], ...paths]
 }
 
 /**
  * Choose the property names of every namespace and resource.
- * @param placements - One entry per operation of the SDK, in document order.
- * @returns A lookup from namespace and resource name to the chosen path.
+ * @param placements - One entry per operation of the SDK, in whatever order the caller has them.
+ * @returns A lookup from namespace and resource name to the chosen path; the same for every order of the same placements.
  */
 export const allocateSdkResourcePaths = (
   placements: readonly ResourcePlacement[],
 ): SdkResourcePathLookup => {
-  const namespaces = [...groupPlacements(placements).values()]
+  const namespaces = inClaimOrder([
+    ...groupPlacements(placements).entries(),
+  ]).map(([, namespace]) => namespace)
   const properties = claimPropertyNames(
     namespaces.map((namespace) => namespace.original),
     new Set(sdkEntryMemberNames),
   )
+  const renamed = claimIdentityNames(
+    namespaces.map((namespace) => namespace.name),
+    properties,
+    'namespace',
+  )
   const paths = new Map(
     namespaces.flatMap((namespace, index) =>
       // Invariant: `claimPropertyNames` returns one name per namespace.
-      namespacePaths(namespace, properties[index]!),
+      namespacePaths(namespace, properties[index]!, renamed[index]),
     ),
   )
   return (namespaceName, resourceName) =>

@@ -4,8 +4,9 @@
  * collection file; `sync` runs `syncPostmanCollection` on an existing
  * collection and summarizes `collectionChangeReport` as added, changed and
  * removed requests. This file maps the CLI's option names
- * (`postman.schemas.ts`) to the generator's. Both operations are pure and
- * deterministic: identical input and options give identical bytes. Failures
+ * (`postman.schemas.ts`) to the generator's. The collection JSON goes through
+ * the shared `CodeFormatter`. Both operations are deterministic: identical
+ * input and options give identical bytes. Failures
  * become `TargetFailed` (exit 1).
  */
 import * as Context from 'effect/Context'
@@ -16,6 +17,8 @@ import {
   syncPostmanCollection,
   type PostmanOptions,
 } from '@specemit/sdk-generator-postman/generator/artifact-workflows/postman'
+import { formatDiagnostics } from '@specemit/sdk-generator-shared/formatting/code-formatter.report'
+import { CodeFormatter } from '@specemit/sdk-generator-shared/formatting/code-formatter.service'
 import { stableJson } from '@specemit/sdk-generator-shared/generator/artifact-workflows/core'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
@@ -25,6 +28,7 @@ import type {
   PostmanTargetOptions,
   PostmanTargetShape,
 } from './postman.target.types'
+import { formatPlannedFiles } from './format-files'
 import { workflowFailed } from './target.failure'
 import type { TargetPlan } from './target.types'
 export type * from './postman.target.types'
@@ -68,13 +72,15 @@ const plan = Effect.fn('PostmanTarget.plan')(
       canonical,
       toGeneratorOptions(options),
     ).pipe(Effect.mapError(workflowFailed('postman')))
+    const { files, diagnostics } = yield* formatPlannedFiles('postman', [
+      { path: result.filename, content: stableJson(result.collection) },
+    ])
     return {
       target: 'postman',
       options: recorded(options),
-      files: [
-        { path: result.filename, content: stableJson(result.collection) },
-      ],
+      files,
       summary: { file: `postman/${result.filename}` },
+      ...(diagnostics.length > 0 ? { diagnostics } : {}),
     } satisfies TargetPlan
   },
   (effect) => observeOperation('PostmanTarget.plan', effect, 'Debug'),
@@ -106,10 +112,16 @@ const sync = Effect.fn('PostmanTarget.sync')(
       ({ kind, identity, name, pointer }) =>
         kind === 'retained' ? [] : [{ kind, identity, name, pointer }],
     )
+    const formatter = yield* CodeFormatter
+    const formatted = yield* formatter.formatFiles([
+      { path: 'collection.json', content: stableJson(result.collection) },
+    ])
     return {
-      collection: stableJson(result.collection),
+      // One file in, one file out; a collection too large to format keeps `stableJson`'s layout.
+      collection: formatted.files.map((file) => file.content).join(''),
       changes,
       retained: result.changes.length - changes.length,
+      diagnostics: formatDiagnostics(formatted.report),
     }
   },
   (effect) => observeOperation('PostmanTarget.sync', effect, 'Debug'),

@@ -4,8 +4,10 @@
  * bundle, the canonical `openapi.json` and a small Bun server, verified and
  * zipped. Asset paths come from `AssetLocator` (read per call; default: this
  * package and its declared dependency), and contents from the Layer-owned
- * `ScalarAssetsService` cache. Verification is a caller-supplied port, so this
- * package does not depend on the core compiler.
+ * `ScalarAssetsService` cache. The files are formatted
+ * (`scalar-project-format.ts`) before verification, so the verifier and the
+ * manifest digests see the bytes that are written. Verification is a
+ * caller-supplied port, so this package does not depend on the core compiler.
  */
 import type {
   ScalarAssetsServiceShape,
@@ -27,6 +29,10 @@ import {
   type AssetLocatorShape,
 } from '@specemit/sdk-generator-shared/asset-locator.service'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
+import {
+  formatScalarManifest,
+  formatScalarProject,
+} from './scalar-project-format'
 import { buildArchive } from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive-policy'
 import {
   stableJson,
@@ -182,8 +188,11 @@ export const generateScalarReference = Effect.fn('scalar.generate')(
     const assets = yield* ScalarAssetsService
     const verification = yield* VerificationService
     const locator = yield* AssetLocator
-    const { files, bundleContent } = yield* readScalarAssets(locator, assets)
-    files.push(
+    const { files: planned, bundleContent } = yield* readScalarAssets(
+      locator,
+      assets,
+    )
+    planned.push(
       {
         path: 'scalar.js',
         content: bundleContent.replace(/\n\/\/# sourceMappingURL=.*$/, ''),
@@ -227,6 +236,7 @@ export const generateScalarReference = Effect.fn('scalar.generate')(
         content: stableJson({ diagnostics: canonical.diagnostics }),
       },
     )
+    const { files, formatting: project } = yield* formatScalarProject(planned)
     yield* verification.verify(files)
     const manifest = createArtifactManifest({
       canonical,
@@ -234,7 +244,11 @@ export const generateScalarReference = Effect.fn('scalar.generate')(
       options: {},
       files,
     })
-    files.push({ path: 'manifest.json', content: stableJson(manifest) })
+    const { file, formatting } = yield* formatScalarManifest(
+      stableJson(manifest),
+      project,
+    )
+    files.push(file)
     // Empty under `omittedArchive`, which folder-writing callers provide.
     const archive = yield* buildArchive(files, 'scalar')
     return {
@@ -253,6 +267,7 @@ export const generateScalarReference = Effect.fn('scalar.generate')(
       files,
       manifest,
       diagnostics: canonical.diagnostics,
+      formatting,
       archiveBase64: Buffer.from(archive).toString('base64'),
     }
   },

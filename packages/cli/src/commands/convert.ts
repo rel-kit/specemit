@@ -10,6 +10,7 @@ import * as Effect from 'effect/Effect'
 import { Command, Flag } from 'effect/cli'
 import { Reporter } from '../services/reporter.service'
 import { SpecSource } from '../services/spec-source.service'
+import { withFormatting } from '../targets/format-files'
 import { OpenApiTarget } from '../targets/openapi.target'
 import { commandContext } from './context'
 import { specArgument } from './inspect'
@@ -63,7 +64,9 @@ export const convertCommand = Command.make(
     )
     const plan = yield* reporter.task(
       'Serializing OpenAPI 3.1',
-      openapi.plan(loaded.canonical, options),
+      openapi
+        .plan(loaded.canonical, options)
+        .pipe(withFormatting(context.format)),
     )
     const result = yield* writePlans('convert', [plan], loaded, context, outDir)
     yield* reporter.outro(result.dryRun ? 'Dry run complete.' : 'Done.')

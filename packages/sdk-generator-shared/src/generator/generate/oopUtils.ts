@@ -2,22 +2,11 @@ import camelcase from 'camelcase'
 
 import type { Operation } from '../../openapi/common/interfaces/client'
 import { reservedWordsRegExp } from '../../utils/core/reservedWords'
-import { untaggedServiceName } from './sdkGrouping.constants'
+import { placedNamespaceName, placedResourceName } from './sdkOperationNames'
 import {
   sdkMethodCallPath,
   unallocatedSdkResourcePath,
 } from './sdkResourcePaths'
-
-/**
- * Static path segments for portable generator contracts.
- * @param operationPath - Source or generated operation path used for attribution and lookup.
- * @returns The `string[]` result.
- */
-const staticPathSegments = (operationPath: string): string[] =>
-  operationPath
-    .split('/')
-    .filter(Boolean)
-    .filter((segment) => !segment.startsWith('{') && !segment.endsWith('}'))
 
 /**
  * Generic resource suffixes used by portable generator contracts.
@@ -184,31 +173,12 @@ export const toSdkFileSegment = (value: string, fallback: string): string =>
     .replace(/^-+|-+$/g, '')
     .toLowerCase() || fallback
 
-/**
- * Name the namespace of an operation.
- * @param operation - Operation to place; `sdkGroupName` is set only when the SDK groups by tag.
- * @returns The stamped tag group when there is one, otherwise the first static path segment, or `api` for a path without one.
- */
-export const getOperationNamespaceName = (operation: Operation): string =>
-  operation.sdkGroupName ?? staticPathSegments(operation.path)[0] ?? 'api'
-
-/**
- * Name the resource of an operation inside its namespace.
- * @param operation - Operation to place; `sdkGroupName` is set only when the SDK groups by tag.
- * @returns The stamped tag group when there is one, which makes the resource the namespace's direct resource (`sdk.chat.method`). Otherwise the tag, or the namespace itself when the tag only repeats it, or for an untagged operation the second static path segment.
- */
-export const getOperationResourceName = (operation: Operation): string => {
-  if (operation.sdkGroupName !== undefined) return operation.sdkGroupName
-  const namespaceName = getOperationNamespaceName(operation)
-
-  if (operation.service && operation.service !== untaggedServiceName) {
-    return isRedundantResourceName(namespaceName, operation.service)
-      ? namespaceName
-      : operation.service
-  }
-
-  return staticPathSegments(operation.path)[1] ?? namespaceName
-}
+export {
+  getOperationNamespaceName,
+  getOperationResourceName,
+  placedNamespaceName,
+  placedResourceName,
+} from './sdkOperationNames'
 
 /**
  * Resolve sdk method path from the supplied portable generator contracts inputs.
@@ -219,8 +189,8 @@ export const getSdkMethodPath = (operation: Operation): string =>
   sdkMethodCallPath(
     operation.sdkResourcePath ??
       unallocatedSdkResourcePath(
-        getOperationNamespaceName(operation),
-        getOperationResourceName(operation),
+        placedNamespaceName(operation),
+        placedResourceName(operation),
       ),
     operation.name,
   )

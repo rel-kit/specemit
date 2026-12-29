@@ -1,7 +1,8 @@
 /**
  * The per-command context every handler starts from: the shared flags parsed
  * by the root command, the loaded configuration file, and the specification
- * load options (headers, timeout, bundling) resolved flag → config → default.
+ * load options (headers, timeout, bundling) and the formatting switch, each
+ * resolved flag → config → default.
  * `--header` values are parsed here into `Redacted` headers; a malformed one is
  * a `UsageError` (exit 2) that names the header but not its value.
  */
@@ -52,6 +53,7 @@ export const commandContextFrom = Effect.fn('cli.commandContextFrom')(
         timeout: Duration.seconds(timeout),
         bundle: !flags.noBundle && loaded.config.bundle !== false,
       },
+      format: !flags.noFormat && loaded.config.format !== false,
     }
     return context
   },

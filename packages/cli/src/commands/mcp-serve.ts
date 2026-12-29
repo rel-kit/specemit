@@ -14,6 +14,7 @@ import { Reporter } from '../services/reporter.service'
 import { serveMcp } from '../services/mcp-serve'
 import { SpecSource } from '../services/spec-source.service'
 import { McpTarget } from '../targets'
+import { withoutFormatting } from '../targets/format-files'
 import { commandContext } from './context'
 import { specArgument } from './inspect'
 import { selectionFlags, selectionOverrides } from './mcp.flags'
@@ -60,7 +61,7 @@ export const mcpServeCommand = Command.make(
     const mcp = yield* McpTarget
     const { definition, notices } = yield* reporter.task(
       'Building MCP tools',
-      mcp.served(loaded.canonical, options),
+      withoutFormatting(mcp.served(loaded.canonical, options)),
     )
     yield* Effect.forEach(notices, (notice) => reporter.warn(notice), {
       discard: true,

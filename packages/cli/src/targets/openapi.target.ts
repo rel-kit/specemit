@@ -2,8 +2,10 @@
  * The `openapi` target behind `specemit convert`: serializes the canonical
  * OpenAPI 3.1 document with the Postman package's `serializeCanonicalOpenApi`
  * (stable key order, optional `x-specemit-provenance`) and plans
- * `openapi.json`, `openapi.yaml` or both under the `openapi/` folder. It only
- * plans files; `OutputWriter.commit` writes them. A serializer failure becomes
+ * `openapi.json`, `openapi.yaml` or both under the `openapi/` folder. The YAML
+ * is formatted by the shared `CodeFormatter`; the JSON is written byte for
+ * byte, because its hash is the `canonicalSha256` the manifest records and
+ * the preview finds the document by. It only plans files; `OutputWriter.commit` writes them. A serializer failure becomes
  * `TargetFailed` (exit 1). Other targets follow the same shape: a service with
  * one `plan(canonical, options)` operation returning a `TargetPlan`.
  */
@@ -19,8 +21,12 @@ import type {
   OpenApiTargetOptions,
   OpenApiTargetShape,
 } from './openapi.target.types'
+import { formatPlannedFiles } from './format-files'
 import type { TargetFile, TargetPlan } from './target.types'
 export type * from './openapi.target.types'
+
+/** The normalized document as serialized; its bytes are what `canonicalSha256` identifies. */
+const canonicalFiles: ReadonlySet<string> = new Set(['openapi.json'])
 
 /**
  * Pick the serializations a format asks for.
@@ -60,7 +66,11 @@ const plan = Effect.fn('OpenApiTarget.plan')(
           }),
       ),
     )
-    const files = formatFiles(options.format, serialized.json, serialized.yaml)
+    const { files, diagnostics } = yield* formatPlannedFiles(
+      'openapi',
+      formatFiles(options.format, serialized.json, serialized.yaml),
+      canonicalFiles,
+    )
     return {
       target: 'openapi',
       options: { format: options.format, provenance: options.provenance },
@@ -70,6 +80,7 @@ const plan = Effect.fn('OpenApiTarget.plan')(
         files: files.map((file) => `openapi/${file.path}`),
         operations: canonical.operations.length,
       },
+      ...(diagnostics.length > 0 ? { diagnostics } : {}),
     } satisfies TargetPlan
   },
   (effect) => observeOperation('OpenApiTarget.plan', effect, 'Debug'),

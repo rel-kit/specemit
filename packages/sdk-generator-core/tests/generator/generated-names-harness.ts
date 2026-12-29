@@ -24,22 +24,39 @@ import type {
 export const rendering = Layer.merge(GeneratorLive, ConfigurationService.layer)
 
 /**
+ * Read one fixture contract.
+ * @param name - File name under `tests/fixtures/openapi`.
+ * @param reversePaths - Whether to list the paths in the opposite order.
+ * @returns The parsed document, with its `paths` reversed when asked; nothing else changes.
+ */
+const fixtureDocument = (name: string, reversePaths: boolean) => {
+  const document = JSON.parse(
+    readFileSync(
+      fileURLToPath(new URL(`../fixtures/openapi/${name}`, import.meta.url)),
+      'utf8',
+    ),
+  )
+  return reversePaths
+    ? {
+        ...document,
+        paths: Object.fromEntries(Object.entries(document.paths).reverse()),
+      }
+    : document
+}
+
+/**
  * Generate the SDK for one fixture contract without writing files.
  * @param name - File name under `tests/fixtures/openapi`.
- * @param options - Generator options the spec sets; none by default, which leaves every option at its default.
+ * @param options - Generator options the spec sets, and whether to reverse the document's paths; none by default, which leaves every option at its default.
  * @returns A lazy Effect yielding the generated files and the generator's issues; it fails with the generator's typed error when generation is rejected.
  */
-export const generateFixture = (name: string, options: FixtureOptions = {}) =>
+export const generateFixture = (
+  name: string,
+  { reversePaths = false, ...options }: FixtureOptions = {},
+) =>
   Effect.suspend(() =>
     createClientEffect({
-      input: JSON.parse(
-        readFileSync(
-          fileURLToPath(
-            new URL(`../fixtures/openapi/${name}`, import.meta.url),
-          ),
-          'utf8',
-        ),
-      ),
+      input: fixtureDocument(name, reversePaths),
       output: 'generated-names',
       dryRun: true,
       ...options,

@@ -1,7 +1,7 @@
 /**
  * `specemit sdk [spec]`: generates the SDK into `<out>/sdk/`. Options resolve
  * flag → `sdk` block in the config → default (`fetch`, `typescript`, no tests,
- * no formatter, methods grouped by path, package name derived from the API
+ * formatted with the built-in Prettier, methods grouped by path, package name derived from the API
  * title).
  */
 import * as Effect from 'effect/Effect'
@@ -45,7 +45,7 @@ const sdkFlags = {
   ),
   format: Flag.Literals('format', formats).pipe(
     Flag.withDescription(
-      'Formatter to run on the output: prettier, biome or none (default: none)',
+      'Formatter for the SDK files: prettier (built in, fixed options), biome (your installed biome) or none; a value given here wins over "format": false in the config, and --no-format wins over it (default: prettier)',
     ),
     Flag.optional,
   ),
@@ -69,6 +69,7 @@ export const sdkCommand = Command.make(
         groupBy: Option.getOrUndefined(flags.groupBy),
       },
       context.config,
+      context.flags.noFormat,
     )
     yield* runTargets({
       command: 'sdk',

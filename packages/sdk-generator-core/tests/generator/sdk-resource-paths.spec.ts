@@ -17,13 +17,21 @@ import {
  * @param namespaceName - Namespace name.
  * @param resourceName - Resource name.
  * @param operationName - Method name; defaults to `list`.
- * @returns The placement the allocator takes.
+ * @returns The placement the allocator takes, on the path the two names spell.
  */
 const placed = (
   namespaceName: string,
   resourceName: string,
   operationName = 'list',
-) => ({ namespaceName, resourceName, operationName })
+) => ({
+  namespaceName,
+  resourceName,
+  operationName,
+  path:
+    namespaceName === resourceName
+      ? `/${namespaceName}`
+      : `/${namespaceName}/${resourceName}`,
+})
 
 it('keeps free names and gives the rest the lowest free suffix', () => {
   expect(
@@ -74,4 +82,61 @@ it('moves a namespace away from the entry class members', () => {
   expect(lookup('client', 'pings')?.namespaceProperty).toBe('client2')
   expect(lookup('client1', 'pings')?.namespaceProperty).toBe('client1')
   expect(lookup('other', 'pings')).toBeUndefined()
+})
+
+it('renames a sibling whose class, registry or file would repeat (issue 65)', () => {
+  const lookup = allocateSdkResourcePaths([
+    placed('items', 'headers1'),
+    placed('items', 'headers-1'),
+    placed('items', 'parts'),
+  ])
+  expect(lookup('items', 'headers1')?.resourceName).toBeUndefined()
+  expect(lookup('items', 'headers-1')?.resourceName).toBe('headers11')
+  expect(lookup('items', 'parts')?.resourceName).toBeUndefined()
+})
+
+it('renames a look-alike namespace and its direct resource together', () => {
+  const lookup = allocateSdkResourcePaths([
+    placed('logs1', 'logs1'),
+    placed('logs-1', 'logs-1'),
+    placed('logs-1', 'entries'),
+  ])
+  expect(lookup('logs1', 'logs1')?.namespaceName).toBeUndefined()
+  expect(lookup('logs-1', 'logs-1')).toEqual({
+    namespaceProperty: 'logs11',
+    resourceProperty: 'logs11',
+    isDirect: true,
+    namespaceName: 'logs11',
+    resourceName: 'logs11',
+  })
+  expect(lookup('logs-1', 'entries')?.namespaceName).toBe('logs11')
+  expect(lookup('logs-1', 'entries')?.resourceName).toBeUndefined()
+})
+
+it('chooses the same names whatever order the paths come in (issue 65)', () => {
+  const placements = [
+    placed('items', 'headers-1'),
+    placed('items', 'headers1'),
+    placed('items', 'parts-2'),
+    placed('items', 'Parts2'),
+    placed('logs-1', 'logs-1'),
+    placed('logs1', 'logs1'),
+  ]
+  const chosen = (list: typeof placements) => {
+    const lookup = allocateSdkResourcePaths(list)
+    return placements.map(({ namespaceName, resourceName }) =>
+      lookup(namespaceName, resourceName),
+    )
+  }
+  const forward = chosen(placements)
+  expect(chosen([...placements].reverse())).toEqual(forward)
+  // The name that already is the identifier keeps it; otherwise the lower raw path does.
+  expect(forward.map((path) => path?.resourceProperty)).toEqual([
+    'headers11',
+    'headers1',
+    'parts21',
+    'parts2',
+    'logs11',
+    'logs1',
+  ])
 })

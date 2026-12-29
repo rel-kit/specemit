@@ -3,7 +3,8 @@
  * reference (viewer, pinned browser bundle, `openapi.json`, README and the
  * generator's `manifest.json`) from `ScalarGenerationService`, using its `files`
  * and never its zip. With `--no-server` the Bun `server.ts` is left out; every
- * other file keeps the generator's exact bytes. `--verify` swaps the accepting
+ * other file keeps the generator's exact bytes (the generator formats them
+ * itself, before it verifies and hashes them). `--verify` swaps the accepting
  * verifier for the real one. Failures become `TargetFailed` (exit 1).
  */
 import * as Context from 'effect/Context'
@@ -16,6 +17,7 @@ import {
 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive-policy'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
+import { formattingDiagnostics } from './format-files'
 import { GeneratorRuntime } from './generator-runtime'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
 import type {
@@ -53,11 +55,13 @@ const plan = Effect.fn('ScalarTarget.plan')(
     const files = result.files.filter(
       (file) => options.server || file.path !== 'server.ts',
     )
+    const diagnostics = formattingDiagnostics('scalar', result.formatting)
     return {
       target: 'scalar',
       options: { server: options.server },
       files,
       summary: { server: options.server, files: files.length },
+      ...(diagnostics.length > 0 ? { diagnostics } : {}),
     } satisfies TargetPlan
   },
   (effect) => observeOperation('ScalarTarget.plan', effect, 'Debug'),

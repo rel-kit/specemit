@@ -1,7 +1,7 @@
 /**
  * Generates a self-contained MCP server project from a canonical OpenAPI
  * contract: operation selection, the embedded SDK, Handlebars-rendered server
- * files, formatting, static TypeScript verification and a stored zip archive.
+ * files, formatting (`mcp-project-format.ts`), static TypeScript verification and a stored zip archive.
  * Templates are read through `AssetLocator` (default: this package's
  * `templates/mcp`), and `makeMcpLive(platform)` composes the generation
  * service with templates, verification and the embedded SDK generator over a
@@ -26,7 +26,8 @@ import { AssetLocator } from '@specemit/sdk-generator-shared/asset-locator.servi
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import Handlebars from 'handlebars'
-import { format } from 'prettier'
+import { requireSendableBody } from './mcp-body-shape'
+import { formatMcpProject } from './mcp-project-format'
 import {
   record,
   stableJson,
@@ -57,7 +58,7 @@ import {
   deprecatedSkips,
 } from './mcp-deprecated-skips'
 import { toolDescription, toolTitle } from './mcp-tool-text'
-import { parameterProblem, scalarParameter } from './mcp-parameter-support'
+import { parameterProblem } from './mcp-parameter-support'
 import { declaredBodyEncoding } from './mcp-body-encoding'
 import type { FormBodyEncoding } from './mcp-form-fields.types'
 import { resolveObject } from '@specemit/sdk-generator-shared/specification.utils'
@@ -66,7 +67,6 @@ import {
   resolveSdkOperationNames,
 } from '@specemit/sdk-generator-core/generator/artifact-workflows/sdk'
 import { toIdentifier } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
-import { createArtifactManifest } from '@specemit/sdk-generator-shared/generator/artifact-workflows/manifest'
 import { buildArchive } from '@specemit/sdk-generator-shared/generator/artifact-workflows/archive-policy'
 import { makeVerificationLive } from '@specemit/sdk-generator-core/generator/artifact-workflows/verification'
 import { makeGeneratorLive } from '@specemit/sdk-generator-core/generator/effect-core/GeneratorRuntime'
@@ -264,7 +264,7 @@ const operationSchemas = (
         ? { type: 'string', format: 'binary' }
         : {})
     const bodySchema = resolveObject(document, schema)
-    validateBodyShape(document, bodySchema, bodyMediaType, operation.pointer)
+    requireSendableBody(document, bodySchema, bodyMediaType, operation.pointer)
     if (bodyMediaType === 'multipart/form-data')
       for (const [name, value] of Object.entries(
         record(bodySchema.properties),
@@ -356,100 +356,6 @@ const operationSchemas = (
     ...(binaryFields.length ? { binaryFields } : {}),
     ...(Object.keys(bodyEncoding ?? {}).length ? { bodyEncoding } : {}),
   }
-}
-
-/**
- * Validate body shape for MCP generation and execution.
- * @param document - Contract object whose OpenAPI structure and extension data must be retained.
- * @param schema - JSON Schema contract, retaining references and applicable validation keywords.
- * @param media - Selected request or response media type.
- * @param pointer - JSON Pointer identifying the relevant source location.
- * @returns Completion after the synchronous state change or validation.
- */
-const validateBodyShape = (
-  document: JsonObject,
-  schema: JsonObject,
-  media: string,
-  pointer: string,
-) => {
-  /**
-   * Contains binary for MCP generation and execution.
-   * @param value - Value examined or transformed by the declared operation.
-   * @param seen - Invocation-local visited identities used to avoid repeated traversal.
-   * @returns True when the documented predicate holds; false otherwise.
-   */
-  const containsBinary = (
-    value: unknown,
-    seen = new Set<unknown>(),
-  ): boolean => {
-    if (seen.has(value)) return false
-    const next = new Set(seen).add(value)
-    const resolved = resolveObject(document, value)
-    if (resolved.format === 'binary') return true
-    return Object.entries(resolved).some(
-      ([key, child]) =>
-        !['example', 'examples', 'default', 'enum', 'const'].includes(key) &&
-        (Array.isArray(child)
-          ? child.some((item) => containsBinary(item, next))
-          : child && typeof child === 'object'
-            ? containsBinary(child, next)
-            : false),
-    )
-  }
-
-  /**
-   * Binary for MCP generation and execution.
-   * @param value - Value examined or transformed by the declared operation.
-   * @returns True when the documented predicate holds; false otherwise.
-   */
-  const binary = (value: unknown) => {
-    const resolved = resolveObject(document, value)
-    return resolved.type === 'string' && resolved.format === 'binary'
-  }
-
-  /**
-   * Invalid for MCP generation and execution.
-   * @returns No successful return; this branch raises the documented failure.
-   */
-  const invalid = () => {
-    throw workflowFailure(
-      'MCP_BODY_SHAPE_UNSUPPORTED',
-      'mcp-schema',
-      'This body shape cannot be faithfully serialized for its media type.',
-      pointer,
-    )
-  }
-  if (media === 'application/octet-stream') {
-    if (!binary(schema)) invalid()
-    return
-  }
-  if (media === 'text/plain' && schema.type !== 'string') invalid()
-  if (
-    media === 'multipart/form-data' ||
-    media === 'application/x-www-form-urlencoded'
-  ) {
-    if (
-      schema.type !== 'object' ||
-      ['allOf', 'anyOf', 'oneOf'].some((key) => schema[key])
-    )
-      invalid()
-    for (const value of [
-      ...Object.values(record(schema.properties)),
-      ...(typeof schema.additionalProperties === 'object'
-        ? [schema.additionalProperties]
-        : []),
-    ]) {
-      const resolved = resolveObject(document, value)
-      const item =
-        resolved.type === 'array'
-          ? resolveObject(document, resolved.items)
-          : resolved
-      if (media === 'multipart/form-data') {
-        if (!binary(item) && containsBinary(item)) invalid()
-      } else if (!scalarParameter(document, item) || containsBinary(item))
-        invalid()
-    }
-  } else if (containsBinary(schema)) invalid()
 }
 
 /**
@@ -790,7 +696,7 @@ export const generateMcpProgram = Effect.fn('mcp.generate')(
       operationNames,
       options.grouping,
     ).pipe(Effect.mapError((error) => workflowError(error, 'client')))
-    const generated = yield* Effect.tryPromise({
+    const planned = yield* Effect.tryPromise({
       /**
        * Run the boundary operation so the owning Effect can translate its exception or rejection.
        * @param signal - Cancellation signal propagated to capable external operations.
@@ -1130,31 +1036,8 @@ To expose another generated SDK operation, add its method name to the domain's s
           ...operationDiagnostics,
           ...sdkDiagnostics,
         ]
-        for (let index = 0; index < files.length; index++) {
-          const file = files[index]!
-          if (file.path.endsWith('.ts'))
-            files[index] = {
-              ...file,
-              content: await format(file.content, {
-                parser: 'typescript',
-                semi: false,
-                singleQuote: true,
-              }),
-            }
-        }
-        const manifest = createArtifactManifest({
-          canonical,
-          artifactType: 'mcp-server',
-          options,
-          files,
-          diagnostics,
-          includedOperationIds: selected.map(
-            (operation) => operation.operationId,
-          ),
-        })
         return {
           files,
-          manifest,
           diagnostics,
           authentication: auth,
           skipped: mapping.skipped,
@@ -1171,6 +1054,16 @@ To expose another generated SDK operation, add its method name to the domain's s
        */
       catch: (error) => workflowError(error, 'mcp'),
     })
+    // Formatting comes before the manifest and the verifier, so both see the bytes that are written.
+    const finished = yield* formatMcpProject({
+      canonical,
+      artifactType: 'mcp-server',
+      options,
+      files: planned.files,
+      diagnostics: planned.diagnostics,
+      includedOperationIds: selected.map((operation) => operation.operationId),
+    })
+    const generated = { ...planned, ...finished }
 
     onPhase('verify')
     yield* verification.verify(generated.files)

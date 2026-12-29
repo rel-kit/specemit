@@ -52,7 +52,7 @@ it.effect('generates the fetch SDK with a derived package name', () =>
       language: 'typescript',
       packageName: 'swagger-petstore-openapi-3-0-sdk',
       tests: false,
-      format: 'none',
+      format: 'prettier',
     })
     expect(Object.keys(files).some((path) => path.startsWith('sdk/sdk/'))).toBe(
       false,

@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, writeFile, symlink, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { format } from 'prettier'
+import { prettierOptionsFor } from '@specemit/sdk-generator-shared/formatting/code-formatter.config'
 import {
   Client,
   StreamableHTTPClientTransport,
@@ -99,11 +100,7 @@ describe('generated MCP projects', () => {
       path.endsWith('.ts'),
     ))
       expect(file.content).toBe(
-        await format(file.content, {
-          parser: 'typescript',
-          semi: false,
-          singleQuote: true,
-        }),
+        await format(file.content, prettierOptionsFor(file.path)),
       )
     const repeated = await Effect.runPromise(generateMcp(canonical))
     expect(artifact.archive).toEqual(repeated.archive)
@@ -691,7 +688,7 @@ test('downloaded MCP credentials remain scoped to each operation', async () => {
   )!.content
   expect(server.match(/new UsersTools\(sdk\.client\)/g)).toHaveLength(3)
   expect(server).toMatch(
-    /const \w*PublicUsersTools = new UsersTools\(sdk\.client\)\n\s+\w+\.registerTools\(server, \['publicUsers'\]\)/,
+    /const \w*PublicUsersTools = new UsersTools\(sdk\.client\);\n\s+\w+\.registerTools\(server, \['publicUsers'\]\)/,
   )
   expect(server).toMatch(
     /const \w*PrivateUsersTools = new UsersTools\(sdk\.client\)[\s\S]*?Bearer[\s\S]*?registerTools\(server, \['privateUsers'\]\)/,
@@ -749,22 +746,22 @@ test('the Petstore contract generates readable pet, store, and user domains', as
   const sdkIndex = artifact.files.find(
     ({ path }) => path === 'src/sdk/index.ts',
   )?.content
-  expect(petSchemas).toContain(')\n\nexport const PetOutputSchema')
-  expect(petTypes).toContain('}\n\nexport type Tag')
+  expect(petSchemas).toContain(');\n\nexport const PetOutputSchema')
+  expect(petTypes).toContain('};\n\nexport type Tag')
   expect(resource).toContain(
-    '}\n\n/** Shared transport controls inherited by every generated API resource. */',
+    '};\n\n/** Shared transport controls inherited by every generated API resource. */',
   )
   expect(client).toContain(
-    '}\n\n/** Configurable HTTP client shared by all generated resources. */',
+    '};\n\n/** Configurable HTTP client shared by all generated resources. */',
   )
-  expect(sdkIndex).toContain('}\n\nexport default SdkClient')
+  expect(sdkIndex).toContain('}\n\nexport default SdkClient;')
   const petResource = artifact.files.find(
     ({ path }) => path === 'src/sdk/resources/pet/pet.ts',
   )?.content
   expect(petResource).toContain("this.post('/pet', {")
   expect(petResource).not.toContain('<unknown>')
   expect(petResource).toContain(
-    "return this.validateResponse(\n      'addPet',\n      petSchemas.addPet.output,\n      response,\n      options.validateResponses,\n    )",
+    "return this.validateResponse(\n      'addPet',\n      petSchemas.addPet.output,\n      response,\n      options.validateResponses,\n    );",
   )
   for (const transport of [resource, client]) {
     expect(transport).toContain('put<T = unknown>')

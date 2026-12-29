@@ -103,6 +103,8 @@ Prefer a narrower selection with the options above. One server holds at most 500
 
 An operation that cannot become a tool (for example one that returns a binary file) is skipped with a warning, and the server is generated from the rest. `--json` lists each skipped operation with its reason. The run fails only when no operation is left, when you named the operation with `--operation`, or when you pass `--strict`.
 
+A form-urlencoded body with nested objects or arrays of objects is supported: the tool's `body` input describes the nested members, and the server sends them the way the SDK does (`address[city]=Riyadh`, or the field's declared `style` and `explode`). A file inside a form-urlencoded or JSON body is still skipped.
+
 ## Serve tools without a project: `mcp serve`
 
 `mcp serve` starts the same tools as an HTTP server on your machine, without writing any project. Use it to try your API with an assistant before you create a project.

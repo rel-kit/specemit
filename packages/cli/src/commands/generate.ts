@@ -11,6 +11,7 @@
  */
 import * as Effect from 'effect/Effect'
 import * as Option from 'effect/Option'
+import { withFormatting } from '../targets/format-files'
 import { Command, Flag } from 'effect/cli'
 import { UsageError } from '../errors'
 import type {
@@ -105,6 +106,7 @@ export const generateRun = Effect.fn('cli.generate')(function* (
   const planners = yield* makePlanners(
     context.config,
     Option.getOrUndefined(packageName),
+    context.flags.noFormat,
   )
   const plans = yield* reporter.task(
     `Generating ${targets.join(', ')}`,
@@ -113,7 +115,7 @@ export const generateRun = Effect.fn('cli.generate')(function* (
       (name) =>
         planners[name](loaded.canonical, { verify: context.flags.verify }),
       { concurrency: planConcurrency },
-    ),
+    ).pipe(withFormatting(context.format)),
   )
   const result = yield* writePlans('generate', plans, loaded, context, outDir)
   const saved = result.dryRun

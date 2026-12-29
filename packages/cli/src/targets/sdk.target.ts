@@ -4,16 +4,16 @@
  * canonical entry point with `dryRun: true` and reads `generatedArtifacts`, so
  * the generator's destructive writer never runs and nothing touches the disk;
  * `OutputWriter.commit` writes the plan. This file is the only place that maps
- * the CLI's option names (`sdk.schemas.ts`) to generator options. `--format`
- * formats the planned files through `sdk.format.ts`; `--verify` type-checks
- * them with the real verifier. Failures become `TargetFailed` (exit 1).
+ * the CLI's option names (`sdk.schemas.ts`) to generator options. The planned
+ * files are formatted through `sdk.format.ts` (Prettier with specemit's
+ * options unless `--format` or `--no-format` says otherwise); `--verify` then
+ * type-checks the formatted files with the real verifier. Failures become `TargetFailed` (exit 1).
  */
 import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'
 import * as FileSystem from 'effect/FileSystem'
 import * as Layer from 'effect/Layer'
 import * as Path from 'effect/Path'
-import { ConfigurationService } from '@specemit/sdk-generator-config'
 import { createClientFromCanonicalProgram } from '@specemit/sdk-generator-core'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
@@ -30,7 +30,7 @@ import type {
   SdkTargetOptions,
   SdkTargetShape,
 } from './sdk.target.types'
-import { formatFailed, issuesFailed, workflowFailed } from './target.failure'
+import { issuesFailed, workflowFailed } from './target.failure'
 import type { TargetFile, TargetPlan, TargetRun } from './target.types'
 export type * from './sdk.target.types'
 
@@ -104,19 +104,12 @@ const plan = Effect.fn('SdkTarget.plan')(
       ...options,
       packageName,
     })
-    const files =
-      options.format === 'none'
-        ? generated.files
-        : yield* formatSdkFiles(
-            deps.fs,
-            deps.path,
-            generated.files,
-            options.format,
-          ).pipe(
-            Effect.provide(runtime.formatter),
-            Effect.provide(ConfigurationService.layer),
-            Effect.mapError(formatFailed(options.format)),
-          )
+    // Formatting comes first, so `--verify` type-checks the files that are written.
+    const { files, diagnostics } = yield* formatSdkFiles(
+      deps,
+      generated.files,
+      options.format,
+    )
     if (run.verify) yield* verifyFiles(runtime, files)
     return {
       target: 'sdk',
@@ -130,7 +123,7 @@ const plan = Effect.fn('SdkTarget.plan')(
       },
       files,
       summary: { client: options.client, files: files.length },
-      diagnostics: generated.diagnostics,
+      diagnostics: [...generated.diagnostics, ...diagnostics],
     } satisfies TargetPlan
   },
   (effect) => observeOperation('SdkTarget.plan', effect, 'Debug'),

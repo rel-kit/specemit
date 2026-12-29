@@ -223,11 +223,11 @@ The message gives the converter's own reason. When one path alone causes the fai
 
 **The formatter is missing:**
 
-```txt
-error: The sdk target failed during format: --format prettier needs Prettier, but the `prettier` command was not found. Install it with `npm install --save-dev prettier` and run specemit through npx or a package script (they put node_modules/.bin on PATH), or drop --format.
-```
+This only happens with `--format biome`, which runs your own `biome` command. The message names the command and `npm install --save-dev @biomejs/biome`. Install it, or drop `--format` to use the built-in Prettier.
 
-Install the formatter as the message says, or drop `--format`. For Biome the message names `biome` and `npm install --save-dev @biomejs/biome`.
+**A file was not formatted:**
+
+A `FORMAT_SKIPPED_LARGE` note lists generated files longer than 2,000,000 characters, which are written as emitted to keep memory use bounded. A `FORMAT_FAILED` warning names a file Prettier could not parse and gives the parser's reason; the file is written as emitted and the run still succeeds. Please report a `FORMAT_FAILED` warning: it means Specemit emitted something a formatter cannot read.
 
 **`--verify` found type errors:**
 

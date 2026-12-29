@@ -1,0 +1,197 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Sibling identifiers",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.test"
+    }
+  ],
+  "paths": {
+    "/items": {
+      "get": {
+        "operationId": "listItems",
+        "responses": {
+          "200": {
+            "description": "Items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/headers1": {
+      "get": {
+        "operationId": "listHeaderOnes",
+        "responses": {
+          "200": {
+            "description": "First",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["first"],
+                  "properties": {
+                    "first": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/headers-1": {
+      "post": {
+        "operationId": "createHeaderDashOne",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["second"],
+                "properties": {
+                  "second": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Second",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["second"],
+                  "properties": {
+                    "second": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/Headers_1": {
+      "get": {
+        "operationId": "listHeaderUnderscoreOnes",
+        "responses": {
+          "200": {
+            "description": "Third",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/logs1": {
+      "get": {
+        "operationId": "listLogOnes",
+        "responses": {
+          "200": {
+            "description": "Logs of the first kind",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/logs-1": {
+      "get": {
+        "operationId": "listLogDashOnes",
+        "responses": {
+          "200": {
+            "description": "Logs of the second kind",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/logs-1/entries": {
+      "get": {
+        "operationId": "listLogDashOneEntries",
+        "responses": {
+          "200": {
+            "description": "Entries below the second kind",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/audit/trail": {
+      "get": {
+        "operationId": "listAuditTrail",
+        "tags": ["Logs 1"],
+        "responses": {
+          "200": {
+            "description": "Audit trail, tagged like the first kind of logs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
