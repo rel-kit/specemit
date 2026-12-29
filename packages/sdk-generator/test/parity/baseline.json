@@ -5431,13 +5431,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8811,
+          "bytes": 9139,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "93cfa3eb6690f9118332ab5be99a0abaa083f86558c23094f5de0367e892d29d",
+          "sha256": "b7101929bb2f51eb0d49959660e0a25428c028c730b4068960c34c68f0a2022d",
           "sourceKinds": []
         },
         {
@@ -5481,13 +5481,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 4238,
+          "bytes": 4402,
           "kind": "source",
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
           "publishable": true,
-          "sha256": "a91f16efd5a680e39308b2b46df4ab72dc881b6275b9bb3d0e5a548e468c489d",
+          "sha256": "d114f347a212e2fc29dc66679534288d9995a2fb16fbac66741680042cf08aab",
           "sourceKinds": []
         },
         {
@@ -5521,13 +5521,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7596,
+          "bytes": 7924,
           "kind": "source",
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
           "publishable": true,
-          "sha256": "33378b49dac3d8c1e025d84100d2afcd21c3cc3cff67b286c4c1d0a3b4274b47",
+          "sha256": "1474e146b1605174aed762f862a6c44970f13248b152e92fc563f300803c2a46",
           "sourceKinds": []
         },
         {
@@ -6350,11 +6350,11 @@
           "sha256": "01651c245d4744aa332df82339c26c2588b9e284ca037b137078fda789fe55dc"
         },
         {
-          "bytes": 8811,
+          "bytes": 9139,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "93cfa3eb6690f9118332ab5be99a0abaa083f86558c23094f5de0367e892d29d"
+          "sha256": "b7101929bb2f51eb0d49959660e0a25428c028c730b4068960c34c68f0a2022d"
         },
         {
           "bytes": 2035,
@@ -6385,11 +6385,11 @@
           "sha256": "b7508a6321ffce5362e3423cc579934ec7409e871f2b191d2f539170ec6b35f1"
         },
         {
-          "bytes": 4238,
+          "bytes": 4402,
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
-          "sha256": "a91f16efd5a680e39308b2b46df4ab72dc881b6275b9bb3d0e5a548e468c489d"
+          "sha256": "d114f347a212e2fc29dc66679534288d9995a2fb16fbac66741680042cf08aab"
         },
         {
           "bytes": 1113,
@@ -6413,11 +6413,11 @@
           "sha256": "7a70bafcaff4d962d69e818d2ceb337d401297bb6c38f91c86bf1e6bdf5cdeb2"
         },
         {
-          "bytes": 7596,
+          "bytes": 7924,
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
-          "sha256": "33378b49dac3d8c1e025d84100d2afcd21c3cc3cff67b286c4c1d0a3b4274b47"
+          "sha256": "1474e146b1605174aed762f862a6c44970f13248b152e92fc563f300803c2a46"
         },
         {
           "bytes": 1556,
@@ -6753,9 +6753,9 @@
           "sha256": "01651c245d4744aa332df82339c26c2588b9e284ca037b137078fda789fe55dc"
         },
         {
-          "bytes": 8811,
+          "bytes": 9139,
           "path": "resources/pet/pet.ts",
-          "sha256": "93cfa3eb6690f9118332ab5be99a0abaa083f86558c23094f5de0367e892d29d"
+          "sha256": "b7101929bb2f51eb0d49959660e0a25428c028c730b4068960c34c68f0a2022d"
         },
         {
           "bytes": 2035,
@@ -6778,9 +6778,9 @@
           "sha256": "b7508a6321ffce5362e3423cc579934ec7409e871f2b191d2f539170ec6b35f1"
         },
         {
-          "bytes": 4238,
+          "bytes": 4402,
           "path": "resources/store/store.ts",
-          "sha256": "a91f16efd5a680e39308b2b46df4ab72dc881b6275b9bb3d0e5a548e468c489d"
+          "sha256": "d114f347a212e2fc29dc66679534288d9995a2fb16fbac66741680042cf08aab"
         },
         {
           "bytes": 1113,
@@ -6798,9 +6798,9 @@
           "sha256": "7a70bafcaff4d962d69e818d2ceb337d401297bb6c38f91c86bf1e6bdf5cdeb2"
         },
         {
-          "bytes": 7596,
+          "bytes": 7924,
           "path": "resources/user/user.ts",
-          "sha256": "33378b49dac3d8c1e025d84100d2afcd21c3cc3cff67b286c4c1d0a3b4274b47"
+          "sha256": "1474e146b1605174aed762f862a6c44970f13248b152e92fc563f300803c2a46"
         },
         {
           "bytes": 1556,
@@ -7525,13 +7525,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420",
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
           "sourceKinds": []
         },
         {
@@ -7575,13 +7575,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "kind": "source",
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
           "publishable": true,
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2",
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780",
           "sourceKinds": []
         },
         {
@@ -7615,13 +7615,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "kind": "source",
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
           "publishable": true,
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856",
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece",
           "sourceKinds": []
         },
         {
@@ -8444,11 +8444,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -8479,11 +8479,11 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -8507,11 +8507,11 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -8847,9 +8847,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -8872,9 +8872,9 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -8892,9 +8892,9 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -9619,13 +9619,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420",
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
           "sourceKinds": []
         },
         {
@@ -9669,13 +9669,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "kind": "source",
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
           "publishable": true,
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2",
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780",
           "sourceKinds": []
         },
         {
@@ -9709,13 +9709,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "kind": "source",
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
           "publishable": true,
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856",
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece",
           "sourceKinds": []
         },
         {
@@ -10538,11 +10538,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -10573,11 +10573,11 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -10601,11 +10601,11 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -10941,9 +10941,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -10966,9 +10966,9 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -10986,9 +10986,9 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -11713,13 +11713,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420",
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
           "sourceKinds": []
         },
         {
@@ -11763,13 +11763,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "kind": "source",
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
           "publishable": true,
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2",
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780",
           "sourceKinds": []
         },
         {
@@ -11803,13 +11803,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "kind": "source",
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
           "publishable": true,
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856",
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece",
           "sourceKinds": []
         },
         {
@@ -12632,11 +12632,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -12667,11 +12667,11 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -12695,11 +12695,11 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -13035,9 +13035,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -13060,9 +13060,9 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -13080,9 +13080,9 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -13807,13 +13807,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420",
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
           "sourceKinds": []
         },
         {
@@ -13857,13 +13857,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "kind": "source",
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
           "publishable": true,
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2",
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780",
           "sourceKinds": []
         },
         {
@@ -13897,13 +13897,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "kind": "source",
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
           "publishable": true,
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856",
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece",
           "sourceKinds": []
         },
         {
@@ -14757,11 +14757,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -14792,11 +14792,11 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -14820,11 +14820,11 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -15181,9 +15181,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -15206,9 +15206,9 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -15226,9 +15226,9 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -16051,23 +16051,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 4923,
+          "bytes": 5255,
           "kind": "declaration",
           "language": "typescript",
           "name": "pet.d.ts",
           "path": "resources/pet/pet.d.ts",
           "publishable": true,
-          "sha256": "d8c74dbdc71f9323939949df93b9212c3d53fb19f742114f243e9ed26cefa2a4",
+          "sha256": "4b62d372965a9eac9f96b763ffbd7ecbf8e423e0055df572a62cf58e67f3d193",
           "sourceKinds": []
         },
         {
-          "bytes": 8476,
+          "bytes": 8808,
           "kind": "source",
           "language": "javascript",
           "name": "pet.js",
           "path": "resources/pet/pet.js",
           "publishable": true,
-          "sha256": "65681882650d0ab3c2b14fdee392a9e63f3352ad1acd0e70b819b95deaad2bb4",
+          "sha256": "5a7b2340bddfe687057feaffe3d48953a3d0a56282bbcdcf6871193dfcd62a1b",
           "sourceKinds": []
         },
         {
@@ -16151,23 +16151,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 2535,
+          "bytes": 2701,
           "kind": "declaration",
           "language": "typescript",
           "name": "store.d.ts",
           "path": "resources/store/store.d.ts",
           "publishable": true,
-          "sha256": "b325473e1421642172e3ef7ed38c967905da27e677b2ce3c502d41a6bdbbd41e",
+          "sha256": "ba61d7e49c47f2dd26d7c4b24a972e4cfd48c0f0096e565a23b72ab925d8055d",
           "sourceKinds": []
         },
         {
-          "bytes": 3982,
+          "bytes": 4148,
           "kind": "source",
           "language": "javascript",
           "name": "store.js",
           "path": "resources/store/store.js",
           "publishable": true,
-          "sha256": "0e097b951bc33f9d7c03d3d5701663862710210247dddd52a38a539abfaec86d",
+          "sha256": "b5d8fa417f2a7fb8887763af6d33e257592e91303cf19ac682924eccfcabd07c",
           "sourceKinds": []
         },
         {
@@ -16231,23 +16231,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 4500,
+          "bytes": 4832,
           "kind": "declaration",
           "language": "typescript",
           "name": "user.d.ts",
           "path": "resources/user/user.d.ts",
           "publishable": true,
-          "sha256": "dcf442b18aba23ee24ea902233a1f1b80df52386f4a8deb35a96468640151b48",
+          "sha256": "f98a053d43eeb76191cd30dfc13e3c074263334e0938cf8660729daefd98fa94",
           "sourceKinds": []
         },
         {
-          "bytes": 7168,
+          "bytes": 7500,
           "kind": "source",
           "language": "javascript",
           "name": "user.js",
           "path": "resources/user/user.js",
           "publishable": true,
-          "sha256": "b0b34b8a78214e689cd9c50cd3830d8ebb885bfc4083d206ebca9571fc15ca2d",
+          "sha256": "63d00fc8a38ac30a87e393ec7d625c2f28b0e84adf59a865bcb00e5861f1990a",
           "sourceKinds": []
         },
         {
@@ -17177,18 +17177,18 @@
           "sha256": "e5b78c490f5b70cd3ed35ac4479ebf2749941b78c249b559b11691ced03ca454"
         },
         {
-          "bytes": 4923,
+          "bytes": 5255,
           "language": "typescript",
           "name": "pet.d.ts",
           "path": "resources/pet/pet.d.ts",
-          "sha256": "d8c74dbdc71f9323939949df93b9212c3d53fb19f742114f243e9ed26cefa2a4"
+          "sha256": "4b62d372965a9eac9f96b763ffbd7ecbf8e423e0055df572a62cf58e67f3d193"
         },
         {
-          "bytes": 8476,
+          "bytes": 8808,
           "language": "javascript",
           "name": "pet.js",
           "path": "resources/pet/pet.js",
-          "sha256": "65681882650d0ab3c2b14fdee392a9e63f3352ad1acd0e70b819b95deaad2bb4"
+          "sha256": "5a7b2340bddfe687057feaffe3d48953a3d0a56282bbcdcf6871193dfcd62a1b"
         },
         {
           "bytes": 1109,
@@ -17247,18 +17247,18 @@
           "sha256": "5ed41a07f3a67b99775a2b61fbec84a40fea56cde2f3eec835b30657338851c6"
         },
         {
-          "bytes": 2535,
+          "bytes": 2701,
           "language": "typescript",
           "name": "store.d.ts",
           "path": "resources/store/store.d.ts",
-          "sha256": "b325473e1421642172e3ef7ed38c967905da27e677b2ce3c502d41a6bdbbd41e"
+          "sha256": "ba61d7e49c47f2dd26d7c4b24a972e4cfd48c0f0096e565a23b72ab925d8055d"
         },
         {
-          "bytes": 3982,
+          "bytes": 4148,
           "language": "javascript",
           "name": "store.js",
           "path": "resources/store/store.js",
-          "sha256": "0e097b951bc33f9d7c03d3d5701663862710210247dddd52a38a539abfaec86d"
+          "sha256": "b5d8fa417f2a7fb8887763af6d33e257592e91303cf19ac682924eccfcabd07c"
         },
         {
           "bytes": 506,
@@ -17303,18 +17303,18 @@
           "sha256": "caff2894659738aba589d61690cc085bb17bcb2ffc23f5107474057cce506ae5"
         },
         {
-          "bytes": 4500,
+          "bytes": 4832,
           "language": "typescript",
           "name": "user.d.ts",
           "path": "resources/user/user.d.ts",
-          "sha256": "dcf442b18aba23ee24ea902233a1f1b80df52386f4a8deb35a96468640151b48"
+          "sha256": "f98a053d43eeb76191cd30dfc13e3c074263334e0938cf8660729daefd98fa94"
         },
         {
-          "bytes": 7168,
+          "bytes": 7500,
           "language": "javascript",
           "name": "user.js",
           "path": "resources/user/user.js",
-          "sha256": "b0b34b8a78214e689cd9c50cd3830d8ebb885bfc4083d206ebca9571fc15ca2d"
+          "sha256": "63d00fc8a38ac30a87e393ec7d625c2f28b0e84adf59a865bcb00e5861f1990a"
         },
         {
           "bytes": 793,
@@ -17725,14 +17725,14 @@
           "sha256": "e5b78c490f5b70cd3ed35ac4479ebf2749941b78c249b559b11691ced03ca454"
         },
         {
-          "bytes": 4923,
+          "bytes": 5255,
           "path": "resources/pet/pet.d.ts",
-          "sha256": "d8c74dbdc71f9323939949df93b9212c3d53fb19f742114f243e9ed26cefa2a4"
+          "sha256": "4b62d372965a9eac9f96b763ffbd7ecbf8e423e0055df572a62cf58e67f3d193"
         },
         {
-          "bytes": 8476,
+          "bytes": 8808,
           "path": "resources/pet/pet.js",
-          "sha256": "65681882650d0ab3c2b14fdee392a9e63f3352ad1acd0e70b819b95deaad2bb4"
+          "sha256": "5a7b2340bddfe687057feaffe3d48953a3d0a56282bbcdcf6871193dfcd62a1b"
         },
         {
           "bytes": 1109,
@@ -17775,14 +17775,14 @@
           "sha256": "5ed41a07f3a67b99775a2b61fbec84a40fea56cde2f3eec835b30657338851c6"
         },
         {
-          "bytes": 2535,
+          "bytes": 2701,
           "path": "resources/store/store.d.ts",
-          "sha256": "b325473e1421642172e3ef7ed38c967905da27e677b2ce3c502d41a6bdbbd41e"
+          "sha256": "ba61d7e49c47f2dd26d7c4b24a972e4cfd48c0f0096e565a23b72ab925d8055d"
         },
         {
-          "bytes": 3982,
+          "bytes": 4148,
           "path": "resources/store/store.js",
-          "sha256": "0e097b951bc33f9d7c03d3d5701663862710210247dddd52a38a539abfaec86d"
+          "sha256": "b5d8fa417f2a7fb8887763af6d33e257592e91303cf19ac682924eccfcabd07c"
         },
         {
           "bytes": 506,
@@ -17815,14 +17815,14 @@
           "sha256": "caff2894659738aba589d61690cc085bb17bcb2ffc23f5107474057cce506ae5"
         },
         {
-          "bytes": 4500,
+          "bytes": 4832,
           "path": "resources/user/user.d.ts",
-          "sha256": "dcf442b18aba23ee24ea902233a1f1b80df52386f4a8deb35a96468640151b48"
+          "sha256": "f98a053d43eeb76191cd30dfc13e3c074263334e0938cf8660729daefd98fa94"
         },
         {
-          "bytes": 7168,
+          "bytes": 7500,
           "path": "resources/user/user.js",
-          "sha256": "b0b34b8a78214e689cd9c50cd3830d8ebb885bfc4083d206ebca9571fc15ca2d"
+          "sha256": "63d00fc8a38ac30a87e393ec7d625c2f28b0e84adf59a865bcb00e5861f1990a"
         },
         {
           "bytes": 793,
@@ -18595,13 +18595,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420",
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
           "sourceKinds": []
         },
         {
@@ -18645,13 +18645,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "kind": "source",
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
           "publishable": true,
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2",
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780",
           "sourceKinds": []
         },
         {
@@ -18685,13 +18685,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "kind": "source",
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
           "publishable": true,
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856",
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece",
           "sourceKinds": []
         },
         {
@@ -19514,11 +19514,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -19549,11 +19549,11 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -19577,11 +19577,11 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -19917,9 +19917,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -19942,9 +19942,9 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -19962,9 +19962,9 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -20689,13 +20689,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "kind": "source",
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
           "publishable": true,
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420",
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b",
           "sourceKinds": []
         },
         {
@@ -20739,13 +20739,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "kind": "source",
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
           "publishable": true,
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2",
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780",
           "sourceKinds": []
         },
         {
@@ -20779,13 +20779,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "kind": "source",
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
           "publishable": true,
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856",
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece",
           "sourceKinds": []
         },
         {
@@ -21608,11 +21608,11 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "language": "typescript",
           "name": "pet.ts",
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -21643,11 +21643,11 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "language": "typescript",
           "name": "store.ts",
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -21671,11 +21671,11 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "language": "typescript",
           "name": "user.ts",
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,
@@ -22011,9 +22011,9 @@
           "sha256": "84a3650b5db8f5e5aa2caa483beb088ce2b0360ce8648c2d1eae6154ff38ecef"
         },
         {
-          "bytes": 8678,
+          "bytes": 9006,
           "path": "resources/pet/pet.ts",
-          "sha256": "13e72e9ef946b5773692f4d6efabb0e836d54767258038ae9312c695103e1420"
+          "sha256": "e3727e4538d754235a81715bc0c99821254ebdbd75a6813768d86a66c3581f3b"
         },
         {
           "bytes": 2035,
@@ -22036,9 +22036,9 @@
           "sha256": "db91f357e2e629cead69b4028ae5b5f4ad2cbe9c56ff75b9c1b239c452804d88"
         },
         {
-          "bytes": 4222,
+          "bytes": 4386,
           "path": "resources/store/store.ts",
-          "sha256": "21276d31aea82df21df2f6355654632230bbbf949ba731046823c4f3efe45bd2"
+          "sha256": "4bfd7c2f3a024d62f223305b2dc0aee0ba4916342733eb1d523da3c5a4ffa780"
         },
         {
           "bytes": 1113,
@@ -22056,9 +22056,9 @@
           "sha256": "733e29d1ff439d8046badfdf91ff1beb1f00a23e7182c6d73fd7ed96ce46e0fa"
         },
         {
-          "bytes": 7471,
+          "bytes": 7799,
           "path": "resources/user/user.ts",
-          "sha256": "7cdc9ba60bb2f33aef5dac05417f5bdf3a7ca5c38cffdd1335f4bdde5506e856"
+          "sha256": "6e475fb3908471bd5053bcf2ce3c301c1370bf1dd5d625a957c0ae7eccb66ece"
         },
         {
           "bytes": 1556,

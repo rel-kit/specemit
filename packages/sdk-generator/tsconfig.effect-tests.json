@@ -6,7 +6,8 @@
     "../sdk-generator-core/tests/**/*.ts",
     "../sdk-generator-shared/tests/**/*.ts",
     "../sdk-generator-mcp/tests/**/*.ts",
-    "../sdk-generator-scalar/tests/**/*.ts"
+    "../sdk-generator-scalar/tests/**/*.ts",
+    "../sdk-generator-specification/tests/**/*.ts"
   ],
   "exclude": ["**/node_modules/**"]
 }

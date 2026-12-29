@@ -125,6 +125,19 @@ export interface ReportsSdk {
   >
 }
 
+/** Entry object generated from `request-body-several-media-types.json`. */
+export interface ConfigMapsSdk {
+  /** Resource generated from the `configmaps` tag. */
+  readonly configmaps: Record<
+    | 'patchConfigMap'
+    | 'replaceConfigMap'
+    | 'createConfigMap'
+    | 'patchConfigMapStatus'
+    | 'replaceConfigMapStatus',
+    Method
+  >
+}
+
 /** Entry object generated from `redirect-declared-by-operation.json`. */
 export interface FilesSdk {
   /** Resource generated from the `files` tag. */

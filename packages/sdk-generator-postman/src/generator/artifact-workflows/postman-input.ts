@@ -8,7 +8,20 @@ import {
   normalizePath,
 } from '@scalar/postman-to-openapi'
 import { parse as parseJsonWithComments, type ParseError } from 'jsonc-parser'
+import { repairApiKeyScheme } from './postman-apikey-auth'
+import { bareCredential, redactBodySecrets } from './postman-body-secrets'
+import { applyRequestCredentials } from './postman-credential-schemes'
+import { mergedRequestDiagnostics } from './postman-merged-diagnostics'
+import {
+  applyMergedRequests,
+  findMergedOperations,
+} from './postman-merged-requests'
 import { assignPostmanOperationIds } from './postman-operation-names'
+import {
+  credentialNotice,
+  findRequestCredentials,
+} from './postman-request-credentials'
+import type { RequestCredential } from './postman-request-credentials.types'
 import schema20 from './schemas/postman-v2.0.0.json'
 import schema21 from './schemas/postman-v2.1.0.json'
 import {
@@ -280,10 +293,21 @@ export const preparePostmanImport = (
    * Origins retained by the postman conversion contract.
    */
   origins: PostmanRequestOrigin[]
+
+  /**
+   * Credentials the requests send as a header or query parameter, read before
+   * redaction; each names the security scheme that replaces its field.
+   */
+  credentials: RequestCredential[]
 } => {
   validatePostmanCollection(source)
   const collection = structuredClone(source)
   const diagnostics: ArtifactDiagnostic[] = []
+  // Read before redaction: the value tells a bearer token from a basic one.
+  const credentials = findRequestCredentials(collection)
+  const schemeNotices = new Map(
+    credentials.map((item) => [item.fieldPointer, credentialNotice(item)]),
+  )
   const secrets = new Map<string, string>()
   const variables = new Map<string, JsonObject>()
   if (Array.isArray(collection.variable))
@@ -332,6 +356,9 @@ export const preparePostmanImport = (
         resolved.value = replacement
       }
       if (!value.startsWith('{{')) secrets.set(value, replacement)
+      // `Bearer abc…` is also scrubbed where the token appears on its own.
+      const bare = bareCredential(value)
+      if (bare) secrets.set(bare, replacement)
     }
     return replacement
   }
@@ -381,10 +408,25 @@ export const preparePostmanImport = (
       value.value = redact(value.value, value.key)
       note(
         'POSTMAN_CREDENTIAL_REDACTED',
-        'A credential field was replaced with a runtime placeholder.',
+        schemeNotices.get(pointer) ??
+          'A credential field was replaced with a runtime placeholder.',
         pointer,
         false,
       )
+    }
+    if (value.mode === 'raw' && typeof value.raw === 'string') {
+      // A raw JSON body can hold a secret that would be copied into examples.
+      const { text, removed } = redactBodySecrets(value.raw, placeholder)
+      value.raw = text
+      for (const { name, value: literal } of removed) {
+        if (literal.length >= 8) secrets.set(literal, placeholder(name))
+        note(
+          'POSTMAN_CREDENTIAL_REDACTED',
+          `The \`${name}\` member of the JSON request body carries a credential. Its value was replaced with \`${placeholder(name)}\` in every output; supply the value at runtime.`,
+          `${pointer}/raw`,
+          false,
+        )
+      }
     }
     if ('src' in value) {
       note(
@@ -490,6 +532,7 @@ export const preparePostmanImport = (
     collection: record(scrub(collection)),
     diagnostics,
     origins: collectionRequests(source),
+    credentials,
   }
 }
 
@@ -555,7 +598,6 @@ export const importPostmanDocument = (
       inferred: true,
     },
   ]
-  const requestsByOperation = new Map<string, string>()
   const origins: {
     /**
      * Pointer retained by the postman conversion contract.
@@ -587,30 +629,6 @@ export const importPostmanDocument = (
       method: String(request.method).toUpperCase(),
       path: normalizedPath,
     })
-    const key = `${request.method} ${normalizedPath}`
-    const signature = stableJson({
-      auth: request.auth,
-      body: request.body,
-      header: request.header,
-      query: record(request.url).query,
-    })
-    const previous = requestsByOperation.get(key)
-    if (previous !== undefined)
-      diagnostics.push({
-        code:
-          previous === signature
-            ? 'POSTMAN_REPEATED_OPERATION_MERGED'
-            : 'POSTMAN_CONFLICTING_REQUESTS_MERGED',
-        phase: 'postman-import',
-        severity: 'warning',
-        message:
-          previous === signature
-            ? 'Repeated requests were consolidated as named examples.'
-            : 'Requests for this operation have conflicting definitions; review the inferred merged contract.',
-        pointer: origin.pointer,
-        inferred: true,
-      })
-    requestsByOperation.set(key, signature)
   }
   // Scalar 0.7.18 emits raw saved response values as Example Objects and infers
   // their schema from the serialized body string. Repair this documented adapter
@@ -659,8 +677,21 @@ export const importPostmanDocument = (
             media.schema = inferExamples(values)
         }
     }
-  // Requests have no operationId; name each operation from its request name where that is unique.
-  assignPostmanOperationIds(document)
+  repairApiKeyScheme(document, prepared.collection, diagnostics)
+  applyRequestCredentials(document, prepared.credentials, origins)
+  // Requests have no operationId; name each operation from its request name
+  // where that is unique, and from method and path where requests with
+  // different names were merged into it.
+  const merged = findMergedOperations(
+    prepared.collection,
+    prepared.origins,
+    origins,
+  )
+  assignPostmanOperationIds(
+    document,
+    new Set(applyMergedRequests(document, merged)),
+  )
+  diagnostics.push(...mergedRequestDiagnostics(document, merged))
   // Keep upstream folder/example extensions, but never embed scripts or source credentials.
   return { document, diagnostics, origins }
 }

@@ -1,8 +1,9 @@
 /**
  * Named contracts shared by the specification canonicalization modules: the
  * service shape, the parsed upload, the optional Postman projection, the JSON
- * member alias used while walking a contract, and the bookkeeping records that
- * repairs and conformance checks append diagnostics through.
+ * member alias used while walking a contract, the Swagger 2.0 `consumes`
+ * records, and the bookkeeping records that repairs and conformance checks
+ * append diagnostics through.
  */
 import type {
   ArtifactDiagnostic,
@@ -96,6 +97,33 @@ export type RepairNotice = {
 
   /** True when the construct was removed rather than rewritten. */
   dropped?: boolean
+}
+
+/** Request media types declared by a Swagger 2.0 document. */
+export type SwaggerConsumes = {
+  /** Keys of the document's shared `in: body` parameters. */
+  readonly bodyParameters: ReadonlySet<string>
+
+  /** Non-empty operation-level `consumes`, keyed by `"<method> <route>"`. */
+  readonly byOperation: ReadonlyMap<string, readonly string[]>
+
+  /** Document-level `consumes`; empty when the document declares none. */
+  readonly document: readonly string[]
+}
+
+/** One operation that takes its request body from a shared body parameter. */
+export type SharedBodyUse = {
+  /** Operation Object that receives the `requestBody`. */
+  readonly operation: JsonObject
+
+  /** JSON Pointer of the operation. */
+  readonly pointer: string
+
+  /** Key of the request body under `components.requestBodies`. */
+  readonly name: string
+
+  /** Media types the operation's request body must list; never empty. */
+  readonly mediaTypes: readonly string[]
 }
 
 /** Conformance findings already reported, keyed by pointer and rule. */

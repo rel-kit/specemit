@@ -70,6 +70,10 @@ import { multipartBodySchema, multipartFileFields } from './multipartBinary'
 import { redirectStatuses } from './operationContract'
 import { declaredParameter } from './parameterEncodings'
 import type { ContractNode } from './operationContract.types'
+import {
+  jsonContentTypeOption,
+  requestMediaTypeComment,
+} from './requestMediaTypes'
 import { redirectMethodParts, transportOptionLines } from './requestTransport'
 import {
   headerReadmeLines,
@@ -821,7 +825,8 @@ const requestType = (operation: Operation): string | undefined => {
     mediaType === 'text/json' ||
     mediaType.endsWith('+json')
   ) {
-    return undefined
+    // The runtime defaults to `application/json`; other JSON types are named.
+    return jsonContentTypeOption(rawMediaType)
   }
 
   /**
@@ -1058,6 +1063,9 @@ const operationComment = (
     operation.description
       ? ` * ${escapeComment(operation.description)}`
       : undefined,
+    ...requestMediaTypeComment(contract(openApi), operation).map(
+      (line) => ` * ${escapeComment(line)}`,
+    ),
     ...parameterLines,
     ...createOperationExampleComment({ config, openApi, operation }).map(
       (line) => ` * ${line}`,

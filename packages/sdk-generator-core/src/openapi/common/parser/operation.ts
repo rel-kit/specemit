@@ -30,11 +30,29 @@ export const getOperationName = (
       return getPathFallbackOperationName(url, method)
     }
 
-    return camelCase(sanitizeNamespaceIdentifier(operationId).trim())
+    return camelCase(
+      separateArticle(sanitizeNamespaceIdentifier(operationId).trim()),
+    )
   }
 
   return getPathFallbackOperationName(url, method)
 }
+
+/**
+ * Keep a lone capital `A` as its own word inside a camelCase identifier.
+ * @param identifier - Identifier about to be converted with `camelCase`.
+ * @returns The identifier with a separator around every capital `A` that
+ * stands between a lower-case letter and a capitalized word.
+ * @remarks
+ * `camelCase` folds such an `A` into the next word, so `voidATransaction`
+ * became `voidAtransaction`. The rule cannot tell the article from any other
+ * lone `A`: it renames `getACallQueue` (was `getAcallQueue`) and equally
+ * `getDnsARecord` (was `getDnsArecord`), for OpenAPI operation ids as well as
+ * Postman request names. Runs of capitals (`getAPIKey`, `getHTTPResponse`)
+ * and other single capitals are left to `camelCase` as before.
+ */
+const separateArticle = (identifier: string): string =>
+  identifier.replace(/(?<=[a-z])A(?=[A-Z][a-z])/g, '-A-')
 
 /**
  * Test opaque operation id under the openapi parsing contract.

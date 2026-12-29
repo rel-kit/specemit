@@ -5,8 +5,8 @@ import { getPattern } from '../../common/parser/getPattern'
 import { getType } from '../../common/parser/type'
 import type { OpenApi } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApi'
 import type { OpenApiRequestBody } from '@specemit/sdk-generator-shared/openapi/v3/interfaces/OpenApiRequestBody'
-import { getContent } from './getContent'
 import { getModel } from './getModel'
+import { getRequestContent } from './getRequestContent'
 
 /**
  * Resolve operation request body from the supplied openapi parsing inputs.
@@ -65,7 +65,7 @@ export const getOperationRequestBody = ({
   }
 
   if (body.content) {
-    const content = getContent(openApi, body.content)
+    const content = getRequestContent(openApi, body.content)
     if (content) {
       requestBody.mediaType = content.mediaType
       switch (requestBody.mediaType) {
