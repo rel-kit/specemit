@@ -82,6 +82,7 @@ npx specemit generate --config ./alt.config.json
 | `targets` | `-t`, `--target`                                                                                                                                                                                              | none: asked for in a terminal |
 | `bundle`  | `--no-bundle` when `false`                                                                                                                                                                                    | `true`                        |
 | `timeout` | `--timeout`                                                                                                                                                                                                   | `30` seconds                  |
+| `format`  | `--no-format` when `false`; it also turns `sdk.format` off, and an explicit `--format` flag overrides it                                                                                                      | `true`                        |
 | `openapi` | options of [`convert`](/get-started/inputs): `format`, `provenance`                                                                                                                                           | `both`, off                   |
 | `sdk`     | options of [`sdk`](/generate/sdk): `client`, `language`, `packageName`, `tests`, `format`, `groupBy` (also read by `docs` and `mcp`)                                                                          | as on the SDK page            |
 | `docs`    | options of [`docs`](/generate/docs-and-preview): `title`                                                                                                                                                      | the API title                 |
@@ -104,7 +105,7 @@ npx specemit sdk --client fetch -o ./g2
 The manifest records the effective options:
 
 ```json
-{"client":"fetch","format":"none","language":"typescript","packageName":"atlas-upload-demo-api-sdk","tests":true}
+{"client":"fetch","format":"prettier","language":"typescript","packageName":"atlas-upload-demo-api-sdk","tests":true}
 ```
 
 ## When the file is wrong

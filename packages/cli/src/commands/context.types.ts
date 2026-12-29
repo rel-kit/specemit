@@ -25,6 +25,8 @@ export type SharedFlagValues = {
   readonly dryRun: boolean
   /** `--verify`. */
   readonly verify: boolean
+  /** `--no-format`. */
+  readonly noFormat: boolean
   /** `--yes` / `-y`. */
   readonly yes: boolean
   /** `--json`. */
@@ -41,4 +43,6 @@ export type CommandContext = {
   readonly configPath: LoadedConfig['path']
   /** Headers, timeout and bundling for `SpecSource.load`. */
   readonly loadOptions: LoadOptions
+  /** Whether generated files are formatted: off with `--no-format` or `format: false` in the config, otherwise on. */
+  readonly format: boolean
 }

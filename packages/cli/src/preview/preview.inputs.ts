@@ -17,6 +17,7 @@ import {
 } from '@specemit/sdk-generator-shared/artifact-views'
 import { UsageError } from '../errors'
 import { resolveMcpOptions } from '../commands/target-options'
+import { withoutFormatting } from '../targets/format-files'
 import type {
   ManifestDocument,
   ManifestTargetRecord,
@@ -86,7 +87,10 @@ export const mcpTools = Effect.fn('PreviewSite.mcpTools')(
       timeout: Duration.seconds(30),
       bundle: false,
     })
-    const definition = yield* deps.mcp.definition(loaded.canonical, options)
+    // Only the tool definition is used; the project files are discarded.
+    const definition = yield* withoutFormatting(
+      deps.mcp.definition(loaded.canonical, options),
+    )
     return Option.some(mcpToolViews(definition))
   },
   // The tools table is best effort: the view explains how to get it when this fails.

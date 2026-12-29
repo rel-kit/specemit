@@ -14,6 +14,7 @@ import { Prompter } from '../services/prompter.service'
 import { Reporter } from '../services/reporter.service'
 import { SpecSource } from '../services/spec-source.service'
 import { PostmanTarget } from '../targets'
+import { withFormatting } from '../targets/format-files'
 import type { PostmanSyncResult } from '../targets/postman.target.types'
 import type { CommandContext } from './context.types'
 import { commandContext } from './context'
@@ -124,7 +125,9 @@ export const postmanSyncCommand = Command.make(
     )
     const result = yield* reporter.task(
       'Updating collection',
-      (yield* PostmanTarget).sync(loaded.canonical, existing, options),
+      (yield* PostmanTarget)
+        .sync(loaded.canonical, existing, options)
+        .pipe(withFormatting(context.format)),
     )
     const dryRun = context.flags.dryRun
     yield* writeResults(collection, flags.report, result, dryRun)
@@ -136,6 +139,11 @@ export const postmanSyncCommand = Command.make(
         written: !dryRun,
         changes: result.changes.map((change) => ({ ...change })),
         retained: result.retained,
+        diagnostics: result.diagnostics.map(({ code, severity, message }) => ({
+          code,
+          severity,
+          message,
+        })),
       },
     })
     yield* reporter.outro(dryRun ? 'Dry run complete.' : 'Done.')

@@ -124,7 +124,7 @@ if (result instanceof RedirectResult) {
 | `--language typescript\|javascript`         | `typescript`                                                        | Output language                        |
 | `--package-name <name>`                     | derived from the API title, for example `atlas-upload-demo-api-sdk` | The `name` in the SDK's `package.json` |
 | `--tests`                                   | off                                                                 | Also generate tests                    |
-| `--format prettier\|biome\|none`            | `none`                                                              | Run a code formatter over the output   |
+| `--format prettier\|biome\|none`            | `prettier`                                                          | Formatter for the SDK files            |
 | `--group-by path\|tag`                      | `path`                                                              | How methods are grouped on the client  |
 
 ### Choose the HTTP client: `--client`
@@ -174,15 +174,21 @@ export default defineConfig({
 
 ### Format the output: `--format`
 
+Generated files are formatted with Prettier before they are written. Prettier ships with Specemit, so there is nothing to install, and the style is fixed: 100 columns, two spaces, single quotes, semicolons and trailing commas. Your own `.prettierrc` is not read, which keeps the output the same on every machine. This applies to every target, not only the SDK.
+
 ```bash
-npx specemit sdk ./openapi.yaml --format prettier
+npx specemit sdk ./openapi.yaml --no-format
 ```
 
-The formatter is not bundled. Install `prettier` or `biome` in your project and run Specemit through `npx` or a package script, which put your project's `node_modules/.bin` on the `PATH`. If the formatter is not found, the run fails with exit code 1 and tells you what to install:
+`--no-format` (or `format: false` at the top of the config file) writes the files as emitted. For the SDK alone, `--format none` does the same.
 
-```txt
-error: The sdk target failed during format: --format prettier needs Prettier, but the `prettier` command was not found. Install it with `npm install --save-dev prettier` and run specemit through npx or a package script (they put node_modules/.bin on PATH), or drop --format.
-```
+When these settings disagree: `--no-format` wins over everything, including `--format biome`; an explicit `--format` flag wins over `format: false`; and `format: false` wins over `sdk.format` in the same file. The manifest records the formatter that ran, `none` when nothing did.
+
+A file longer than 2,000,000 characters is written as emitted and reported once with a `FORMAT_SKIPPED_LARGE` note. The normalized `openapi.json` and the vendored Scalar bundle are always written byte for byte. A file Prettier cannot parse is also written as emitted, with a `FORMAT_FAILED` warning that names it; the run still succeeds.
+
+`--format biome` runs your own `biome` command instead. Install it in your project and run Specemit through `npx` or a package script, which put your project's `node_modules/.bin` on the `PATH`. If it is not found, the run fails with exit code 1 and tells you what to install.
+
+If you upgrade from a release that did not format, the first run rewrites nearly every generated file once. The content is unchanged.
 
 ### Check the generated code: `--verify`
 

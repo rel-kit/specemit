@@ -8,7 +8,8 @@
  * `--group-by tag` note, a renamed method, a renamed resource) is the same
  * fact every time, so `runDiagnostics` reports it once per run, under the
  * first target that raised it. Other findings stay per target: a schema one
- * target widened is that target's own finding. Pure functions.
+ * target widened is that target's own finding. The manifest's own formatting
+ * diagnostics come last and name no target. Pure functions.
  */
 import { nestedResourceRenameCode } from '@specemit/sdk-generator-core/generator/generate/nestedResourceNames'
 import {
@@ -44,11 +45,11 @@ const record = (target: string, diagnostic: SpecDiagnostic): JsonRecord => ({
 })
 
 /**
- * Render the diagnostics of every plan of one run.
+ * Render the diagnostics of plans, leaving out repeated layout findings.
  * @param plans - Plans in the order their targets ran.
  * @returns One record per diagnostic, in plan order; a finding about the SDK's layout that an earlier target already raised with the same code, message and pointer is left out.
  */
-export const runDiagnostics = (
+const planDiagnostics = (
   plans: ReadonlyArray<TargetPlan>,
 ): ReadonlyArray<JsonRecord> => {
   const reported = new Set<string>()
@@ -67,3 +68,21 @@ export const runDiagnostics = (
     }),
   )
 }
+
+/**
+ * Render the diagnostics of one run.
+ * @param plans - Plans in the order their targets ran.
+ * @param manifest - Diagnostics of writing the manifest (`CommitResult.diagnostics`); none by default.
+ * @returns The plans' records, then one record per manifest diagnostic, which carries no `target`.
+ */
+export const runDiagnostics = (
+  plans: ReadonlyArray<TargetPlan>,
+  manifest: ReadonlyArray<SpecDiagnostic> = [],
+): ReadonlyArray<JsonRecord> => [
+  ...planDiagnostics(plans),
+  ...manifest.map(({ code, severity, message }) => ({
+    code,
+    severity,
+    message,
+  })),
+]

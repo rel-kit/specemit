@@ -61,6 +61,12 @@ const sharedFlags = {
     ),
     Flag.withDefault(false),
   ),
+  noFormat: Flag.Boolean('no-format').pipe(
+    Flag.withDescription(
+      'Write generated files as emitted, without formatting them; this wins over --format (default: formatted; or "format": false in the config)',
+    ),
+    Flag.withDefault(false),
+  ),
   yes: Flag.Boolean('yes').pipe(
     Flag.withAlias('y'),
     Flag.withDescription(

@@ -80,6 +80,7 @@ export const withSdkResourcePaths = (
   const placements = grouped.map((entry) => ({
     ...placementOf(entry),
     operationName: entry.operationId,
+    path: entry.path,
   }))
   const lookup = allocateSdkResourcePaths(placements)
   return grouped.map((entry, index) => {

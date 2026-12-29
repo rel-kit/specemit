@@ -3,7 +3,8 @@
  * navigation). It builds the documentation model from a dry-run SDK client
  * (`createClientFromCanonicalProgram`, so pages carry parameters and SDK call
  * examples) with `createDocumentationModel`, and renders it with the core
- * `materializeDocumentationModel`. It only plans files; `OutputWriter.commit` writes them under
+ * `materializeDocumentationModel`, then formats the pages with the shared
+ * `CodeFormatter`. It only plans files; `OutputWriter.commit` writes them under
  * `docs/`. A generator failure becomes `TargetFailed` (exit 1). `--verify`
  * does not apply: nothing here is compiled.
  */
@@ -21,6 +22,7 @@ import type {
   DocsTargetOptions,
   DocsTargetShape,
 } from './docs.target.types'
+import { formatPlannedFiles } from './format-files'
 import { issueDiagnostics } from './generation-issues'
 import { GeneratorRuntime } from './generator-runtime'
 import { recordedGroupBy } from './sdk.group-by'
@@ -122,7 +124,7 @@ const plan = Effect.fn('DocsTarget.plan')(
       canonical,
       options,
     )
-    const files = yield* Effect.try({
+    const rendered = yield* Effect.try({
       try: () =>
         materializeDocumentationModel(model).artifacts.flatMap((file) => {
           const path = contentFile.exec(file.path)?.[1]
@@ -134,6 +136,10 @@ const plan = Effect.fn('DocsTarget.plan')(
           'render',
         )(cause instanceof Error ? cause : new Error(String(cause))),
     })
+    const { files, diagnostics: formatting } = yield* formatPlannedFiles(
+      'docs',
+      rendered,
+    )
     return {
       target: 'docs',
       options: {
@@ -144,7 +150,7 @@ const plan = Effect.fn('DocsTarget.plan')(
       summary: {
         pages: files.filter((file) => file.path.endsWith('.mdx')).length,
       },
-      diagnostics,
+      diagnostics: [...diagnostics, ...formatting],
     } satisfies TargetPlan
   },
   (effect) => observeOperation('DocsTarget.plan', effect, 'Debug'),

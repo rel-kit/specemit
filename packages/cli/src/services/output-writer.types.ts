@@ -11,6 +11,7 @@ import type {
   OutputConflict,
   OutputWriteFailed,
 } from '../errors'
+import type { SpecDiagnostic } from '../errors.types'
 import type { TargetNameValue } from './config-file.types'
 import type { LoadedSpec } from './spec-source.types'
 import type { TargetPlan } from '../targets/target.types'
@@ -57,6 +58,8 @@ export type CommitResult = {
   readonly written: boolean
   /** Changes per committed target, in plan order. */
   readonly targets: ReadonlyArray<TargetChanges>
+  /** `FORMAT_SKIPPED_LARGE` or `FORMAT_FAILED` for the manifest itself, when it was written as encoded; empty otherwise. */
+  readonly diagnostics: ReadonlyArray<SpecDiagnostic>
 }
 
 /** Every failure a commit can end with. */

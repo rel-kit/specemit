@@ -7,6 +7,7 @@
  */
 import * as Effect from 'effect/Effect'
 import { Reporter } from '../services/reporter.service'
+import { withFormatting } from '../targets/format-files'
 import { SpecSource } from '../services/spec-source.service'
 import { resolveInput, resolveOutDir } from './resolve'
 import type { RunTargetsInput } from './run-targets.types'
@@ -32,7 +33,9 @@ export const runTargets = Effect.fn('cli.runTargets')(function* (
   )
   const plans = yield* reporter.task(
     `Generating ${input.label}`,
-    input.plan(loaded.canonical, { verify: input.context.flags.verify }),
+    input
+      .plan(loaded.canonical, { verify: input.context.flags.verify })
+      .pipe(withFormatting(input.context.format)),
   )
   const result = yield* writePlans(
     input.command,

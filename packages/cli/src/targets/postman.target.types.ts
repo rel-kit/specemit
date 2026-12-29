@@ -6,6 +6,7 @@
 import type * as Effect from 'effect/Effect'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import type { TargetFailed } from '../errors'
+import type { SpecDiagnostic } from '../errors.types'
 import type {
   PostmanExamples,
   PostmanFolders,
@@ -53,6 +54,8 @@ export type PostmanSyncResult = {
   readonly changes: ReadonlyArray<PostmanChange>
   /** Number of requests left as they were. */
   readonly retained: number
+  /** `FORMAT_SKIPPED_LARGE` or `FORMAT_FAILED` when the collection was written with its serialized layout; it is named `collection.json` there. Empty otherwise. */
+  readonly diagnostics: ReadonlyArray<SpecDiagnostic>
 }
 
 /** Plans the `postman/` folder and syncs an existing collection. */

@@ -5,7 +5,8 @@
  * holding files the manifest does not list (unless `--force`, which writes
  * around them without adopting them), computes the create/change/delete set
  * (an owned file edited or deleted on disk counts as changed and is restored), and either reports it (`--dry-run`) or applies it
- * through a staged write that moves the manifest into place last. A run whose
+ * through a staged write that moves the manifest (laid out by
+ * `formatManifestText`) into place last. A run whose
  * files and manifest are unchanged writes nothing. The Layer captures the
  * platform `FileSystem` and `Path` when built.
  */
@@ -20,6 +21,7 @@ import { OutputConflict } from '../errors'
 import { manifestFileName, readManifest } from '../manifest/manifest'
 import { buildManifest } from '../manifest/manifest.build'
 import { encodeManifest } from '../manifest/manifest.encode'
+import { formatManifestText } from '../manifest/manifest.format'
 import type { ManifestDocument } from '../manifest/manifest.types'
 import type { TargetPlan } from '../targets/target.types'
 import { applyCommit, listFiles } from './output-writer.disk'
@@ -138,14 +140,26 @@ const commitPlans = Effect.fn('OutputWriter.commitPlans')(function* (
     onSome: (manifest) => encodeManifest(manifest) !== encoded,
   })
   const written = !options.dryRun && (filesChange || manifestChanges)
+  // A manifest that is not written is not formatted, so it has nothing to report.
+  const laidOut = written
+    ? yield* formatManifestText(encoded)
+    : { text: encoded, diagnostics: [] }
   if (written)
-    yield* applyCommit(deps, outDir, plans, diffs, encoded, manifestDisplay)
+    yield* applyCommit(
+      deps,
+      outDir,
+      plans,
+      diffs,
+      laidOut.text,
+      manifestDisplay,
+    )
   const result: CommitResult = {
     outDir: options.outDir,
     manifest: manifestDisplay,
     dryRun: options.dryRun,
     written,
     targets: diffs.map(changesOf),
+    diagnostics: laidOut.diagnostics,
   }
   return result
 })

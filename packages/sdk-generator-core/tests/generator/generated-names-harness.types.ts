@@ -17,6 +17,9 @@ export interface GeneratedFile {
 export interface FixtureOptions {
   /** How operations are arranged into resources; the generator's default (`path`) when absent. */
   readonly grouping?: SdkGrouping
+
+  /** List the document's paths in the opposite order before generating; `false` when absent. */
+  readonly reversePaths?: boolean
 }
 
 /** One name a file takes from another generated file. */

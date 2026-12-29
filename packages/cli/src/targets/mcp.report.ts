@@ -3,7 +3,8 @@
  * functions for `mcp.target.ts`. `mcpReport` turns the generator's skipped
  * operations and parameter adaptations into the plan's diagnostics (for
  * `--json`) and into notices (warning lines for people): how many operations
- * could not become tools and the first few, with the flag that makes them
+ * could not become tools and the first few (plus the formatter's notes
+ * about files it left alone), with the flag that makes them
  * fail instead, how many deprecated operations the selection left out, with
  * `--include-deprecated`, and how many parameters were left out or synthesized. `explainSelection` appends the flags that narrow a selection
  * to the two selection-size failures, because the generator's own text cannot
@@ -16,6 +17,7 @@ import {
 import type { ArtifactDiagnostic } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { tagGroupingSummaryCode } from '@specemit/sdk-generator-shared/generator/generate/sdkGrouping.constants'
 import { TargetFailed } from '../errors'
+import { formattingDiagnostics } from './format-files'
 import type { SpecDiagnostic } from '../errors.types'
 import type { McpReport, McpReportInput } from './mcp.report.types'
 
@@ -130,6 +132,7 @@ export const mcpReport = (input: McpReportInput): McpReport => {
       ...input.diagnostics
         .filter((diagnostic) => adaptationCodes.includes(diagnostic.code))
         .map(toDiagnostic),
+      ...formattingDiagnostics('mcp', input.formatting),
     ],
     notices: [
       ...skipNotice(input),

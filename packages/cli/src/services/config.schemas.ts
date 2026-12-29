@@ -49,6 +49,8 @@ export const SpecemitConfigSchema = Schema.Struct({
   bundle: Schema.optionalKey(Schema.Boolean),
   /** Seconds to wait for a specification URL; defaults to 30. */
   timeout: Schema.optionalKey(Seconds),
+  /** Format generated files with Prettier and specemit's fixed options; defaults to `true`. */
+  format: Schema.optionalKey(Schema.Boolean),
   /** Options for the `openapi` target. */
   openapi: Schema.optionalKey(OpenApiOptions),
   /** Options for the `sdk` target. */

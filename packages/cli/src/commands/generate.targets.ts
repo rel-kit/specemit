@@ -56,11 +56,13 @@ export type Planners = Readonly<
  * Build the planners for one run.
  * @param config - The loaded configuration.
  * @param packageName - SDK package name answered interactively, if any.
+ * @param noFormat - Whether `--no-format` was passed; it turns the SDK's own `format` option into `none`.
  * @returns A planner per target, bound to the target services in context.
  */
 export const makePlanners = Effect.fn('cli.generate.planners')(function* (
   config: SpecemitConfig,
   packageName: string | undefined,
+  noFormat: boolean,
 ) {
   const sdk = yield* SdkTarget
   const docs = yield* DocsTarget
@@ -68,7 +70,7 @@ export const makePlanners = Effect.fn('cli.generate.planners')(function* (
   const postman = yield* PostmanTarget
   const mcp = yield* McpTarget
   const openapi = yield* OpenApiTarget
-  const sdkOptions = resolveSdkOptions({ packageName }, config)
+  const sdkOptions = resolveSdkOptions({ packageName }, config, noFormat)
   return {
     sdk: (canonical, run) => sdk.plan(canonical, sdkOptions, run),
     docs: (canonical) => docs.plan(canonical, resolveDocsOptions({}, config)),

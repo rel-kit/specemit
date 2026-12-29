@@ -1,8 +1,10 @@
 /**
- * Spec for the `sdk` target's `--format` (the generator's formatter runs over
- * the planned files, here through a recording spawner; a formatter that is not
- * installed is named with its install command) and `--verify` (the real
- * TypeScript compiler type-checks the fetch SDK).
+ * Spec for the `sdk` target's `--format` and `--verify`. The default is the
+ * built-in Prettier, which starts no process (see `formatting.spec.ts` for
+ * what it writes). `--format biome` runs the user's `biome` command over the
+ * planned files, here through a recording spawner, and a `biome` that is not
+ * installed is named with its install command. `--verify` type-checks the
+ * fetch SDK, as formatted, with the real TypeScript compiler.
  */
 import { expect, it, vi } from '@effect/vitest'
 import * as Effect from 'effect/Effect'
@@ -44,22 +46,42 @@ it.effect(
 )
 
 it.effect(
-  '--format runs the formatter over the planned files',
+  'the built-in Prettier is the default and starts no process',
+  () =>
+    Effect.gen(function* () {
+      const cwd = yield* tempDir
+      const calls: Array<SpawnedCommand> = []
+      const run = yield* runCommand(['sdk', petstore, '-o', 'out'], {
+        cwd,
+        spawner: recordingSpawner(calls),
+      })
+      expect(run.code).toBe(0)
+      expect(calls).toEqual([])
+      const manifest = JSON.parse(
+        (yield* snapshot(`${cwd}/out`))['specemit.manifest.json'] ?? '{}',
+      )
+      expect(manifest.targets.sdk.options.format).toBe('prettier')
+    }),
+  120_000,
+)
+
+it.effect(
+  '--format biome runs the biome command over the planned files',
   () =>
     Effect.gen(function* () {
       const cwd = yield* tempDir
       const calls: Array<SpawnedCommand> = []
       const run = yield* runCommand(
-        ['sdk', petstore, '--format', 'prettier', '-o', 'out'],
+        ['sdk', petstore, '--format', 'biome', '-o', 'out'],
         { cwd, spawner: recordingSpawner(calls) },
       )
       expect(run.code).toBe(0)
-      expect(calls.map((call) => call.command)).toEqual(['prettier'])
+      expect(calls.map((call) => call.command)).toEqual(['biome'])
       expect(calls[0]?.args).toContain('--write')
       const manifest = JSON.parse(
         (yield* snapshot(`${cwd}/out`))['specemit.manifest.json'] ?? '{}',
       )
-      expect(manifest.targets.sdk.options.format).toBe('prettier')
+      expect(manifest.targets.sdk.options.format).toBe('biome')
     }),
   120_000,
 )
@@ -80,13 +102,15 @@ it.effect(
   120_000,
 )
 
-it.effect.each([
-  ['prettier', 'Prettier', 'npm install --save-dev prettier'],
-  ['biome', 'Biome', 'npm install --save-dev @biomejs/biome'],
-] as const)(
-  'a missing %s fails with exit 1 naming it and how to install it',
-  ([formatter, name, install]) =>
+it.effect(
+  'a missing biome fails with exit 1 naming it and how to install it',
+  () =>
     Effect.gen(function* () {
+      const [formatter, name, install] = [
+        'biome',
+        'Biome',
+        'npm install --save-dev @biomejs/biome',
+      ] as const
       const cwd = yield* tempDir
       const run = yield* runCommand(
         ['sdk', petstore, '--format', formatter, '-o', 'out'],

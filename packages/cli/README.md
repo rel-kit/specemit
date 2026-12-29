@@ -153,14 +153,14 @@ flags.
 npx specemit sdk ./openapi.json --client axios --tests -o ./generated
 ```
 
-| Option                                      | Default                   | Effect                                                    |
-| ------------------------------------------- | ------------------------- | --------------------------------------------------------- |
-| `--client angular\|axios\|fetch\|node\|xhr` | `fetch` (or `sdk.client`) | HTTP client                                               |
-| `--language typescript\|javascript`         | `typescript`              | Output language                                           |
-| `--package-name <name>`                     | `<api-title>-sdk`         | `name` in the SDK `package.json`                          |
-| `--tests`                                   | off                       | Include generated tests                                   |
-| `--format prettier\|biome\|none`            | `none`                    | Run that formatter over the output (it must be installed) |
-| `--group-by path\|tag`                      | `path` (or `sdk.groupBy`) | How methods are grouped into resources                    |
+| Option                                      | Default                      | Effect                                                     |
+| ------------------------------------------- | ---------------------------- | ---------------------------------------------------------- |
+| `--client angular\|axios\|fetch\|node\|xhr` | `fetch` (or `sdk.client`)    | HTTP client                                                |
+| `--language typescript\|javascript`         | `typescript`                 | Output language                                            |
+| `--package-name <name>`                     | `<api-title>-sdk`            | `name` in the SDK `package.json`                           |
+| `--tests`                                   | off                          | Include generated tests                                    |
+| `--format prettier\|biome\|none`            | `prettier` (or `sdk.format`) | Formatter for the SDK files; see [Formatting](#formatting) |
+| `--group-by path\|tag`                      | `path` (or `sdk.groupBy`)    | How methods are grouped into resources                     |
 
 `--group-by` decides where a method lives on the client. `path`, the default,
 uses the first path segment and the tag. `tag` puts a method under its first
@@ -180,21 +180,12 @@ place, and the run reports how many operations were grouped each way
 read `sdk.groupBy` from the configuration file, so set it there when you
 generate more than the SDK.
 
-`--format` runs the `prettier` or `biome` command, so it must be on `PATH`.
-Install it in your project and run Specemit through `npx` or a package script,
-which put `node_modules/.bin` on `PATH`:
-
-```bash
-npm install --save-dev prettier
-```
-
-```bash
-npx specemit sdk ./openapi.json --format prettier -o ./generated
-```
-
-When the command is not found, the run exits 1, names the formatter and its
-install command (`npm install --save-dev prettier` or
-`npm install --save-dev @biomejs/biome`), and writes nothing.
+The SDK is formatted with the built-in Prettier by default; see
+[Formatting](#formatting). `--format biome` runs your own `biome` command
+instead, so it must be on `PATH`: install it in your project
+(`npm install --save-dev @biomejs/biome`) and run Specemit through `npx` or a
+package script. When the command is not found, the run exits 1, names the
+install command and writes nothing. `--format none` writes the SDK as emitted.
 
 ### Response validation in the generated SDK
 
@@ -425,6 +416,14 @@ skipped, each with a diagnostic:
 - An optional parameter that cannot be serialized is left out of its tool.
   With `--strict` the operation fails instead.
 
+A form-urlencoded body with nested objects, arrays or arrays of objects is a
+tool like any other: the tool's `body` input describes the nested members, and
+the server sends them the way the SDK does (bracket notation such as
+`address[city]=Riyadh`, or the field's declared `style` and `explode`). Still
+skipped (`MCP_BODY_SHAPE_UNSUPPORTED`, with the reason): a form body that is
+not one plain object, a file inside a form-urlencoded or JSON body, and a
+multipart file nested inside an object.
+
 ### Serve tools without a project: `specemit mcp serve`
 
 `mcp serve` serves the same tools over HTTP on `127.0.0.1` without writing a
@@ -527,12 +526,66 @@ Every command accepts these, before or after the command name.
 | `--timeout <seconds>`          | `30` (or `timeout` in the config)                               | Time limit for fetching a URL                                                                                             |
 | `--no-bundle`                  | bundling on                                                     | Do not resolve external `$ref`s; a specification that has them fails                                                      |
 | `--verify`                     | off                                                             | Type-check generated SDK, Scalar and MCP output with TypeScript; see below                                                |
+| `--no-format`                  | formatting on (or `format: false` in the config)                | Write generated files as emitted, without formatting them; wins over `--format`; see [Formatting](#formatting)            |
 | `--force`                      | off                                                             | Write even when a target folder holds files Specemit did not create; those files are left as they are and are not adopted |
 | `--dry-run`                    | off                                                             | Print the files that would be created, changed and deleted; write nothing                                                 |
 | `-y, --yes`                    | off                                                             | Never prompt; a missing answer fails and names its flag                                                                   |
 | `--json`                       | off                                                             | Print one JSON document to stdout and progress to stderr; never prompt                                                    |
 | `--log-level <level>`          | off                                                             | Print the generator's diagnostic logs to stderr                                                                           |
 | `-h, --help` / `-v, --version` |                                                                 | Help for any command / the version                                                                                        |
+
+### Formatting
+
+Every generated code, JSON, Markdown, MDX, YAML and HTML file is formatted
+with Prettier before it is written, for every target: the SDK and its README
+and tests, the docs pages, the Scalar and MCP projects, the Postman collection
+and the converted OpenAPI files. Prettier ships with Specemit, so nothing has
+to be installed, and the style is fixed: 100 columns, two spaces, single
+quotes, semicolons, trailing commas, and quotes around object keys only where
+needed. Your own `.prettierrc` is not read, so the output is the same on every
+machine. Run your formatter over the output folder afterwards if you want
+another style.
+
+`--verify` checks the formatted files, the ones that are written.
+
+- A file longer than 2,000,000 characters is written as emitted, because
+  formatting one such file takes around a gigabyte of memory. One `FORMAT_SKIPPED_LARGE` diagnostic gives
+  the count and the first paths. Two files are always written byte for byte: the
+  vendored `scalar/scalar.js` bundle, and the normalized `openapi.json` of
+  `convert` and `scalar`, whose SHA-256 is the `canonicalSha256` the manifest
+  records. `postman sync` reports the same two diagnostics for the collection
+  it updates.
+- A file Prettier cannot parse is written as emitted and reported with a
+  `FORMAT_FAILED` warning that names the file and the parser error. The run
+  still succeeds.
+
+To turn formatting off, pass `--no-format` or set `format: false` at the top
+of the configuration file. For the SDK alone, `--format none` (or
+`sdk.format: 'none'`) does the same, and `--format biome` runs your `biome`
+command instead of the built-in Prettier.
+
+When these settings disagree, the SDK formatter is decided in this order:
+
+1. `--no-format` turns formatting off, even beside `--format biome`.
+2. Otherwise a `--format` flag decides, even when the configuration file has
+   `format: false`. It applies to the SDK files; the other targets and the
+   manifest still follow `format: false`.
+3. Otherwise `format: false` turns formatting off, even when the file also
+   sets `sdk.format`.
+4. Otherwise `sdk.format` decides, and the default is `prettier`.
+
+The manifest's `format` option for the SDK records what ran: `none` when
+nothing did.
+
+Large outputs are formatted on up to four worker threads, one batch at a time
+however many targets a run generates. On Node each worker's heap is capped at
+512 MB. Bun accepts that cap and ignores it (checked on Bun 1.5.0), so under
+Bun memory is bounded by the four workers and the size limit above, not by a
+heap cap.
+
+Upgrading from a release that did not format: the first run rewrites nearly
+every generated file once. The content is the same; review that diff
+separately, or generate with `--no-format` to keep the old layout.
 
 `--verify` runs the real TypeScript compiler over the SDK, Scalar and MCP
 output before anything is written. It needs `typescript`, `bun-types` and
@@ -577,6 +630,7 @@ export default defineConfig({
   targets: ['sdk', 'docs'],
   bundle: true,
   timeout: 30,
+  format: true,
   openapi: { format: 'both', provenance: false },
   sdk: { client: 'fetch', packageName: 'my-sdk', tests: false },
   scalar: { server: true },

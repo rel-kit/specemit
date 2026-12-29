@@ -9,6 +9,9 @@
  * from all operations at once. `postProcessClient` calls
  * `assignSdkResourcePaths` once, after operation names are final, so the SDK
  * emitter, the docs pages and the examples all read the same stamped answer.
+ * This module reads the names an operation has on its own
+ * (`placedNamespaceName`, `placedResourceName`): once stamped, the general
+ * getters return the allocation's renamed names instead.
  * The allocation ignores the `services.filter` option: an operation that is
  * filtered out can still reserve a name, which costs a suffix and never a
  * duplicate member. The function mutates the operations it is given and
@@ -20,8 +23,8 @@ import type {
   Service,
 } from '@specemit/sdk-generator-shared/openapi/common/interfaces/client'
 import {
-  getOperationNamespaceName,
-  getOperationResourceName,
+  placedNamespaceName,
+  placedResourceName,
 } from '@specemit/sdk-generator-shared/generator/generate/oopUtils'
 import {
   allocateSdkResourcePaths,
@@ -57,51 +60,113 @@ const renameIssue = (
 })
 
 /**
- * Describe the renames on the path of one stamped operation.
+ * The plain and the chosen path of one stamped operation.
  * @param operation - Operation that carries its `sdkResourcePath`.
- * @returns A warning for a renamed namespace and one for a renamed nested resource, each keyed by the call path it reports so a caller can keep the first per path.
+ * @returns `undefined` for an unstamped operation; otherwise the chosen path, the path its own names would give, and the two call paths.
  */
-const renamesOf = (operation: Operation): [string, GenerationIssue][] => {
+const pathsOf = (operation: Operation) => {
   const chosen = operation.sdkResourcePath
-  if (chosen === undefined) return []
+  if (chosen === undefined) return undefined
   const plain = unallocatedSdkResourcePath(
-    getOperationNamespaceName(operation),
-    getOperationResourceName(operation),
+    placedNamespaceName(operation),
+    placedResourceName(operation),
   )
   const namespace = `sdk.${chosen.namespaceProperty}`
-  const resource = `${namespace}.${chosen.resourceProperty}`
+  return {
+    chosen,
+    plain,
+    namespace,
+    resource: `${namespace}.${chosen.resourceProperty}`,
+  }
+}
+
+/**
+ * Pick the lower of two spellings of one name.
+ * @param known - Spelling recorded so far, if there is one.
+ * @param name - Spelling another operation gives.
+ * @returns The one that sorts first by code unit, so the choice does not depend on document order.
+ */
+const lowest = (known: string | undefined, name: string): string =>
+  known === undefined || name < known ? name : known
+
+/**
+ * Record who keeps each plain name.
+ * @param operations - Stamped operations.
+ * @returns The raw name of every namespace and nested resource that was not renamed, by its call path (`sdk.items.headers1` to `headers1`).
+ */
+const plainNameHolders = (
+  operations: readonly Operation[],
+): ReadonlyMap<string, string> => {
+  const holders = new Map<string, string>()
+  for (const operation of operations) {
+    const paths = pathsOf(operation)
+    if (paths === undefined) continue
+    const { chosen, plain, namespace, resource } = paths
+    if (chosen.namespaceProperty === plain.namespaceProperty)
+      holders.set(
+        namespace,
+        lowest(holders.get(namespace), placedNamespaceName(operation)),
+      )
+    if (!chosen.isDirect && chosen.resourceProperty === plain.resourceProperty)
+      holders.set(
+        resource,
+        lowest(holders.get(resource), placedResourceName(operation)),
+      )
+  }
+  return holders
+}
+
+/**
+ * Describe the renames on the path of one stamped operation.
+ * @param operation - Operation that carries its `sdkResourcePath`.
+ * @param holders - Result of `plainNameHolders` for the whole SDK.
+ * @returns A warning for a renamed namespace and one for a renamed nested resource, each keyed by the call path it reports so a caller can keep the first per path. The sentence names the sibling that keeps the plain name when there is one, and otherwise the class member that has it.
+ */
+const renamesOf = (
+  operation: Operation,
+  holders: ReadonlyMap<string, string>,
+): [string, GenerationIssue][] => {
+  const paths = pathsOf(operation)
+  if (paths === undefined) return []
+  const { chosen, plain, namespace, resource } = paths
   const found: [string, GenerationIssue][] = []
-  if (chosen.namespaceProperty !== plain.namespaceProperty)
+  if (chosen.namespaceProperty !== plain.namespaceProperty) {
+    const taken = `sdk.${plain.namespaceProperty}`
+    const sibling = holders.get(taken)
+    const message =
+      sibling === undefined
+        ? `Namespace "${plain.namespaceProperty}" is named like a member the SDK entry class already has, so it is generated as "${chosen.namespaceProperty}": call ${namespace} instead of ${taken}.`
+        : `Namespace "${placedNamespaceName(operation)}" reduces to "${plain.namespaceProperty}", the name of the namespace "${sibling}", so it is generated as "${chosen.namespaceProperty}": call ${namespace}; ${taken} is "${sibling}".`
     found.push([
       namespace,
-      renameIssue(
-        operation,
-        `Namespace "${plain.namespaceProperty}" is named like a member the SDK entry class already has, so it is generated as "${chosen.namespaceProperty}": call ${namespace} instead of sdk.${plain.namespaceProperty}.`,
-        {
-          originalName: plain.namespaceProperty,
-          generatedName: chosen.namespaceProperty,
-        },
-      ),
+      renameIssue(operation, message, {
+        originalName: plain.namespaceProperty,
+        generatedName: chosen.namespaceProperty,
+      }),
     ])
-  if (!chosen.isDirect && chosen.resourceProperty !== plain.resourceProperty)
+  }
+  if (!chosen.isDirect && chosen.resourceProperty !== plain.resourceProperty) {
+    const taken = `${namespace}.${plain.resourceProperty}`
+    const sibling = holders.get(taken)
+    const message =
+      sibling === undefined
+        ? `Resource "${plain.resourceProperty}" under "${plain.namespaceProperty}" is named like a member its namespace class already has, so it is generated as "${chosen.resourceProperty}": call ${resource} instead of ${taken}.`
+        : `Resource "${placedResourceName(operation)}" under "${chosen.namespaceProperty}" reduces to "${plain.resourceProperty}", the name of its sibling "${sibling}", so it is generated as "${chosen.resourceProperty}": call ${resource}; ${taken} is "${sibling}".`
     found.push([
       resource,
-      renameIssue(
-        operation,
-        `Resource "${plain.resourceProperty}" under "${plain.namespaceProperty}" is named like a member its namespace class already has, so it is generated as "${chosen.resourceProperty}": call ${resource} instead of ${namespace}.${plain.resourceProperty}.`,
-        {
-          originalName: plain.resourceProperty,
-          generatedName: chosen.resourceProperty,
-        },
-      ),
+      renameIssue(operation, message, {
+        originalName: plain.resourceProperty,
+        generatedName: chosen.resourceProperty,
+      }),
     ])
+  }
   return found
 }
 
 /**
  * Stamp every operation with its resource path and collect the renames.
  * @param services - Services whose operations have their final names; each operation gains `sdkResourcePath`.
- * @returns One warning per renamed namespace or nested resource, in document order.
+ * @returns One warning per renamed namespace or nested resource, in the order the document first reaches each; the wording of a warning does not depend on that order.
  */
 export const assignSdkResourcePaths = (
   services: readonly Service[],
@@ -109,19 +174,27 @@ export const assignSdkResourcePaths = (
   const operations = services.flatMap((service) => service.operations)
   const lookup = allocateSdkResourcePaths(
     operations.map((operation) => ({
-      namespaceName: getOperationNamespaceName(operation),
-      resourceName: getOperationResourceName(operation),
+      namespaceName: placedNamespaceName(operation),
+      resourceName: placedResourceName(operation),
       operationName: operation.name,
+      path: operation.path,
     })),
   )
-  const renames = new Map<string, GenerationIssue>()
-  for (const operation of operations) {
+  for (const operation of operations)
     operation.sdkResourcePath = lookup(
-      getOperationNamespaceName(operation),
-      getOperationResourceName(operation),
+      placedNamespaceName(operation),
+      placedResourceName(operation),
     )
-    for (const [path, issue] of renamesOf(operation))
-      if (!renames.has(path)) renames.set(path, issue)
+  const holders = plainNameHolders(operations)
+  // The warning of a path comes from its lowest operation, so its text does not depend on document order.
+  const renames = new Map<string, { from: string; issue: GenerationIssue }>()
+  for (const operation of operations) {
+    const from = `${operation.path} ${operation.method}`
+    for (const [path, issue] of renamesOf(operation, holders)) {
+      const known = renames.get(path)
+      if (known === undefined || from < known.from)
+        renames.set(path, { from, issue })
+    }
   }
-  return [...renames.values()]
+  return [...renames.values()].map(({ issue }) => issue)
 }

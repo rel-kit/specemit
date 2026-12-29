@@ -12,6 +12,7 @@ import { OutputWriter } from '../services/output-writer.service'
 import type { CommitResult } from '../services/output-writer.types'
 import { Reporter } from '../services/reporter.service'
 import type { LoadedSpec } from '../services/spec-source.types'
+import { withFormatting } from '../targets/format-files'
 import type { TargetPlan } from '../targets/target.types'
 import type { CommandContext } from './context.types'
 import { runDiagnostics } from './plan-diagnostics'
@@ -52,11 +53,14 @@ export const writePlans = Effect.fn('cli.writePlans')(function* (
 ) {
   const writer = yield* OutputWriter
   const reporter = yield* Reporter
-  const result = yield* writer.commit(plans, spec, {
-    outDir,
-    force: context.flags.force,
-    dryRun: context.flags.dryRun,
-  })
+  const result = yield* writer
+    .commit(plans, spec, {
+      outDir,
+      force: context.flags.force,
+      dryRun: context.flags.dryRun,
+    })
+    // The manifest is laid out by the run's formatter, like the planned files.
+    .pipe(withFormatting(context.format))
   const data: JsonRecord = {
     outDir: result.outDir,
     manifest: result.manifest,
@@ -78,7 +82,7 @@ export const writePlans = Effect.fn('cli.writePlans')(function* (
         ...(d.pointer === undefined ? {} : { pointer: d.pointer }),
         ...(d.operationId === undefined ? {} : { operationId: d.operationId }),
       })),
-      ...runDiagnostics(plans),
+      ...runDiagnostics(plans, result.diagnostics),
     ],
   }
   yield* Effect.forEach(

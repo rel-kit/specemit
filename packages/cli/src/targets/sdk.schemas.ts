@@ -21,7 +21,7 @@ export const SdkClient = Schema.Literals([
 /** Source language the SDK is emitted in. */
 export const SdkLanguage = Schema.Literals(['typescript', 'javascript'])
 
-/** Formatter run over the generated files; `none` keeps the generator's own output. */
+/** Formatter run over the generated files: `prettier` is specemit's built-in pass with fixed options, `biome` runs the user's installed Biome, `none` keeps the generator's own output. */
 export const SdkFormat = Schema.Literals(['prettier', 'biome', 'none'])
 
 /**
@@ -43,7 +43,7 @@ export const SdkOptionsBlock = Schema.Struct({
   packageName: Schema.optionalKey(Schema.String),
   /** Include generated tests; defaults to `false`. */
   tests: Schema.optionalKey(Schema.Boolean),
-  /** Formatter; defaults to `none`. */
+  /** Formatter; defaults to `prettier`, or `none` when the top-level `format` is `false`. */
   format: Schema.optionalKey(SdkFormat),
   /** Method grouping, also used by `docs` and `mcp`; defaults to `path`. */
   groupBy: Schema.optionalKey(SdkGroupBy),

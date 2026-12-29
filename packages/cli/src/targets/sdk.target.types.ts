@@ -51,7 +51,7 @@ export type SdkTargetShape = {
 export type SdkDependencies = {
   /** Generator Layers bound to the platform. */
   readonly runtime: GeneratorRuntimeShape
-  /** Platform file system, used to format in a temporary folder. */
+  /** Platform file system, used by `--format biome` to format in a temporary folder. */
   readonly fs: FileSystem.FileSystem
   /** Platform path service. */
   readonly path: Path.Path

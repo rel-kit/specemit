@@ -47,20 +47,40 @@ const resolveGroupBy = (
 ): SdkTargetOptions['groupBy'] => flag ?? config.sdk?.groupBy ?? 'path'
 
 /**
+ * Decide which formatter runs over the SDK files.
+ * @param flag - Value of `--format`, if passed.
+ * @param config - The loaded configuration.
+ * @param noFormat - Whether `--no-format` was passed.
+ * @returns `none` with `--no-format`, whatever else is set; else the `--format` flag; else `none` when the top-level `format` is `false`; else `sdk.format`; else `prettier`. The manifest records this value, so it always names what ran.
+ */
+export const resolveSdkFormat = (
+  flag: SdkTargetOptions['format'] | undefined,
+  config: Config,
+  noFormat: boolean,
+): SdkTargetOptions['format'] => {
+  if (noFormat) return 'none'
+  if (flag !== undefined) return flag
+  if (config.format === false) return 'none'
+  return config.sdk?.format ?? 'prettier'
+}
+
+/**
  * Resolve the `sdk` options.
  * @param flags - Values from flags.
  * @param config - The loaded configuration.
- * @returns Effective options; `packageName` stays unset when neither flag nor config gives one (the target derives it).
+ * @param noFormat - Whether `--no-format` was passed.
+ * @returns Effective options; `packageName` stays unset when neither flag nor config gives one (the target derives it). `format` follows `resolveSdkFormat`.
  */
 export const resolveSdkOptions = (
   flags: SdkOverrides,
   config: Config,
+  noFormat: boolean,
 ): SdkTargetOptions => ({
   client: flags.client ?? config.sdk?.client ?? 'fetch',
   language: flags.language ?? config.sdk?.language ?? 'typescript',
   packageName: flags.packageName ?? config.sdk?.packageName,
   tests: flags.tests ?? config.sdk?.tests ?? false,
-  format: flags.format ?? config.sdk?.format ?? 'none',
+  format: resolveSdkFormat(flags.format, config, noFormat),
   groupBy: resolveGroupBy(flags.groupBy, config),
 })
 

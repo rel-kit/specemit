@@ -3,7 +3,9 @@
  * specification the collection gains its request and the report lists it as
  * added; unchanged requests are retained, `--dry-run` writes nothing, a missing
  * `--collection` exits 2 without a terminal, a collection file that does not
- * exist exits 3 naming it, and an invalid collection exits 1.
+ * exist exits 3 naming it, and an invalid collection exits 1. A collection
+ * too long to format is written with its serialized layout and reported
+ * with `FORMAT_SKIPPED_LARGE`, like a file of a generated target.
  */
 import { expect, it, vi } from '@effect/vitest'
 import * as Effect from 'effect/Effect'
@@ -159,6 +161,34 @@ it.effect(
       )
       expect(run.code).toBe(1)
       expect(run.stderr).toMatch(/postman target failed/)
+    }),
+  120_000,
+)
+
+it.effect(
+  'reports a collection that is too long to format',
+  () =>
+    Effect.gen(function* () {
+      const cwd = yield* prepared
+      const existing = JSON.parse(yield* readText(`${cwd}/${collection}`))
+      // A script the sync keeps; it pushes the collection over the formatter's limit.
+      const exec = [`// ${'x'.repeat(2_000_001)}`]
+      existing.event = [{ listen: 'prerequest', script: { exec } }]
+      yield* writeFiles(cwd, { [collection]: JSON.stringify(existing) })
+      const run = yield* runCommand(
+        ['postman', 'sync', 'extended.json', '--collection', collection],
+        { cwd, json: true },
+      )
+      expect(run.code).toBe(0)
+      expect(JSON.parse(run.stdout).result.diagnostics).toEqual([
+        {
+          code: 'FORMAT_SKIPPED_LARGE',
+          severity: 'info',
+          message:
+            'Left 1 generated file unformatted because each is longer than 2,000,000 characters: collection.json.',
+        },
+      ])
+      expect(yield* readText(`${cwd}/${collection}`)).toContain('"ping"')
     }),
   120_000,
 )

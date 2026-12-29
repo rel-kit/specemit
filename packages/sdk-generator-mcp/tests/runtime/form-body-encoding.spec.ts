@@ -13,8 +13,8 @@
  *
  * Generation: an operation whose form body declares an encoding used to be
  * left out of the MCP server. `form-array-fields-declared-encoding.json` has
- * to become a tool that follows them. (An object-valued form field is still
- * not offered as a tool, by the existing body-shape rule.)
+ * to become a tool that follows them. Object-valued form fields are covered
+ * by `form-body-nested-fields.spec.ts`.
  */
 import { readFileSync } from 'node:fs'
 import { expect, it } from '@effect/vitest'

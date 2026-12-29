@@ -3,6 +3,7 @@
  * and the report the `mcp` target puts on its plan.
  */
 import type { SkippedOperation } from '@specemit/sdk-generator-mcp/generator/artifact-workflows/mcp-tool-mapping'
+import type { FormatReport } from '@specemit/sdk-generator-shared/formatting/code-formatter.types'
 import type { ArtifactDiagnostic } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import type { SpecDiagnostic } from '../errors.types'
 
@@ -18,6 +19,8 @@ export type McpReportInput = {
   readonly deprecatedOperations: ReadonlyArray<string>
   /** Every diagnostic of the generation. */
   readonly diagnostics: ReadonlyArray<ArtifactDiagnostic>
+  /** What the formatter did to the project files. */
+  readonly formatting: FormatReport
 }
 
 /** What the `mcp` target reports beside its files. */
