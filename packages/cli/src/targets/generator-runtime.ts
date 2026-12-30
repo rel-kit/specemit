@@ -22,7 +22,7 @@ import {
   makeGeneratorLive,
   type GeneratorPlatform,
 } from '@specemit/sdk-generator-core'
-import { setCompatibilityMinimumLogLevel } from '@specemit/sdk-generator-core/generator/compiler/compiler.compatibility'
+import { setCompatibilityLogging } from '@specemit/sdk-generator-core/generator/compiler/compiler.compatibility'
 import { makeVerificationLive } from '@specemit/sdk-generator-core/generator/artifact-workflows/verification'
 import { GeneratorPolicies } from '@specemit/sdk-generator-core/generator/effect-core/GeneratorPolicies'
 import { OutputProcessorService } from '@specemit/sdk-generator-core/generator/effect-core/OutputProcessorService'
@@ -56,6 +56,14 @@ const sdkDependencies = () => ({
 /** A verifier that accepts every file: the default when `--verify` is off. */
 const acceptingVerification = Layer.succeed(VerificationService, {
   verify: () => Effect.void,
+})
+
+/** Hands the running fiber's log level and output stream to the synchronous compiler steps. */
+const alignLogging = Effect.gen(function* () {
+  setCompatibilityLogging({
+    minimumLogLevel: yield* References.MinimumLogLevel,
+    logToStderr: yield* References.LogToStderr,
+  })
 })
 
 /**
@@ -110,10 +118,7 @@ const make = Effect.gen(function* () {
     ),
   )
   return {
-    alignLogging: Effect.map(
-      References.MinimumLogLevel,
-      setCompatibilityMinimumLogLevel,
-    ),
+    alignLogging,
     sdk: relocated(makeGeneratorLive(platform)),
     formatter: OutputProcessorService.layer.pipe(
       Layer.provide(Layer.merge(platform, GeneratorPolicies.layer)),

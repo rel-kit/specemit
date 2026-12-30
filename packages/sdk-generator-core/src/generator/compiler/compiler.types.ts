@@ -1,4 +1,11 @@
+/**
+ * Contracts of the TypeScript compiler domain: file options and state, the
+ * foreign adapter, the Effect service with its file handles, and the logging
+ * settings of the synchronous facade. Types only; the service, the adapter and
+ * the facade implement them in the neighbouring modules.
+ */
 import type * as Effect from 'effect/Effect'
+import type { LogLevel } from 'effect/LogLevel'
 import type * as Schema from 'effect/Schema'
 import type ts from 'typescript'
 
@@ -9,6 +16,15 @@ import type { createNamedImportDeclarations } from './module'
 /** Schema-derived file creation options; no output directory is acquired. */
 export interface CompilerFileOptions
   extends Schema.Schema.Type<typeof FileOptionsSchema> {}
+
+/** Logging of synchronous facade runs, which cannot inherit it from the calling fiber. */
+export interface CompatibilityLogging {
+  /** Lowest level that is logged; `None` turns these logs off. */
+  readonly minimumLogLevel: LogLevel
+
+  /** `true` writes log lines to stderr, `false` to stdout as Effect does by default. */
+  readonly logToStderr: boolean
+}
 
 /** A printer request for an authored or parsed TypeScript node. */
 export interface PrintNodeOptions {

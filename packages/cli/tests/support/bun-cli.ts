@@ -1,6 +1,7 @@
 /**
  * Runs the CLI from source under Bun as a child process, for the specs whose
- * defect only shows on Bun (module resolution, `Bun.serve` bind failures).
+ * defect only shows on Bun (module resolution, `Bun.serve` bind failures) or
+ * that check what the process itself writes to stdout and stderr.
  * `bunCli` starts a long-running command in a scope that stops it with
  * SIGTERM; `bunCliRun` runs one to completion and returns its exit code and
  * output.
