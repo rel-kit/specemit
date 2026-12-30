@@ -23,9 +23,10 @@ export type GeneratorLayerError = Config.ConfigError | ArtifactWorkflowError
 /** Generator Layers for one run. */
 export type GeneratorRuntimeShape = {
   /**
-   * Make the generators' synchronous compiler steps honour the current log level.
+   * Make the generators' synchronous compiler steps honour the current log level and stream.
    * Those steps start their own fibers, which would otherwise log at Effect's default level
-   * (a stray `INFO` line on stderr) instead of the CLI's (off unless `--log-level`).
+   * (a stray `INFO` line) instead of the CLI's (off unless `--log-level`), and on stdout,
+   * where the lines break `--json` output, instead of stderr.
    * Call it inside a command, where `References.MinimumLogLevel` is the effective level.
    */
   readonly alignLogging: Effect.Effect<void>

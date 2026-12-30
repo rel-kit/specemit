@@ -1,14 +1,17 @@
 /**
  * Spec for generator logging: logs are off by default and appear only with
  * `--log-level`. The SDK generator's synchronous compiler steps start their
- * own fibers, which used to log an `INFO` line even with logs off; the
- * targets now align those steps with the CLI's level. The spec watches every
- * console method and both process streams, where Effect's logger writes,
- * during `sdk` and `mcp` runs.
+ * own fibers, which used to log an `INFO` line even with logs off, and to log
+ * on stdout, inside `--json` output; the targets now align those steps with the
+ * CLI's level and stream. The default is checked by watching every console
+ * method and both process streams, where Effect's logger writes, during `sdk`
+ * and `mcp` runs. The stream is checked on a child process, because those lines
+ * bypass the `Stdio` the harness records.
  */
 import { expect, it, vi } from '@effect/vitest'
 import * as Effect from 'effect/Effect'
 import { inspect } from 'node:util'
+import { bunCliRun } from '../support/bun-cli'
 import { fixture, runCommand, tempDir } from '../support/harness'
 
 vi.setConfig({ testTimeout: 120_000 })
@@ -75,4 +78,34 @@ it.effect('--log-level info shows the generator log lines', () =>
       true,
     )
   }),
+)
+
+it.effect.each([
+  ['sdk', 'info'],
+  ['sdk', 'debug'],
+  ['docs', 'info'],
+  ['docs', 'debug'],
+  ['mcp', 'debug'],
+] as const)(
+  '%s --json --log-level %s keeps stdout parseable and logs on stderr',
+  ([target, level]) =>
+    Effect.gen(function* () {
+      const cwd = yield* tempDir
+      const run = yield* bunCliRun(cwd, [
+        target,
+        petstore,
+        '--json',
+        '--yes',
+        '--log-level',
+        level,
+        '-o',
+        'out',
+      ])
+      expect(run.code).toBe(0)
+      expect(JSON.parse(run.stdout)).toMatchObject({
+        ok: true,
+        command: target,
+      })
+      expect(run.stderr).toContain('operation: "compiler.')
+    }),
 )
