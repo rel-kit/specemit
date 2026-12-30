@@ -334,13 +334,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -704,11 +704,11 @@
           "sha256": "e86477faac485b48cebc7ee760b3230b12024c2a0a49bfb63a8254b61063320b"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 1863,
@@ -892,9 +892,9 @@
           "sha256": "e86477faac485b48cebc7ee760b3230b12024c2a0a49bfb63a8254b61063320b"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 1863,
@@ -1285,13 +1285,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -1655,11 +1655,11 @@
           "sha256": "e86477faac485b48cebc7ee760b3230b12024c2a0a49bfb63a8254b61063320b"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 1863,
@@ -1843,9 +1843,9 @@
           "sha256": "e86477faac485b48cebc7ee760b3230b12024c2a0a49bfb63a8254b61063320b"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 1863,
@@ -2206,13 +2206,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -2563,11 +2563,11 @@
           "sha256": "6ff2f7562e82b012a4400426efcc594b34d2ed7eea74ab93043104fb61bd1618"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 881,
@@ -2736,9 +2736,9 @@
           "sha256": "6ff2f7562e82b012a4400426efcc594b34d2ed7eea74ab93043104fb61bd1618"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 881,
@@ -3116,13 +3116,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -3147,10 +3147,7 @@
         }
       ],
       "baselineRevision": "0a912b6640bbcc1e772ec2b02ee88e6d84736d44",
-      "configIdentity": {
-        "client": "fetch",
-        "fixture": "articles-v3"
-      },
+      "configIdentity": { "client": "fetch", "fixture": "articles-v3" },
       "counts": {
         "artifacts": 35,
         "fileTree": 35,
@@ -3501,11 +3498,11 @@
           "sha256": "a2542f556f4b0fb6b79abe6becda01965e759859b77dcb8961b3713a2b3463b5"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 1422,
@@ -3684,9 +3681,9 @@
           "sha256": "a2542f556f4b0fb6b79abe6becda01965e759859b77dcb8961b3713a2b3463b5"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 1422,
@@ -4126,13 +4123,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -4157,10 +4154,7 @@
         }
       ],
       "baselineRevision": "0a912b6640bbcc1e772ec2b02ee88e6d84736d44",
-      "configIdentity": {
-        "client": "fetch",
-        "fixture": "uspto-v3"
-      },
+      "configIdentity": { "client": "fetch", "fixture": "uspto-v3" },
       "counts": {
         "artifacts": 41,
         "fileTree": 41,
@@ -4530,11 +4524,11 @@
           "sha256": "d684c4d660b0d60ec31150cab42fcc9c1d12eb2c5d9b38a1ec38dab0d7d17945"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 1160,
@@ -4743,9 +4737,9 @@
           "sha256": "d684c4d660b0d60ec31150cab42fcc9c1d12eb2c5d9b38a1ec38dab0d7d17945"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 1160,
@@ -5451,13 +5445,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -5562,10 +5556,7 @@
         }
       ],
       "baselineRevision": "0a912b6640bbcc1e772ec2b02ee88e6d84736d44",
-      "configIdentity": {
-        "client": "fetch",
-        "fixture": "petstore-v2"
-      },
+      "configIdentity": { "client": "fetch", "fixture": "petstore-v2" },
       "counts": {
         "artifacts": 75,
         "fileTree": 75,
@@ -6364,11 +6355,11 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
@@ -6763,9 +6754,9 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
@@ -7552,13 +7543,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8936,
+          "bytes": 9018,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "337bc16717017359f362f0b7609998bd0799efa1f16b51b1fc1e0e2f0c495565",
+          "sha256": "aba12058f0d1c0263e25c3f4572ec6791c92c1a65fd7036ef98155b6e92e085f",
           "sourceKinds": []
         },
         {
@@ -7663,10 +7654,7 @@
         }
       ],
       "baselineRevision": "0a912b6640bbcc1e772ec2b02ee88e6d84736d44",
-      "configIdentity": {
-        "client": "angular",
-        "fixture": "petstore-v3"
-      },
+      "configIdentity": { "client": "angular", "fixture": "petstore-v3" },
       "counts": {
         "artifacts": 75,
         "fileTree": 75,
@@ -8465,11 +8453,11 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8936,
+          "bytes": 9018,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "337bc16717017359f362f0b7609998bd0799efa1f16b51b1fc1e0e2f0c495565"
+          "sha256": "aba12058f0d1c0263e25c3f4572ec6791c92c1a65fd7036ef98155b6e92e085f"
         },
         {
           "bytes": 117,
@@ -8864,9 +8852,9 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8936,
+          "bytes": 9018,
           "path": "resources/resource.ts",
-          "sha256": "337bc16717017359f362f0b7609998bd0799efa1f16b51b1fc1e0e2f0c495565"
+          "sha256": "aba12058f0d1c0263e25c3f4572ec6791c92c1a65fd7036ef98155b6e92e085f"
         },
         {
           "bytes": 117,
@@ -9646,13 +9634,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 9185,
+          "bytes": 9267,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "337533a69920a4a80676ef7116d5bd60acc1ba828d2e45140e2ffa1d2864f617",
+          "sha256": "4f3a35b9764a6473293b7c3412eef164cb28fb8a2e16540790c356de689e6f05",
           "sourceKinds": []
         },
         {
@@ -9757,10 +9745,7 @@
         }
       ],
       "baselineRevision": "0a912b6640bbcc1e772ec2b02ee88e6d84736d44",
-      "configIdentity": {
-        "client": "axios",
-        "fixture": "petstore-v3"
-      },
+      "configIdentity": { "client": "axios", "fixture": "petstore-v3" },
       "counts": {
         "artifacts": 75,
         "fileTree": 75,
@@ -10559,11 +10544,11 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 9185,
+          "bytes": 9267,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "337533a69920a4a80676ef7116d5bd60acc1ba828d2e45140e2ffa1d2864f617"
+          "sha256": "4f3a35b9764a6473293b7c3412eef164cb28fb8a2e16540790c356de689e6f05"
         },
         {
           "bytes": 117,
@@ -10958,9 +10943,9 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 9185,
+          "bytes": 9267,
           "path": "resources/resource.ts",
-          "sha256": "337533a69920a4a80676ef7116d5bd60acc1ba828d2e45140e2ffa1d2864f617"
+          "sha256": "4f3a35b9764a6473293b7c3412eef164cb28fb8a2e16540790c356de689e6f05"
         },
         {
           "bytes": 117,
@@ -11740,13 +11725,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -11851,10 +11836,7 @@
         }
       ],
       "baselineRevision": "0a912b6640bbcc1e772ec2b02ee88e6d84736d44",
-      "configIdentity": {
-        "client": "fetch",
-        "fixture": "petstore-v3"
-      },
+      "configIdentity": { "client": "fetch", "fixture": "petstore-v3" },
       "counts": {
         "artifacts": 75,
         "fileTree": 75,
@@ -12653,11 +12635,11 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
@@ -13052,9 +13034,9 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
@@ -13834,13 +13816,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -14778,11 +14760,11 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
@@ -15198,9 +15180,9 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
@@ -16118,23 +16100,23 @@
           "sourceKinds": []
         },
         {
-          "bytes": 3598,
+          "bytes": 3591,
           "kind": "declaration",
           "language": "typescript",
           "name": "resource.d.ts",
           "path": "resources/resource.d.ts",
           "publishable": true,
-          "sha256": "484fbcb19b06e21003bae862bbc76250f6fdf85cf0844deec4c2da011cc7fa48",
+          "sha256": "584dcb8fa15ed0d79d7d608c01af8e9ad49f45c48ebf841a3d1afd7e17aa990c",
           "sourceKinds": []
         },
         {
-          "bytes": 7455,
+          "bytes": 7551,
           "kind": "source",
           "language": "javascript",
           "name": "resource.js",
           "path": "resources/resource.js",
           "publishable": true,
-          "sha256": "99d57f8176c056637286eb0725b9088c000af2790cdd75bb80002109c8abe59d",
+          "sha256": "9eaf3675d2e23ab614415253c6f12bd6eec174eaade7ddc95a866f51df626402",
           "sourceKinds": []
         },
         {
@@ -17226,18 +17208,18 @@
           "sha256": "6e9538793cb5bdfe3fdc1c0c42f3e03cd6a1e60ed761ee6c67f7f9d1d0c21b24"
         },
         {
-          "bytes": 3598,
+          "bytes": 3591,
           "language": "typescript",
           "name": "resource.d.ts",
           "path": "resources/resource.d.ts",
-          "sha256": "484fbcb19b06e21003bae862bbc76250f6fdf85cf0844deec4c2da011cc7fa48"
+          "sha256": "584dcb8fa15ed0d79d7d608c01af8e9ad49f45c48ebf841a3d1afd7e17aa990c"
         },
         {
-          "bytes": 7455,
+          "bytes": 7551,
           "language": "javascript",
           "name": "resource.js",
           "path": "resources/resource.js",
-          "sha256": "99d57f8176c056637286eb0725b9088c000af2790cdd75bb80002109c8abe59d"
+          "sha256": "9eaf3675d2e23ab614415253c6f12bd6eec174eaade7ddc95a866f51df626402"
         },
         {
           "bytes": 126,
@@ -17762,14 +17744,14 @@
           "sha256": "6e9538793cb5bdfe3fdc1c0c42f3e03cd6a1e60ed761ee6c67f7f9d1d0c21b24"
         },
         {
-          "bytes": 3598,
+          "bytes": 3591,
           "path": "resources/resource.d.ts",
-          "sha256": "484fbcb19b06e21003bae862bbc76250f6fdf85cf0844deec4c2da011cc7fa48"
+          "sha256": "584dcb8fa15ed0d79d7d608c01af8e9ad49f45c48ebf841a3d1afd7e17aa990c"
         },
         {
-          "bytes": 7455,
+          "bytes": 7551,
           "path": "resources/resource.js",
-          "sha256": "99d57f8176c056637286eb0725b9088c000af2790cdd75bb80002109c8abe59d"
+          "sha256": "9eaf3675d2e23ab614415253c6f12bd6eec174eaade7ddc95a866f51df626402"
         },
         {
           "bytes": 126,
@@ -18622,13 +18604,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -18733,10 +18715,7 @@
         }
       ],
       "baselineRevision": "0a912b6640bbcc1e772ec2b02ee88e6d84736d44",
-      "configIdentity": {
-        "client": "node",
-        "fixture": "petstore-v3"
-      },
+      "configIdentity": { "client": "node", "fixture": "petstore-v3" },
       "counts": {
         "artifacts": 75,
         "fileTree": 75,
@@ -19535,11 +19514,11 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
@@ -19934,9 +19913,9 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
@@ -20716,13 +20695,13 @@
           "sourceKinds": []
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "kind": "source",
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
           "publishable": true,
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154",
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227",
           "sourceKinds": []
         },
         {
@@ -20827,10 +20806,7 @@
         }
       ],
       "baselineRevision": "0a912b6640bbcc1e772ec2b02ee88e6d84736d44",
-      "configIdentity": {
-        "client": "xhr",
-        "fixture": "petstore-v3"
-      },
+      "configIdentity": { "client": "xhr", "fixture": "petstore-v3" },
       "counts": {
         "artifacts": 75,
         "fileTree": 75,
@@ -21629,11 +21605,11 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "language": "typescript",
           "name": "resource.ts",
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
@@ -22028,9 +22004,9 @@
           "sha256": "e23dd999f4dc8e88bedc885cf571b20cc3f89ae493cec84ce46b1fdcc8a83311"
         },
         {
-          "bytes": 8927,
+          "bytes": 9009,
           "path": "resources/resource.ts",
-          "sha256": "1ed8f9f0eb43481fa92df021e6fa218ab3eea88764f182a8a51631919ab0c154"
+          "sha256": "ef1fbe8b4dfbb44873adac369ae4fd91e74d2a7da10b76ef41ab78476f19a227"
         },
         {
           "bytes": 117,
