@@ -1,6 +1,6 @@
 {
   "name": "specemit",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Generate SDKs, docs, Scalar references, Postman collections and MCP servers from an OpenAPI specification.",
   "license": "MIT",
   "homepage": "https://www.specemit.dev",
