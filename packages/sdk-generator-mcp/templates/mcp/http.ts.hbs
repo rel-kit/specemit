@@ -42,7 +42,8 @@ export function hasValidBearerToken(
     return true
   }
 
-  const digest = (value: string) => createHash('sha256').update(value).digest()
+  const digest = (value: string) =>
+    new Uint8Array(createHash('sha256').update(value).digest())
 
   return timingSafeEqual(digest(authorization ?? ''), digest(`Bearer ${token}`))
 }
@@ -85,8 +86,16 @@ export async function readLimitedRequest(
   const headers = new Headers(request.headers)
   headers.delete('content-length')
 
+  const body = new Uint8Array(received)
+  let offset = 0
+
+  for (const chunk of chunks) {
+    body.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+
   return new Request(request, {
-    body: Buffer.concat(chunks),
+    body,
     headers,
   })
 }

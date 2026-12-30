@@ -406,6 +406,17 @@ describe('generated MCP projects', () => {
            */
           token?: string
         }
+
+        /**
+         * Rebuild a streamed request under a byte limit.
+         * @param request - Incoming request whose body is read once.
+         * @param limit - Largest accepted body in bytes.
+         * @returns The rebuilt request, or null when the body exceeds the limit.
+         */
+        readLimitedRequest: (
+          request: Request,
+          limit?: number,
+        ) => Promise<Request | null>
       }
       expect(
         httpUtilities.httpConfigFromEnvironment({
@@ -419,6 +430,32 @@ describe('generated MCP projects', () => {
       expect(httpUtilities.hasValidBearerToken('Bearer wrong', 'correct')).toBe(
         false,
       )
+      /**
+       * Build a request whose body arrives in two chunks.
+       * @returns A fresh streamed POST request carrying the bytes 0, 255, 1 and 2.
+       */
+      const chunkedRequest = () =>
+        new Request('http://localhost/mcp', {
+          method: 'POST',
+          body: new ReadableStream<Uint8Array>({
+            /**
+             * Emit both chunks and close the stream.
+             * @param controller - Stream controller receiving the chunks.
+             */
+            start: (controller) => {
+              controller.enqueue(new Uint8Array([0, 255]))
+              controller.enqueue(new Uint8Array([1, 2]))
+              controller.close()
+            },
+          }),
+        })
+      const rebuilt = await httpUtilities.readLimitedRequest(chunkedRequest())
+      expect([...new Uint8Array(await rebuilt!.arrayBuffer())]).toEqual([
+        0, 255, 1, 2,
+      ])
+      expect(
+        await httpUtilities.readLimitedRequest(chunkedRequest(), 3),
+      ).toBeNull()
       const http = createHttpApp({
         /**
          * Fetch for MCP generation and execution.

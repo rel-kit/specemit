@@ -3,7 +3,8 @@
  * `recordingSpawner` accepts every command without starting anything and
  * records it, so a spec can assert which formatter ran and with what
  * arguments; `realSpawner` is Node's own, for the specs that run real
- * processes; `missingCommandSpawner` fails every spawn the way the platform
+ * processes; `compilerSpawner` is that one running a chosen TypeScript
+ * version; `missingCommandSpawner` fails every spawn the way the platform
  * does for a command that is not on `PATH`.
  */
 import * as NodeChildProcessSpawner from '@effect/platform-node/NodeChildProcessSpawner'
@@ -16,6 +17,8 @@ import * as ChildProcess from 'effect/process/ChildProcess'
 import * as ChildProcessSpawner from 'effect/process/ChildProcessSpawner'
 import * as Sink from 'effect/Sink'
 import * as Stream from 'effect/Stream'
+import { createRequire } from 'node:module'
+import path from 'node:path'
 
 /** One command a recording spawner was asked to run. */
 export type SpawnedCommand = {
@@ -67,6 +70,52 @@ export const recordingSpawner = (calls: Array<SpawnedCommand>, code = 0) =>
 export const realSpawner = NodeChildProcessSpawner.layer.pipe(
   Layer.provide(Layer.merge(NodeFileSystem.layer, NodePath.layer)),
 )
+
+/** Installed compiler packages: the pinned 5.5.3 and the 7.x alias from this package's devDependencies. */
+export type CompilerPackage = 'typescript' | 'typescript-7'
+
+/**
+ * Locate a compiler's `tsc` script. TypeScript 7 does not export `bin/tsc`, so
+ * the path is built from the package folder.
+ * @param compiler - Installed compiler package.
+ * @returns The absolute path of the script.
+ */
+export const compilerScript = (compiler: CompilerPackage): string =>
+  path.join(
+    path.dirname(
+      createRequire(import.meta.url).resolve(`${compiler}/package.json`),
+    ),
+    'bin/tsc',
+  )
+
+/**
+ * Node's real spawner with the verifier's `tsc` replaced by another installed
+ * compiler, so `--verify` checks the output with that TypeScript version.
+ * @param compiler - Package whose `bin/tsc` runs.
+ * @param calls - Receives every command as it was started, after the replacement.
+ * @returns The spawner Layer; a command that does not run `tsc` starts unchanged.
+ */
+export const compilerSpawner = (
+  compiler: CompilerPackage,
+  calls: Array<SpawnedCommand>,
+) =>
+  Layer.effect(
+    ChildProcessSpawner.ChildProcessSpawner,
+    Effect.gen(function* () {
+      const node = yield* ChildProcessSpawner.ChildProcessSpawner
+      const tsc = compilerScript(compiler)
+      return ChildProcessSpawner.make((command) => {
+        if (!ChildProcess.isStandardCommand(command)) return node.spawn(command)
+        const args = command.args.map((argument) =>
+          /[\\/]bin[\\/]tsc$/.test(argument) ? tsc : argument,
+        )
+        calls.push({ command: command.command, args })
+        return node.spawn(
+          ChildProcess.make(command.command, args, command.options),
+        )
+      })
+    }),
+  ).pipe(Layer.provide(realSpawner))
 
 /** A spawner for which every command is missing, as when it is not on `PATH`. */
 export const missingCommandSpawner = Layer.succeed(

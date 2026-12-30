@@ -1965,7 +1965,8 @@ ${responseValidationResourceMethod}
     );
   }
 
-  protected decodeBinaryBytes(base64: string): Uint8Array {
+  // The return type is inferred: TypeScript 5.9+ rejects a plain \`Uint8Array\` as a BlobPart.
+  protected decodeBinaryBytes(base64: string) {
     return Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
   }
 
