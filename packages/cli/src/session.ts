@@ -19,6 +19,7 @@ import { OutputWriter } from './services/output-writer.service'
 import { Prompter } from './services/prompter.service'
 import { Reporter } from './services/reporter.service'
 import { SpecSource } from './services/spec-source.service'
+import { Workspace } from './services/workspace.service'
 import { GeneratorRuntime } from './targets/generator-runtime'
 import { DocsTarget } from './targets/docs.target'
 import { McpTarget } from './targets/mcp.target'
@@ -114,6 +115,7 @@ export const sessionLayer = (layers: SessionLayers) => {
     SpecSource.layer,
     OutputWriter.layer,
     ConfigFile.layer,
+    Workspace.layer,
     OpenApiTarget.layer,
     PostmanTarget.layer,
     generated,

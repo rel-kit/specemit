@@ -39,8 +39,8 @@ resolved first unless you pass `--no-bundle`. Files and responses larger than
 
 ## Start a project: `specemit init`
 
-`init` writes `specemit.config.ts` from your answers and generates nothing.
-In a terminal it asks for the specification, the targets and the output
+`init` writes `specemit.config.ts` from your answers and generates nothing,
+except when you accept the [setup for a monorepo](#set-up-a-monorepo). In a terminal it asks for the specification, the targets and the output
 folder:
 
 ```bash
@@ -69,6 +69,40 @@ An existing config file is replaced only after you confirm, or with
 `--force`. Use `--config ./path/specemit.config.json` to write JSON instead.
 The config loads even where `specemit` is not installed (for example when you
 run it with `npx`): the CLI resolves the `specemit` import to itself.
+
+### Set up a monorepo
+
+Run `init` in a terminal at the root of a pnpm, npm, Yarn or Bun workspace that
+has at least one package, and it offers to set up the SDK as a package your
+apps import by name. Turbo, Nx and Lerna work through that workspace. Nx
+tsconfig paths, Rush and Deno workspaces are not supported.
+
+```bash
+npx specemit init
+```
+
+It reads the specification, suggests the folder and name of each package (for
+example `./packages/petstore` and `@acme/petstore`), lists the packages that can
+use the SDK, and asks whether to install. Nothing is written until you have
+answered everything. Then `init`:
+
+- generates the targets in the [monorepo layout](#packages-in-a-monorepo);
+- saves the answers, in your Prettier format if the repository uses Prettier;
+- adds the package folders to the workspace if it does not include them;
+- adds the SDK to the `dependencies` of the packages you picked;
+- runs the install with your package manager, if you said yes. If that fails,
+  the files stay and the exit code is 1.
+
+`mcp` uses the SDK package, so selecting it also selects `sdk`. `--dry-run`
+lists the files and changes nothing. Running `init` again updates the same
+packages without asking for their names.
+
+The SDK is TypeScript source without a build. An app that uses it needs a
+bundler, or a runtime that loads TypeScript such as Bun or `jiti`, and
+`"moduleResolution": "bundler"` in its `tsconfig.json`.
+
+Without a terminal, in CI, and with `--yes` or `--json`, no setup is offered.
+Set [`layout`](#packages-in-a-monorepo) in the configuration instead.
 
 ## Check a specification: `specemit inspect`
 
@@ -503,7 +537,9 @@ says how to generate one.
 The server listens on the loopback interface only, on `127.0.0.1` and `[::1]`,
 so both `http://localhost:<port>` and `http://127.0.0.1:<port>` answer. The MCP
 view shows paths relative to your project (for example `./specemit/mcp`), never
-an absolute path of your machine.
+an absolute path of your machine. In the
+[monorepo layout](#packages-in-a-monorepo) the site also shows the MCP package
+at `mcp.out`, with the commands for your package manager.
 
 Reload the page to see edited or regenerated output; a page you edited shows
 when it was changed. `--build` writes to a new or empty folder. With `--force`
@@ -648,7 +684,8 @@ by `docs` and `mcp`); `scalar`:
 `tags`, `excludeTags`, `operations`, `excludeOperations`, `methods`,
 `readOnly`, `includeDeprecated`, `baseUrl`, `dockerfile`, `allowLarge`,
 `strict`;
-`docs`: `title`).
+`docs`: `title`). `layout` and the keys that go with it are described in
+[Packages in a monorepo](#packages-in-a-monorepo).
 
 Unknown keys and invalid values are rejected with the key named and exit code 2. Flags override the file.
 
@@ -675,6 +712,58 @@ before writing anything (exit 2); move the file or pass `--force`. `--force`
 writes around such files: it leaves them as they are and does not add them to
 the manifest, so they stay unowned and the next run without `--force` stops
 again.
+
+### Packages in a monorepo
+
+In a pnpm, npm, Yarn or Bun workspace, `layout: 'monorepo'` writes the SDK and
+the MCP server as two packages of the workspace, and the MCP server uses the
+SDK package instead of a copy. Run Specemit from the root of the repository.
+
+```ts
+import { defineConfig } from 'specemit'
+
+export default defineConfig({
+  layout: 'monorepo',
+  input: './openapi.yaml',
+  out: './packages/petstore',
+  targets: ['sdk', 'docs', 'mcp'],
+  sdk: { packageName: '@acme/petstore' },
+  mcp: { out: './packages/petstore-mcp', packageName: '@acme/petstore-mcp' },
+})
+```
+
+| Key               | Meaning in this layout                                                    |
+| ----------------- | ------------------------------------------------------------------------- |
+| `out`             | SDK package folder; `--out` overrides it                                  |
+| `mcp.out`         | MCP package folder, outside the SDK package; needed for the `mcp` target  |
+| `mcp.packageName` | Name of the MCP package; needed for the `mcp` target                      |
+| `sdk.packageName` | Name of the SDK package; without it, the last run's or one from the title |
+
+The SDK's source is in `src/`, and every other target except `mcp` is in
+`references/<target>/`. Both packages are private, have no build and are used
+from their TypeScript source. They take the type-check script name and the
+TypeScript version most of your packages use, and a `.prettierrc` when the
+repository uses Prettier and formatting is on. SDK files start with
+`// @ts-nocheck`, so the compiler rules of your apps do not apply inside them;
+wrong calls in an app are still errors, and `--verify` still checks the SDK.
+
+Each package has its own manifest. Specemit stops only when a file it needs to
+write exists and is not listed there, and leaves every other file, such as your
+tests and `node_modules`, alone. `--force` replaces such a file, but never a
+`package.json`. With `--json`, `packages` lists the folder and manifest of
+each package, and file paths are relative to the package folder.
+
+A generated `package.json` is yours after the first run. Specemit adds entries
+that are missing, never changes or removes one, and warns when a value differs
+from what the generated code needs (`PACKAGE_JSON_DIFFERS`) or when you need to
+install again (`INSTALL_NEEDED`). To rename a package, change the name in the
+configuration and in every `package.json` that has it; the run stops and lists
+them until they agree.
+
+`mcp` needs a TypeScript SDK with the `fetch` client, generated from the same
+specification and with the same `groupBy`; without one, run
+`specemit generate`. The Dockerfile option is refused, because an image could not
+install the SDK package.
 
 ## Exit codes
 

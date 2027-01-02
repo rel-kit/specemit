@@ -18,33 +18,33 @@ import {
 import { UsageError } from '../errors'
 import { resolveMcpOptions } from '../commands/target-options'
 import { withoutFormatting } from '../targets/format-files'
-import type {
-  ManifestDocument,
-  ManifestTargetRecord,
-} from '../manifest/manifest.types'
+import type { ManifestTargetRecord } from '../manifest/manifest.types'
+import type { TargetNameValue } from '../services/config-file.types'
 import { JsonObjectText, McpManifestOptions } from './preview.inputs.schemas'
+import { targetFolder } from './preview.packages'
 import type { ComposeInput, PreviewDeps, PreviewFile } from './preview.types'
 
 /**
  * Read one generated file as text.
  * @param deps - Platform services.
  * @param input - Output folder.
- * @param target - Target folder name.
+ * @param target - Target name.
  * @param file - Path relative to the target folder.
  * @returns The text; `UsageError` naming the file when it is missing.
  */
 export const readGenerated = Effect.fn('PreviewSite.readGenerated')(function* (
   deps: PreviewDeps,
   input: ComposeInput,
-  target: string,
+  target: TargetNameValue,
   file: string,
 ) {
   const { fs, path } = deps
-  return yield* fs.readFileString(path.join(input.outDir, target, file)).pipe(
+  const { directory, display } = targetFolder(input, target)
+  return yield* fs.readFileString(path.join(directory, file)).pipe(
     Effect.mapError(
       () =>
         new UsageError({
-          detail: `${input.outDisplay}/${target}/${file} is listed in the manifest but cannot be read; regenerate with \`specemit generate\`.`,
+          detail: `${display}/${file} is listed in the manifest but cannot be read; regenerate with \`specemit generate\`.`,
         }),
     ),
   )
@@ -70,7 +70,9 @@ export const mcpTools = Effect.fn('PreviewSite.mcpTools')(
           (file) =>
             file.sha256 === canonicalSha256 && file.path.endsWith('.json'),
         )
-        .map((file) => deps.path.join(input.outDir, target, file.path)),
+        .map((file) =>
+          deps.path.join(targetFolder(input, target).directory, file.path),
+        ),
     )
     const document = candidates[0]
     if (document === undefined) return Option.none()
@@ -116,7 +118,7 @@ export const postmanCollection = Effect.fn('PreviewSite.postmanCollection')(
       Effect.mapError(
         () =>
           new UsageError({
-            detail: `${input.outDisplay}/postman/${file} is not valid JSON; regenerate it.`,
+            detail: `${targetFolder(input, 'postman').display}/${file} is not valid JSON; regenerate it.`,
           }),
       ),
     )
@@ -137,10 +139,10 @@ export const postmanCollection = Effect.fn('PreviewSite.postmanCollection')(
  */
 export const copies = (
   input: ComposeInput,
-  target: keyof ManifestDocument['targets'],
+  target: TargetNameValue,
   into: string,
 ): PreviewFile[] =>
   (input.manifest.targets[target]?.files ?? []).map((file) => ({
     path: `${into}/${file.path}`,
-    copyFrom: `${input.outDir}/${target}/${file.path}`,
+    copyFrom: `${targetFolder(input, target).directory}/${file.path}`,
   }))

@@ -70,11 +70,16 @@ export const mcpCommand = Command.make(
     )
     yield* runTargets({
       command: 'mcp',
+      targets: ['mcp'],
       label: 'the MCP server',
       spec: flags.spec,
       context,
-      plan: (canonical, run) =>
-        Effect.map(mcp.plan(canonical, options, run), (plan) => [plan]),
+      mcp: options,
+      plan: (canonical, run, layout) =>
+        Effect.map(
+          mcp.plan(canonical, { ...options, ...layout.mcp }, run),
+          (plan) => [plan],
+        ),
     })
   }),
 ).pipe(

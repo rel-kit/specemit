@@ -40,13 +40,20 @@ export const encodeManifest = (manifest: ManifestDocument): string => {
       .sort(([a], [b]) => (a < b ? -1 : 1))
       .map(([name, target]) => [
         name,
-        { options: sortJson(target.options), files: target.files },
+        {
+          options: sortJson(target.options),
+          ...(target.canonicalSha256 === undefined
+            ? {}
+            : { canonicalSha256: target.canonicalSha256 }),
+          files: target.files,
+        },
       ]),
   )
   const { kind, path, url, rawSha256, canonicalSha256 } = manifest.source
   const ordered = {
     manifestVersion: manifest.manifestVersion,
     cli: { name: manifest.cli.name, version: manifest.cli.version },
+    ...(manifest.layout === undefined ? {} : { layout: manifest.layout }),
     source: {
       kind,
       ...(path === undefined ? {} : { path }),

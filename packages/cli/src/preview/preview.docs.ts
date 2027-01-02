@@ -17,7 +17,8 @@ import type { ManifestTargetRecord } from '../manifest/manifest.types'
 import { folderItems } from './preview.docs.nav'
 import { DocsFrontmatter, DocsMetaText } from './preview.docs.schemas'
 import type { DocsMetaFile } from './preview.docs.types'
-import { requireInside } from './preview.paths'
+import { listEntries } from './preview.docs.files'
+import { targetFolder } from './preview.packages'
 import type { ComposeInput, PreviewDeps } from './preview.types'
 
 /** Content folder inside the `docs` target. */
@@ -118,7 +119,11 @@ const readContent = Effect.fnUntraced(function* (
   record: ManifestTargetRecord,
   entry: string,
 ) {
-  const file = deps.path.join(input.outDir, 'docs', contentRoot, entry)
+  const file = deps.path.join(
+    targetFolder(input, 'docs').directory,
+    contentRoot,
+    entry,
+  )
   const text = yield* deps.fs.readFileString(file)
   const generated = record.files.find(
     ({ path }) => path === `${contentRoot}/${entry}`,
@@ -141,20 +146,12 @@ export const readDocs = Effect.fn('PreviewSite.readDocs')(function* (
   input: ComposeInput,
   record: ManifestTargetRecord,
 ) {
-  const root = deps.path.join(input.outDir, 'docs', contentRoot)
+  const { directory, display } = targetFolder(input, 'docs')
+  const root = deps.path.join(directory, contentRoot)
   const cannotRead = new UsageError({
-    detail: `${input.outDisplay}/docs/${contentRoot} has no pages to preview, or one cannot be read. Regenerate with \`specemit generate\`.`,
+    detail: `${display}/${contentRoot} has no pages to preview, or one cannot be read. Regenerate with \`specemit generate\`.`,
   })
-  const entries = (yield* deps.fs
-    .readDirectory(root, { recursive: true })
-    .pipe(Effect.mapError(() => cannotRead)))
-    .map((entry) => entry.split(deps.path.sep).join('/'))
-    .sort()
-  yield* requireInside(
-    deps,
-    input,
-    entries.map((entry) => deps.path.join(root, entry)),
-  )
+  const entries = yield* listEntries(deps, input, root, cannotRead)
   const pages = new Map<string, DocsPage>()
   const metas = new Map<string, DocsMetaFile>()
   yield* Effect.forEach(
@@ -165,7 +162,8 @@ export const readDocs = Effect.fn('PreviewSite.readDocs')(function* (
       if (name === undefined && folder === null) return
       const content = yield* readContent(deps, input, record, entry)
       if (name !== undefined) {
-        const file = `docs/${contentRoot}/${entry}`
+        const shown = display.slice(input.outDisplay.length + 1)
+        const file = `${shown}/${contentRoot}/${entry}`
         pages.set(
           name,
           yield* toPage(name, file, content.text, content.editedAt),

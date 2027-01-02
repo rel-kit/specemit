@@ -5,6 +5,8 @@ description: Go from a specification file to generated output and a running prev
 
 By the end of this page you will have a `specemit/` folder with a generated SDK and API docs, a `specemit.config.ts` that remembers your choices, and a preview site running on your machine.
 
+If your project is a monorepo and your apps should import the SDK as a package, run `npx specemit init` at its root instead: see [Packages in a monorepo](/project/configuration#packages-in-a-monorepo).
+
 You need [Node.js or Bun](/get-started/install) and an OpenAPI specification. If you do not have one, use the sample: [download `openapi.yaml`](/examples/openapi.yaml). It describes a small API called Atlas Upload Demo API with three operations. The output on this page comes from that file.
 
 <Steps>

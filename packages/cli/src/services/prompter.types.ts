@@ -63,6 +63,8 @@ export type MultiSelectPrompt<A extends string> = PromptKey & {
   readonly options: ReadonlyArray<PromptOption<A>>
   /** Pre-selected answers. */
   readonly initialValues?: ReadonlyArray<A> | undefined
+  /** Accept an answer without any choice; defaults to `false`, which asks for at least one. */
+  readonly allowEmpty?: boolean | undefined
 }
 
 /** A yes/no question. */
@@ -90,7 +92,7 @@ export type PrompterShape = {
   readonly select: <A extends string>(
     prompt: SelectPrompt<A>,
   ) => Effect.Effect<A, PromptError>
-  /** Ask for one or more choices. */
+  /** Ask for several choices: at least one, unless the question allows none. */
   readonly multiselect: <A extends string>(
     prompt: MultiSelectPrompt<A>,
   ) => Effect.Effect<ReadonlyArray<A>, PromptError>

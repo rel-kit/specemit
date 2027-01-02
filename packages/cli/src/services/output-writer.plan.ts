@@ -10,8 +10,7 @@
 import * as Option from 'effect/Option'
 import { sha256 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/hash'
 import type { ManifestTargetRecord } from '../manifest/manifest.types'
-import type { TargetPlan } from '../targets/target.types'
-import type { TargetDiff } from './output-writer.types'
+import type { PlacedPlan, TargetDiff } from './output-writer.types'
 
 /**
  * Whether a plan path stays inside its target folder.
@@ -38,12 +37,12 @@ export const sortPaths = (paths: Iterable<string>): Array<string> =>
  * Compare a plan with the previous manifest and the folder contents.
  * @param plan - Target plan; its paths must be safe (the caller checks).
  * @param previous - Previous manifest record for the target, if any.
- * @param onDisk - Files currently under the target folder, relative and `/`-separated.
+ * @param onDisk - Files that may not be overwritten or left behind unnoticed: everything in the target folder in the default layout, the planned files that exist in the monorepo layout.
  * @param diskHashes - SHA-256 on disk of the owned files the plan still produces and that exist.
  * @returns The change set and unowned files, each list sorted.
  */
 export const diffTarget = (
-  plan: TargetPlan,
+  plan: PlacedPlan,
   previous: Option.Option<ManifestTargetRecord>,
   onDisk: ReadonlyArray<string>,
   diskHashes: ReadonlyMap<string, string>,
@@ -70,6 +69,7 @@ export const diffTarget = (
   }
   return {
     target: plan.target,
+    folder: plan.folder,
     created: sortPaths(created),
     changed: sortPaths(changed),
     deleted: sortPaths([...owned.keys()].filter((path) => !planned.has(path))),

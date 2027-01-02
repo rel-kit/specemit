@@ -15,6 +15,8 @@ export type DocsTargetOptions = {
   readonly title: string | undefined
   /** How the SDK the pages describe groups its methods; it decides the call paths in the examples. */
   readonly groupBy: typeof SdkGroupBy.Type
+  /** Package the examples import the SDK from; `undefined` keeps the default layout's `./index`. */
+  readonly packageName?: string | undefined
 }
 
 /** Plans the `docs/` folder. */

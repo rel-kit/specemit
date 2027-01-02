@@ -7,7 +7,8 @@
  * the CLI's option names (`sdk.schemas.ts`) to generator options. The planned
  * files are formatted through `sdk.format.ts` (Prettier with specemit's
  * options unless `--format` or `--no-format` says otherwise); `--verify` then
- * type-checks the formatted files with the real verifier. Failures become `TargetFailed` (exit 1).
+ * type-checks the formatted files with the real verifier. A monorepo package
+ * (`structure`) gets `// @ts-nocheck` after that. Failures become `TargetFailed` (exit 1).
  */
 import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'
@@ -15,12 +16,14 @@ import * as FileSystem from 'effect/FileSystem'
 import * as Layer from 'effect/Layer'
 import * as Path from 'effect/Path'
 import { createClientFromCanonicalProgram } from '@specemit/sdk-generator-core'
+import { skipTypeCheck } from '@specemit/sdk-generator-core/generator/generate/skipTypeCheck'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
 import { VerificationService } from '@specemit/sdk-generator-shared/verification.service'
 import { GeneratorRuntime } from './generator-runtime'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
 import { issueDiagnostics } from './generation-issues'
+import { withPrettierConfig } from './prettier-config'
 import { formatSdkFiles } from './sdk.format'
 import { recordedGroupBy } from './sdk.group-by'
 import { defaultPackageName } from './sdk.package-name'
@@ -54,7 +57,10 @@ const generate = Effect.fn('SdkTarget.generate')(function* (
     grouping: options.groupBy,
     output: { format: false, lint: false, path: 'sdk' },
     outputLanguage: options.language,
-    package: { name: options.packageName },
+    package: {
+      name: options.packageName,
+      ...(options.structure ? { structure: options.structure } : {}),
+    },
   }).pipe(Effect.provide(runtime.sdk), Effect.mapError(issuesFailed('sdk')))
   return {
     files: (client?.generatedArtifacts ?? []).map(
@@ -68,20 +74,40 @@ const generate = Effect.fn('SdkTarget.generate')(function* (
  * Run the real verifier over planned files.
  * @param runtime - Generator Layers for this run.
  * @param files - Planned SDK files.
+ * @param leaveLine - Whether the written files start with one more line.
  * @returns Completion; `TargetFailed` when type-checking fails or TypeScript is not resolvable.
  */
 const verifyFiles = Effect.fn('SdkTarget.verify')(function* (
   runtime: GeneratorRuntimeShape,
   files: ReadonlyArray<TargetFile>,
+  leaveLine: boolean,
 ) {
   yield* Effect.gen(function* () {
     const verification = yield* VerificationService
-    yield* verification.verify(verificationFiles(files))
+    yield* verification.verify(verificationFiles(files, leaveLine))
   }).pipe(
     Effect.provide(runtime.verification),
     Effect.mapError(workflowFailed('sdk')),
   )
 })
+
+/**
+ * Finish the files of a monorepo package, after they were formatted and checked.
+ * @param files - Formatted files.
+ * @param options - Effective SDK options.
+ * @returns The files with type checking turned off inside the TypeScript ones, because apps check them with their own rules, and with the package's Prettier configuration when it needs one.
+ */
+const packageSource = (
+  files: ReadonlyArray<TargetFile>,
+  { format, prettierConfig }: SdkTargetOptions,
+): ReadonlyArray<TargetFile> =>
+  withPrettierConfig(
+    files.map(({ path, content }) => ({
+      path,
+      content: skipTypeCheck({ path, content: String(content) }),
+    })),
+    prettierConfig === true && format === 'prettier',
+  )
 
 /**
  * Plan the SDK folder.
@@ -105,12 +131,14 @@ const plan = Effect.fn('SdkTarget.plan')(
       packageName,
     })
     // Formatting comes first, so `--verify` type-checks the files that are written.
-    const { files, diagnostics } = yield* formatSdkFiles(
+    const { files: formatted, diagnostics } = yield* formatSdkFiles(
       deps,
       generated.files,
       options.format,
     )
-    if (run.verify) yield* verifyFiles(runtime, files)
+    const inPackage = options.structure !== undefined
+    if (run.verify) yield* verifyFiles(runtime, formatted, inPackage)
+    const files = inPackage ? packageSource(formatted, options) : formatted
     return {
       target: 'sdk',
       options: {

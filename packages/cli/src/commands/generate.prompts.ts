@@ -110,3 +110,17 @@ export const offerToSave = Effect.fn('cli.generate.save')(function* (
   yield* (yield* ConfigFile).write(defaultConfigPath, answers)
   return Option.some(defaultConfigPath)
 })
+
+/**
+ * The closing line of a run.
+ * @param dryRun - Whether nothing was written.
+ * @param saved - The config file written, if any.
+ * @returns The outro text.
+ */
+export const closing = (
+  dryRun: boolean,
+  saved: Option.Option<string>,
+): string => {
+  if (Option.isSome(saved)) return `Done. Saved ${saved.value}.`
+  return dryRun ? 'Dry run complete.' : 'Done.'
+}

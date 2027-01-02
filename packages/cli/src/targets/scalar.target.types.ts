@@ -11,6 +11,8 @@ import type { TargetPlan, TargetRun } from './target.types'
 export type ScalarTargetOptions = {
   /** Whether `server.ts` is part of the output. */
   readonly server: boolean
+  /** Whether `package.json`, `tsconfig.json`, the server and the README are part of the output; `false` in the monorepo layout, where they would make a second package. */
+  readonly projectFiles?: boolean | undefined
 }
 
 /** Plans the `scalar/` folder. */

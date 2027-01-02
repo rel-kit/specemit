@@ -29,6 +29,10 @@ export const McpMethod = Schema.Literals([
 
 /** The `mcp` block of the configuration file; every key is optional. */
 export const McpOptionsBlock = Schema.Struct({
+  /** MCP package folder; only with `layout: "monorepo"`, where `mcp` needs it. */
+  out: Schema.optionalKey(Schema.String),
+  /** Name in the MCP package's `package.json`; only with `layout: "monorepo"`, where `mcp` needs it. */
+  packageName: Schema.optionalKey(Schema.String),
   /** Transport; defaults to `stdio`. */
   transport: Schema.optionalKey(McpTransport),
   /** Project and server name, lower-case with hyphens; defaults to the API title as a slug followed by `-mcp`. */

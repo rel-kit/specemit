@@ -86,6 +86,8 @@ Press Ctrl+C to stop. The server stops, its port is freed, and the exit code is 
 error: Nothing to preview: no specemit.manifest.json in …/specemit. Generate output first with `specemit generate <spec> -o ./specemit`, or pass the folder: `specemit preview <dir>`.
 ```
 
+In the [monorepo layout](/project/configuration#packages-in-a-monorepo) it shows the SDK package at `out` together with the MCP package at `mcp.out`. The **MCP** view then has the install and `start` commands for your package manager, and no build.
+
 ### Options
 
 | Option          | Default                                              | What it does                                      |

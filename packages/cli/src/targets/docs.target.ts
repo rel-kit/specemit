@@ -12,6 +12,7 @@ import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'
 import * as Layer from 'effect/Layer'
 import { createClientFromCanonicalProgram } from '@specemit/sdk-generator-core'
+import { importFromPackage } from '@specemit/sdk-generator-core/generator/generate/packageStructure.markdown'
 import { materializeDocumentationModel } from '@specemit/sdk-generator-core/generator/generate/docs/materialize'
 import { createDocumentationModel } from '@specemit/sdk-generator-core/generator/generate/docs/model'
 import { objectValue } from '@specemit/sdk-generator-shared/artifact-views'
@@ -73,7 +74,7 @@ const documentationModel = Effect.fn('DocsTarget.model')(function* (
     grouping: options.groupBy,
     output,
     outputLanguage: 'typescript',
-    package: { name: defaultPackageName(canonical) },
+    package: { name: options.packageName ?? defaultPackageName(canonical) },
   }).pipe(
     Effect.provide(deps.runtime.sdk),
     Effect.mapError(issuesFailed('docs')),
@@ -110,7 +111,7 @@ const documentationModel = Effect.fn('DocsTarget.model')(function* (
  * Plan the documentation folder.
  * @param deps - Generator runtime.
  * @param canonical - Canonical specification.
- * @param options - Title and the SDK's method grouping.
+ * @param options - Title, the SDK's method grouping and the package the examples import.
  * @returns The plan; `TargetFailed` when generation or rendering fails.
  */
 const plan = Effect.fn('DocsTarget.plan')(
@@ -128,7 +129,12 @@ const plan = Effect.fn('DocsTarget.plan')(
       try: () =>
         materializeDocumentationModel(model).artifacts.flatMap((file) => {
           const path = contentFile.exec(file.path)?.[1]
-          return path === undefined ? [] : [{ path, content: file.content }]
+          if (path === undefined) return []
+          const content =
+            options.packageName === undefined
+              ? file.content
+              : importFromPackage(file.content, options.packageName)
+          return [{ path, content }]
         }),
       catch: (cause) =>
         stepFailed(

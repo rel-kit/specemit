@@ -97,7 +97,11 @@ const expectedEdges = {
     '@specemit/sdk-generator-shared',
     '@specemit/sdk-generator-specification',
   ],
-  '@specemit/sdk-generator-scalar': ['@specemit/sdk-generator-shared'],
+  '@specemit/sdk-generator-scalar': [
+    '@specemit/sdk-generator-shared',
+    // Test-only: a spec canonicalizes its contract with the specification package.
+    '@specemit/sdk-generator-specification',
+  ],
   '@specemit/sdk-generator-shared': [],
   '@specemit/sdk-generator-specification': ['@specemit/sdk-generator-shared'],
   '@specemit/sdk-generator-templates': [],

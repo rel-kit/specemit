@@ -85,7 +85,10 @@ export type McpData = {
   /** Environment variable names the server reads. */
   readonly environment: ReadonlyArray<string>
   readonly commands: {
-    readonly build: string
+    /** Installs the workspace from the repository's root; only for a package of a monorepo. */
+    readonly install?: string
+    /** Installs and builds the server in its folder; `null` for a package of a monorepo, which has no build. */
+    readonly build: string | null
     /** Starts the HTTP server; `null` for stdio only. */
     readonly start: string | null
     readonly health: string | null

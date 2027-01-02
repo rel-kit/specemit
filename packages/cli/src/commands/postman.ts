@@ -67,6 +67,7 @@ export const postmanCommand = Command.make(
     )
     yield* runTargets({
       command: 'postman',
+      targets: ['postman'],
       label: 'the Postman collection',
       spec: flags.spec,
       context,

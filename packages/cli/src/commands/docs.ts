@@ -45,11 +45,15 @@ export const docsCommand = Command.make(
     )
     yield* runTargets({
       command: 'docs',
+      targets: ['docs'],
       label: 'the documentation',
       spec,
       context,
-      plan: (canonical) =>
-        Effect.map(docs.plan(canonical, options), (plan) => [plan]),
+      plan: (canonical, _run, layout) =>
+        Effect.map(
+          docs.plan(canonical, { ...options, ...layout.docs }),
+          (plan) => [plan],
+        ),
     })
   }),
 ).pipe(

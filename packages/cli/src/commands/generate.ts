@@ -13,7 +13,6 @@ import * as Effect from 'effect/Effect'
 import * as Option from 'effect/Option'
 import { withFormatting } from '../targets/format-files'
 import { Command, Flag } from 'effect/cli'
-import { UsageError } from '../errors'
 import type {
   SpecemitConfig,
   TargetNameValue,
@@ -23,59 +22,59 @@ import { SpecSource } from '../services/spec-source.service'
 import { commandContext } from './context'
 import type { CommandContext } from './context.types'
 import {
+  assertPlannable,
   generatableTargets,
   makePlanners,
   type Planners,
 } from './generate.targets'
 import {
   askPackageName,
+  closing,
   offerToSave,
   resolveGenerateTargets,
 } from './generate.prompts'
 import { specArgument } from './inspect'
+import { resolveLayoutOptions } from '../layout/layout-options'
+import { resolveRunLayout } from '../layout/run-layout'
+import type { LayoutInput } from '../layout/run-layout.types'
 import { resolveInput, resolveOutDir } from './resolve'
+import { resolveMcpOptions, resolveSdkOptions } from './target-options'
 import { writePlans } from './write-plans'
 
 /** Planning runs at most this many targets at once. */
 const planConcurrency = 3
 
-/** Names of the targets with a planner. */
-const plannable = new Set<string>(generatableTargets)
-
 /**
- * Whether a target has a planner.
- * @param name - Target name.
- * @returns `true` for the targets in `generatableTargets`.
+ * Plan every selected target.
+ * @param run - Layout, output folder and specification of the run.
+ * @param targets - Selected targets, all plannable.
+ * @param packageName - SDK package name answered interactively, if any.
+ * @returns The plans, in target order; fails before planning when the layout cannot be written.
  */
-const isPlannable = (name: TargetNameValue): name is keyof Planners =>
-  plannable.has(name)
-
-/**
- * Reject targets `generate` cannot plan yet.
- * @param targets - Selected targets.
- * @returns The same targets typed as plannable; `UsageError` (exit 2) naming the rest.
- */
-const assertPlannable = Effect.fn('cli.generate.assertPlannable')(function* (
-  targets: ReadonlyArray<TargetNameValue>,
+export const planTargets = Effect.fn('cli.generate.plan')(function* (
+  run: Omit<LayoutInput, 'mcp' | 'sdk'>,
+  targets: ReadonlyArray<keyof Planners>,
+  packageName: Option.Option<string>,
 ) {
-  const missing = targets.filter((name) => !isPlannable(name))
-  if (missing.length > 0)
-    return yield* new UsageError({
-      detail: `The ${missing.join(', ')} target is not available in generate yet. Use one of: ${generatableTargets.join(', ')}.`,
-    })
-  return targets.filter(isPlannable)
+  const { canonical, context } = run
+  const { config, flags } = context
+  const sdk = resolveSdkOptions(
+    { packageName: Option.getOrUndefined(packageName) },
+    config,
+    flags.noFormat,
+  )
+  const mcp = resolveMcpOptions({}, config)
+  const layoutOptions = yield* resolveLayoutOptions({ ...run, sdk, mcp })
+  const planners = yield* makePlanners(config, sdk, layoutOptions)
+  return yield* (yield* Reporter).task(
+    `Generating ${targets.join(', ')}`,
+    Effect.forEach(
+      targets,
+      (name) => planners[name](canonical, { verify: flags.verify }),
+      { concurrency: planConcurrency },
+    ).pipe(withFormatting(context.format)),
+  )
 })
-
-/**
- * The closing line of a run.
- * @param dryRun - Whether nothing was written.
- * @param saved - The config file written, if any.
- * @returns The outro text.
- */
-const closing = (dryRun: boolean, saved: Option.Option<string>): string => {
-  if (Option.isSome(saved)) return `Done. Saved ${saved.value}.`
-  return dryRun ? 'Dry run complete.' : 'Done.'
-}
 
 /**
  * Run `generate`.
@@ -96,6 +95,7 @@ export const generateRun = Effect.fn('cli.generate')(function* (
     yield* resolveGenerateTargets(targetFlags, context),
   )
   const outDir = yield* resolveOutDir(context)
+  const layout = yield* resolveRunLayout(context, outDir, targets)
   const loaded = yield* reporter.task(
     'Validating specification',
     (yield* SpecSource).load(input, context.loadOptions),
@@ -103,21 +103,19 @@ export const generateRun = Effect.fn('cli.generate')(function* (
   const packageName = targets.includes('sdk')
     ? yield* askPackageName(loaded.canonical, context)
     : Option.none<string>()
-  const planners = yield* makePlanners(
-    context.config,
-    Option.getOrUndefined(packageName),
-    context.flags.noFormat,
+  const plans = yield* planTargets(
+    { layout, outDir, targets, context, canonical: loaded.canonical },
+    targets,
+    packageName,
   )
-  const plans = yield* reporter.task(
-    `Generating ${targets.join(', ')}`,
-    Effect.forEach(
-      targets,
-      (name) =>
-        planners[name](loaded.canonical, { verify: context.flags.verify }),
-      { concurrency: planConcurrency },
-    ).pipe(withFormatting(context.format)),
+  const result = yield* writePlans(
+    'generate',
+    plans,
+    loaded,
+    context,
+    outDir,
+    layout,
   )
-  const result = yield* writePlans('generate', plans, loaded, context, outDir)
   const saved = result.dryRun
     ? Option.none<string>()
     : yield* offerToSave(

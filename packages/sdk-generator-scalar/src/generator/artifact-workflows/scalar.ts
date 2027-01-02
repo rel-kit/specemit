@@ -12,7 +12,9 @@
 import type {
   ScalarAssetsServiceShape,
   ScalarGenerationServiceShape,
+  ScalarOptions,
 } from './scalar.types'
+export type { ScalarOptions } from './scalar.types'
 import { readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
@@ -115,6 +117,14 @@ const viewerFiles = [
   'SCALAR-LICENSE.txt',
 ] as const
 
+/** Files that make the reference a project of its own. */
+const projectFiles: ReadonlySet<string> = new Set([
+  'package.json',
+  'tsconfig.json',
+  'server.ts',
+  'README.md',
+])
+
 /**
  * This package's own viewer template location, used by the default `AssetLocator`.
  * @param name - Viewer file name inside `templates/scalar`.
@@ -180,11 +190,12 @@ const readScalarAssets = Effect.fn('scalar.assets.load')(function* (
 /**
  * Lazily render a self-contained offline reference with verification supplied by the caller.
  * @param canonical - Validated canonical contract retaining source identity, operations and diagnostics.
+ * @param options - Whether to return the project files; they are type-checked either way.
  * @returns A lazy Effect yielding the declared result, with failures and required services retained in its type.
  * @see [Typechecked composition and test-Layer examples](../../../../sdk-generator/examples/composition.ts)
  */
 export const generateScalarReference = Effect.fn('scalar.generate')(
-  function* (canonical: CanonicalOpenApi) {
+  function* (canonical: CanonicalOpenApi, options: ScalarOptions = {}) {
     const assets = yield* ScalarAssetsService
     const verification = yield* VerificationService
     const locator = yield* AssetLocator
@@ -236,12 +247,16 @@ export const generateScalarReference = Effect.fn('scalar.generate')(
         content: stableJson({ diagnostics: canonical.diagnostics }),
       },
     )
-    const { files, formatting: project } = yield* formatScalarProject(planned)
-    yield* verification.verify(files)
+    const { files: checked, formatting: project } =
+      yield* formatScalarProject(planned)
+    yield* verification.verify(checked)
+    const files = checked.filter(
+      ({ path }) => options.projectFiles !== false || !projectFiles.has(path),
+    )
     const manifest = createArtifactManifest({
       canonical,
       artifactType: 'scalar-reference',
-      options: {},
+      options: { ...options },
       files,
     })
     const { file, formatting } = yield* formatScalarManifest(
@@ -298,10 +313,11 @@ export class ScalarGenerationService extends Context.Service<
       /**
        * Generate for offline reference generation.
        * @param canonical - Validated canonical contract retaining source identity, operations and diagnostics.
+       * @param options - Whether to return the project files.
        * @returns The computed result under the existing offline reference generation contract.
        */
-      generate: (canonical) =>
-        generateScalarReference(canonical).pipe(
+      generate: (canonical, options) =>
+        generateScalarReference(canonical, options).pipe(
           Effect.provideService(ScalarAssetsService, assets),
           Effect.provideService(VerificationService, verifier),
           Effect.provideService(AssetLocator, locator),

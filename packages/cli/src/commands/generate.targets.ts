@@ -14,11 +14,13 @@ import {
   PostmanTarget,
   ScalarTarget,
   SdkTarget,
+  type SdkTargetOptions,
   type TargetPlan,
   type TargetRun,
 } from '../targets'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
-import type { TargetFailed } from '../errors'
+import { UsageError, type TargetFailed } from '../errors'
+import type { LayoutOptions } from '../layout/run-layout.types'
 import type {
   SpecemitConfig,
   TargetNameValue,
@@ -28,7 +30,6 @@ import {
   resolveMcpOptions,
   resolvePostmanOptions,
   resolveScalarOptions,
-  resolveSdkOptions,
 } from './target-options'
 
 /** Targets `generate` can plan, in the order they are offered and written. */
@@ -55,14 +56,14 @@ export type Planners = Readonly<
 /**
  * Build the planners for one run.
  * @param config - The loaded configuration.
- * @param packageName - SDK package name answered interactively, if any.
- * @param noFormat - Whether `--no-format` was passed; it turns the SDK's own `format` option into `none`.
+ * @param sdkOptions - Effective SDK options, with the package name answered interactively, if any.
+ * @param layout - Options the layout adds to each target's own.
  * @returns A planner per target, bound to the target services in context.
  */
 export const makePlanners = Effect.fn('cli.generate.planners')(function* (
   config: SpecemitConfig,
-  packageName: string | undefined,
-  noFormat: boolean,
+  sdkOptions: SdkTargetOptions,
+  layout: LayoutOptions,
 ) {
   const sdk = yield* SdkTarget
   const docs = yield* DocsTarget
@@ -70,16 +71,28 @@ export const makePlanners = Effect.fn('cli.generate.planners')(function* (
   const postman = yield* PostmanTarget
   const mcp = yield* McpTarget
   const openapi = yield* OpenApiTarget
-  const sdkOptions = resolveSdkOptions({ packageName }, config, noFormat)
   return {
-    sdk: (canonical, run) => sdk.plan(canonical, sdkOptions, run),
-    docs: (canonical) => docs.plan(canonical, resolveDocsOptions({}, config)),
+    sdk: (canonical, run) =>
+      sdk.plan(canonical, { ...sdkOptions, ...layout.sdk }, run),
+    docs: (canonical) =>
+      docs.plan(canonical, {
+        ...resolveDocsOptions({}, config),
+        ...layout.docs,
+      }),
     scalar: (canonical, run) =>
-      scalar.plan(canonical, resolveScalarOptions({}, config), run),
+      scalar.plan(
+        canonical,
+        { ...resolveScalarOptions({}, config), ...layout.scalar },
+        run,
+      ),
     postman: (canonical) =>
       postman.plan(canonical, resolvePostmanOptions({}, config)),
     mcp: (canonical, run) =>
-      mcp.plan(canonical, resolveMcpOptions({}, config), run),
+      mcp.plan(
+        canonical,
+        { ...resolveMcpOptions({}, config), ...layout.mcp },
+        run,
+      ),
     openapi: (canonical) =>
       openapi.plan(canonical, {
         format: config.openapi?.format ?? 'both',
@@ -87,3 +100,30 @@ export const makePlanners = Effect.fn('cli.generate.planners')(function* (
       }),
   } satisfies Planners
 })
+
+/** Names of the targets with a planner. */
+const plannable = new Set<string>(generatableTargets)
+
+/**
+ * Whether a target has a planner.
+ * @param name - Target name.
+ * @returns `true` for the targets in `generatableTargets`.
+ */
+const isPlannable = (name: TargetNameValue): name is keyof Planners =>
+  plannable.has(name)
+
+/**
+ * Reject targets `generate` cannot plan yet.
+ * @param targets - Selected targets.
+ * @returns The same targets typed as plannable; `UsageError` (exit 2) naming the rest.
+ */
+export const assertPlannable = Effect.fn('cli.generate.assertPlannable')(
+  function* (targets: ReadonlyArray<TargetNameValue>) {
+    const missing = targets.filter((name) => !isPlannable(name))
+    if (missing.length > 0)
+      return yield* new UsageError({
+        detail: `The ${missing.join(', ')} target is not available in generate yet. Use one of: ${generatableTargets.join(', ')}.`,
+      })
+    return targets.filter(isPlannable)
+  },
+)

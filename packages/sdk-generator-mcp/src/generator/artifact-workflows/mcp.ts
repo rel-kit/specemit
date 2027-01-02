@@ -1,5 +1,6 @@
 /**
- * Generates a self-contained MCP server project from a canonical OpenAPI
+ * Generates a self-contained MCP server project, or a workspace package on top
+ * of an SDK package (`mcp-package.program.ts`), from a canonical OpenAPI
  * contract: operation selection, the embedded SDK, Handlebars-rendered server
  * files, formatting (`mcp-project-format.ts`), static TypeScript verification and a stored zip archive.
  * Templates are read through `AssetLocator` (default: this package's
@@ -27,6 +28,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import Handlebars from 'handlebars'
 import { requireSendableBody } from './mcp-body-shape'
+import { planMcpPackage } from './mcp-package.program'
 import { formatMcpProject } from './mcp-project-format'
 import {
   record,
@@ -1054,19 +1056,25 @@ To expose another generated SDK operation, add its method name to the domain's s
        */
       catch: (error) => workflowError(error, 'mcp'),
     })
+    const project = yield* planMcpPackage(
+      canonical,
+      options,
+      planned.files,
+      domains,
+    )
     // Formatting comes before the manifest and the verifier, so both see the bytes that are written.
     const finished = yield* formatMcpProject({
       canonical,
       artifactType: 'mcp-server',
       options,
-      files: planned.files,
+      files: project.files,
       diagnostics: planned.diagnostics,
       includedOperationIds: selected.map((operation) => operation.operationId),
     })
     const generated = { ...planned, ...finished }
 
     onPhase('verify')
-    yield* verification.verify(generated.files)
+    yield* verification.verify([...generated.files, ...project.companions])
     onPhase('archive')
     // Empty under `omittedArchive`, which folder-writing callers provide.
     const archive = yield* buildArchive(generated.files, 'mcp')

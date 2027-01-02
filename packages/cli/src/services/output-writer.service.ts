@@ -1,37 +1,35 @@
 /**
  * The `OutputWriter` service: the only code that writes generated output. One
- * `commit` takes one or several target plans and the loaded specification,
- * reads the previous `specemit.manifest.json`, refuses to touch target folders
- * holding files the manifest does not list (unless `--force`, which writes
- * around them without adopting them), computes the create/change/delete set
- * (an owned file edited or deleted on disk counts as changed and is restored), and either reports it (`--dry-run`) or applies it
- * through a staged write that moves the manifest (laid out by
- * `formatManifestText`) into place last. A run whose
- * files and manifest are unchanged writes nothing. The Layer captures the
- * platform `FileSystem` and `Path` when built.
+ * `commit` takes one or several target plans and the loaded specification and
+ * works per folder that holds a manifest: the output folder, or the two
+ * packages of the monorepo layout. `output-writer.prepare.ts` reads the
+ * previous `specemit.manifest.json`, refuses to touch files the manifest does
+ * not list (unless `--force`, which writes around them without adopting them)
+ * and computes the create/change/delete set (an owned file edited or deleted
+ * on disk counts as changed and is restored) for every folder first. Then the
+ * commit either reports it (`--dry-run`) or applies each folder through a
+ * staged write that moves the manifest (laid out by `formatManifestText`) into
+ * place last. A folder whose files and manifest are unchanged is not written.
+ * The Layer captures the platform `FileSystem` and `Path` when built.
  */
 import * as Context from 'effect/Context'
 import * as Effect from 'effect/Effect'
 import * as FileSystem from 'effect/FileSystem'
 import * as Layer from 'effect/Layer'
-import * as Option from 'effect/Option'
 import * as Path from 'effect/Path'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
-import { OutputConflict } from '../errors'
-import { manifestFileName, readManifest } from '../manifest/manifest'
-import { buildManifest } from '../manifest/manifest.build'
-import { encodeManifest } from '../manifest/manifest.encode'
-import { formatManifestText } from '../manifest/manifest.format'
-import type { ManifestDocument } from '../manifest/manifest.types'
+import { separateLayout } from '../layout/layout'
+import { manifestFileName } from '../manifest/manifest'
 import type { TargetPlan } from '../targets/target.types'
-import { applyCommit, listFiles } from './output-writer.disk'
-import { hashFilesOnDisk } from './output-writer.hashes'
-import { diffTarget, isSafeRelativePath, sortPaths } from './output-writer.plan'
+import { applyPackages } from './output-writer.apply'
+import { groupPlans, preparePackage } from './output-writer.prepare'
 import type {
   CommitOptions,
   CommitResult,
   OutputWriterDeps,
   OutputWriterShape,
+  PreparedPackage,
+  TargetChanges,
   TargetDiff,
 } from './output-writer.types'
 import type { LoadedSpec } from './spec-source.types'
@@ -39,81 +37,39 @@ import { WorkingDirectory } from './working-directory'
 export type * from './output-writer.types'
 
 /**
- * Diff every plan against the previous manifest and its folder on disk.
- * @param deps - Platform services.
- * @param outDir - Absolute output folder.
- * @param display - Output folder as given, for messages.
- * @param plans - Plans being committed.
- * @param previous - Previous manifest, if any.
- * @returns One diff per plan, in plan order; an unsafe plan path is a defect.
- */
-const diffPlans = (
-  deps: OutputWriterDeps,
-  outDir: string,
-  display: string,
-  plans: ReadonlyArray<TargetPlan>,
-  previous: Option.Option<ManifestDocument>,
-) =>
-  Effect.forEach(plans, (plan) =>
-    Effect.gen(function* () {
-      const unsafe = plan.files.find((file) => !isSafeRelativePath(file.path))
-      if (unsafe)
-        return yield* Effect.die(
-          new Error(
-            `Target ${plan.target} planned an unsafe path: ${unsafe.path}`,
-          ),
-        )
-      const directory = deps.path.join(outDir, plan.target)
-      const shown = deps.path.join(display, plan.target)
-      const onDisk = yield* listFiles(deps, directory, shown)
-      const record = Option.flatMapNullishOr(
-        previous,
-        (manifest) => manifest.targets[plan.target],
-      )
-      const owned = new Set(
-        Option.match(record, {
-          onNone: () => [],
-          onSome: (r) => r.files.map((file) => file.path),
-        }),
-      )
-      const planned = new Set(plan.files.map((file) => file.path))
-      const toHash = onDisk.filter((p) => owned.has(p) && planned.has(p))
-      const hashes = yield* hashFilesOnDisk(deps, directory, shown, toHash)
-      return diffTarget(plan, record, onDisk, hashes)
-    }),
-  )
-
-/**
- * Stop when any target folder holds files the manifest does not list.
- * @param diffs - Diffs of the targets being written.
- * @param force - Whether `--force` was passed.
- * @returns Success when there is nothing unowned or `--force` was passed; otherwise `OutputConflict` (exit 2).
- */
-const assertOwnership = (diffs: ReadonlyArray<TargetDiff>, force: boolean) => {
-  const unowned = sortPaths(
-    diffs.flatMap((diff) =>
-      diff.unowned.map((file) => `${diff.target}/${file}`),
-    ),
-  )
-  return unowned.length === 0 || force
-    ? Effect.void
-    : Effect.fail(new OutputConflict({ files: unowned }))
-}
-
-/**
- * Drop the internal `unowned` list from a diff for reporting.
+ * Drop what only the writer needs from a diff.
  * @param diff - Full diff.
  * @returns The public change set.
  */
-const changesOf = ({ unowned: _unowned, ...changes }: TargetDiff) => changes
+const changesOf = ({
+  unowned: _unowned,
+  folder: _folder,
+  ...changes
+}: TargetDiff): TargetChanges => changes
 
 /**
- * Commit plans: read the previous manifest, check ownership, diff, and write
- * unless this is a dry run or nothing changed.
+ * Describe the package folders of a monorepo commit.
+ * @param prepared - Every folder of the commit.
+ * @returns The folders and what their `package.json` keeps or gains.
+ */
+const packagesOf = (
+  prepared: ReadonlyArray<PreparedPackage>,
+): NonNullable<CommitResult['packages']> => ({
+  folders: prepared.map(({ root, manifestDisplay, plans }) => ({
+    folder: root,
+    manifest: manifestDisplay,
+    targets: plans.map((plan) => plan.target),
+  })),
+  diagnostics: prepared.flatMap((folder) => folder.diagnostics),
+})
+
+/**
+ * Commit plans: prepare every folder, then write those that change unless this
+ * is a dry run.
  * @param deps - Platform services.
  * @param plans - Targets to write.
  * @param spec - Specification they came from.
- * @param options - Output folder, `--force` and `--dry-run`.
+ * @param options - Output folder, layout, `--force` and `--dry-run`.
  * @returns What changed per target and whether anything was written.
  */
 const commitPlans = Effect.fn('OutputWriter.commitPlans')(function* (
@@ -123,43 +79,31 @@ const commitPlans = Effect.fn('OutputWriter.commitPlans')(function* (
   options: CommitOptions,
 ) {
   const cwd = yield* WorkingDirectory
-  const outDir = deps.path.resolve(cwd, options.outDir)
-  const manifestDisplay = deps.path.join(options.outDir, manifestFileName)
-  const manifestPath = deps.path.join(outDir, manifestFileName)
-  const previous = yield* readManifest(deps.fs, manifestPath, manifestDisplay)
-  const diffs = yield* diffPlans(deps, outDir, options.outDir, plans, previous)
-  yield* assertOwnership(diffs, options.force)
-  const encoded = encodeManifest(
-    buildManifest(previous, spec, plans, { outDir, cwd }, deps.path),
+  const layout = options.layout ?? separateLayout
+  const prepared = yield* Effect.forEach(
+    groupPlans(layout, options.outDir, plans),
+    (group) => preparePackage(deps, group, spec, options, cwd),
   )
-  const filesChange = diffs.some(
-    (d) => d.created.length + d.changed.length + d.deleted.length > 0,
+  const changing = options.dryRun ? [] : prepared.filter((p) => p.changes)
+  const diagnostics = yield* applyPackages(
+    deps,
+    changing,
+    layout.kind === 'monorepo',
   )
-  const manifestChanges = Option.match(previous, {
-    onNone: () => true,
-    onSome: (manifest) => encodeManifest(manifest) !== encoded,
-  })
-  const written = !options.dryRun && (filesChange || manifestChanges)
-  // A manifest that is not written is not formatted, so it has nothing to report.
-  const laidOut = written
-    ? yield* formatManifestText(encoded)
-    : { text: encoded, diagnostics: [] }
-  if (written)
-    yield* applyCommit(
-      deps,
-      outDir,
-      plans,
-      diffs,
-      laidOut.text,
-      manifestDisplay,
-    )
+  const diffs = new Map(
+    prepared.flatMap((p) => p.diffs).map((diff) => [diff.target, diff]),
+  )
   const result: CommitResult = {
     outDir: options.outDir,
-    manifest: manifestDisplay,
+    manifest: deps.path.join(options.outDir, manifestFileName),
     dryRun: options.dryRun,
-    written,
-    targets: diffs.map(changesOf),
-    diagnostics: laidOut.diagnostics,
+    written: changing.length > 0,
+    targets: plans.flatMap(({ target }) => {
+      const diff = diffs.get(target)
+      return diff ? [changesOf(diff)] : []
+    }),
+    diagnostics: diagnostics.flat(),
+    ...(layout.kind === 'monorepo' ? { packages: packagesOf(prepared) } : {}),
   }
   return result
 })

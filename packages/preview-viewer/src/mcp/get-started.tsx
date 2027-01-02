@@ -1,7 +1,38 @@
-/** The MCP setup guide: build the server, start it, connect a client and test it with the Inspector. */
+/** The MCP setup guide: install the server and build it unless it is a monorepo package, start it, connect a client and test it with the Inspector. */
 import { CodePanel } from '../markdown/code-panel'
 import type { McpData } from '../preview-data.types'
 import type { Step } from './get-started.types'
+
+/**
+ * The first step: get the server ready to start.
+ * @param projectPath - Server folder.
+ * @param commands - Commands of the server.
+ * @returns An install from the repository's root for a monorepo package, otherwise an install and build in the server's folder.
+ */
+const setupStep = (
+  projectPath: string,
+  { build, install }: McpData['commands'],
+): Step =>
+  install === undefined
+    ? {
+        title: 'Install and build the server',
+        text: 'Run this from the folder you ran Specemit in.',
+        code: `cd ${projectPath}\n${build ?? ''}`,
+        codeTitle: 'Build',
+        language: 'bash',
+      }
+    : {
+        title: 'Install the workspace',
+        text: (
+          <>
+            Run this from the root of the repository. The server is the package
+            in <code>{projectPath}</code> and runs from its source.
+          </>
+        ),
+        code: install,
+        codeTitle: 'Install',
+        language: 'bash',
+      }
 
 /**
  * The steps for a server's transport.
@@ -14,13 +45,7 @@ const stepsFor = ({
   projectPath,
   transport,
 }: McpData): Step[] => [
-  {
-    title: 'Install and build the server',
-    text: 'Run this from the folder you ran Specemit in.',
-    code: `cd ${projectPath}\n${commands.build}`,
-    codeTitle: 'Build',
-    language: 'bash',
-  },
+  setupStep(projectPath, commands),
   ...(commands.start
     ? [
         {

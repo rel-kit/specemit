@@ -35,6 +35,14 @@ export type LoadConfigOptions = {
   readonly allowMissing: boolean
 }
 
+/** How `ConfigFile.write` lays out the file. */
+export type WriteConfigOptions = {
+  /** Use the Prettier configuration that applies to the file; when it cannot be loaded, the file is written as without it. */
+  readonly likeRepository: boolean
+  /** Replace the file in one step, so a failed write keeps the old one. The monorepo setup needs this; other writes go to the file directly, which respects its permissions. */
+  readonly inOneStep: boolean
+}
+
 /** Reads and writes the configuration file. */
 export type ConfigFileShape = {
   /**
@@ -50,9 +58,11 @@ export type ConfigFileShape = {
    * Write a configuration file.
    * @param path - Destination, relative to the working directory.
    * @param config - Answers to save; never contains header values.
+   * @param options - Layout of the file; defaults to `{ likeRepository: false }`.
    */
   readonly write: (
     path: string,
     config: SpecemitConfig,
+    options?: WriteConfigOptions,
   ) => Effect.Effect<void, OutputWriteFailed>
 }
