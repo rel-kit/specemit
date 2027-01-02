@@ -3,6 +3,10 @@
  * SDK declares and imports so the naming specs can compare them.
  */
 import type { SdkGrouping } from '@specemit/sdk-generator-shared/generator/generate/sdkGrouping.types'
+import type {
+  OutputLanguage,
+  PackageMetadataConfig,
+} from '@specemit/sdk-generator-shared/types/config'
 
 /** One generated file: its path relative to the SDK root and its text. */
 export interface GeneratedFile {
@@ -20,6 +24,15 @@ export interface FixtureOptions {
 
   /** List the document's paths in the opposite order before generating; `false` when absent. */
   readonly reversePaths?: boolean
+
+  /** Whether to generate the SDK's own tests; `false` when absent. */
+  readonly includeTests?: boolean
+
+  /** Language of the generated source; TypeScript when absent. */
+  readonly outputLanguage?: OutputLanguage
+
+  /** Package metadata, such as the name and the structure; the generator's defaults when absent. */
+  readonly package?: PackageMetadataConfig
 }
 
 /** One name a file takes from another generated file. */

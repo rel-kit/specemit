@@ -2,6 +2,7 @@ import path from 'node:path'
 import ts from 'typescript'
 import type { GeneratedSdkArtifactInput } from './artifacts'
 import { normalizePackageName } from './packageName'
+import { packageEntries } from './packageStructure.manifest'
 
 import type { Config } from '@specemit/sdk-generator-shared/types/config'
 import type { GenerationIssue } from '@specemit/sdk-generator-shared/types/issues'
@@ -12,7 +13,7 @@ import { createDocsPublishConflictIssue } from '@specemit/sdk-generator-shared/g
  * @param config - Resolved generator options, including callbacks and naming behavior.
  * @returns The `string` result.
  */
-const packageNameFromConfig = (config: Config): string => {
+export const packageNameFromConfig = (config: Config): string => {
   const configuredName = config.package?.name ?? config.name
   if (configuredName) {
     return normalizePackageName(configuredName)
@@ -211,14 +212,19 @@ export const renderPackageJson = (
     return ''
   }
 
-  const entrypoint =
+  const structured = metadata.structure
+    ? packageEntries(metadata.structure, config.outputLanguage)
+    : undefined
+  const flatEntrypoint =
     metadata.entrypoint === './index.ts' || !metadata.entrypoint
       ? defaultEntrypoint(config)
       : metadata.entrypoint
-  const types =
+  const flatTypes =
     metadata.types === './index.ts' || !metadata.types
       ? defaultTypesEntrypoint(config)
       : metadata.types
+  const entrypoint = structured?.entrypoint ?? flatEntrypoint
+  const types = structured?.types ?? flatTypes
   const imported = emittedDependencyNames(artifacts)
   const testArtifacts = artifacts.filter((artifact) =>
     artifact.path.startsWith('tests/'),
@@ -230,7 +236,9 @@ export const renderPackageJson = (
   )
   const developmentImports = new Set(emittedDependencyNames(testArtifacts))
   const dependencies: Record<string, string> = {}
-  const devDependencies: Record<string, string> = {}
+  const devDependencies: Record<string, string> = {
+    ...structured?.devDependencies,
+  }
   const peerDependencies: Record<string, string> = {
     ...metadata.peerDependencies,
   }
@@ -269,20 +277,24 @@ export const renderPackageJson = (
   const packageJson = {
     name: packageNameFromConfig(config),
     version: metadata.version ?? '0.0.0',
-    private: metadata.private ?? true,
+    private: structured ? true : metadata.private ?? true,
     type: metadata.type ?? 'module',
     ...(metadata.description ? { description: metadata.description } : {}),
     ...(metadata.license ? { license: metadata.license } : {}),
+    ...(Object.keys(structured?.scripts ?? {}).length
+      ? { scripts: structured?.scripts }
+      : {}),
     main: entrypoint,
     module: entrypoint,
     types,
-    files: getPackageFiles(config, metadata),
+    files: structured?.files ?? getPackageFiles(config, metadata),
     exports: {
       '.': {
         types,
         import: entrypoint,
         default: entrypoint,
       },
+      ...structured?.exports,
     },
     dependencies,
     ...(Object.keys(devDependencies).length ? { devDependencies } : {}),

@@ -14,6 +14,16 @@ export interface ScalarAssetsServiceShape {
   ) => Effect.Effect<string, ArtifactWorkflowError>
 }
 
+/** Options of the offline reference. */
+export interface ScalarOptions {
+  /**
+   * Whether the output has `package.json`, `tsconfig.json`, the server and the
+   * README; `true` when absent. A reference inside a monorepo package leaves them
+   * out, so that it does not become a workspace package itself.
+   */
+  readonly projectFiles?: boolean
+}
+
 /** Rendering requires injected verification rather than a dependency on core. */
 export interface ScalarGenerationServiceShape {
   /**

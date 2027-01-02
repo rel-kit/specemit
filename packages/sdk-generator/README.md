@@ -63,23 +63,23 @@ build or vendor the package through an approved distribution workflow.
 Create a small script such as `scripts/generate-sdk.ts`:
 
 ```ts
-import { createClient, defineConfig } from "@specemit/sdk-generator";
+import { createClient, defineConfig } from '@specemit/sdk-generator'
 
 const config = defineConfig({
-  input: "./openapi.yaml",
-  output: "./generated/sdk",
-  client: "fetch",
-});
+  input: './openapi.yaml',
+  output: './generated/sdk',
+  client: 'fetch',
+})
 
-const [client] = await createClient(config);
+const [client] = await createClient(config)
 
 if (!client) {
-  throw new Error("No SDK client was generated");
+  throw new Error('No SDK client was generated')
 }
 
-console.log(`Generated ${client.generatedArtifacts?.length ?? 0} artifacts`);
-console.log(`Models: ${client.models.length}`);
-console.log(`Services: ${client.services.length}`);
+console.log(`Generated ${client.generatedArtifacts?.length ?? 0} artifacts`)
+console.log(`Models: ${client.models.length}`)
+console.log(`Services: ${client.services.length}`)
 ```
 
 Run it with Bun:
@@ -98,60 +98,61 @@ A fuller configuration can be written directly in the script or loaded through
 the package's configuration support:
 
 ```ts
-import { createClient, defineConfig } from "@specemit/sdk-generator";
+import { createClient, defineConfig } from '@specemit/sdk-generator'
 
 const config = defineConfig({
-  input: "./openapi.json",
+  input: './openapi.json',
   output: {
-    path: "./generated/example-sdk",
+    path: './generated/example-sdk',
     format: false,
     lint: false,
   },
-  client: "fetch",
-  outputLanguage: "typescript",
+  client: 'fetch',
+  outputLanguage: 'typescript',
   includeTests: false,
   package: {
-    name: "@example/api-client",
-    version: "0.1.0",
+    name: '@example/api-client',
+    version: '0.1.0',
     private: true,
   },
   schemas: {
     export: true,
-    type: "json",
+    type: 'json',
   },
   services: {
     export: true,
     asClass: false,
     operationId: true,
-    filter: "^GET /api/",
+    filter: '^GET /api/',
   },
   types: {
     export: true,
-    enums: "typescript",
+    enums: 'typescript',
     dates: false,
     tree: true,
   },
-});
+})
 
-await createClient(config);
+await createClient(config)
 ```
 
 ### Common options
 
-| Option           | Purpose                                                     | Default            |
-| ---------------- | ----------------------------------------------------------- | ------------------ |
-| `input`          | OpenAPI file/location or inline OpenAPI object              | Required           |
-| `output`         | Output directory, or options containing `path`              | Required           |
-| `client`         | `fetch`, `axios`, `angular`, `node`, or `xhr`               | `fetch`            |
-| `outputLanguage` | `typescript` or `javascript`                                | `typescript`       |
-| `package`        | Generated `package.json` metadata, or `false` to disable it | Enabled            |
-| `exportCore`     | Generate the SDK runtime files                              | `true`             |
-| `includeTests`   | Include generated test artifacts                            | `false`            |
-| `schemas`        | Enable schemas and select `json` or `form` output           | Enabled, `json`    |
-| `services`       | Control operation functions/classes and filtering           | Enabled, functions |
-| `types`          | Control models, enums, dates, naming, and the type tree     | Enabled            |
-| `dryRun`         | Build and validate artifacts without writing files          | `false`            |
-| `debug`          | Enable generator diagnostics                                | `false`            |
+| Option              | Purpose                                                                                                  | Default            |
+| ------------------- | -------------------------------------------------------------------------------------------------------- | ------------------ |
+| `input`             | OpenAPI file/location or inline OpenAPI object                                                           | Required           |
+| `output`            | Output directory, or options containing `path`                                                           | Required           |
+| `client`            | `fetch`, `axios`, `angular`, `node`, or `xhr`                                                            | `fetch`            |
+| `outputLanguage`    | `typescript` or `javascript`                                                                             | `typescript`       |
+| `package`           | Generated `package.json` metadata, or `false` to disable it                                              | Enabled            |
+| `package.structure` | Arrange the SDK as a monorepo package: source in `src/`, pages in `references/sdk/`, exports from source | Flat layout        |
+| `exportCore`        | Generate the SDK runtime files                                                                           | `true`             |
+| `includeTests`      | Include generated test artifacts                                                                         | `false`            |
+| `schemas`           | Enable schemas and select `json` or `form` output                                                        | Enabled, `json`    |
+| `services`          | Control operation functions/classes and filtering                                                        | Enabled, functions |
+| `types`             | Control models, enums, dates, naming, and the type tree                                                  | Enabled            |
+| `dryRun`            | Build and validate artifacts without writing files                                                       | `false`            |
+| `debug`             | Enable generator diagnostics                                                                             | `false`            |
 
 Endpoint filters use the string `{method} {path}`. For example,
 `^POST /users$` selects only `POST /users`.
@@ -205,14 +206,14 @@ checked by fixture-backed tests. The returned `Client` also contains generation
 metadata that is useful for previews and API responses:
 
 ```ts
-const [client] = await createClient(config);
+const [client] = await createClient(config)
 
-client.models; // parsed OpenAPI models
-client.services; // parsed operations grouped by service
-client.generatedArtifacts; // generated content, paths, kinds, and languages
-client.generatedFileTree; // simplified generated file entries
-client.exportValidation; // required artifact/export validation result
-client.issues; // warnings and non-blocking issues
+client.models // parsed OpenAPI models
+client.services // parsed operations grouped by service
+client.generatedArtifacts // generated content, paths, kinds, and languages
+client.generatedFileTree // simplified generated file entries
+client.exportValidation // required artifact/export validation result
+client.issues // warnings and non-blocking issues
 ```
 
 With `dryRun: true`, artifacts and validation metadata are still produced, but
@@ -276,22 +277,22 @@ Configuration, input, parsing, artifact, and writing failures are surfaced as
 errors. Blocking generation issues use `GenerationIssuesError`:
 
 ```ts
-import { createClient } from "@specemit/sdk-generator";
-import { GenerationIssuesError } from "@specemit/sdk-generator/types/issues";
+import { createClient } from '@specemit/sdk-generator'
+import { GenerationIssuesError } from '@specemit/sdk-generator/types/issues'
 
 try {
   await createClient({
-    input: "./openapi.yaml",
-    output: "./generated/sdk",
-  });
+    input: './openapi.yaml',
+    output: './generated/sdk',
+  })
 } catch (error) {
   if (error instanceof GenerationIssuesError) {
     for (const issue of error.issues) {
-      console.error(`[${issue.code}] ${issue.message}`);
+      console.error(`[${issue.code}] ${issue.message}`)
     }
   }
 
-  throw error;
+  throw error
 }
 ```
 

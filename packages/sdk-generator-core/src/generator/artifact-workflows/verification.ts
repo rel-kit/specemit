@@ -133,7 +133,8 @@ export const makeVerificationLive = (
                   { discard: true },
                 )
                 const modules = path.join(directory, 'node_modules')
-                yield* fs.makeDirectory(modules)
+                // The files may bring a package of their own, such as the SDK an MCP package uses.
+                yield* fs.makeDirectory(modules, { recursive: true })
                 yield* Effect.forEach(
                   Object.entries(roots),
                   ([name, source]) =>

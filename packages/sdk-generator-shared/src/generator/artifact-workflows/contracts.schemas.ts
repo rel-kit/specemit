@@ -8,6 +8,23 @@ import { sdkGroupingModes } from '../generate/sdkGrouping'
 const ids = z.array(z.string().min(1).max(512)).max(50_000)
 
 /**
+ * The MCP server as a package of a monorepo: its name, the SDK package it uses
+ * and the conventions of the repository. The package cannot be installed on its
+ * own, so callers refuse `includeDockerfile` together with it.
+ */
+export const mcpPackageSchema = z.strictObject({
+  name: z.string().min(1),
+  sdk: z.strictObject({
+    name: z.string().min(1),
+    // `workspace:*` or `*`, whichever the package manager links.
+    dependencyRange: z.enum(['workspace:*', '*']),
+  }),
+  packageManager: z.enum(['bun', 'npm', 'pnpm', 'yarn']),
+  typeCheckScript: z.string().min(1).optional(),
+  typescriptVersion: z.string().min(1).optional(),
+})
+
+/**
  * Executable validation contract for mcp options at the portable generator contracts boundary.
  */
 export const mcpOptionsSchema = z.strictObject({
@@ -60,6 +77,8 @@ export const mcpOptionsSchema = z.strictObject({
     }, 'Base URL must be HTTP(S), without credentials, query or fragment.')
     .optional(),
   timeoutMs: z.number().int().min(100).max(120_000).default(30_000),
+  // Generate a workspace package on top of an SDK package; unset keeps the standalone project and its manifest.
+  package: mcpPackageSchema.optional(),
 })
 
 /**

@@ -1,6 +1,7 @@
 import type { Operation } from '../openapi/common/interfaces/client'
 import type { SdkGrouping } from '../generator/generate/sdkGrouping.types'
 import type { GenerationIssue } from './issues'
+import type { SdkPackageStructure } from './packageStructure'
 import type { Plugins } from './plugins'
 import type { ExtractArrayOfObjects } from './utils'
 
@@ -90,6 +91,12 @@ export interface PackageMetadataConfig {
    * Publish configuration written to generated package metadata.
    */
   publishConfig?: PackagePublishConfig | undefined
+
+  /**
+   * Arrange the SDK as a workspace package instead of in the flat layout.
+   * `entrypoint`, `types`, `files` and `private` then follow the structure.
+   */
+  structure?: SdkPackageStructure | undefined
 
   /**
    * JavaScript module type for the generated package.

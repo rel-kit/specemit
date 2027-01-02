@@ -13,6 +13,7 @@ import {
   hasBlockingIssues,
 } from '@specemit/sdk-generator-shared/types/issues'
 import { createOutputLanguageArtifacts } from './languageArtifacts'
+import { arrangePackage } from './packageStructure'
 import {
   createSdkArtifactFamilies,
   type RuntimeArtifactSources,
@@ -83,7 +84,7 @@ export const generateOutput = async (
     outputLanguage: config.outputLanguage ?? 'typescript',
   })
   const artifactManifest = buildArtifactManifest(
-    outputLanguageArtifacts.artifacts,
+    arrangePackage(config, outputLanguageArtifacts.artifacts),
   )
   client.generatedArtifacts = artifactManifest.artifacts
   client.generatedFileTree = artifactManifest.fileTree

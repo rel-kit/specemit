@@ -2,6 +2,7 @@ import type { z } from 'zod'
 
 import type {
   mcpOptionsSchema,
+  mcpPackageSchema,
   postmanOptionsSchema,
   postmanSyncOptionsSchema,
   artifactRequestSchema,
@@ -16,6 +17,9 @@ import type {
  * Mcp options contract used by portable generator contracts.
  */
 export type McpOptions = z.input<typeof mcpOptionsSchema>
+
+/** The MCP server as a package of a monorepo. */
+export type McpPackageOptions = z.output<typeof mcpPackageSchema>
 
 /**
  * Normalized mcp options contract used by portable generator contracts.

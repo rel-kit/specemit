@@ -1,0 +1,31 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tags unlike class names",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/logs": {
+      "get": {
+        "operationId": "listLogs",
+        "tags": ["Logs 1"],
+        "responses": {
+          "204": {
+            "description": "Done"
+          }
+        }
+      }
+    },
+    "/codes": {
+      "get": {
+        "operationId": "listCodes",
+        "tags": ["2FA"],
+        "responses": {
+          "204": {
+            "description": "Done"
+          }
+        }
+      }
+    }
+  }
+}
