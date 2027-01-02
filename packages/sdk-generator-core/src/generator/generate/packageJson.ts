@@ -1,27 +1,11 @@
 import path from 'node:path'
 import ts from 'typescript'
 import type { GeneratedSdkArtifactInput } from './artifacts'
+import { normalizePackageName } from './packageName'
 
 import type { Config } from '@specemit/sdk-generator-shared/types/config'
 import type { GenerationIssue } from '@specemit/sdk-generator-shared/types/issues'
 import { createDocsPublishConflictIssue } from '@specemit/sdk-generator-shared/generator/generate/issues'
-
-/**
- * Package name pattern used by SDK generation.
- */
-const packageNamePattern = /[^a-z0-9._~@/-]+/gi
-
-/**
- * Normalize package name according to the SDK generation contract.
- * @param name - Name used by this operation; casing and escaping follow the owning domain rules.
- * @returns The `string` result.
- */
-const normalizePackageName = (name: string): string =>
-  name
-    .trim()
-    .toLowerCase()
-    .replace(packageNamePattern, '-')
-    .replace(/^-+|-+$/g, '')
 
 /**
  * Package name from config for SDK generation.

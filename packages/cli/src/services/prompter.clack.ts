@@ -114,17 +114,17 @@ const select = <A extends string>(prompt: SelectPrompt<A>) =>
   )
 
 /**
- * Ask for one or more choices with Clack.
+ * Ask for several choices with Clack.
  * @typeParam A - Allowed values.
- * @param prompt - Question and options.
- * @returns The chosen values in display order.
+ * @param prompt - Question, options and whether choosing none is allowed.
+ * @returns The chosen values in display order; empty only when the question allows it.
  */
 const multiselect = <A extends string>(prompt: MultiSelectPrompt<A>) =>
   ask<Array<string>>(prompt, (signal) =>
     clack.multiselect<string>({
       message: prompt.message,
       options: clackOptions(prompt.options),
-      required: true,
+      required: prompt.allowEmpty !== true,
       signal,
       ...(prompt.initialValues === undefined
         ? {}

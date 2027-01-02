@@ -93,6 +93,14 @@ export type WorkspaceInfo = {
 /** How the workspace patterns treat a folder: a member, left out by a `!` pattern, or not mentioned. */
 export type FolderCoverage = 'covered' | 'excluded' | 'uncovered'
 
+/** Folders of the two generated packages, as shown to the user: relative to the root with a leading `./`. */
+export type PackageFolders = {
+  /** SDK package folder. */
+  readonly sdk: string
+  /** MCP package folder. */
+  readonly mcp: string
+}
+
 /** New contents for one existing file, prepared in memory. */
 export type FileEdit = {
   /** File relative to the root. */

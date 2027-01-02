@@ -48,7 +48,9 @@ const notACheck = /\s(?:--watch|-w|--clean|--emitDeclarationOnly)(?:\s|$)/
  * @param values - Values in folder order.
  * @returns The one that occurs most, the first of several equals, or none for an empty list.
  */
-const mostCommon = (values: ReadonlyArray<string>): Option.Option<string> => {
+export const mostCommon = (
+  values: ReadonlyArray<string>,
+): Option.Option<string> => {
   const counts = new Map<string, number>()
   for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1)
   const [best] = [...counts].sort(([, a], [, b]) => b - a)

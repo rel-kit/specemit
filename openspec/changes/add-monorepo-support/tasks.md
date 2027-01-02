@@ -15,10 +15,10 @@ Must not break: `init` outside a monorepo, without a terminal, and with `--yes` 
 
 ## 2. Names and prompts
 
-- [ ] 2.1 Export the package name normalization from `packages/sdk-generator-core` with its behavior unchanged; verify with a unit test for the exported function and that the package's existing tests pass unmodified
-- [ ] 2.2 Add the folder suggestion and the scoped name proposals for the SDK and MCP packages (design decisions 4 and 5), using the members from 1.3, the parent folder from 1.5 and the function from 2.1; verify with unit tests for a scoped root, an unscoped root with scoped members, no scope at all (root name), no root name (folder name), a missing title, titles with format words and versions, a title made only of them, a folder the user changed, and `defaultPackageName` unchanged
-- [ ] 2.3 Let `Prompter.multiselect` accept no choice when a question allows it; verify with a spec that runs the Clack prompter with Clack mocked, for a question that allows no choice and one that does not (the scripted prompter accepts an empty list already, so it proves nothing here)
-- [ ] 2.4 Phase gate: run `bun run --cwd packages/cli check`, `bun run --cwd packages/sdk-generator-core test` and its type-check, and `bun run konsistent`, one at a time, review the diff with the `use-effect` skill, run `change-reviewer` for phase 2, fix blockers and commit; verify `git status` shows no file of this phase
+- [x] 2.1 Export the package name normalization from `packages/sdk-generator-core` with its behavior unchanged; verify with a unit test for the exported function and that the package's existing tests pass unmodified
+- [x] 2.2 Add the folder suggestion and the scoped name proposals for the SDK and MCP packages (design decisions 4 and 5), using the members from 1.3, the parent folder from 1.5 and the function from 2.1; verify with unit tests for a scoped root, an unscoped root with scoped members, no scope at all (root name), no root name (folder name), a missing title, titles with format words and versions, a title made only of them, a folder the user changed, and `defaultPackageName` unchanged
+- [x] 2.3 Let `Prompter.multiselect` accept no choice when a question allows it; verify with a spec that runs the Clack prompter with Clack mocked, for a question that allows no choice and one that does not (the scripted prompter accepts an empty list already, so it proves nothing here)
+- [x] 2.4 Phase gate: run `bun run --cwd packages/cli check`, `bun run --cwd packages/sdk-generator-core test` and its type-check, and `bun run konsistent`, one at a time, review the diff with the `use-effect` skill, run `change-reviewer` for phase 2, fix blockers and commit; verify `git status` shows no file of this phase
 
 ## 3. Generator support for packages
 
