@@ -1,32 +1,25 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+# The full rules are in AGENTS.md, "Change Delivery Rules". OpenSpec passes the
+# entries below to whoever writes tasks or applies and archives a change.
+rules:
+  tasks:
+    - Follow "Change Delivery Rules" in AGENTS.md; each numbered group is one phase
+    - Order tasks so that none relies on a later task or phase, including in its verification
+    - No task depends on a merge, a release or another unmerged change
+    - Verify every task with local commands; nothing in a phase needs a PR or a CI result
+    - Put tests, TSDoc and documentation in the phase that changes the behavior, and name the existing behavior that must not break
+    - End every phase with one gate task that runs the affected checks and existing tests, reviews the diff with the use-effect skill, runs the change-reviewer agent, fixes blockers and commits the phase
+    - List sync, archive, PR, CI and merge, in that order, as plain bullets under "Workflow follow-up"
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
-
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - Follow "Change Delivery Rules" in AGENTS.md
+      - Work on a feature branch and use the use-effect skill for every code edit
+      - Do not start a phase until the previous one passed its gate task and is committed
+      - Stop and ask the user before breaking any existing public behavior
+      - Do not open a PR before the last phase is complete and the change is synced and archived
+  archive:
+    guidance:
+      - Archive on the feature branch after the last phase, before the PR is opened; merging comes only after all CI checks pass
