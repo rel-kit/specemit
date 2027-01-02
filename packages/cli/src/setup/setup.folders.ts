@@ -12,7 +12,7 @@ import * as Path from 'effect/Path'
 import type { CommandContext } from '../commands/context.types'
 import { manifestIn } from '../layout/layout-options'
 import { infoField } from '../manifest/manifest.build'
-import { folderOnDisk, isWithin, overlap } from '../services/folder-paths'
+import { fold, folderOnDisk, isWithin, overlap } from '../services/folder-paths'
 import { WorkingDirectory } from '../services/working-directory'
 import { folderCoverage } from '../services/workspace.entries'
 import { suggestFolders } from '../services/workspace.names'
@@ -59,11 +59,12 @@ const occupied = Effect.fn('setup.occupied')(function* (
 
 /**
  * Find the folder below the root that an answer names.
+ * @param workspace - The monorepo.
  * @param answer - Folder as typed or configured.
  * @returns It relative to the real root with `/` separators, or nothing when it is the root, outside it or cannot be read.
  */
 const folderBelowRoot = Effect.fn('setup.folderBelowRoot')(
-  function* (answer: string) {
+  function* (workspace: WorkspaceInfo, answer: string) {
     const path = yield* Path.Path
     const deps = { fs: yield* FileSystem.FileSystem, path }
     const typedRoot = path.resolve(yield* WorkingDirectory)
@@ -76,9 +77,14 @@ const folderBelowRoot = Effect.fn('setup.folderBelowRoot')(
       root,
       path.relative(typedRoot, typed),
     )
-    return folder === root || !isWithin(path, folder, root)
-      ? undefined
-      : path.relative(root, folder).split(path.sep).join('/')
+    if (folder === root || !isWithin(path, folder, root)) return undefined
+    const onDisk = path.relative(root, folder).split(path.sep).join('/')
+    const asTyped = path.relative(typedRoot, typed).split(path.sep).join('/')
+    // When the workspace declares another spelling than the disk has, its own is kept.
+    return fold(asTyped) === fold(onDisk) &&
+      folderCoverage(workspace.entries, asTyped) === 'covered'
+      ? asTyped
+      : onDisk
   },
   Effect.orElseSucceed(() => undefined),
 )
@@ -97,7 +103,7 @@ const checkFolder = Effect.fn('setup.checkFolder')(function* (
   answer: string,
   sdkFolder: string | undefined,
 ) {
-  const relative = yield* folderBelowRoot(answer)
+  const relative = yield* folderBelowRoot(workspace, answer)
   if (relative === undefined)
     return {
       value: answer,

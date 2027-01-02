@@ -59,3 +59,16 @@ it.effect('a success keeps the link and the permissions', () =>
     expect((yield* fs.stat(`${root}/real.ts`)).mode & 0o777).toBe(0o600)
   }).pipe(Effect.provide(platform)),
 )
+
+it.effect('a link to a file that does not exist yet creates that file', () =>
+  Effect.gen(function* () {
+    const root = yield* tempDir
+    yield* writeFiles(root, { 'shared/other.ts': '' })
+    const path = yield* Path.Path
+    const fs = yield* FileSystem.FileSystem
+    yield* fs.symlink('shared/real.ts', `${root}/link.ts`)
+    yield* replaceFile({ fs, path }, `${root}/link.ts`, 'new')
+    expect(yield* fs.readLink(`${root}/link.ts`)).toBe('shared/real.ts')
+    expect(yield* fs.readFileString(`${root}/shared/real.ts`)).toBe('new')
+  }).pipe(Effect.provide(platform)),
+)

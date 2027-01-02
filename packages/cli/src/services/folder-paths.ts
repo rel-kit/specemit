@@ -58,7 +58,8 @@ export const isWithin = (
  * @param value - Path or file name.
  * @returns It in one Unicode form and in lower case.
  */
-const fold = (value: string): string => value.normalize('NFC').toLowerCase()
+export const fold = (value: string): string =>
+  value.normalize('NFC').toLowerCase()
 
 /**
  * Whether a folder is another folder or lies below it. Case and Unicode form

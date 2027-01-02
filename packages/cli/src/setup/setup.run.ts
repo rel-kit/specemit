@@ -86,6 +86,7 @@ const writeSetup = Effect.fn('setup.write')(function* (
     yield* record(commitFiles(result))
     yield* configFile.write(path, context.config, {
       likeRepository: workspace.conventions.usesPrettier,
+      inOneStep: true,
     })
     yield* record([path])
     yield* Effect.forEach(prepared.edits, (edit: FileEdit) =>

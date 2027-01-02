@@ -61,9 +61,9 @@ Must not break: `init` outside a monorepo, without a terminal, and with `--yes` 
 
 ## 7. Final local checks
 
-- [ ] 7.1 Add a minor changeset for `specemit`; verify `bunx changeset status` lists it
-- [ ] 7.2 Run locally what CI will run for the affected parts, one at a time: `FORMAT_BASE_REF=main bun run check:format-changed` and the same without the variable for uncommitted files, `bun run check:artifact-dependencies`, `bun run typecheck`, `bun run --cwd packages/sdk-generator test`, `bun test --timeout 30000 ./tests/ui ./tests/migration ./tests/guide`, `bun run test:generated` (needs Docker) and `bun run verify:cli-package`; verify all pass and report any that could not run
-- [ ] 7.3 Phase gate: review the whole branch's code diff with the `use-effect` skill, run `change-reviewer` in `final` mode, fix blockers, rerun the affected checks from 7.2 and `bun run test:monorepos` if code changed, and commit; verify `git status` shows no file of this change
+- [x] 7.1 Add a minor changeset for `specemit`; verify `bunx changeset status` lists it
+- [x] 7.2 Run locally what CI will run for the affected parts, one at a time: `FORMAT_BASE_REF=main bun run check:format-changed` and the same without the variable for uncommitted files, `bun run check:artifact-dependencies`, `bun run typecheck`, `bun run --cwd packages/sdk-generator test`, `bun test --timeout 30000 ./tests/ui ./tests/migration ./tests/guide`, `bun run test:generated` (needs Docker) and `bun run verify:cli-package`; verify all pass and report any that could not run
+- [x] 7.3 Phase gate: review the whole branch's code diff with the `use-effect` skill, run `change-reviewer` in `final` mode, fix blockers, rerun the affected checks from 7.2 and `bun run test:monorepos` if code changed, and commit; verify `git status` shows no file of this change
 
 ## Workflow follow-up
 

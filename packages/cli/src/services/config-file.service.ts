@@ -79,26 +79,29 @@ const locate = Effect.fn('ConfigFile.locate')(function* (
 })
 
 /**
- * Write a configuration file in one step, creating its folder.
+ * Write a configuration file, creating its folder.
  * @param deps - Platform file system and path service.
  * @param file - Destination relative to the working directory.
  * @param config - Answers to save.
- * @param options - Whether to follow the repository's Prettier configuration.
+ * @param options - Whether to follow the repository's Prettier configuration and to replace the file in one step.
  * @returns A lazy write; `OutputWriteFailed` when the platform write fails.
  */
 const writeConfig = Effect.fn('ConfigFile.write')(function* (
   { fs, path }: { fs: FileSystem.FileSystem; path: Path.Path },
   file: string,
   config: SpecemitConfig,
-  options: WriteConfigOptions = { likeRepository: false },
+  options: WriteConfigOptions = { likeRepository: false, inOneStep: false },
 ) {
   const absolute = path.resolve(yield* WorkingDirectory, file)
   const rendered = renderConfig(file, config)
   const text = options.likeRepository
     ? yield* formatLikeRepository(absolute, rendered)
     : rendered
+  const write = options.inOneStep
+    ? replaceFile({ fs, path }, absolute, text)
+    : fs.writeFileString(absolute, text)
   yield* fs.makeDirectory(path.dirname(absolute), { recursive: true }).pipe(
-    Effect.andThen(replaceFile({ fs, path }, absolute, text)),
+    Effect.andThen(write),
     Effect.mapError(
       (error) => new OutputWriteFailed({ path: file, detail: error.message }),
     ),

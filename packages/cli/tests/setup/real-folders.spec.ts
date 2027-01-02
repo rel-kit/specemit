@@ -92,3 +92,21 @@ it.effect('a folder is saved with the spelling it has on disk', () =>
     if (sameFolder) expect(yield* readJson(cwd, 'package.json')).toEqual(root)
   }),
 )
+
+it.effect('the spelling the workspace declares is kept', () =>
+  Effect.gen(function* () {
+    const cwd = yield* plainMonorepo()
+    yield* FileSystem.FileSystem.use((fs) =>
+      fs.rename(`${cwd}/packages`, `${cwd}/Packages`),
+    ).pipe(Effect.provide(NodeFileSystem.layer))
+    const root = yield* readJson(cwd, 'package.json')
+    for (const _run of ['first', 'second']) {
+      const run = yield* init(cwd, { out: ['./packages/pets'] }, json)
+      expect(run.code).toBe(0)
+      expect(run.stderr).not.toContain('already used')
+    }
+    const config = yield* readJson(cwd, 'specemit.config.json')
+    expect(config.out).toBe('./packages/pets')
+    expect(yield* readJson(cwd, 'package.json')).toEqual(root)
+  }),
+)
