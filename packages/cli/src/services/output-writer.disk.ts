@@ -11,9 +11,9 @@ import * as Effect from 'effect/Effect'
 import type * as PlatformError from 'effect/PlatformError'
 import { OutputWriteFailed } from '../errors'
 import { manifestFileName } from '../manifest/manifest'
-import type { TargetPlan } from '../targets/target.types'
 import type {
   OutputWriterDeps,
+  PlacedPlan,
   StagedMove,
   TargetDiff,
 } from './output-writer.types'
@@ -94,7 +94,7 @@ const stageFiles = (
   deps: OutputWriterDeps,
   staging: string,
   outDir: string,
-  plans: ReadonlyArray<TargetPlan>,
+  plans: ReadonlyArray<PlacedPlan>,
   diffs: ReadonlyArray<TargetDiff>,
 ) =>
   Effect.forEach(plans, (plan, index) => {
@@ -104,7 +104,7 @@ const stageFiles = (
     ])
     const files = plan.files.filter((file) => wanted.has(file.path))
     return Effect.forEach(files, (file) => {
-      const relative = deps.path.join(plan.target, ...file.path.split('/'))
+      const relative = deps.path.join(plan.folder, ...file.path.split('/'))
       const from = deps.path.join(staging, relative)
       const write = deps.fs
         .makeDirectory(deps.path.dirname(from), { recursive: true })
@@ -139,7 +139,7 @@ const stageFiles = (
 export const applyCommit = (
   deps: OutputWriterDeps,
   outDir: string,
-  plans: ReadonlyArray<TargetPlan>,
+  plans: ReadonlyArray<PlacedPlan>,
   diffs: ReadonlyArray<TargetDiff>,
   manifest: string,
   manifestDisplay: string,
@@ -163,12 +163,12 @@ export const applyCommit = (
         .writeFileString(stagedManifest, manifest)
         .pipe(Effect.mapError(failedAt(manifestDisplay)))
       for (const diff of diffs) {
-        const root = path.join(outDir, diff.target)
+        const root = path.join(outDir, diff.folder)
         for (const file of diff.deleted) {
           const absolute = path.join(root, ...file.split('/'))
           yield* fs
             .remove(absolute, { force: true })
-            .pipe(Effect.mapError(failedAt(`${diff.target}/${file}`)))
+            .pipe(Effect.mapError(failedAt(path.join(diff.folder, file))))
           yield* pruneEmptyParents(deps, root, absolute)
         }
       }

@@ -5,6 +5,7 @@
 import type * as Effect from 'effect/Effect'
 import type * as FileSystem from 'effect/FileSystem'
 import type * as Path from 'effect/Path'
+import type { SdkPackageStructure } from '@specemit/sdk-generator-shared/types/packageStructure'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import type { TargetFailed } from '../errors'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
@@ -30,6 +31,10 @@ export type SdkTargetOptions = {
   readonly format: typeof SdkFormat.Type
   /** How methods are grouped into resources: by `path` or by first `tag`. The manifest records it only when it is `tag`. */
   readonly groupBy: typeof SdkGroupBy.Type
+  /** Arranges the SDK as a monorepo package; absent in the default layout. Not recorded, since it follows from the repository. */
+  readonly structure?: SdkPackageStructure | undefined
+  /** Whether the package gets a `.prettierrc` with the options its files are formatted with; only applies with `structure` and the `prettier` format. */
+  readonly prettierConfig?: boolean | undefined
 }
 
 /** Plans the `sdk/` folder. */

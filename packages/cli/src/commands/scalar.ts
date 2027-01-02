@@ -37,11 +37,15 @@ export const scalarCommand = Command.make(
     )
     yield* runTargets({
       command: 'scalar',
+      targets: ['scalar'],
       label: 'the Scalar reference',
       spec,
       context,
-      plan: (canonical, run) =>
-        Effect.map(scalar.plan(canonical, options, run), (plan) => [plan]),
+      plan: (canonical, run, layout) =>
+        Effect.map(
+          scalar.plan(canonical, { ...options, ...layout.scalar }, run),
+          (plan) => [plan],
+        ),
     })
   }),
 ).pipe(

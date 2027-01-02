@@ -12,6 +12,7 @@ import { Reporter } from '../services/reporter.service'
 import { SpecSource } from '../services/spec-source.service'
 import { withFormatting } from '../targets/format-files'
 import { OpenApiTarget } from '../targets/openapi.target'
+import { resolveRunLayout } from '../layout/run-layout'
 import { commandContext } from './context'
 import { specArgument } from './inspect'
 import { resolveInput, resolveOutDir, resolveWithDefault } from './resolve'
@@ -46,6 +47,7 @@ export const convertCommand = Command.make(
     yield* reporter.intro('specemit convert')
     const input = yield* resolveInput(spec, context)
     const outDir = yield* resolveOutDir(context)
+    const layout = yield* resolveRunLayout(context, outDir, ['openapi'])
     const options = {
       format: resolveWithDefault(
         format,
@@ -68,7 +70,14 @@ export const convertCommand = Command.make(
         .plan(loaded.canonical, options)
         .pipe(withFormatting(context.format)),
     )
-    const result = yield* writePlans('convert', [plan], loaded, context, outDir)
+    const result = yield* writePlans(
+      'convert',
+      [plan],
+      loaded,
+      context,
+      outDir,
+      layout,
+    )
     yield* reporter.outro(result.dryRun ? 'Dry run complete.' : 'Done.')
   }),
 ).pipe(

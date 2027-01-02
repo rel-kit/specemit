@@ -43,6 +43,8 @@ export const SpecemitConfigSchema = Schema.Struct({
   input: Schema.optionalKey(Schema.String),
   /** Output folder; defaults to `./specemit`. */
   out: Schema.optionalKey(Schema.String),
+  /** `monorepo` makes `out` the SDK package and `mcp.out` the MCP package of a workspace; without it every target gets its own folder below `out`. */
+  layout: Schema.optionalKey(Schema.Literal('monorepo')),
   /** Targets `specemit generate` writes. */
   targets: Schema.optionalKey(Schema.Array(TargetName)),
   /** Resolve external `$ref`s before validation; defaults to `true`. */

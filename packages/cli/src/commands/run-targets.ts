@@ -1,6 +1,6 @@
 /**
  * The flow every single-target command shares: resolve the input and output
- * folder, load the specification once, plan the target, and commit the plan
+ * folder and the layout, load the specification once, plan the target, and commit the plan
  * with one manifest. The command supplies the `plan` callback, so the option
  * resolution and the target stay in the command and this file owns only the
  * order of steps, progress messages and the closing line.
@@ -9,8 +9,11 @@ import * as Effect from 'effect/Effect'
 import { Reporter } from '../services/reporter.service'
 import { withFormatting } from '../targets/format-files'
 import { SpecSource } from '../services/spec-source.service'
+import { resolveLayoutOptions } from '../layout/layout-options'
+import { resolveRunLayout } from '../layout/run-layout'
 import { resolveInput, resolveOutDir } from './resolve'
 import type { RunTargetsInput } from './run-targets.types'
+import { resolveMcpOptions, resolveSdkOptions } from './target-options'
 import { writePlans } from './write-plans'
 export type * from './run-targets.types'
 
@@ -26,23 +29,37 @@ export const runTargets = Effect.fn('cli.runTargets')(function* (
   const specSource = yield* SpecSource
   yield* reporter.intro(`specemit ${input.command}`)
   const reference = yield* resolveInput(input.spec, input.context)
-  const outDir = yield* resolveOutDir(input.context)
+  const { context, targets } = input
+  const outDir = yield* resolveOutDir(context)
+  const layout = yield* resolveRunLayout(context, outDir, targets)
   const loaded = yield* reporter.task(
     'Validating specification',
     specSource.load(reference, input.context.loadOptions),
   )
+  const layoutOptions = yield* resolveLayoutOptions({
+    layout,
+    outDir,
+    targets,
+    context,
+    canonical: loaded.canonical,
+    sdk:
+      input.sdk ??
+      resolveSdkOptions({}, context.config, context.flags.noFormat),
+    mcp: input.mcp ?? resolveMcpOptions({}, context.config),
+  })
   const plans = yield* reporter.task(
     `Generating ${input.label}`,
     input
-      .plan(loaded.canonical, { verify: input.context.flags.verify })
-      .pipe(withFormatting(input.context.format)),
+      .plan(loaded.canonical, { verify: context.flags.verify }, layoutOptions)
+      .pipe(withFormatting(context.format)),
   )
   const result = yield* writePlans(
     input.command,
     plans,
     loaded,
-    input.context,
+    context,
     outDir,
+    layout,
   )
   yield* reporter.outro(result.dryRun ? 'Dry run complete.' : 'Done.')
   return result

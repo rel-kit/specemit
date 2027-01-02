@@ -9,7 +9,7 @@ import * as Effect from 'effect/Effect'
 import type * as Path from 'effect/Path'
 import type * as PlatformError from 'effect/PlatformError'
 import { UsageError } from '../errors'
-import type { ComposeInput, PreviewDeps } from './preview.types'
+import type { PreviewDeps, PreviewFolder } from './preview.types'
 
 /**
  * Whether a file system failure means that nothing is at the path.
@@ -80,25 +80,25 @@ export const projectPath = (
  * that stays inside the folder is fine, and so is an output folder that is a
  * link itself. A missing file is left for its reader to report.
  * @param deps - Platform services.
- * @param input - Output folder.
- * @param files - Absolute paths below the output folder.
+ * @param folder - Output folder, or the MCP package's folder.
+ * @param files - Absolute paths below that folder.
  * @returns Nothing; `UsageError` naming the first file that leaves the folder.
  */
 export const requireInside = Effect.fn('PreviewSite.requireInside')(function* (
   deps: PreviewDeps,
-  input: ComposeInput,
+  folder: PreviewFolder,
   files: ReadonlyArray<string>,
 ) {
   const real = (file: string) =>
     deps.fs.realPath(file).pipe(Effect.orElseSucceed(() => undefined))
-  const root = (yield* real(input.outDir)) ?? input.outDir
+  const root = (yield* real(folder.directory)) ?? folder.directory
   yield* Effect.forEach(
     files,
     Effect.fnUntraced(function* (file) {
       const target = yield* real(file)
       if (target === undefined || isWithin(deps.path, target, root)) return
       return yield* new UsageError({
-        detail: `${file} links to a file outside ${input.outDisplay}; replace the link with the file.`,
+        detail: `${file} links to a file outside ${folder.display}; replace the link with the file.`,
       })
     }),
     { concurrency: 8, discard: true },

@@ -73,11 +73,16 @@ export const sdkCommand = Command.make(
     )
     yield* runTargets({
       command: 'sdk',
+      targets: ['sdk'],
       label: 'the SDK',
       spec: flags.spec,
       context,
-      plan: (canonical, run) =>
-        Effect.map(sdk.plan(canonical, options, run), (plan) => [plan]),
+      sdk: options,
+      plan: (canonical, run, layout) =>
+        Effect.map(
+          sdk.plan(canonical, { ...options, ...layout.sdk }, run),
+          (plan) => [plan],
+        ),
     })
   }),
 ).pipe(

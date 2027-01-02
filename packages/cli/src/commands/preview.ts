@@ -4,7 +4,8 @@
  * Postman (or OpenAPI) for the targets the manifest lists. The folder comes
  * from the argument, `--out`, `out` in the config, then `./specemit`; no
  * manifest there is a usage error naming the folder and how to generate
- * (exit 2). Reloading the page shows the files as they are on disk. `--build
+ * (exit 2). In the monorepo layout the MCP package at `mcp.out` joins the site.
+ * Reloading the page shows the files as they are on disk. `--build
  * <dir>` writes the static site instead of serving. The output folder is only
  * read.
  */
@@ -15,10 +16,12 @@ import * as Path from 'effect/Path'
 import { Argument, Command, Flag } from 'effect/cli'
 import { UsageError } from '../errors'
 import { manifestFileName, readManifest } from '../manifest/manifest'
+import { withPackages } from '../preview/preview.packages'
 import { projectPath } from '../preview/preview.paths'
 import { PreviewSite } from '../preview/preview-site.service'
 import { Reporter } from '../services/reporter.service'
 import { WorkingDirectory } from '../services/working-directory'
+import { Workspace } from '../services/workspace.service'
 import { commandContext } from './context'
 import type { CommandContext } from './context.types'
 import { defaultOutDir } from './resolve'
@@ -79,11 +82,20 @@ const locateOutput = Effect.fn('cli.preview.locate')(function* (
     return yield* new UsageError({
       detail: `Nothing to preview: no ${manifestFileName} in ${outDir}. Generate output first with \`specemit generate <spec> -o ${display}\`, or pass the folder: \`specemit preview <dir>\`.`,
     })
-  return {
-    outDisplay: projectPath(path, cwd, outDir),
-    outDir,
-    manifest: manifest.value,
-  }
+  const { out, mcp } = context.config
+  // `mcp.out` belongs to the configured output, not to another folder named on the command line.
+  const configured =
+    Option.isNone(dir) ||
+    (out !== undefined && path.resolve(cwd, out) === outDir)
+  return yield* withPackages(
+    { fs, path },
+    {
+      outDisplay: projectPath(path, cwd, outDir),
+      outDir,
+      manifest: manifest.value,
+    },
+    configured ? mcp?.out : undefined,
+  )
 })
 
 /** `specemit preview`. */
@@ -99,7 +111,9 @@ export const previewCommand = Command.make(
         detail: `--port must be between 0 and 65535 (got ${port}).`,
       })
     yield* reporter.intro('specemit preview')
-    const platform = yield* Effect.context<FileSystem.FileSystem | Path.Path>()
+    const platform = yield* Effect.context<
+      FileSystem.FileSystem | Path.Path | Workspace
+    >()
     const compose = locateOutput(dir, context).pipe(
       Effect.flatMap((input) => preview.compose(input)),
       Effect.provide(platform),

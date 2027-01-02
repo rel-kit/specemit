@@ -118,12 +118,14 @@ export class ManifestInvalid extends Data.TaggedError('Cli.ManifestInvalid')<{
 export class OutputConflict extends Data.TaggedError('Cli.OutputConflict')<{
   /** Unowned files, relative to the output folder and sorted. */
   readonly files: ReadonlyArray<string>
+  /** Whether `--force` cannot help, because a `package.json` belongs to another package. */
+  readonly final?: boolean | undefined
 }> {
   override get message(): string {
     const listed = this.files.slice(0, 10).join(', ')
     const more =
       this.files.length > 10 ? ` and ${this.files.length - 10} more` : ''
-    return `Refusing to overwrite files Specemit did not create: ${listed}${more}. Move them or pass --force.`
+    return `Refusing to overwrite files Specemit did not create: ${listed}${more}. ${this.final ? 'Move them or choose another folder.' : 'Move them or pass --force.'}`
   }
 }
 

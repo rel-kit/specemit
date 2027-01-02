@@ -35,22 +35,26 @@ const holds = (
 /**
  * Whether replacing the destination would touch the project or its output.
  * @param deps - Platform services.
- * @param outDir - Absolute output folder the site was composed from.
+ * @param folders - Absolute folders the site was composed from.
  * @param destination - Absolute destination.
  * @returns `true` when they overlap.
  */
 const overlapsProject = Effect.fnUntraced(function* (
   deps: PreviewDeps,
-  outDir: string,
+  folders: ReadonlyArray<string>,
   destination: string,
 ) {
   const target = yield* realPath(deps, destination)
   const project = yield* realPath(deps, yield* WorkingDirectory)
-  const output = yield* realPath(deps, outDir)
+  const outputs = yield* Effect.forEach(folders, (folder) =>
+    realPath(deps, folder),
+  )
   return (
     holds(deps.path, project, target) ||
-    holds(deps.path, output, target) ||
-    holds(deps.path, target, output)
+    outputs.some(
+      (output) =>
+        holds(deps.path, output, target) || holds(deps.path, target, output),
+    )
   )
 })
 
@@ -119,7 +123,8 @@ const requireSources = (deps: PreviewDeps, { files }: ComposedSite) =>
 export const requireDestination = Effect.fn('PreviewSite.requireDestination')(
   function* (deps: PreviewDeps, site: ComposedSite, options: BuildOptions) {
     const { destination } = options
-    if (yield* overlapsProject(deps, site.outDir, destination))
+    const folders = [site.outDir, ...(site.mcpDir ? [site.mcpDir] : [])]
+    if (yield* overlapsProject(deps, folders, destination))
       return yield* new UsageError({
         detail: `--build cannot replace ${destination}, which belongs to the project or its generated output; choose a folder of its own.`,
       })

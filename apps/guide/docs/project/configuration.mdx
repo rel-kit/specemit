@@ -79,6 +79,7 @@ npx specemit generate --config ./alt.config.json
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
 | `input`   | the `<spec>` argument                                                                                                                                                                                         | none: asked for in a terminal |
 | `out`     | `-o`, `--out`                                                                                                                                                                                                 | `./specemit`                  |
+| `layout`  | no option: `'monorepo'` writes [packages of a workspace](#packages-in-a-monorepo)                                                                                                                             | a folder per target           |
 | `targets` | `-t`, `--target`                                                                                                                                                                                              | none: asked for in a terminal |
 | `bundle`  | `--no-bundle` when `false`                                                                                                                                                                                    | `true`                        |
 | `timeout` | `--timeout`                                                                                                                                                                                                   | `30` seconds                  |
@@ -91,6 +92,42 @@ npx specemit generate --config ./alt.config.json
 | `mcp`     | options of [`mcp`](/generate/mcp): `transport`, `name`, `tags`, `excludeTags`, `operations`, `excludeOperations`, `methods`, `readOnly`, `includeDeprecated`, `baseUrl`, `dockerfile`, `allowLarge`, `strict` | as on the MCP page            |
 
 Each target block uses the names of its command's options, in camelCase. Headers for private specifications are never read from the file, so a secret cannot end up in your repository: pass [`--header`](/get-started/inputs) on the command line.
+
+## Packages in a monorepo
+
+In a pnpm, npm, Yarn or Bun workspace, Specemit can write the SDK and the MCP server as two packages that your apps and each other use by name. Set `layout` and run Specemit from the root of the repository:
+
+```ts
+import { defineConfig } from 'specemit'
+
+export default defineConfig({
+  layout: 'monorepo',
+  input: './openapi.yaml',
+  out: './packages/petstore',
+  targets: ['sdk', 'docs', 'mcp'],
+  sdk: { packageName: '@acme/petstore' },
+  mcp: { out: './packages/petstore-mcp', packageName: '@acme/petstore-mcp' },
+})
+```
+
+| Key               | Meaning in this layout                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| `out`             | Folder of the SDK package. `--out` overrides it                                            |
+| `sdk.packageName` | Name of the SDK package. Without it, the last run's name or one derived from the API title |
+| `mcp.out`         | Folder of the MCP package. It cannot be inside the SDK package, or the other way round     |
+| `mcp.packageName` | Name of the MCP package                                                                    |
+
+`mcp.out` and `mcp.packageName` are required for the `mcp` target and refused without the layout. Your workspace must include both folders. Specemit reads the package manager from the repository on each run, so it is not a setting.
+
+What the packages contain is on the [SDK](/generate/sdk), [MCP](/generate/mcp) and [Output](/project/output-and-versioning) pages.
+
+### Lint and format checks
+
+Specemit does not change your shared configuration. If a check covers the whole repository, leave the generated files out of it:
+
+- **Linting**: ignore both package folders. Lint rules are written for your own code.
+- **Prettier**: each package has a `.prettierrc` that matches its TypeScript and Markdown files. Add `references/scalar/` and `references/openapi/` of the SDK package to `.prettierignore`; they are written byte for byte.
+- **Other formatters**: ignore both package folders.
 
 ## Which value wins
 

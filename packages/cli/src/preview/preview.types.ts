@@ -16,6 +16,7 @@ import type {
 } from '../errors'
 import type { ManifestDocument } from '../manifest/manifest.types'
 import type { HttpListenerShape } from '../services/http-listener.types'
+import type { PackageManager } from '../services/workspace.types'
 import type { ReporterShape } from '../services/reporter.types'
 import type { SpecSourceShape } from '../services/spec-source.types'
 import type { McpTargetShape } from '../targets/mcp.target.types'
@@ -34,20 +35,38 @@ export type BindError = Error & {
   readonly code?: string
 }
 
+/** A folder the preview reads, absolute and as pages show it. */
+export type PreviewFolder = {
+  /** Absolute folder. */
+  readonly directory: string
+  /** Folder relative to the project, such as `./packages/petstore`; never absolute. */
+  readonly display: string
+}
+
+/** The MCP package of the monorepo layout. */
+export type McpPackageFolder = PreviewFolder & {
+  /** Package manager of the repository. */
+  readonly packageManager: PackageManager
+}
+
 /** Where the preview reads from. */
 export type ComposeInput = {
   /** Absolute output folder holding the manifest. */
   readonly outDir: string
   /** Output folder relative to the project, such as `./specemit`; never absolute. */
   readonly outDisplay: string
-  /** The decoded manifest. */
+  /** The decoded manifest, with paths relative to each target's folder. */
   readonly manifest: ManifestDocument
+  /** Where the MCP package is in the monorepo layout; absent in the default one. */
+  readonly mcpPackage?: McpPackageFolder
 }
 
 /** The composed site. */
 export type ComposedSite = {
   /** Absolute output folder it was composed from. */
   readonly outDir: string
+  /** Absolute MCP package folder, in the monorepo layout. */
+  readonly mcpDir?: string
   /** Labels of the header tabs, in display order. */
   readonly views: ReadonlyArray<string>
   /** Every file: the viewer, its data, and what the views load or offer for download. */

@@ -43,9 +43,14 @@ const plan = Effect.fn('ScalarTarget.plan')(
     options: ScalarTargetOptions,
     run: TargetRun,
   ) {
+    const projectFiles = options.projectFiles !== false
+    const server = options.server && projectFiles
     const result = yield* Effect.gen(function* () {
       const scalar = yield* ScalarGenerationService
-      return yield* scalar.generate(canonical)
+      return yield* scalar.generate(
+        canonical,
+        projectFiles ? undefined : { projectFiles },
+      )
     }).pipe(
       Effect.provide(runtime.scalar(run.verify)),
       // Only `files` is used, so the generator builds no zip and applies no archive limit.
@@ -53,14 +58,14 @@ const plan = Effect.fn('ScalarTarget.plan')(
       Effect.mapError(workflowFailed('scalar')),
     )
     const files = result.files.filter(
-      (file) => options.server || file.path !== 'server.ts',
+      (file) => server || file.path !== 'server.ts',
     )
     const diagnostics = formattingDiagnostics('scalar', result.formatting)
     return {
       target: 'scalar',
-      options: { server: options.server },
+      options: { server },
       files,
-      summary: { server: options.server, files: files.length },
+      summary: { server, files: files.length },
       ...(diagnostics.length > 0 ? { diagnostics } : {}),
     } satisfies TargetPlan
   },

@@ -29,13 +29,18 @@ export const sdkVerifyTsconfig = JSON.stringify({
 /**
  * Build the verifier's input from planned SDK files.
  * @param files - Planned SDK files.
+ * @param leaveLine - Whether each file gets an empty first line, where the written file has `// @ts-nocheck`, so that reported line numbers are those of the written file.
  * @returns The TypeScript files plus the verification `tsconfig.json`.
  */
 export const verificationFiles = (
   files: ReadonlyArray<TargetFile>,
+  leaveLine = false,
 ): ReadonlyArray<ArtifactFile> => [
   ...files
     .filter((file) => file.path.endsWith('.ts'))
-    .map(({ path, content }) => ({ path, content: String(content) })),
+    .map(({ path, content }) => ({
+      path,
+      content: `${leaveLine ? '\n' : ''}${String(content)}`,
+    })),
   { path: 'tsconfig.json', content: sdkVerifyTsconfig },
 ]

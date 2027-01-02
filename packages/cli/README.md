@@ -503,7 +503,9 @@ says how to generate one.
 The server listens on the loopback interface only, on `127.0.0.1` and `[::1]`,
 so both `http://localhost:<port>` and `http://127.0.0.1:<port>` answer. The MCP
 view shows paths relative to your project (for example `./specemit/mcp`), never
-an absolute path of your machine.
+an absolute path of your machine. In the
+[monorepo layout](#packages-in-a-monorepo) the site also shows the MCP package
+at `mcp.out`, with the commands for your package manager.
 
 Reload the page to see edited or regenerated output; a page you edited shows
 when it was changed. `--build` writes to a new or empty folder. With `--force`
@@ -648,7 +650,8 @@ by `docs` and `mcp`); `scalar`:
 `tags`, `excludeTags`, `operations`, `excludeOperations`, `methods`,
 `readOnly`, `includeDeprecated`, `baseUrl`, `dockerfile`, `allowLarge`,
 `strict`;
-`docs`: `title`).
+`docs`: `title`). `layout` and the keys that go with it are described in
+[Packages in a monorepo](#packages-in-a-monorepo).
 
 Unknown keys and invalid values are rejected with the key named and exit code 2. Flags override the file.
 
@@ -675,6 +678,58 @@ before writing anything (exit 2); move the file or pass `--force`. `--force`
 writes around such files: it leaves them as they are and does not add them to
 the manifest, so they stay unowned and the next run without `--force` stops
 again.
+
+### Packages in a monorepo
+
+In a pnpm, npm, Yarn or Bun workspace, `layout: 'monorepo'` writes the SDK and
+the MCP server as two packages of the workspace, and the MCP server uses the
+SDK package instead of a copy. Run Specemit from the root of the repository.
+
+```ts
+import { defineConfig } from 'specemit'
+
+export default defineConfig({
+  layout: 'monorepo',
+  input: './openapi.yaml',
+  out: './packages/petstore',
+  targets: ['sdk', 'docs', 'mcp'],
+  sdk: { packageName: '@acme/petstore' },
+  mcp: { out: './packages/petstore-mcp', packageName: '@acme/petstore-mcp' },
+})
+```
+
+| Key               | Meaning in this layout                                                    |
+| ----------------- | ------------------------------------------------------------------------- |
+| `out`             | SDK package folder; `--out` overrides it                                  |
+| `mcp.out`         | MCP package folder, outside the SDK package; needed for the `mcp` target  |
+| `mcp.packageName` | Name of the MCP package; needed for the `mcp` target                      |
+| `sdk.packageName` | Name of the SDK package; without it, the last run's or one from the title |
+
+The SDK's source is in `src/`, and every other target except `mcp` is in
+`references/<target>/`. Both packages are private, have no build and are used
+from their TypeScript source. They take the type-check script name and the
+TypeScript version most of your packages use, and a `.prettierrc` when the
+repository uses Prettier and formatting is on. SDK files start with
+`// @ts-nocheck`, so the compiler rules of your apps do not apply inside them;
+wrong calls in an app are still errors, and `--verify` still checks the SDK.
+
+Each package has its own manifest. Specemit stops only when a file it needs to
+write exists and is not listed there, and leaves every other file, such as your
+tests and `node_modules`, alone. `--force` replaces such a file, but never a
+`package.json`. With `--json`, `packages` lists the folder and manifest of
+each package, and file paths are relative to the package folder.
+
+A generated `package.json` is yours after the first run. Specemit adds entries
+that are missing, never changes or removes one, and warns when a value differs
+from what the generated code needs (`PACKAGE_JSON_DIFFERS`) or when you need to
+install again (`INSTALL_NEEDED`). To rename a package, change the name in the
+configuration and in every `package.json` that has it; the run stops and lists
+them until they agree.
+
+`mcp` needs a TypeScript SDK with the `fetch` client, generated from the same
+specification and with the same `groupBy`; without one, run
+`specemit generate`. The Dockerfile option is refused, because an image could not
+install the SDK package.
 
 ## Exit codes
 

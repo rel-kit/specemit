@@ -126,6 +126,44 @@ npx specemit generate --force
 
 `--force` lets the run go ahead and writes everything Specemit generates. Files Specemit did not create are left as they are and are not adopted: your file stays where it is, is not added to the manifest, and the next run without `--force` refuses again. Keep your own files outside the generated target folders.
 
+### In a monorepo
+
+With [`layout: 'monorepo'`](/project/configuration#packages-in-a-monorepo) the output is two packages, each with its own manifest:
+
+```txt
+packages/
+├── petstore/                    `out`
+│   ├── specemit.manifest.json
+│   ├── package.json
+│   ├── README.md
+│   ├── tsconfig.json
+│   ├── src/                     the SDK
+│   └── references/
+│       ├── sdk/                 the SDK's own pages
+│       ├── docs/                from `docs`
+│       └── openapi/             from `openapi`
+└── petstore-mcp/                `mcp.out`
+    ├── specemit.manifest.json
+    ├── package.json
+    └── src/                     the MCP server
+```
+
+These folders also hold your files, so the guard is narrower. Specemit stops only when a file it needs to write already exists and is not in the manifest. Your tests, your own modules and `node_modules` are left alone. `--force` replaces the file in the way, but never a `package.json` that Specemit did not write. Both packages are checked before either is written.
+
+A generated `package.json` is yours after the first run. A re-run adds entries that are missing and never changes or removes one:
+
+- When a value differs from what the generated code needs, such as a version you changed, the run keeps yours and warns with both values.
+- When it adds a dependency, it tells you to install again.
+- An entry you deleted comes back.
+
+To rename a package, change the name in the configuration and in every `package.json` that has it. Until they agree, the run exits with code 2 and lists the files:
+
+```txt
+error: "sdk.packageName" is "@acme/pets", but these files still have "@acme/petstore": apps/web/package.json, packages/petstore/package.json. Rename it there, or set the key back.
+```
+
+`--json` keeps its keys and adds `packages`, a list with the `folder` and `manifest` of each package. File paths in `targets` are then relative to the package folder.
+
 ### See the plan first: `--dry-run`
 
 `--dry-run` prints the files each target would create, change and delete, and writes nothing: no files, no manifest.

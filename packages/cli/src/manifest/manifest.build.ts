@@ -40,10 +40,15 @@ const infoField = (
 /**
  * Record one plan as a manifest target.
  * @param plan - Target plan.
+ * @param canonicalSha256 - Hash of its normalized document; only recorded in the monorepo layout.
  * @returns Options and files with hashes, files sorted by path.
  */
-const planRecord = (plan: TargetPlan): ManifestTargetRecord => ({
+const planRecord = (
+  plan: TargetPlan,
+  canonicalSha256: string | undefined,
+): ManifestTargetRecord => ({
   options: plan.options,
+  ...(canonicalSha256 === undefined ? {} : { canonicalSha256 }),
   files: plan.files
     .map((file) => ({ path: file.path, sha256: sha256(file.content) }))
     .sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)),
@@ -119,7 +124,7 @@ const sourceRecord = (
  * @param previous - Existing manifest, if any.
  * @param spec - Loaded specification.
  * @param plans - Targets being written.
- * @param context - Absolute output folder and working directory.
+ * @param context - Absolute output folder, working directory and recorded layout.
  * @param path - Platform path service.
  * @returns The new manifest; targets not in `plans` keep their previous record.
  */
@@ -131,14 +136,19 @@ export const buildManifest = (
   path: Path.Path,
 ): ManifestDocument => {
   const info = spec.canonical.document.info
+  const hash =
+    context.layout === undefined ? undefined : spec.canonical.canonicalSha256
   const targets: ManifestTargetsRecord = Object.assign(
     {},
     Option.match(previous, { onNone: () => ({}), onSome: (m) => m.targets }),
-    Object.fromEntries(plans.map((plan) => [plan.target, planRecord(plan)])),
+    Object.fromEntries(
+      plans.map((plan) => [plan.target, planRecord(plan, hash)]),
+    ),
   )
   return {
     manifestVersion: currentManifestVersion,
     cli: { name: cliName, version: cliVersion },
+    ...(context.layout === undefined ? {} : { layout: context.layout }),
     source: sourceRecord(spec, context, path),
     api: {
       title: infoField(info, 'title'),

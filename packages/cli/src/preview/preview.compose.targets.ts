@@ -12,16 +12,15 @@ import type {
   McpData,
   PostmanData,
 } from '@specemit/preview-viewer'
-import {
-  environmentVariableNames,
-  mcpClientInstructions,
-} from '@specemit/sdk-generator-shared/artifact-views'
+import { environmentVariableNames } from '@specemit/sdk-generator-shared/artifact-views'
 import type { JsonObject } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import type {
   ManifestDocument,
   ManifestTargetRecord,
 } from '../manifest/manifest.types'
 import { mcpTools, postmanCollection, readGenerated } from './preview.inputs'
+import { packageUsage, projectUsage } from './preview.mcp-commands'
+import { targetFolder } from './preview.packages'
 import type { ComposeInput, PreviewDeps } from './preview.types'
 
 /**
@@ -56,25 +55,6 @@ const toJson = (value: JsonObject): { readonly [key: string]: JsonValue } =>
   JSON.parse(JSON.stringify(value))
 
 /**
- * Settings for MCP hosts such as Claude Desktop or Cursor.
- * @param name - Server name.
- * @param transport - Transport the server was generated for.
- * @param projectPath - Server folder relative to the project.
- * @returns JSON text for the host's `mcpServers` setting.
- */
-const clientConfig = (
-  name: string,
-  transport: McpData['transport'],
-  projectPath: string,
-): string => {
-  const server =
-    transport === 'stdio'
-      ? { command: 'bun', args: ['run', `${projectPath}/src/index.ts`] }
-      : { url: 'http://127.0.0.1:8787/mcp' }
-  return JSON.stringify({ mcpServers: { [name]: server } }, null, 2)
-}
-
-/**
  * Describe the generated MCP server.
  * @param deps - Platform services, `SpecSource` and `McpTarget`.
  * @param input - Output folder and manifest.
@@ -93,9 +73,11 @@ export const mcpData = Effect.fn('PreviewSite.mcpData')(function* (
   const transport =
     recorded === 'streamable-http' || recorded === 'both' ? recorded : 'stdio'
   const name = typeof configured === 'string' ? configured : 'mcp'
-  const projectPath = `${input.outDisplay}/mcp`
+  const projectPath = targetFolder(input, 'mcp').display
+  const usage = input.mcpPackage
+    ? packageUsage(name, transport, input.mcpPackage)
+    : projectUsage(name, transport, projectPath)
   const view = Option.getOrUndefined(yield* mcpTools(deps, input, record))
-  const commands = mcpClientInstructions(transport)
   return {
     name,
     transport,
@@ -110,14 +92,7 @@ export const mcpData = Effect.fn('PreviewSite.mcpData')(function* (
       })) ?? null,
     components: toJson(view?.components ?? {}),
     environment: environmentVariableNames(env),
-    commands: {
-      build: commands.buildCommand,
-      start: commands.startCommand ?? null,
-      health: commands.healthUrl ?? null,
-      inspect: commands.inspectorCommand,
-      connection: commands.connection,
-    },
-    clientConfig: clientConfig(name, transport, projectPath),
+    ...usage,
     files: downloads(input.manifest, 'mcp'),
   } satisfies McpData
 })

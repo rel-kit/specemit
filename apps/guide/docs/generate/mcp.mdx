@@ -105,6 +105,23 @@ An operation that cannot become a tool (for example one that returns a binary fi
 
 A form-urlencoded body with nested objects or arrays of objects is supported: the tool's `body` input describes the nested members, and the server sends them the way the SDK does (`address[city]=Riyadh`, or the field's declared `style` and `explode`). A file inside a form-urlencoded or JSON body is still skipped.
 
+### As a package in a monorepo
+
+With [`layout: 'monorepo'`](/project/configuration#packages-in-a-monorepo) the server is a package of your workspace at `mcp.out`. It calls your API through the SDK package instead of a copy of it. Generate both, then install and start:
+
+```bash
+npx specemit generate -t sdk -t mcp
+npm install
+cd packages/petstore-mcp
+npm run start
+```
+
+`start` serves HTTP and `start:stdio` uses stdio. Both run the TypeScript source, with Bun in a Bun repository and with Node 22.9 or later otherwise, and load `.env` from the package folder. There is no build and no `dev` script.
+
+`specemit mcp` alone works when the SDK package is up to date. If it is missing, or was generated from another version of the specification or with another `--group-by`, the run exits with code 2 and asks you to run `generate`.
+
+The server needs a TypeScript SDK with the `fetch` client. `--dockerfile` is refused, because an image could not install the SDK package.
+
 ## Serve tools without a project: `mcp serve`
 
 `mcp serve` starts the same tools as an HTTP server on your machine, without writing any project. Use it to try your API with an assistant before you create a project.

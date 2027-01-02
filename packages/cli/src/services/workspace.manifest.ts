@@ -32,7 +32,7 @@ export const dependencyGroups: ReadonlyArray<DependencyGroup> = [
  * @param value - Any JSON value, or nothing.
  * @returns Whether it is an object.
  */
-const isRecord = (value: JsonValue | undefined): value is JsonRecord =>
+export const isRecord = (value: JsonValue | undefined): value is JsonRecord =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
 /**
@@ -101,7 +101,7 @@ export const readOptionalText = (deps: WorkspaceDeps, file: string) =>
  * @param text - File contents.
  * @returns The object, or none for invalid JSON or another kind of value.
  */
-const decodeObject = (text: string): Option.Option<JsonRecord> =>
+export const decodeObject = (text: string): Option.Option<JsonRecord> =>
   Schema.decodeUnknownOption(JsonObjectText)(text)
 
 /**

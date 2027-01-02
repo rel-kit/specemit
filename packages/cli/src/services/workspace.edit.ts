@@ -25,7 +25,7 @@ const plainYaml = /^[A-Za-z0-9_][\w./-]*$/
  * @param text - File contents.
  * @returns `jsonc-parser` options matching the file's indentation and line endings.
  */
-const layoutOf = (text: string): ModificationOptions => {
+export const jsonLayout = (text: string): ModificationOptions => {
   const indent = /^([ \t]+)"/m.exec(text)?.[1] ?? '  '
   return {
     formattingOptions: {
@@ -136,7 +136,10 @@ export const addPackageJsonEntries = (
  * @param name - Name to insert.
  * @returns The index of the first later name, or the end.
  */
-const sortedIndex = (names: ReadonlyArray<string>, name: string): number => {
+export const sortedIndex = (
+  names: ReadonlyArray<string>,
+  name: string,
+): number => {
   const next = names.findIndex((other) => other > name)
   return next === -1 ? names.length : next
 }
@@ -155,7 +158,7 @@ export const setDependency = (
   range: string,
   from: Option.Option<DependencyGroup>,
 ): string => {
-  const options = layoutOf(text)
+  const options = jsonLayout(text)
   const stale = Option.filter(from, (group) => group !== 'dependencies')
   const cleaned = Option.match(stale, {
     onNone: () => text,

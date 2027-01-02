@@ -15,7 +15,7 @@ export const currentManifestVersion = 1
 
 /** One generated file. */
 const ManifestFile = Schema.Struct({
-  /** Path relative to the target folder, with `/` separators; never outside it. */
+  /** Path relative to the target folder (the package folder in the monorepo layout), with `/` separators; never outside it. */
   path: Schema.String.check(
     Schema.makeFilter(isSafeRelativePath, {
       expected: 'a file path inside its target folder',
@@ -29,6 +29,8 @@ const ManifestFile = Schema.Struct({
 export const ManifestTarget = Schema.Struct({
   /** Effective options, with generator-independent names. */
   options: Schema.Record(Schema.String, Schema.Json),
+  /** SHA-256 of the normalized document this target was generated from, which can be older than `source`; only in the monorepo layout, where `mcp` must match the `sdk` beside it. */
+  canonicalSha256: Schema.optionalKey(Schema.String),
   /** Every file under the target folder the CLI owns, sorted by path. */
   files: Schema.Array(ManifestFile),
 })
@@ -66,6 +68,8 @@ export const Manifest = Schema.Struct({
     name: Schema.Literal('specemit'),
     version: Schema.String,
   }),
+  /** `monorepo` when the folder is a package of a monorepo, whose file paths start at the folder itself; absent in the default layout. */
+  layout: Schema.optionalKey(Schema.Literal('monorepo')),
   /** The specification it was generated from. */
   source: ManifestSource,
   /** The API's title and version from `info`. */

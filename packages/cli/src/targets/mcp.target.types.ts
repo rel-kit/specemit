@@ -4,6 +4,7 @@
  */
 import type * as Effect from 'effect/Effect'
 import type { McpRuntimeDefinition } from '@specemit/sdk-generator-mcp'
+import type { McpPackageOptions } from '@specemit/sdk-generator-shared/generator/artifact-workflows/contracts.types'
 import type { CanonicalOpenApi } from '@specemit/sdk-generator-shared/generator/artifact-workflows/types'
 import type { TargetFailed } from '../errors'
 import type { McpMethod, McpTransport } from './mcp.schemas'
@@ -40,6 +41,10 @@ export type McpTargetOptions = {
   readonly strict: boolean
   /** How the SDK embedded in the project groups its methods; it decides the files under `src/sdk/resources/`. */
   readonly groupBy: typeof SdkGroupBy.Type
+  /** Makes the server a monorepo package on top of the SDK package; absent in the default layout. */
+  readonly package?: McpPackageOptions | undefined
+  /** Whether the package gets a `.prettierrc`; only applies with `package`. */
+  readonly prettierConfig?: boolean | undefined
 }
 
 /** The runtime definition `mcp serve` serves, with what to tell the user about it. */

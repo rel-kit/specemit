@@ -2,9 +2,8 @@
  * The `mcp` target behind `specemit mcp` and `mcp serve`. Both call
  * `McpGenerationService.generate`: `plan` plans the generated project from its
  * `files` (never the zip), `definition` returns the `runtimeDefinition` the
- * HTTP server serves, and `served` adds the warnings about it. This file maps
- * the CLI's option names (`mcp.schemas.ts`) to the generator's, including
- * `--allow-large` as `acknowledgeLargeSelection`. Operations the generator
+ * HTTP server serves, and `served` adds the warnings about it. `mcp.options.ts`
+ * maps the CLI's option names to the generator's. Operations the generator
  * skipped are reported through `mcp.report.ts`. Without `--verify` the
  * generated project is not type-checked. Failures become `TargetFailed`
  * (exit 1).
@@ -26,50 +25,14 @@ import { observeOperation } from '@specemit/sdk-generator-shared/observability'
 import { GeneratorRuntime } from './generator-runtime'
 import type { GeneratorRuntimeShape } from './generator-runtime.types'
 import { projectName } from './mcp.name'
+import { toGeneratorOptions } from './mcp.options'
 import { explainSelection, mcpReport } from './mcp.report'
 import { recordedGroupBy } from './sdk.group-by'
+import { withPrettierConfig } from './prettier-config'
 import type { McpTargetOptions, McpTargetShape } from './mcp.target.types'
 import { workflowFailed } from './target.failure'
 import type { TargetPlan, TargetRun } from './target.types'
 export type * from './mcp.target.types'
-
-/**
- * Add a key only when its list is not empty, so unselected filters stay unset.
- * @param key - Generator option name.
- * @param values - CLI list.
- * @returns A one-key object or an empty one.
- */
-const listed = (key: string, values: ReadonlyArray<string>) =>
-  values.length > 0 ? { [key]: [...values] } : {}
-
-/**
- * Map CLI option names to the generator's.
- * @param options - Effective MCP options.
- * @param dockerfile - Whether to add the Dockerfile.
- * @param name - Project name from `projectName`.
- * @returns The generator's MCP options.
- */
-const toGeneratorOptions = (
-  options: McpTargetOptions,
-  dockerfile: boolean,
-  name: string,
-): McpOptions => ({
-  transport: options.transport,
-  name,
-  ...listed('tags', options.tags),
-  ...listed('excludeTags', options.excludeTags),
-  ...listed('operationIds', options.operations),
-  ...listed('excludeOperationIds', options.excludeOperations),
-  ...listed('methods', options.methods),
-  includeDeprecated: options.includeDeprecated,
-  readOnly: options.readOnly,
-  acknowledgeLargeSelection: options.allowLarge,
-  // Only set when on, so the generator's recorded options stay as they were.
-  ...(options.strict ? { strict: true } : {}),
-  ...(options.groupBy === 'tag' ? { grouping: options.groupBy } : {}),
-  includeDockerfile: dockerfile,
-  ...(options.baseUrl === undefined ? {} : { baseUrl: options.baseUrl }),
-})
 
 /**
  * Run the MCP generator over the run's Layers.
@@ -121,6 +84,10 @@ const plan = Effect.fn('McpTarget.plan')(
     )
     const tools = result.runtimeDefinition.tools.length
     const report = mcpReport({ ...result, tools })
+    const files = withPrettierConfig(
+      result.files,
+      options.package !== undefined && options.prettierConfig === true,
+    )
     return {
       target: 'mcp',
       options: {
@@ -139,8 +106,8 @@ const plan = Effect.fn('McpTarget.plan')(
         strict: options.strict,
         ...recordedGroupBy(options.groupBy),
       },
-      files: result.files,
-      summary: { tools, files: result.files.length, skipped: report.skipped },
+      files,
+      summary: { tools, files: files.length, skipped: report.skipped },
       ...(report.diagnostics.length > 0
         ? { diagnostics: report.diagnostics }
         : {}),

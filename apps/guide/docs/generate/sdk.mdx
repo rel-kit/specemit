@@ -218,6 +218,20 @@ export default defineConfig({
 
 An option on the command line wins over the file. See [Configuration file](/project/configuration).
 
+## Use it as a package in a monorepo
+
+With [`layout: 'monorepo'`](/project/configuration#packages-in-a-monorepo) the SDK is a private package of your workspace. An app lists it in its `package.json`, as `workspace:*` or, with npm and Yarn 1, as `*`, and imports it by name:
+
+```ts
+import SDK from '@acme/petstore'
+```
+
+There is no build: the package exports its TypeScript source, or JavaScript with types if you set `sdk.language`. It uses the type-check script name and TypeScript version that most of your packages use.
+
+Each SDK file starts with `// @ts-nocheck`, so stricter compiler rules in an app cause no errors inside the SDK. A wrong call in your app is still an error. The limit is that your editor no longer reports errors inside SDK files; `--verify` still does.
+
+If you also generate `docs`, the operation pages are only in `references/docs/`. Otherwise the SDK's own are in `references/sdk/reference/`.
+
 ## Next
 
 Generate the rest of your outputs from the same specification: [Docs and preview](/generate/docs-and-preview).

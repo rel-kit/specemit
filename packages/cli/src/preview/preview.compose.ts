@@ -65,6 +65,39 @@ const targetFiles = (input: ComposeInput): PreviewFile[] => [
 ]
 
 /**
+ * Refuse copied files that are links to somewhere else.
+ * @param deps - Platform services.
+ * @param input - Output folder and manifest.
+ * @param copied - Files of the site.
+ * @returns Nothing; `UsageError` naming the first file that leaves the folder it was generated in.
+ */
+const requireOwnFiles = Effect.fn('PreviewSite.requireOwnFiles')(function* (
+  deps: PreviewDeps,
+  input: ComposeInput,
+  copied: ReadonlyArray<PreviewFile>,
+) {
+  const fromMcp = new Set(
+    copies(input, 'mcp', '').flatMap((file) =>
+      'copyFrom' in file ? [file.copyFrom] : [],
+    ),
+  )
+  const sources = copied.flatMap((file) =>
+    'copyFrom' in file ? [file.copyFrom] : [],
+  )
+  const output = { directory: input.outDir, display: input.outDisplay }
+  yield* requireInside(
+    deps,
+    output,
+    sources.filter((file) => !fromMcp.has(file)),
+  )
+  yield* requireInside(
+    deps,
+    input.mcpPackage ?? output,
+    sources.filter((file) => fromMcp.has(file)),
+  )
+})
+
+/**
  * Collect what the viewer renders.
  * @param deps - Platform services, `SpecSource` and `McpTarget`.
  * @param input - Output folder and manifest.
@@ -104,11 +137,7 @@ export const composeSite = Effect.fn('PreviewSite.composeSite')(function* (
   input: ComposeInput,
 ) {
   const copied = targetFiles(input)
-  yield* requireInside(
-    deps,
-    input,
-    copied.flatMap((file) => ('copyFrom' in file ? [file.copyFrom] : [])),
-  )
+  yield* requireOwnFiles(deps, input, copied)
   const data = yield* composeData(deps, input)
   const views = viewLabels(data)
   if (views.length === 0)
@@ -120,5 +149,10 @@ export const composeSite = Effect.fn('PreviewSite.composeSite')(function* (
     ...(yield* viewerFiles(deps)),
     ...copied,
   ]
-  return { outDir: input.outDir, views, files }
+  return {
+    outDir: input.outDir,
+    ...(input.mcpPackage ? { mcpDir: input.mcpPackage.directory } : {}),
+    views,
+    files,
+  }
 })
