@@ -58,5 +58,6 @@ These rules apply to every change, with or without OpenSpec. A phase is one numb
 
 - For generator/parser/template behavior, add or update regression coverage when behavior changes.
 - Use existing fixture style and keep fixtures minimal and named after the contract behavior they protect.
+- After changes to `init`, the workspace service, the monorepo layout, or the SDK, MCP or Scalar generator, run `bun run test:monorepos`. It sets Specemit up in a new Bun + Turbo, pnpm, npm, Yarn 1, Yarn 4, Nx and Lerna repository, runs each one's own commands, and makes one call through the SDK and one through the MCP server. It is local only, not part of CI, and needs network access; `--only <kind>` runs one kind.
 - For documentation-only changes, tests may be skipped when no executable behavior changed.
 - Before completion, report what was verified and mention any verification that could not be run.
