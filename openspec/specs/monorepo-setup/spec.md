@@ -1,6 +1,7 @@
 # monorepo-setup Specification
 
 ## Purpose
+
 Lets `specemit init` turn a specification into an SDK package that the other packages of the same monorepo can import.
 
 ## Requirements

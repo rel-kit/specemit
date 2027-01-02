@@ -1,6 +1,7 @@
 # monorepo-layout Specification
 
 ## Purpose
+
 Defines the output structure Specemit uses inside a monorepo, where the SDK and the MCP server are ordinary workspace packages.
 
 ## Requirements
