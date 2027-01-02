@@ -7,6 +7,7 @@
 import * as Effect from 'effect/Effect'
 import * as Option from 'effect/Option'
 import { OutputWriteFailed } from '../errors'
+import { replaceFile } from './replace-file'
 import {
   addPackageJsonEntries,
   addPnpmEntries,
@@ -116,16 +117,7 @@ export const prepareDependency = Effect.fn('Workspace.prepareDependency')(
  */
 export const writeEdit = (deps: WorkspaceDeps, edit: FileEdit) => {
   const target = deps.path.join(deps.root, edit.path)
-  return Effect.gen(function* () {
-    const folder = yield* deps.fs.makeTempDirectoryScoped({
-      directory: deps.path.dirname(target),
-      prefix: '.specemit-edit-',
-    })
-    const staged = deps.path.join(folder, 'content')
-    yield* deps.fs.writeFileString(staged, edit.content)
-    yield* deps.fs.rename(staged, target)
-  }).pipe(
-    Effect.scoped,
+  return replaceFile(deps, target, edit.content).pipe(
     Effect.mapError(
       (error) =>
         new OutputWriteFailed({ path: edit.path, detail: error.message }),

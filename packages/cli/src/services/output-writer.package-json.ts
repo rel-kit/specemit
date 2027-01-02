@@ -14,7 +14,7 @@ import type {
   ManifestDocument,
   ManifestTargetRecord,
 } from '../manifest/manifest.types'
-import { failedAt } from './output-writer.disk'
+import { failedAt } from './output-writer.delete'
 import type {
   OutputWriterDeps,
   PackagePlans,

@@ -51,7 +51,7 @@ const planConcurrency = 3
  * @param packageName - SDK package name answered interactively, if any.
  * @returns The plans, in target order; fails before planning when the layout cannot be written.
  */
-const planTargets = Effect.fn('cli.generate.plan')(function* (
+export const planTargets = Effect.fn('cli.generate.plan')(function* (
   run: Omit<LayoutInput, 'mcp' | 'sdk'>,
   targets: ReadonlyArray<keyof Planners>,
   packageName: Option.Option<string>,

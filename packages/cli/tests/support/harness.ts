@@ -151,9 +151,11 @@ export const runCommand = (argv: ReadonlyArray<string>, options: RunOptions) =>
   Effect.gen(function* () {
     const platform = testPlatform(options)
     const code = yield* runWithSession(argv, {
-      prompter: options.answers
-        ? Prompter.scripted(options.answers)
-        : Prompter.disabled,
+      prompter:
+        options.prompter ??
+        (options.answers
+          ? Prompter.scripted(options.answers)
+          : Prompter.disabled),
       reporter: options.json ? Reporter.json : Reporter.plain,
       ...(options.generators ? { generators: options.generators } : {}),
     }).pipe(

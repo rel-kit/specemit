@@ -220,13 +220,13 @@ An option on the command line wins over the file. See [Configuration file](/proj
 
 ## Use it as a package in a monorepo
 
-With [`layout: 'monorepo'`](/project/configuration#packages-in-a-monorepo) the SDK is a private package of your workspace. An app lists it in its `package.json`, as `workspace:*` or, with npm and Yarn 1, as `*`, and imports it by name:
+With [`layout: 'monorepo'`](/project/configuration#packages-in-a-monorepo) the SDK is a private package of your workspace. `npx specemit init` sets it up and adds it to the apps you pick. An app lists it in its `package.json`, as `workspace:*` or, with npm and Yarn 1, as `*`, and imports it by name:
 
 ```ts
 import SDK from '@acme/petstore'
 ```
 
-There is no build: the package exports its TypeScript source, or JavaScript with types if you set `sdk.language`. It uses the type-check script name and TypeScript version that most of your packages use.
+There is no build: the package exports its TypeScript source, or JavaScript with types if you set `sdk.language`. With TypeScript source, the app needs a bundler, or a runtime that loads TypeScript such as Bun or `jiti`, and `"moduleResolution": "bundler"` in its `tsconfig.json`. It uses the type-check script name and TypeScript version that most of your packages use.
 
 Each SDK file starts with `// @ts-nocheck`, so stricter compiler rules in an app cause no errors inside the SDK. A wrong call in your app is still an error. The limit is that your editor no longer reports errors inside SDK files; `--verify` still does.
 

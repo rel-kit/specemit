@@ -9,28 +9,10 @@
  */
 import * as Effect from 'effect/Effect'
 import { OutputWriteFailed, UsageError } from '../errors'
+import { holds, isMissing, realPath } from '../services/folder-paths'
 import { WorkingDirectory } from '../services/working-directory'
-import { isMissing, isWithin, realPath } from './preview.paths'
 import { inspectFolder } from './preview.record'
 import type { BuildOptions, ComposedSite, PreviewDeps } from './preview.types'
-
-/**
- * Whether a folder is another folder or lies below it. Case and Unicode form
- * are ignored on every system: macOS and Windows treat such spellings as one
- * folder, and elsewhere a needless refusal costs less than a deleted project.
- * @param path - Platform path service.
- * @param folder - Real path of a folder.
- * @param parent - Real path of the folder it may be in.
- * @returns `true` when `parent` holds `folder`.
- */
-const holds = (
-  path: PreviewDeps['path'],
-  folder: string,
-  parent: string,
-): boolean => {
-  const fold = (value: string) => value.normalize('NFC').toLowerCase()
-  return isWithin(path, fold(folder), fold(parent))
-}
 
 /**
  * Whether replacing the destination would touch the project or its output.

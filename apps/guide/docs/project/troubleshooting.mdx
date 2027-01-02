@@ -96,6 +96,14 @@ error: …/site holds an earlier build; pass --force to replace it.
 error: …/src holds files that Specemit did not build, such as index.ts; choose a new or empty folder for --build.
 ```
 
+**`init` does not offer the monorepo setup.** It needs a terminal, a pnpm, npm, Yarn or Bun workspace with at least one package, and it looks only at the folder you run it in. Run it from the root of the repository, without `--yes` and `--json`. pnpm reads its workspace from `pnpm-workspace.yaml`, the others from `workspaces` in `package.json`. See [Packages in a monorepo](/project/configuration#packages-in-a-monorepo).
+
+**The monorepo layout finds no workspace.** The same rules apply to every command when the config has `layout: 'monorepo'`:
+
+```txt
+error: layout: "monorepo" needs a pnpm, npm, Yarn or Bun workspace with at least one package. Run specemit from the root of the repository.
+```
+
 ## Specification (exit code 3)
 
 Nothing is written when the specification cannot be used.
@@ -246,6 +254,14 @@ error: Cannot serve on 127.0.0.1:8788: the port is already in use. Stop what is 
 
 Stop what is using the port, or pass another `--port`. `--port 0` takes a free one.
 
+**The install after `init` failed.** The package manager is missing or stopped with an error, which it printed above this line:
+
+```txt
+error: `pnpm install` failed: exit code 1. The files are written; run `pnpm install` again when that is fixed.
+```
+
+**A file could not be written.** `init` and its monorepo setup name the file, and list the files that were already changed. Fix the cause, such as a missing permission, and run `init` again: it finishes the rest.
+
 ## The generated SDK at run time
 
 **A call succeeds but the console shows `Response validation failed for …`:**
@@ -255,6 +271,8 @@ Response validation failed for reposGet: 1 issue; first at homepage: Invalid URL
 ```
 
 The API returned a body that does not match the schema in your specification. The SDK returns the body as received and warns once per call, so the value may not match its TypeScript type. Fix the specification if it is wrong. To make a mismatch an error, create the client with `validateResponses: 'throw'`; to stop checking, use `'off'`. Both also work for one call: see [SDK](/generate/sdk).
+
+**An app cannot load the SDK package of a monorepo.** The package is TypeScript source. Errors such as `Unknown file extension ".ts"` or `Cannot find module` mean that the app runs without a bundler, or that its `tsconfig.json` does not have `"moduleResolution": "bundler"`. Use a bundler, or a runtime that loads TypeScript such as Bun or `jiti`.
 
 ## Cancelled (exit code 130)
 

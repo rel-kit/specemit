@@ -28,7 +28,7 @@ import type {
  * @param key - `title` or `version`.
  * @returns The string, or an empty string when absent.
  */
-const infoField = (
+export const infoField = (
   info: LoadedSpec['canonical']['document'][string],
   key: 'title' | 'version',
 ): string => {

@@ -63,6 +63,7 @@ const cliFailureReport = Match.type<CliFailure>().pipe(
     'Cli.ManifestInvalid': (e) => report(e._tag, 'output', 2, e.message),
     'Cli.OutputConflict': (e) => report(e._tag, 'output', 2, e.message),
     'Cli.OutputWriteFailed': (e) => report(e._tag, 'output', 1, e.message),
+    'Cli.InstallFailed': (e) => report(e._tag, 'install', 1, e.message),
     'Cli.TargetFailed': (e) =>
       report(e._tag, e.phase, 1, e.message, e.diagnostics),
     'Cli.ServeFailed': (e) => report(e._tag, 'serve', 1, e.message),

@@ -137,9 +137,23 @@ export class OutputWriteFailed extends Data.TaggedError(
   readonly path: string
   /** Platform explanation. */
   readonly detail: string
+  /** Files of the same commit that were already written or deleted, relative to the working directory in the monorepo layout; absent when the failed step writes one file. */
+  readonly changed?: ReadonlyArray<string> | undefined
 }> {
   override get message(): string {
     return `Could not write ${this.path}: ${this.detail}`
+  }
+}
+
+/** The package manager is missing or its install failed after every file was written (exit 1). */
+export class InstallFailed extends Data.TaggedError('Cli.InstallFailed')<{
+  /** Command to run again, such as `bun install`. */
+  readonly command: string
+  /** Why it failed: the platform's explanation or the exit code. */
+  readonly detail: string
+}> {
+  override get message(): string {
+    return `\`${this.command}\` failed: ${this.detail}. The files are written; run \`${this.command}\` again when that is fixed.`
   }
 }
 

@@ -7,7 +7,7 @@
  */
 import * as Effect from 'effect/Effect'
 import { sha256 } from '@specemit/sdk-generator-shared/generator/artifact-workflows/hash'
-import { failedAt } from './output-writer.disk'
+import { failedAt } from './output-writer.delete'
 import type { OutputWriterDeps } from './output-writer.types'
 
 /**

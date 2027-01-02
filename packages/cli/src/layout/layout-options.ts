@@ -31,7 +31,7 @@ const noOptions: LayoutOptions = { sdk: {}, docs: {}, scalar: {}, mcp: {} }
  * @param folder - Folder as configured; none when absent.
  * @returns The manifest, if there is one; `ManifestInvalid` when it cannot be read.
  */
-const manifestIn = Effect.fn('layout.manifestIn')(function* (
+export const manifestIn = Effect.fn('layout.manifestIn')(function* (
   folder: string | undefined,
 ) {
   if (folder === undefined) return Option.none()

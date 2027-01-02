@@ -5,27 +5,17 @@
  * key's name. `layout-options.ts` then turns the result into target options.
  */
 import * as Effect from 'effect/Effect'
+import * as FileSystem from 'effect/FileSystem'
 import * as Option from 'effect/Option'
 import * as Path from 'effect/Path'
 import { normalizePackageName } from '@specemit/sdk-generator-core/generator/generate/packageName'
 import type { CommandContext } from '../commands/context.types'
 import { UsageError } from '../errors'
 import type { TargetNameValue } from '../services/config-file.types'
+import { overlap } from '../services/folder-paths'
 import { WorkingDirectory } from '../services/working-directory'
 import { Workspace } from '../services/workspace.service'
 import type { MonorepoRun, RunLayout } from './run-layout.types'
-
-/**
- * Whether one folder is the other or lies below it.
- * @param path - Platform path service.
- * @param folder - Absolute folder.
- * @param parent - Absolute folder it may be in.
- * @returns `true` when `parent` holds `folder`.
- */
-const isWithin = (path: Path.Path, folder: string, parent: string): boolean => {
-  const relative = path.relative(parent, folder)
-  return relative.split(path.sep)[0] !== '..' && !path.isAbsolute(relative)
-}
 
 /**
  * Refuse MCP package settings without the layout.
@@ -74,12 +64,19 @@ const checkMcpPackage = Effect.fn('layout.checkMcpPackage')(function* (
   if (mcp?.out === undefined) return
   const path = yield* Path.Path
   const cwd = yield* WorkingDirectory
-  const sdkFolder = path.resolve(cwd, outDir)
-  const mcpFolder = path.resolve(cwd, mcp.out)
-  if (
-    isWithin(path, mcpFolder, sdkFolder) ||
-    isWithin(path, sdkFolder, mcpFolder)
+  const shared = yield* overlap(
+    { fs: yield* FileSystem.FileSystem, path },
+    path.resolve(cwd, outDir),
+    path.resolve(cwd, mcp.out),
+  ).pipe(
+    Effect.mapError(
+      (error) =>
+        new UsageError({
+          detail: `The package folders ${outDir} and ${mcp.out} cannot be checked: ${error.message}`,
+        }),
+    ),
   )
+  if (shared)
     return yield* new UsageError({
       detail: `"mcp.out" (${mcp.out}) and the SDK package folder (${outDir}) overlap. Each package needs a folder of its own.`,
     })

@@ -39,8 +39,8 @@ resolved first unless you pass `--no-bundle`. Files and responses larger than
 
 ## Start a project: `specemit init`
 
-`init` writes `specemit.config.ts` from your answers and generates nothing.
-In a terminal it asks for the specification, the targets and the output
+`init` writes `specemit.config.ts` from your answers and generates nothing,
+except when you accept the [setup for a monorepo](#set-up-a-monorepo). In a terminal it asks for the specification, the targets and the output
 folder:
 
 ```bash
@@ -69,6 +69,40 @@ An existing config file is replaced only after you confirm, or with
 `--force`. Use `--config ./path/specemit.config.json` to write JSON instead.
 The config loads even where `specemit` is not installed (for example when you
 run it with `npx`): the CLI resolves the `specemit` import to itself.
+
+### Set up a monorepo
+
+Run `init` in a terminal at the root of a pnpm, npm, Yarn or Bun workspace that
+has at least one package, and it offers to set up the SDK as a package your
+apps import by name. Turbo, Nx and Lerna work through that workspace. Nx
+tsconfig paths, Rush and Deno workspaces are not supported.
+
+```bash
+npx specemit init
+```
+
+It reads the specification, suggests the folder and name of each package (for
+example `./packages/petstore` and `@acme/petstore`), lists the packages that can
+use the SDK, and asks whether to install. Nothing is written until you have
+answered everything. Then `init`:
+
+- generates the targets in the [monorepo layout](#packages-in-a-monorepo);
+- saves the answers, in your Prettier format if the repository uses Prettier;
+- adds the package folders to the workspace if it does not include them;
+- adds the SDK to the `dependencies` of the packages you picked;
+- runs the install with your package manager, if you said yes. If that fails,
+  the files stay and the exit code is 1.
+
+`mcp` uses the SDK package, so selecting it also selects `sdk`. `--dry-run`
+lists the files and changes nothing. Running `init` again updates the same
+packages without asking for their names.
+
+The SDK is TypeScript source without a build. An app that uses it needs a
+bundler, or a runtime that loads TypeScript such as Bun or `jiti`, and
+`"moduleResolution": "bundler"` in its `tsconfig.json`.
+
+Without a terminal, in CI, and with `--yes` or `--json`, no setup is offered.
+Set [`layout`](#packages-in-a-monorepo) in the configuration instead.
 
 ## Check a specification: `specemit inspect`
 

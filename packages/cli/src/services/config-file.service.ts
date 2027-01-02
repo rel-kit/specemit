@@ -16,12 +16,15 @@ import * as Option from 'effect/Option'
 import * as Path from 'effect/Path'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
 import { ConfigInvalid, OutputWriteFailed } from '../errors'
+import { formatLikeRepository } from './config-file.format'
 import { loadWithC12, selfEntry } from './config-file.load'
 import type {
   ConfigFileShape,
   LoadConfigOptions,
   SpecemitConfig,
+  WriteConfigOptions,
 } from './config-file.types'
+import { replaceFile } from './replace-file'
 import { WorkingDirectory } from './working-directory'
 export type * from './config-file.types'
 
@@ -75,6 +78,33 @@ const locate = Effect.fn('ConfigFile.locate')(function* (
   return Option.none()
 })
 
+/**
+ * Write a configuration file in one step, creating its folder.
+ * @param deps - Platform file system and path service.
+ * @param file - Destination relative to the working directory.
+ * @param config - Answers to save.
+ * @param options - Whether to follow the repository's Prettier configuration.
+ * @returns A lazy write; `OutputWriteFailed` when the platform write fails.
+ */
+const writeConfig = Effect.fn('ConfigFile.write')(function* (
+  { fs, path }: { fs: FileSystem.FileSystem; path: Path.Path },
+  file: string,
+  config: SpecemitConfig,
+  options: WriteConfigOptions = { likeRepository: false },
+) {
+  const absolute = path.resolve(yield* WorkingDirectory, file)
+  const rendered = renderConfig(file, config)
+  const text = options.likeRepository
+    ? yield* formatLikeRepository(absolute, rendered)
+    : rendered
+  yield* fs.makeDirectory(path.dirname(absolute), { recursive: true }).pipe(
+    Effect.andThen(replaceFile({ fs, path }, absolute, text)),
+    Effect.mapError(
+      (error) => new OutputWriteFailed({ path: file, detail: error.message }),
+    ),
+  )
+})
+
 /** Loads and writes `specemit.config.*`; see `ConfigFileShape`. */
 export class ConfigFile extends Context.Service<ConfigFile, ConfigFileShape>()(
   'specemit/cli/ConfigFile',
@@ -109,30 +139,12 @@ export class ConfigFile extends Context.Service<ConfigFile, ConfigFileShape>()(
         (effect) => observeOperation('ConfigFile.load', effect, 'Debug'),
       )
 
-      /**
-       * Write a configuration file, creating its folder.
-       * @param file - Destination relative to the working directory.
-       * @param config - Answers to save.
-       * @returns A lazy write; `OutputWriteFailed` when the platform write fails.
-       */
-      const write = Effect.fn('ConfigFile.write')(
-        function* (file: string, config: SpecemitConfig) {
-          const cwd = yield* WorkingDirectory
-          const absolute = path.resolve(cwd, file)
-          yield* fs
-            .makeDirectory(path.dirname(absolute), { recursive: true })
-            .pipe(
-              Effect.andThen(
-                fs.writeFileString(absolute, renderConfig(file, config)),
-              ),
-              Effect.mapError(
-                (error) =>
-                  new OutputWriteFailed({ path: file, detail: error.message }),
-              ),
-            )
-        },
-        (effect) => observeOperation('ConfigFile.write', effect, 'Debug'),
-      )
+      const write: ConfigFileShape['write'] = (file, config, options) =>
+        observeOperation(
+          'ConfigFile.write',
+          writeConfig({ fs, path }, file, config, options),
+          'Debug',
+        )
 
       return { load, write } satisfies ConfigFileShape
     }),

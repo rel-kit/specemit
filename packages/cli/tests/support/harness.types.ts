@@ -36,6 +36,8 @@ export type RunOptions = {
   readonly cwd: string
   /** Scripted answers; omitted means prompting is disabled. */
   readonly answers?: ScriptedAnswers
+  /** Prompter to use instead of scripted `answers`. */
+  readonly prompter?: SessionLayers['prompter']
   /** Use `Reporter.json` instead of `Reporter.plain`. */
   readonly json?: boolean
   /** Bytes piped to stdin. */

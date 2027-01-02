@@ -54,6 +54,7 @@ it.effect.each(['out', 'packageName'])(
 
 it.effect.each([
   ['the same folder', sdkFolder, []],
+  ['another spelling of it', sdkFolder.toUpperCase(), []],
   ['a folder in the SDK package', `./${sdkFolder}/mcp`, []],
   ['a folder that holds it', 'packages', []],
   ['--out that holds it', mcpFolder, ['--out', 'packages']],

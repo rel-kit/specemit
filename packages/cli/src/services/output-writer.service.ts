@@ -20,9 +20,8 @@ import * as Path from 'effect/Path'
 import { observeOperation } from '@specemit/sdk-generator-shared/observability'
 import { separateLayout } from '../layout/layout'
 import { manifestFileName } from '../manifest/manifest'
-import { formatManifestText } from '../manifest/manifest.format'
 import type { TargetPlan } from '../targets/target.types'
-import { applyCommit } from './output-writer.disk'
+import { applyPackages } from './output-writer.apply'
 import { groupPlans, preparePackage } from './output-writer.prepare'
 import type {
   CommitOptions,
@@ -47,28 +46,6 @@ const changesOf = ({
   folder: _folder,
   ...changes
 }: TargetDiff): TargetChanges => changes
-
-/**
- * Write one prepared folder, with its manifest laid out by the run's formatter.
- * @param deps - Platform services.
- * @param prepared - Folder from `preparePackage`.
- * @returns Diagnostics of formatting the manifest; `OutputWriteFailed` when writing fails.
- */
-const applyPackage = Effect.fn('OutputWriter.applyPackage')(function* (
-  deps: OutputWriterDeps,
-  prepared: PreparedPackage,
-) {
-  const { text, diagnostics } = yield* formatManifestText(prepared.manifest)
-  yield* applyCommit(
-    deps,
-    prepared.directory,
-    prepared.plans,
-    prepared.diffs,
-    text,
-    prepared.manifestDisplay,
-  )
-  return diagnostics
-})
 
 /**
  * Describe the package folders of a monorepo commit.
@@ -108,8 +85,10 @@ const commitPlans = Effect.fn('OutputWriter.commitPlans')(function* (
     (group) => preparePackage(deps, group, spec, options, cwd),
   )
   const changing = options.dryRun ? [] : prepared.filter((p) => p.changes)
-  const diagnostics = yield* Effect.forEach(changing, (folder) =>
-    applyPackage(deps, folder),
+  const diagnostics = yield* applyPackages(
+    deps,
+    changing,
+    layout.kind === 'monorepo',
   )
   const diffs = new Map(
     prepared.flatMap((p) => p.diffs).map((diff) => [diff.target, diff]),

@@ -31,7 +31,7 @@ The config loads even where `specemit` is not installed, for example under `npx`
 
 ### Create it with `init`
 
-`init` writes the file from your answers and generates nothing. In a terminal it asks for the specification, the targets and the output folder. In scripts, pass them as options (repeat `-t`, long form `--target`, for each target):
+`init` writes the file from your answers and generates nothing, except when you accept its [setup for a monorepo](#packages-in-a-monorepo). In a terminal it asks for the specification, the targets and the output folder. In scripts, pass them as options (repeat `-t`, long form `--target`, for each target):
 
 ```bash
 npx specemit init ./openapi.yaml -t sdk -t docs -o ./generated
@@ -95,7 +95,13 @@ Each target block uses the names of its command's options, in camelCase. Headers
 
 ## Packages in a monorepo
 
-In a pnpm, npm, Yarn or Bun workspace, Specemit can write the SDK and the MCP server as two packages that your apps and each other use by name. Set `layout` and run Specemit from the root of the repository:
+In a pnpm, npm, Yarn or Bun workspace, Specemit can write the SDK and the MCP server as two packages that your apps and each other use by name. Run `init` in a terminal at the root of the repository:
+
+```bash
+npx specemit init
+```
+
+It offers the setup when the workspace has at least one package. It suggests the folder and name of each package, asks which of your packages will use the SDK and whether to install, and writes nothing until you have answered everything. Then it generates the packages, adds them to the workspace and to the `dependencies` of the packages you picked, and saves the answers:
 
 ```ts
 import { defineConfig } from 'specemit'
@@ -117,7 +123,9 @@ export default defineConfig({
 | `mcp.out`         | Folder of the MCP package. It cannot be inside the SDK package, or the other way round     |
 | `mcp.packageName` | Name of the MCP package                                                                    |
 
-`mcp.out` and `mcp.packageName` are required for the `mcp` target and refused without the layout. Your workspace must include both folders. Specemit reads the package manager from the repository on each run, so it is not a setting.
+`mcp.out` and `mcp.packageName` are required for the `mcp` target and refused without the layout. Without a terminal, `init` does not offer the setup: write these keys yourself and make sure your workspace includes both folders. Specemit reads the package manager from the repository on each run, so it is not a setting.
+
+Turbo, Nx and Lerna repositories work through their package manager's workspace. Repositories that share code only through Nx tsconfig paths, Rush or a Deno workspace are not supported.
 
 What the packages contain is on the [SDK](/generate/sdk), [MCP](/generate/mcp) and [Output](/project/output-and-versioning) pages.
 

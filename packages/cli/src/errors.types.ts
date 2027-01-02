@@ -7,6 +7,7 @@
 import type * as CliError from 'effect/cli/CliError'
 import type {
   ConfigInvalid,
+  InstallFailed,
   ManifestInvalid,
   MissingAnswer,
   OutputConflict,
@@ -72,6 +73,7 @@ export type CliFailure =
   | ManifestInvalid
   | OutputConflict
   | OutputWriteFailed
+  | InstallFailed
   | TargetFailed
   | ServeFailed
   | PreviewFailed

@@ -39,7 +39,7 @@ node packages/cli/dist/bin.js preview build/specemit-demo
 | Command                                | What it does                                                                       |
 | -------------------------------------- | ---------------------------------------------------------------------------------- |
 | `specemit` (no arguments)              | The interactive flow in a terminal; without one it needs a config file or `<spec>` |
-| `specemit init`                        | Write `specemit.config.ts` from your answers, generate nothing                     |
+| `specemit init`                        | Write `specemit.config.ts` from your answers; in a monorepo, also set up the SDK   |
 | `specemit inspect <spec>`              | Validate a specification and report its title, version, operations and diagnostics |
 | `specemit convert <spec>`              | Write the normalized OpenAPI 3.1 document as JSON, YAML or both                    |
 | `specemit generate <spec> -t <target>` | Generate several targets from one specification, in one run                        |
